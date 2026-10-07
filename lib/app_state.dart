@@ -1,0 +1,118 @@
+import 'package:flutter/material.dart';
+import 'package:get_storage/get_storage.dart';
+import 'models/user.dart';
+import 'mock_data.dart';
+import 'core/storage/session_manager.dart';
+import 'features/auth/models/user_model.dart';
+
+/// App-wide state holder driving role, theme, layout, and authenticated user profile
+class AppState extends ChangeNotifier {
+  UserRole _activeRole;
+
+  AppState([UserRole initialRole = UserRole.admin]) : _activeRole = initialRole {
+    SessionManager.instance.addListener(_onSessionUpdate);
+  }
+
+  factory AppState.fromStorage() {
+    final storage = GetStorage();
+    final savedRoleName = storage.read<String>('active_role');
+    UserRole role = UserRole.admin;
+    if (savedRoleName != null) {
+      for (final r in UserRole.values) {
+        if (r.name == savedRoleName) {
+          role = r;
+          break;
+        }
+      }
+    }
+    return AppState(role);
+  }
+
+  void _onSessionUpdate() {
+    syncWithSession();
+  }
+
+  UserRole get activeRole => _activeRole;
+
+  UserModel? get authUser => SessionManager.instance.currentUser;
+
+  AppUser get currentUser {
+    final user = authUser;
+    if (user != null) {
+      return user.toAppUser();
+    }
+    return MockData.instance.userById(MockData.instance.currentUserId);
+  }
+
+  bool get isAdmin => _activeRole == UserRole.admin;
+  bool get isManagerPlus =>
+      _activeRole == UserRole.admin || _activeRole == UserRole.manager;
+  bool get isEmployee => _activeRole == UserRole.employee;
+
+  ThemeMode get themeMode {
+    final saved = GetStorage().read<String>('pref_theme') ??
+        GetStorage().read<String>('app_theme') ??
+        'system';
+    if (saved == 'dark') return ThemeMode.dark;
+    if (saved == 'light') return ThemeMode.light;
+    return ThemeMode.system;
+  }
+
+  void setTheme(String theme) {
+    GetStorage().write('pref_theme', theme);
+    GetStorage().write('app_theme', theme);
+    notifyListeners();
+  }
+
+  bool get compactSidebar =>
+      GetStorage().read<bool>('pref_compact_sidebar') ??
+      GetStorage().read<bool>('compact_sidebar') ??
+      false;
+
+  void setCompactSidebar(bool value) {
+    GetStorage().write('pref_compact_sidebar', value);
+    GetStorage().write('compact_sidebar', value);
+    notifyListeners();
+  }
+
+  void setRole(UserRole role) {
+    _activeRole = role;
+    GetStorage().write('active_role', role.name);
+    notifyListeners();
+  }
+
+  void syncWithSession() {
+    final user = SessionManager.instance.currentUser;
+    if (user != null) {
+      if (user.role == 'admin') {
+        _activeRole = UserRole.admin;
+      } else if (user.role == 'manager') {
+        _activeRole = UserRole.manager;
+      } else {
+        _activeRole = UserRole.employee;
+      }
+    }
+    notifyListeners();
+  }
+
+  @override
+  void dispose() {
+    SessionManager.instance.removeListener(_onSessionUpdate);
+    super.dispose();
+  }
+}
+
+class AppStateScope extends InheritedNotifier<AppState> {
+  const AppStateScope({
+    super.key,
+    required AppState super.notifier,
+    required super.child,
+  });
+
+  static AppState of(BuildContext context) {
+    final scope =
+        context.dependOnInheritedWidgetOfExactType<AppStateScope>();
+    assert(scope != null, 'No AppStateScope found in context');
+    return scope!.notifier!;
+  }
+}
