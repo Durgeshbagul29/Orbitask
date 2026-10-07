@@ -4,7 +4,7 @@ import 'package:sarachat/app/app_state.dart';
 import 'package:sarachat/core/error/api_error_handler.dart';
 import 'package:sarachat/core/storage/session_manager.dart';
 import 'package:sarachat/models/project.dart';
-import 'package:sarachat/screens/chat_screen.dart';
+import 'package:sarachat/features/chat/screens/chat_screen.dart';
 import 'package:sarachat/core/theme/app_theme.dart';
 import 'package:sarachat/core/utils/app_toast.dart';
 import 'package:sarachat/features/projects/models/project_details_model.dart';

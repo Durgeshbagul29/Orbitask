@@ -6,7 +6,7 @@ import 'package:sarachat/shared/widgets/avatar.dart';
 import 'package:sarachat/core/utils/app_toast.dart';
 import 'package:sarachat/features/settings/screens/settings_screen.dart';
 import 'package:sarachat/features/dm/screens/dm_conversations_screen.dart';
-import 'package:sarachat/screens/admin/admin_console_screen.dart';
+import 'package:sarachat/features/admin/screens/admin_console_screen.dart';
 import 'package:sarachat/features/auth/screens/login_screen.dart';
 import 'package:sarachat/features/auth/services/auth_service.dart';
 import 'package:sarachat/features/wiki/screens/wiki_hub_screen.dart';

@@ -3,7 +3,7 @@ import 'package:sarachat/app/app_state.dart';
 import '../../../core/storage/session_manager.dart';
 import '../../../theme.dart';
 import '../../auth/services/auth_service.dart';
-import '../../../screens/auth/login_screen.dart';
+import 'package:sarachat/features/auth/screens/login_screen.dart';
 import 'package:sarachat/core/utils/app_toast.dart';
 import '../controllers/settings_controller.dart';
 import '../widgets/avatar_section.dart';

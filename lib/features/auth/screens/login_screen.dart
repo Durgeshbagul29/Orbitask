@@ -5,7 +5,7 @@ import 'package:sarachat/core/constants/app_constants.dart';
 import '../../../core/error/app_exception.dart';
 import '../../../core/error/error_messages.dart';
 import 'package:sarachat/core/utils/app_toast.dart';
-import '../../../screens/root_shell.dart';
+import 'package:sarachat/app/root_shell.dart';
 import '../controllers/login_controller.dart';
 import 'forgot_password_screen.dart';
 

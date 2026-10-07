@@ -4,8 +4,8 @@ import '../../../theme.dart';
 import 'package:sarachat/app/app_state.dart';
 import '../../../core/storage/session_manager.dart';
 import 'package:sarachat/core/utils/app_toast.dart';
-import '../../../screens/root_shell.dart';
-import '../../../screens/onboarding/onboarding_screen.dart';
+import 'package:sarachat/app/root_shell.dart';
+import 'package:sarachat/features/onboarding/screens/onboarding_screen.dart';
 import '../services/auth_service.dart';
 import 'login_screen.dart';
 
