@@ -2,13 +2,14 @@
 /// Generated and structured directly from OrbiTask_API.postman_collection.json (v1)
 library;
 
+import 'package:sarachat/core/config/env.dart';
+
 class ApiConfig {
   ApiConfig._();
 
   /// Base domain and API Base URL pointing to the OrbiTask / ProjectChat backend
-  static const String domain = 'https://projectchat.abraca-dabra.com';
-  static const String defaultBaseUrl =
-      'https://projectchat.abraca-dabra.com/api/v1';
+  static const String domain = Env.domain;
+  static const String defaultBaseUrl = Env.baseUrl;
   static const String localBaseUrl = 'http://127.0.0.1:8000/api/v1';
   static const String androidEmulatorBaseUrl = 'http://10.0.2.2:8000/api/v1';
 
@@ -56,8 +57,8 @@ class ApiEndpoints {
   // ==========================================
   // Pusher Credentials (from mobile guide)
   // ==========================================
-  static const String pusherAppKey = '22e9a6a1304b812f5a5d';
-  static const String pusherCluster = 'ap2';
+  static const String pusherAppKey = Env.pusherKey;
+  static const String pusherCluster = Env.pusherCluster;
 
   // ==========================================
   // 1. Authentication & Onboarding
