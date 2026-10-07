@@ -1,4 +1,4 @@
 /// Exporting production LoginScreen from features architecture
 library;
 
-export '../../features/auth/views/login_screen.dart';
+export 'package:sarachat/features/auth/screens/login_screen.dart';

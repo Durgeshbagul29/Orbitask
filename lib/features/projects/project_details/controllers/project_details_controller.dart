@@ -1,10 +1,10 @@
 import 'dart:async';
 import 'package:flutter/foundation.dart';
-import '../../../core/error/api_error_handler.dart';
-import '../../projects/controllers/project_controller.dart';
-import '../../projects/models/project_details_model.dart';
-import '../../projects/models/project_member_model.dart';
-import '../../projects/services/project_service.dart';
+import 'package:sarachat/core/error/api_error_handler.dart';
+import 'package:sarachat/features/projects/controllers/project_controller.dart';
+import 'package:sarachat/features/projects/models/project_details_model.dart';
+import 'package:sarachat/features/projects/models/project_member_model.dart';
+import 'package:sarachat/features/projects/services/project_service.dart';
 
 /// Controller managing live state, API calls, and business logic for the Project Details screen.
 class ProjectDetailsController extends ChangeNotifier {

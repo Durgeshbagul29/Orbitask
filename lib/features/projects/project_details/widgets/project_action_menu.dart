@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../../theme.dart';
+import 'package:sarachat/core/theme/app_theme.dart';
 
 /// 3-dot action menu offering project-level operations with role-based access control.
 class ProjectActionMenu extends StatelessWidget {

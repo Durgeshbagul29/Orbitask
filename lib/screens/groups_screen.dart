@@ -13,7 +13,7 @@ import 'package:sarachat/core/utils/app_toast.dart';
 import '../models/project.dart';
 import 'chat_screen.dart';
 import 'create_project_screen.dart';
-import '../features/project_details/project_details_screen.dart';
+import 'package:sarachat/features/projects/project_details/screens/project_details_screen.dart';
 
 /// Production Projects Screen consuming live data from GET {{baseUrl}}/projects?status=active
 class GroupsScreen extends StatefulWidget {

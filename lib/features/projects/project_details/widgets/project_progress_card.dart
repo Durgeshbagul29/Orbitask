@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../../theme.dart';
+import 'package:sarachat/core/theme/app_theme.dart';
 
 /// Progress card displaying the overall completion percentage, animated bar, status, and an interactive update action.
 class ProjectProgressCard extends StatelessWidget {

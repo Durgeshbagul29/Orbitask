@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import '../../../theme.dart';
 import '../../dm/models/dm_conversation_model.dart';
-import '../../dm/views/dm_chat_screen.dart';
-import '../../project_details/project_details_screen.dart';
+import 'package:sarachat/features/dm/screens/dm_chat_screen.dart';
+import 'package:sarachat/features/projects/project_details/screens/project_details_screen.dart';
 import '../models/notification_model.dart';
 import 'notification_icon.dart';
 

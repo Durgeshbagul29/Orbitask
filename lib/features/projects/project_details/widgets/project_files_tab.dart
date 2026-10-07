@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../projects/models/project_details_model.dart';
+import 'package:sarachat/features/projects/models/project_details_model.dart';
 import 'documents_list_view.dart';
 import 'files_category_tabs.dart';
 import 'image_grid_view.dart';

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../theme.dart';
-import '../../tasks/task_details_screen.dart';
+import 'package:sarachat/features/tasks/screens/task_details_screen.dart';
 import '../controllers/calendar_controller.dart';
 import '../models/calendar_event_model.dart';
 import 'calendar_delete_dialog.dart';

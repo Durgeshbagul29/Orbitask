@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../../theme.dart';
+import 'package:sarachat/core/theme/app_theme.dart';
 
 /// Clean, theme-aware empty state card for media & files tabs.
 class MediaEmptyState extends StatelessWidget {

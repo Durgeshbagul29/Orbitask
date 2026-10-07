@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import '../../../theme.dart';
-import '../../projects/models/project_details_model.dart';
+import 'package:sarachat/core/theme/app_theme.dart';
+import 'package:sarachat/features/projects/models/project_details_model.dart';
 import 'project_action_menu.dart';
 
 /// Professional SaaS-style Project Header.

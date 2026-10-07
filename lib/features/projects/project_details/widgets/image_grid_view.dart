@@ -1,12 +1,12 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
-import '../../../core/storage/auth_storage.dart';
-import '../../../theme.dart';
+import 'package:sarachat/core/storage/auth_storage.dart';
+import 'package:sarachat/core/theme/app_theme.dart';
 import 'package:sarachat/shared/widgets/shimmer_loading.dart';
-import '../../chat/models/media_download_state.dart';
-import '../../chat/services/media_download_service.dart';
-import '../../chat/services/media_storage_service.dart';
-import '../../projects/models/project_details_model.dart';
+import 'package:sarachat/features/chat/models/media_download_state.dart';
+import 'package:sarachat/features/chat/services/media_download_service.dart';
+import 'package:sarachat/features/chat/services/media_storage_service.dart';
+import 'package:sarachat/features/projects/models/project_details_model.dart';
 import 'image_preview_viewer.dart';
 import 'media_empty_state.dart';
 

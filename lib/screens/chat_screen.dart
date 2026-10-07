@@ -20,7 +20,7 @@ import '../core/error/app_exception.dart';
 import '../core/storage/session_manager.dart';
 import 'package:sarachat/shared/widgets/shimmer_loading.dart';
 import 'package:sarachat/core/utils/app_toast.dart';
-import '../features/project_details/project_details_screen.dart';
+import 'package:sarachat/features/projects/project_details/screens/project_details_screen.dart';
 
 /// Production-grade WhatsApp-style Project Chat Screen powered by live messages API
 class ChatScreen extends StatefulWidget {

@@ -1,22 +1,22 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:sarachat/app/app_state.dart';
-import '../../core/error/api_error_handler.dart';
-import '../../core/storage/session_manager.dart';
-import '../../models/project.dart';
-import '../../screens/chat_screen.dart';
-import '../../theme.dart';
+import 'package:sarachat/core/error/api_error_handler.dart';
+import 'package:sarachat/core/storage/session_manager.dart';
+import 'package:sarachat/models/project.dart';
+import 'package:sarachat/screens/chat_screen.dart';
+import 'package:sarachat/core/theme/app_theme.dart';
 import 'package:sarachat/core/utils/app_toast.dart';
-import '../projects/models/project_details_model.dart';
-import '../projects/models/project_member_model.dart';
-import '../projects/models/project_model.dart';
-import 'controllers/project_details_controller.dart';
-import 'widgets/add_project_member_sheet.dart';
-import 'widgets/project_action_menu.dart';
-import 'widgets/project_details_shimmer.dart';
-import 'widgets/project_files_tab.dart';
-import 'widgets/project_wiki_tab.dart';
-import '../wiki/views/project_wiki_screen.dart';
+import 'package:sarachat/features/projects/models/project_details_model.dart';
+import 'package:sarachat/features/projects/models/project_member_model.dart';
+import 'package:sarachat/features/projects/models/project_model.dart';
+import 'package:sarachat/features/projects/project_details/controllers/project_details_controller.dart';
+import 'package:sarachat/features/projects/project_details/widgets/add_project_member_sheet.dart';
+import 'package:sarachat/features/projects/project_details/widgets/project_action_menu.dart';
+import 'package:sarachat/features/projects/project_details/widgets/project_details_shimmer.dart';
+import 'package:sarachat/features/projects/project_details/widgets/project_files_tab.dart';
+import 'package:sarachat/features/projects/project_details/widgets/project_wiki_tab.dart';
+import 'package:sarachat/features/wiki/screens/project_wiki_screen.dart';
 
 /// WhatsApp Group Details-style Project Screen.
 /// Features a dynamic collapsing SliverAppBar where the project name moves into the App Bar,

@@ -8,7 +8,7 @@ import 'package:sarachat/core/utils/app_toast.dart';
 import '../features/tasks/controllers/task_controller.dart';
 import '../features/tasks/models/task_model.dart';
 import '../features/tasks/widgets/task_filter_sheet.dart';
-import '../features/tasks/task_details_screen.dart';
+import 'package:sarachat/features/tasks/screens/task_details_screen.dart';
 import '../features/projects/controllers/project_controller.dart';
 import 'package:sarachat/app/app.dart';
 import '../core/error/app_exception.dart';

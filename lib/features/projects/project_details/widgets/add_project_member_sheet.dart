@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import '../../../core/error/api_error_handler.dart';
-import '../../../theme.dart';
+import 'package:sarachat/core/error/api_error_handler.dart';
+import 'package:sarachat/core/theme/app_theme.dart';
 import 'package:sarachat/core/utils/app_toast.dart';
-import '../../projects/models/project_member_model.dart';
-import '../../projects/services/project_service.dart';
+import 'package:sarachat/features/projects/models/project_member_model.dart';
+import 'package:sarachat/features/projects/services/project_service.dart';
 
 /// Modal bottom sheet to search, select, and add available members to a project.
 /// Calls GET {{baseUrl}}/projects/{{projectId}}/available-members

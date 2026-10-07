@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../../theme.dart';
+import 'package:sarachat/core/theme/app_theme.dart';
 
 /// WhatsApp-style segmented category switcher for Files (Images vs Other Files)
 class FilesCategoryTabs extends StatelessWidget {

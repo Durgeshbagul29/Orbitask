@@ -3,7 +3,7 @@ import 'package:sarachat/app/app_state.dart';
 import 'package:sarachat/core/constants/app_constants.dart';
 import 'package:sarachat/core/theme/app_theme.dart';
 import 'package:sarachat/core/utils/app_toast.dart';
-import 'package:sarachat/features/auth/views/auth_gate.dart';
+import 'package:sarachat/features/auth/screens/auth_gate.dart';
 import 'package:sarachat/shared/widgets/connectivity_gate.dart';
 
 final RouteObserver<ModalRoute<void>> routeObserver =

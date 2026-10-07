@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
-import '../../../theme.dart';
+import 'package:sarachat/core/theme/app_theme.dart';
 import 'package:sarachat/core/utils/app_toast.dart';
 import 'package:sarachat/shared/widgets/shimmer_loading.dart';
-import '../../wiki/controllers/project_wiki_controller.dart';
-import '../../wiki/models/wiki_page_model.dart';
-import '../../wiki/widgets/wiki_tree_item_widget.dart';
-import '../../wiki/views/project_wiki_screen.dart';
-import '../../wiki/views/wiki_page_detail_screen.dart';
-import '../../wiki/views/wiki_page_edit_screen.dart';
+import 'package:sarachat/features/wiki/controllers/project_wiki_controller.dart';
+import 'package:sarachat/features/wiki/models/wiki_page_model.dart';
+import 'package:sarachat/features/wiki/widgets/wiki_tree_item_widget.dart';
+import 'package:sarachat/features/wiki/screens/project_wiki_screen.dart';
+import 'package:sarachat/features/wiki/screens/wiki_page_detail_screen.dart';
+import 'package:sarachat/features/wiki/screens/wiki_page_edit_screen.dart';
 
 /// Embedded Project Wiki Tab inside ProjectDetailsScreen
 class ProjectWikiTab extends StatefulWidget {

@@ -4,12 +4,12 @@ import 'package:sarachat/app/app_state.dart';
 import 'package:sarachat/models/user.dart';
 import 'package:sarachat/shared/widgets/avatar.dart';
 import 'package:sarachat/core/utils/app_toast.dart';
-import 'package:sarachat/features/settings/views/settings_screen.dart';
-import 'package:sarachat/features/dm/views/dm_conversations_screen.dart';
+import 'package:sarachat/features/settings/screens/settings_screen.dart';
+import 'package:sarachat/features/dm/screens/dm_conversations_screen.dart';
 import 'package:sarachat/screens/admin/admin_console_screen.dart';
-import 'package:sarachat/features/auth/views/login_screen.dart';
+import 'package:sarachat/features/auth/screens/login_screen.dart';
 import 'package:sarachat/features/auth/services/auth_service.dart';
-import 'package:sarachat/features/wiki/views/wiki_hub_screen.dart';
+import 'package:sarachat/features/wiki/screens/wiki_hub_screen.dart';
 
 /// User Profile Sheet (Modal Bottom Sheet)
 class ProfileSheet extends StatelessWidget {

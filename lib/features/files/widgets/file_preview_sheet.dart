@@ -5,8 +5,8 @@ import 'package:sarachat/core/utils/app_toast.dart';
 import '../models/project_file_model.dart';
 import '../controllers/files_controller.dart';
 import '../screens/file_details_screen.dart';
-import '../../project_details/widgets/image_preview_viewer.dart';
-import '../../projects/models/project_details_model.dart';
+import 'package:sarachat/features/projects/project_details/widgets/image_preview_viewer.dart';
+import 'package:sarachat/features/projects/models/project_details_model.dart';
 import 'file_delete_dialog.dart';
 
 class FilePreviewSheet extends StatefulWidget {

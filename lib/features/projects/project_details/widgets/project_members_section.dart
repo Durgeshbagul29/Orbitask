@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import '../../../theme.dart';
-import '../../projects/models/project_member_model.dart';
+import 'package:sarachat/core/theme/app_theme.dart';
+import 'package:sarachat/features/projects/models/project_member_model.dart';
 
 /// Members Section displaying project team members, roles, count badge, and member addition.
 class ProjectMembersSection extends StatelessWidget {

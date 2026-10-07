@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
-import '../../theme.dart';
+import 'package:sarachat/core/theme/app_theme.dart';
 import 'package:sarachat/shared/widgets/avatar.dart';
 import 'package:sarachat/shared/widgets/pills.dart';
 import 'package:sarachat/shared/widgets/shimmer_loading.dart';
 import 'package:sarachat/core/utils/app_toast.dart';
-import 'controllers/task_details_controller.dart';
-import 'models/task_details_model.dart';
-import 'widgets/task_comments_section.dart';
-import '../settings/views/user_details_screen.dart';
+import 'package:sarachat/features/tasks/controllers/task_details_controller.dart';
+import 'package:sarachat/features/tasks/models/task_details_model.dart';
+import 'package:sarachat/features/tasks/widgets/task_comments_section.dart';
+import 'package:sarachat/features/settings/screens/user_details_screen.dart';
 
 /// Professional, comprehensive Task Details Screen matching GET /tasks/{id}
 class TaskDetailsScreen extends StatefulWidget {

@@ -2,7 +2,7 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import '../../../theme.dart';
 import 'package:sarachat/core/utils/app_toast.dart';
-import '../../settings/views/user_details_screen.dart';
+import 'package:sarachat/features/settings/screens/user_details_screen.dart';
 import '../controllers/dm_chat_controller.dart';
 import '../models/dm_conversation_model.dart';
 import '../widgets/dm_message_bubble.dart';

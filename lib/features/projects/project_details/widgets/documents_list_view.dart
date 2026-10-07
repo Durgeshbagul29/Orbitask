@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../projects/models/project_details_model.dart';
+import 'package:sarachat/features/projects/models/project_details_model.dart';
 import 'document_file_card.dart';
 import 'media_empty_state.dart';
 import 'voice_file_card.dart';

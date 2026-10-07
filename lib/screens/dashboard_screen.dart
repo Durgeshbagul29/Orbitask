@@ -7,9 +7,9 @@ import '../features/dashboard/controllers/dashboard_controller.dart';
 import '../features/dashboard/models/dashboard_model.dart';
 import '../screens/tasks_screen.dart';
 import 'package:sarachat/shared/widgets/shimmer_loading.dart';
-import '../features/dm/views/dm_conversations_screen.dart';
-import '../features/dm/views/dm_chat_screen.dart';
-import '../features/wiki/views/wiki_hub_screen.dart';
+import 'package:sarachat/features/dm/screens/dm_conversations_screen.dart';
+import 'package:sarachat/features/dm/screens/dm_chat_screen.dart';
+import 'package:sarachat/features/wiki/screens/wiki_hub_screen.dart';
 
 /// Production-ready Dashboard Screen consuming live data from GET {{baseUrl}}/dashboard
 class DashboardScreen extends StatefulWidget {

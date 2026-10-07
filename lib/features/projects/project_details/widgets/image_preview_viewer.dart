@@ -2,12 +2,12 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:open_filex/open_filex.dart';
-import '../../../core/storage/auth_storage.dart';
+import 'package:sarachat/core/storage/auth_storage.dart';
 import 'package:sarachat/core/utils/app_toast.dart';
-import '../../chat/models/media_download_state.dart';
-import '../../chat/services/media_download_service.dart';
-import '../../chat/services/media_storage_service.dart';
-import '../../projects/models/project_details_model.dart';
+import 'package:sarachat/features/chat/models/media_download_state.dart';
+import 'package:sarachat/features/chat/services/media_download_service.dart';
+import 'package:sarachat/features/chat/services/media_storage_service.dart';
+import 'package:sarachat/features/projects/models/project_details_model.dart';
 
 /// Fullscreen immersive image gallery viewer with pinch-to-zoom and swipe between images.
 class ImagePreviewViewer extends StatefulWidget {

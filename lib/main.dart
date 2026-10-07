@@ -4,7 +4,7 @@ import 'package:sarachat/app/app.dart';
 import 'package:sarachat/core/network/connectivity_service.dart';
 import 'package:sarachat/core/storage/session_manager.dart';
 import 'package:sarachat/core/utils/app_toast.dart';
-import 'package:sarachat/features/auth/views/login_screen.dart';
+import 'package:sarachat/features/auth/screens/login_screen.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();

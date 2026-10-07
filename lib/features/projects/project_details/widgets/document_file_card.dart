@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:open_filex/open_filex.dart';
-import '../../../theme.dart';
+import 'package:sarachat/core/theme/app_theme.dart';
 import 'package:sarachat/core/utils/app_toast.dart';
-import '../../chat/models/media_download_state.dart';
-import '../../chat/services/media_download_service.dart';
-import '../../chat/services/media_storage_service.dart';
-import '../../projects/models/project_details_model.dart';
+import 'package:sarachat/features/chat/models/media_download_state.dart';
+import 'package:sarachat/features/chat/services/media_download_service.dart';
+import 'package:sarachat/features/chat/services/media_storage_service.dart';
+import 'package:sarachat/features/projects/models/project_details_model.dart';
 
 /// WhatsApp-style professional document card with type icon, metadata, download/open actions.
 class DocumentFileCard extends StatefulWidget {

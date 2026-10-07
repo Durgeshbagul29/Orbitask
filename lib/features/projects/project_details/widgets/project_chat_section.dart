@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import '../../../theme.dart';
-import '../../chat/models/message_model.dart';
-import '../../chat/services/chat_service.dart';
+import 'package:sarachat/core/theme/app_theme.dart';
+import 'package:sarachat/features/chat/models/message_model.dart';
+import 'package:sarachat/features/chat/services/chat_service.dart';
 
 /// Project Chat Section displaying recent conversation preview and direct navigation into ChatScreen.
 class ProjectChatSection extends StatefulWidget {

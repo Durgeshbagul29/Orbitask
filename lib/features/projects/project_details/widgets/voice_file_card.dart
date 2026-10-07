@@ -1,13 +1,13 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:just_audio/just_audio.dart';
-import '../../../core/storage/auth_storage.dart';
-import '../../../theme.dart';
+import 'package:sarachat/core/storage/auth_storage.dart';
+import 'package:sarachat/core/theme/app_theme.dart';
 import 'package:sarachat/core/utils/app_toast.dart';
-import '../../chat/models/media_download_state.dart';
-import '../../chat/services/media_download_service.dart';
-import '../../chat/services/media_storage_service.dart';
-import '../../projects/models/project_details_model.dart';
+import 'package:sarachat/features/chat/models/media_download_state.dart';
+import 'package:sarachat/features/chat/services/media_download_service.dart';
+import 'package:sarachat/features/chat/services/media_storage_service.dart';
+import 'package:sarachat/features/projects/models/project_details_model.dart';
 
 /// WhatsApp-style inline audio player card for voice messages and audio files.
 class VoiceFileCard extends StatefulWidget {
