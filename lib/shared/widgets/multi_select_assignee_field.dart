@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import '../theme.dart';
-import '../models/user.dart';
-import '../mock_data.dart';
-import 'avatar.dart';
+import 'package:sarachat/core/theme/app_theme.dart';
+import 'package:sarachat/models/user.dart';
+import 'package:sarachat/mock_data.dart';
+import 'package:sarachat/shared/widgets/avatar.dart';
 
 class MultiSelectAssigneeField extends StatefulWidget {
   final List<String> selectedUserIds;

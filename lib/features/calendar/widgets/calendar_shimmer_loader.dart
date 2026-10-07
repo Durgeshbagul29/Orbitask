@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../theme.dart';
-import '../../../widgets/shimmer_loading.dart';
+import 'package:sarachat/shared/widgets/shimmer_loading.dart';
 
 /// Shimmer loader placeholder for the Calendar screen while events load.
 class CalendarShimmerLoader extends StatelessWidget {

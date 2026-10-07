@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../theme.dart';
-import '../../../widgets/shimmer_loading.dart';
+import 'package:sarachat/shared/widgets/shimmer_loading.dart';
 import '../controllers/wiki_hub_controller.dart';
 import '../models/wiki_hub_model.dart';
 import '../models/wiki_page_model.dart';

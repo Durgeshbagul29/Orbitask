@@ -2,7 +2,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import '../../../core/storage/auth_storage.dart';
 import '../../../theme.dart';
-import '../../../widgets/shimmer_loading.dart';
+import 'package:sarachat/shared/widgets/shimmer_loading.dart';
 import '../../chat/models/media_download_state.dart';
 import '../../chat/services/media_download_service.dart';
 import '../../chat/services/media_storage_service.dart';

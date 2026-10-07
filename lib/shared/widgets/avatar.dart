@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import '../theme.dart';
-import '../models/user.dart';
-import '../core/storage/session_manager.dart';
+import 'package:sarachat/core/theme/app_theme.dart';
+import 'package:sarachat/models/user.dart';
+import 'package:sarachat/core/storage/session_manager.dart';
 
 /// Production-ready User Avatar supporting Network Image, Initials, and dynamic Color
 class UserAvatar extends StatelessWidget {

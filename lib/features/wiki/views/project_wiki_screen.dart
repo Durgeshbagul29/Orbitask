@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../../theme.dart';
 import 'package:sarachat/core/utils/app_toast.dart';
-import '../../../widgets/shimmer_loading.dart';
+import 'package:sarachat/shared/widgets/shimmer_loading.dart';
 import '../controllers/project_wiki_controller.dart';
 import '../models/wiki_page_model.dart';
 import '../widgets/wiki_color_picker_widget.dart';

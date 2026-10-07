@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import '../theme.dart';
 import 'package:sarachat/app/app_state.dart';
-import '../widgets/pills.dart';
-import '../widgets/section_card.dart';
+import 'package:sarachat/shared/widgets/pills.dart';
+import 'package:sarachat/shared/widgets/section_card.dart';
 import '../features/dashboard/controllers/dashboard_controller.dart';
 import '../features/dashboard/models/dashboard_model.dart';
 import '../screens/tasks_screen.dart';
-import '../widgets/shimmer_loading.dart';
+import 'package:sarachat/shared/widgets/shimmer_loading.dart';
 import '../features/dm/views/dm_conversations_screen.dart';
 import '../features/dm/views/dm_chat_screen.dart';
 import '../features/wiki/views/wiki_hub_screen.dart';

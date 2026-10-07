@@ -18,7 +18,7 @@ import '../features/chat/widgets/convert_to_task_dialog.dart';
 import '../features/chat/widgets/emoji_picker_dialog.dart';
 import '../core/error/app_exception.dart';
 import '../core/storage/session_manager.dart';
-import '../widgets/shimmer_loading.dart';
+import 'package:sarachat/shared/widgets/shimmer_loading.dart';
 import 'package:sarachat/core/utils/app_toast.dart';
 import '../features/project_details/project_details_screen.dart';
 

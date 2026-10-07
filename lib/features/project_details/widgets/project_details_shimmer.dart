@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../theme.dart';
-import '../../../widgets/shimmer_loading.dart';
+import 'package:sarachat/shared/widgets/shimmer_loading.dart';
 
 /// WhatsApp group details-style Shimmer Skeleton loader.
 /// Renders an accurate collapsing header, quick actions, tab bar, and participant rows.

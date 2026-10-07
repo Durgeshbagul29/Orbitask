@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import '../theme.dart';
-import '../mock_data.dart';
-import '../features/wiki/views/wiki_hub_screen.dart';
+import 'package:sarachat/core/theme/app_theme.dart';
+import 'package:sarachat/mock_data.dart';
+import 'package:sarachat/features/wiki/views/wiki_hub_screen.dart';
 
 /// Search delegate for searching projects, tasks, and files across the workspace
 class GlobalSearchDelegate extends SearchDelegate<void> {

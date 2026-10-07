@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../../widgets/shimmer_loading.dart';
+import 'package:sarachat/shared/widgets/shimmer_loading.dart';
 import '../../../theme.dart';
 
 class FileShimmerLoader extends StatelessWidget {

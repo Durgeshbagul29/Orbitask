@@ -4,7 +4,7 @@ import '../theme.dart';
 import '../mock_data.dart';
 import '../models/user.dart';
 import '../models/project.dart';
-import '../widgets/avatar.dart';
+import 'package:sarachat/shared/widgets/avatar.dart';
 import 'package:sarachat/core/utils/app_toast.dart';
 import 'call_screen.dart';
 import '../features/settings/views/user_details_screen.dart';

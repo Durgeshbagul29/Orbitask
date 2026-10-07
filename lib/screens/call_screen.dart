@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../theme.dart';
 import '../mock_data.dart';
 import '../models/project.dart';
-import '../widgets/avatar.dart';
+import 'package:sarachat/shared/widgets/avatar.dart';
 import 'package:sarachat/core/utils/app_toast.dart';
 
 class CallScreen extends StatefulWidget {

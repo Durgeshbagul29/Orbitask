@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import '../theme.dart';
-import '../mock_data.dart';
+import 'package:sarachat/core/theme/app_theme.dart';
+import 'package:sarachat/mock_data.dart';
 import 'package:sarachat/core/utils/app_toast.dart';
 
 /// Modal bottom sheet displaying recent notifications

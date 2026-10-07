@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import '../../theme.dart';
-import '../../widgets/avatar.dart';
-import '../../widgets/pills.dart';
-import '../../widgets/shimmer_loading.dart';
+import 'package:sarachat/shared/widgets/avatar.dart';
+import 'package:sarachat/shared/widgets/pills.dart';
+import 'package:sarachat/shared/widgets/shimmer_loading.dart';
 import 'package:sarachat/core/utils/app_toast.dart';
 import 'controllers/task_details_controller.dart';
 import 'models/task_details_model.dart';

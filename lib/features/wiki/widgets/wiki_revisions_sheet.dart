@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../../theme.dart';
 import '../models/wiki_revision_model.dart';
-import '../../../widgets/shimmer_loading.dart';
+import 'package:sarachat/shared/widgets/shimmer_loading.dart';
 
 /// Modal bottom sheet displaying document revision history
 class WikiRevisionsSheet extends StatelessWidget {

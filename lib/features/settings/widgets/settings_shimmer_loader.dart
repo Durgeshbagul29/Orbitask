@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../theme.dart';
-import '../../../widgets/shimmer_loading.dart';
+import 'package:sarachat/shared/widgets/shimmer_loading.dart';
 
 /// Shimmer skeleton loader for Settings and User Details screens
 class UserDetailsShimmerLoader extends StatelessWidget {

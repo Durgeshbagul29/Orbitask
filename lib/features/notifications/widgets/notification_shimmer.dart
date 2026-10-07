@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../theme.dart';
-import '../../../widgets/shimmer_loading.dart';
+import 'package:sarachat/shared/widgets/shimmer_loading.dart';
 
 /// Shimmer loading skeleton rows for notifications screen
 class NotificationShimmer extends StatelessWidget {
