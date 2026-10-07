@@ -25,8 +25,6 @@ class _AddEditUserScreenState extends State<AddEditUserScreen> {
   late TextEditingController _titleCtrl;
 
   late UserRole _selectedRole;
-  late String _selectedDepartment;
-  late String _selectedBranch;
   late bool _isActive;
   late Set<String> _selectedPermissions;
 
@@ -44,8 +42,6 @@ class _AddEditUserScreenState extends State<AddEditUserScreen> {
     _titleCtrl = TextEditingController(text: u?.title ?? '');
 
     _selectedRole = u?.role ?? UserRole.employee;
-    _selectedDepartment = u?.department ?? _store.departments.first;
-    _selectedBranch = u?.branch ?? _store.branches.first;
     _isActive = u?.isActive ?? true;
 
     if (u != null) {
@@ -88,7 +84,7 @@ class _AddEditUserScreenState extends State<AddEditUserScreen> {
     final phone = _phoneCtrl.text.trim();
     final title = _titleCtrl.text.trim().isNotEmpty
         ? _titleCtrl.text.trim()
-        : '${_selectedRole.label} · $_selectedDepartment';
+        : _selectedRole.label;
 
     if (_isEditing) {
       final updated = widget.user!.copyWith(
@@ -97,8 +93,6 @@ class _AddEditUserScreenState extends State<AddEditUserScreen> {
         phone: phone,
         title: title,
         role: _selectedRole,
-        department: _selectedDepartment,
-        branch: _selectedBranch,
         isActive: _isActive,
         permissions: _selectedPermissions,
       );
@@ -112,8 +106,6 @@ class _AddEditUserScreenState extends State<AddEditUserScreen> {
         phone: phone,
         title: title,
         role: _selectedRole,
-        department: _selectedDepartment,
-        branch: _selectedBranch,
         isActive: _isActive,
         permissions: _selectedPermissions,
         createdAt: DateTime.now(),
@@ -288,41 +280,7 @@ class _AddEditUserScreenState extends State<AddEditUserScreen> {
                   selected: {_selectedRole},
                   onSelectionChanged: (set) => _onRoleChanged(set.first),
                 ),
-                const SizedBox(height: 16),
-
-                DropdownButtonFormField<String>(
-                  initialValue: _selectedDepartment,
-                  decoration: const InputDecoration(
-                    labelText: 'Department *',
-                    prefixIcon: Icon(Icons.account_tree_outlined),
-                  ),
-                  items: _store.departments
-                      .map((d) => DropdownMenuItem(
-                          value: d,
-                          child: Text(d, style: const TextStyle(fontSize: 13))))
-                      .toList(),
-                  onChanged: (val) {
-                    if (val != null) setState(() => _selectedDepartment = val);
-                  },
-                ),
-                const SizedBox(height: 14),
-
-                DropdownButtonFormField<String>(
-                  initialValue: _selectedBranch,
-                  decoration: const InputDecoration(
-                    labelText: 'Branch / Office Location *',
-                    prefixIcon: Icon(Icons.location_city_outlined),
-                  ),
-                  items: _store.branches
-                      .map((b) => DropdownMenuItem(
-                          value: b,
-                          child: Text(b, style: const TextStyle(fontSize: 13))))
-                      .toList(),
-                  onChanged: (val) {
-                    if (val != null) setState(() => _selectedBranch = val);
-                  },
-                ),
-                const SizedBox(height: 8),
+                const SizedBox(height: 12),
 
                 SwitchListTile.adaptive(
                   contentPadding: EdgeInsets.zero,

@@ -145,7 +145,7 @@ class _UsersTabState extends State<UsersTab> {
                                   fontSize: 16,
                                   fontWeight: FontWeight.w700)),
                           Text(
-                              '${user.role.emoji} ${user.role.label} · ${user.department}',
+                              '${user.role.emoji} ${user.role.label} · ${user.title}',
                               style:
                                   TextStyle(fontSize: 12, color: c.textMuted)),
                         ],
@@ -247,7 +247,6 @@ class _UsersTabState extends State<UsersTab> {
             final q = _searchQuery.toLowerCase();
             final matches = u.name.toLowerCase().contains(q) ||
                 u.email.toLowerCase().contains(q) ||
-                u.department.toLowerCase().contains(q) ||
                 u.title.toLowerCase().contains(q);
             if (!matches) return false;
           }
@@ -278,7 +277,7 @@ class _UsersTabState extends State<UsersTab> {
                     controller: _searchCtrl,
                     style: const TextStyle(fontSize: 14),
                     decoration: InputDecoration(
-                      hintText: 'Search by user name, email, department...',
+                      hintText: 'Search by user name, email, role or title...',
                       hintStyle: TextStyle(fontSize: 13, color: c.textMuted),
                       prefixIcon: Icon(Icons.search_rounded,
                           size: 20, color: c.textMuted),
@@ -663,7 +662,7 @@ class _UsersTabState extends State<UsersTab> {
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
               child: Row(
                 children: [
-                  // Department badge
+                  // Projects badge
                   Container(
                     padding:
                         const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
@@ -675,11 +674,11 @@ class _UsersTabState extends State<UsersTab> {
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Icon(Icons.account_tree_outlined,
+                        Icon(Icons.folder_outlined,
                             size: 11, color: c.textMuted),
                         const SizedBox(width: 4),
                         Text(
-                          user.department,
+                          '${user.projectsCount} ${user.projectsCount == 1 ? "Project" : "Projects"}',
                           style: TextStyle(
                               fontSize: 10,
                               fontWeight: FontWeight.w600,

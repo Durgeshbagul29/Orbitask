@@ -443,7 +443,7 @@ class _TeamScreenState extends State<TeamScreen> {
               ),
             ),
             Text(
-              '${_users.length} colleagues across all departments',
+              '${_users.length} colleagues in workspace',
               style: TextStyle(fontSize: 11.5, color: c.textMuted),
             ),
           ],

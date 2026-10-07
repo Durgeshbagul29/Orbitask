@@ -23,25 +23,6 @@ class AdminStore extends ChangeNotifier {
   List<AdminActivityLog> get activityLogs => List.unmodifiable(_activityLogs);
   AdminAnalytics get analytics => _analytics;
 
-  final List<String> departments = const [
-    'Engineering',
-    'Product & Design',
-    'Quality Assurance (QA)',
-    'DevOps & Infrastructure',
-    'Human Resources',
-    'Marketing & Growth',
-    'Sales & Accounts',
-    'Operations & Support',
-  ];
-
-  final List<String> branches = const [
-    'Headquarters - Pune',
-    'Mumbai Tech Hub',
-    'Bangalore Innovation Center',
-    'Delhi NCR Regional Office',
-    'Remote / Hybrid Global',
-  ];
-
   final List<String> modules = const [
     'Dashboard',
     'Users',
@@ -154,7 +135,7 @@ class AdminStore extends ChangeNotifier {
       module: 'Users',
       status: ActivityStatus.success,
       details:
-          'Registered ${user.email} in ${user.department}, ${user.branch} with ${user.permissions.length} permissions.',
+          'Registered ${user.email} (${user.title}) with ${user.permissions.length} permissions.',
     );
     notifyListeners();
   }
@@ -185,7 +166,7 @@ class AdminStore extends ChangeNotifier {
         module: 'Users',
         status: ActivityStatus.info,
         details:
-            'Role: ${updatedUser.role.label} | Department: ${updatedUser.department} | Permissions: ${updatedUser.permissions.length}.',
+            'Role: ${updatedUser.role.label} | Title: ${updatedUser.title} | Permissions: ${updatedUser.permissions.length}.',
       );
       notifyListeners();
     }

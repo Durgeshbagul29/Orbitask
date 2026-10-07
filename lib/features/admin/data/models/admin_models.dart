@@ -9,8 +9,6 @@ class AdminUser {
   final String phone;
   final UserRole role;
   final String title;
-  final String department;
-  final String branch;
   final bool isActive;
   final Set<String> permissions;
   final DateTime createdAt;
@@ -27,8 +25,6 @@ class AdminUser {
     required this.phone,
     required this.role,
     required this.title,
-    this.department = 'Engineering',
-    this.branch = 'Headquarters - Pune',
     this.isActive = true,
     this.permissions = const {},
     required this.createdAt,
@@ -44,22 +40,6 @@ class AdminUser {
     if (roleStr == 'admin') userRole = UserRole.admin;
     if (roleStr == 'manager') userRole = UserRole.manager;
 
-    final prefs = json['preferences'];
-    String dept = 'Engineering';
-    String br = 'Headquarters - Pune';
-    if (json['department'] != null &&
-        json['department'].toString().isNotEmpty) {
-      dept = json['department'].toString();
-    } else if (prefs is Map && prefs['department'] != null) {
-      dept = prefs['department'].toString();
-    }
-
-    if (json['branch'] != null && json['branch'].toString().isNotEmpty) {
-      br = json['branch'].toString();
-    } else if (prefs is Map && prefs['branch'] != null) {
-      br = prefs['branch'].toString();
-    }
-
     final pCount = json['projects_count'] is int
         ? json['projects_count'] as int
         : int.tryParse(json['projects_count']?.toString() ?? '0') ?? 0;
@@ -74,8 +54,6 @@ class AdminUser {
       phone: json['phone']?.toString() ?? '',
       role: userRole,
       title: json['title']?.toString() ?? 'Team Member',
-      department: dept,
-      branch: br,
       isActive: json['status']?.toString().toLowerCase() != 'inactive',
       permissions: const {},
       createdAt: DateTime.tryParse(json['created_at']?.toString() ?? '') ??
@@ -118,8 +96,6 @@ class AdminUser {
     String? phone,
     UserRole? role,
     String? title,
-    String? department,
-    String? branch,
     bool? isActive,
     Set<String>? permissions,
     DateTime? createdAt,
@@ -136,8 +112,6 @@ class AdminUser {
       phone: phone ?? this.phone,
       role: role ?? this.role,
       title: title ?? this.title,
-      department: department ?? this.department,
-      branch: branch ?? this.branch,
       isActive: isActive ?? this.isActive,
       permissions: permissions ?? this.permissions,
       createdAt: createdAt ?? this.createdAt,
