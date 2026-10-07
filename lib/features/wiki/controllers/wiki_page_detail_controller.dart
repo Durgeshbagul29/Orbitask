@@ -39,7 +39,8 @@ class WikiPageDetailController extends ChangeNotifier {
     }
 
     try {
-      final detail = await _wikiService.getWikiPageDetails(projectId, wikiPageId);
+      final detail =
+          await _wikiService.getWikiPageDetails(projectId, wikiPageId);
       _pageDetail = detail;
       _errorMessage = null;
     } catch (e) {

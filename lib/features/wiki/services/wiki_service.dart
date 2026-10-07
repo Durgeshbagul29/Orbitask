@@ -1,4 +1,4 @@
-import '../../../constants/api_endpoints.dart';
+import 'package:sarachat/core/config/api_endpoints.dart';
 import '../../../core/network/api_client.dart';
 import '../models/wiki_hub_model.dart';
 import '../models/wiki_page_model.dart';
@@ -37,7 +37,8 @@ class WikiService {
       'body': body.trim(),
       if (parentId != null) 'parent_id': parentId,
       if (icon != null && icon.isNotEmpty) 'icon': icon,
-      if (coverColor != null && coverColor.isNotEmpty) 'cover_color': coverColor,
+      if (coverColor != null && coverColor.isNotEmpty)
+        'cover_color': coverColor,
       'is_pinned': isPinned,
     };
 
@@ -75,9 +76,11 @@ class WikiService {
     final payload = <String, dynamic>{
       'title': title.trim(),
       'body': body.trim(),
-      if (summary != null && summary.trim().isNotEmpty) 'summary': summary.trim(),
+      if (summary != null && summary.trim().isNotEmpty)
+        'summary': summary.trim(),
       if (icon != null && icon.isNotEmpty) 'icon': icon,
-      if (coverColor != null && coverColor.isNotEmpty) 'cover_color': coverColor,
+      if (coverColor != null && coverColor.isNotEmpty)
+        'cover_color': coverColor,
     };
 
     final response = await ApiClient.put(

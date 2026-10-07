@@ -383,7 +383,8 @@ class DashboardActivityLog {
   factory DashboardActivityLog.fromJson(Map<String, dynamic> json) {
     DashboardActivityUser? actUser;
     if (json['user'] is Map<String, dynamic>) {
-      actUser = DashboardActivityUser.fromJson(json['user'] as Map<String, dynamic>);
+      actUser =
+          DashboardActivityUser.fromJson(json['user'] as Map<String, dynamic>);
     }
 
     String? projName;

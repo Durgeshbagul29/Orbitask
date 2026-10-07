@@ -24,7 +24,8 @@ class IssueController extends ChangeNotifier {
 
   // Active filters (Simplified strictly to Quick Filter, Project ID, and Sort By)
   dynamic _selectedProjectId; // null means all projects
-  String _selectedQuickFilter = ''; // '', 'critical', 'mine', 'triage', 'resolved'
+  String _selectedQuickFilter =
+      ''; // '', 'critical', 'mine', 'triage', 'resolved'
   String _sortOrder = 'desc'; // 'desc' (newest first) or 'asc' (oldest first)
   String _searchQuery = '';
 
@@ -50,11 +51,14 @@ class IssueController extends ChangeNotifier {
   bool get isSelectionMode => _isSelectionMode;
   Set<String> get selectedIssueIds => _selectedIssueIds;
   int get selectedCount => _selectedIssueIds.length;
-  bool isIssueSelected(dynamic issueId) => _selectedIssueIds.contains(issueId.toString());
+  bool isIssueSelected(dynamic issueId) =>
+      _selectedIssueIds.contains(issueId.toString());
   bool get isBulkActionLoading => _isBulkActionLoading;
 
   bool get hasActiveFilters =>
-      (_selectedProjectId != null && _selectedProjectId.toString().isNotEmpty && _selectedProjectId.toString() != 'all') ||
+      (_selectedProjectId != null &&
+          _selectedProjectId.toString().isNotEmpty &&
+          _selectedProjectId.toString() != 'all') ||
       (_selectedQuickFilter.isNotEmpty && _selectedQuickFilter != 'all') ||
       _sortOrder != 'desc';
 
@@ -67,10 +71,17 @@ class IssueController extends ChangeNotifier {
       list = list.where((issue) {
         final matchesTitle = issue.title.toLowerCase().contains(q);
         final matchesDesc = issue.description.toLowerCase().contains(q);
-        final matchesProject = (issue.project?.name ?? '').toLowerCase().contains(q);
-        final matchesAssignee = (issue.assignee?.name ?? '').toLowerCase().contains(q);
-        final matchesReporter = (issue.reporter?.name ?? '').toLowerCase().contains(q);
-        return matchesTitle || matchesDesc || matchesProject || matchesAssignee || matchesReporter;
+        final matchesProject =
+            (issue.project?.name ?? '').toLowerCase().contains(q);
+        final matchesAssignee =
+            (issue.assignee?.name ?? '').toLowerCase().contains(q);
+        final matchesReporter =
+            (issue.reporter?.name ?? '').toLowerCase().contains(q);
+        return matchesTitle ||
+            matchesDesc ||
+            matchesProject ||
+            matchesAssignee ||
+            matchesReporter;
       }).toList();
     } else {
       list = List.from(list);
@@ -188,7 +199,8 @@ class IssueController extends ChangeNotifier {
   void toggleSelectAll() {
     final currentList = filteredIssues;
     if (currentList.isEmpty) return;
-    final allSelected = currentList.every((issue) => _selectedIssueIds.contains(issue.id.toString()));
+    final allSelected = currentList
+        .every((issue) => _selectedIssueIds.contains(issue.id.toString()));
     if (allSelected) {
       _selectedIssueIds.clear();
       _isSelectionMode = false;
@@ -310,7 +322,8 @@ class IssueController extends ChangeNotifier {
         : _selectedIssueIds.toList();
 
     if (targetIds.isEmpty) {
-      debugPrint('⚠️ [IssueController] bulkUpdateIssues aborted: No issues selected.');
+      debugPrint(
+          '⚠️ [IssueController] bulkUpdateIssues aborted: No issues selected.');
       return {'success': false, 'message': 'No issues selected'};
     }
 
@@ -318,7 +331,8 @@ class IssueController extends ChangeNotifier {
     notifyListeners();
 
     final selectedIds = Set<String>.from(targetIds);
-    debugPrint('⚡ [IssueController] Starting bulkUpdateIssues for ${targetIds.length} issues: $targetIds (status: $status, priority: $priority)');
+    debugPrint(
+        '⚡ [IssueController] Starting bulkUpdateIssues for ${targetIds.length} issues: $targetIds (status: $status, priority: $priority)');
 
     try {
       final response = await _service.bulkUpdateIssues(
@@ -370,7 +384,8 @@ class IssueController extends ChangeNotifier {
         : _selectedIssueIds.toList();
 
     if (targetIds.isEmpty) {
-      debugPrint('⚠️ [IssueController] bulkDeleteIssues aborted: No issues selected.');
+      debugPrint(
+          '⚠️ [IssueController] bulkDeleteIssues aborted: No issues selected.');
       return {'success': false, 'message': 'No issues selected'};
     }
 
@@ -378,7 +393,8 @@ class IssueController extends ChangeNotifier {
     notifyListeners();
 
     final idsToDelete = Set<String>.from(targetIds);
-    debugPrint('🗑️ [IssueController] Starting bulkDeleteIssues for ${targetIds.length} issues: $targetIds');
+    debugPrint(
+        '🗑️ [IssueController] Starting bulkDeleteIssues for ${targetIds.length} issues: $targetIds');
 
     try {
       final response = await _service.bulkDeleteIssues(

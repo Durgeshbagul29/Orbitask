@@ -95,7 +95,8 @@ class ProjectActionMenu extends StatelessWidget {
             value: 'chat',
             child: Row(
               children: [
-                Icon(Icons.chat_bubble_outline_rounded, size: 19, color: c.secondary),
+                Icon(Icons.chat_bubble_outline_rounded,
+                    size: 19, color: c.secondary),
                 const SizedBox(width: 12),
                 Text(
                   'Open Project Chat',
@@ -114,7 +115,8 @@ class ProjectActionMenu extends StatelessWidget {
               value: 'delete',
               child: Row(
                 children: [
-                  Icon(Icons.delete_forever_rounded, size: 19, color: Colors.red),
+                  Icon(Icons.delete_forever_rounded,
+                      size: 19, color: Colors.red),
                   SizedBox(width: 12),
                   Text(
                     'Delete Project',

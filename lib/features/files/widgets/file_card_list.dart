@@ -4,7 +4,7 @@ import '../models/project_file_model.dart';
 import '../controllers/files_controller.dart';
 import '../screens/file_details_screen.dart';
 import 'file_preview_sheet.dart';
-import '../../../utils/app_toast.dart';
+import 'package:sarachat/core/utils/app_toast.dart';
 import 'file_delete_dialog.dart';
 
 class FileCardList extends StatelessWidget {
@@ -34,7 +34,8 @@ class FileCardList extends StatelessWidget {
           ),
         );
       },
-      onLongPress: () => FilePreviewSheet.show(context, file: file, controller: controller),
+      onLongPress: () =>
+          FilePreviewSheet.show(context, file: file, controller: controller),
       borderRadius: BorderRadius.circular(14),
       child: Container(
         padding: const EdgeInsets.all(12),
@@ -81,11 +82,14 @@ class FileCardList extends StatelessWidget {
                       if (file.project != null) ...[
                         Flexible(
                           child: Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 6, vertical: 2),
                             decoration: BoxDecoration(
                               color: projectColor.withAlpha(20),
                               borderRadius: BorderRadius.circular(5),
-                              border: Border.all(color: projectColor.withAlpha(60), width: 0.8),
+                              border: Border.all(
+                                  color: projectColor.withAlpha(60),
+                                  width: 0.8),
                             ),
                             child: Text(
                               file.project!.name,
@@ -189,12 +193,14 @@ class FileCardList extends StatelessWidget {
                     ),
                   );
                 } else if (action == 'preview') {
-                  FilePreviewSheet.show(context, file: file, controller: controller);
+                  FilePreviewSheet.show(context,
+                      file: file, controller: controller);
                 } else if (action == 'download') {
                   AppToast.info('Processing ${file.name}...');
                   await controller.downloadOrOpenFile(file);
                 } else if (action == 'delete') {
-                  FileDeleteDialog.show(context, file: file, controller: controller);
+                  FileDeleteDialog.show(context,
+                      file: file, controller: controller);
                 }
               },
               itemBuilder: (ctx) => [
@@ -203,9 +209,12 @@ class FileCardList extends StatelessWidget {
                   height: 38,
                   child: Row(
                     children: [
-                      Icon(Icons.info_outline_rounded, size: 16, color: c.textPrimary),
+                      Icon(Icons.info_outline_rounded,
+                          size: 16, color: c.textPrimary),
                       const SizedBox(width: 8),
-                      Text('View Details', style: TextStyle(fontSize: 12.5, color: c.textPrimary)),
+                      Text('View Details',
+                          style:
+                              TextStyle(fontSize: 12.5, color: c.textPrimary)),
                     ],
                   ),
                 ),
@@ -214,9 +223,12 @@ class FileCardList extends StatelessWidget {
                   height: 38,
                   child: Row(
                     children: [
-                      Icon(Icons.visibility_outlined, size: 16, color: c.textPrimary),
+                      Icon(Icons.visibility_outlined,
+                          size: 16, color: c.textPrimary),
                       const SizedBox(width: 8),
-                      Text('Quick Preview', style: TextStyle(fontSize: 12.5, color: c.textPrimary)),
+                      Text('Quick Preview',
+                          style:
+                              TextStyle(fontSize: 12.5, color: c.textPrimary)),
                     ],
                   ),
                 ),
@@ -225,9 +237,12 @@ class FileCardList extends StatelessWidget {
                   height: 38,
                   child: Row(
                     children: [
-                      Icon(Icons.download_rounded, size: 16, color: c.textPrimary),
+                      Icon(Icons.download_rounded,
+                          size: 16, color: c.textPrimary),
                       const SizedBox(width: 8),
-                      Text('Download', style: TextStyle(fontSize: 12.5, color: c.textPrimary)),
+                      Text('Download',
+                          style:
+                              TextStyle(fontSize: 12.5, color: c.textPrimary)),
                     ],
                   ),
                 ),
@@ -237,7 +252,8 @@ class FileCardList extends StatelessWidget {
                   height: 38,
                   child: Row(
                     children: [
-                      Icon(Icons.delete_outline_rounded, size: 16, color: Colors.redAccent),
+                      Icon(Icons.delete_outline_rounded,
+                          size: 16, color: Colors.redAccent),
                       SizedBox(width: 8),
                       Text(
                         'Delete',

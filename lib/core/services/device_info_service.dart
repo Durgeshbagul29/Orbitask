@@ -62,10 +62,14 @@ class DeviceInfoService {
         final model = ios.model.trim();
         final utsName = ios.utsname.machine.trim();
 
-        if (name.isNotEmpty && !name.toLowerCase().contains('iphone') && !name.toLowerCase().contains('ipad')) {
+        if (name.isNotEmpty &&
+            !name.toLowerCase().contains('iphone') &&
+            !name.toLowerCase().contains('ipad')) {
           return '$name ($model)';
         }
-        return name.isNotEmpty ? name : (utsName.isNotEmpty ? utsName : 'iOS Device');
+        return name.isNotEmpty
+            ? name
+            : (utsName.isNotEmpty ? utsName : 'iOS Device');
       }
 
       if (Platform.isWindows) {

@@ -50,7 +50,8 @@ class IssueDetailsController extends ChangeNotifier {
 
   /// Fetches complete issue details from GET /issues/{id}
   Future<void> fetchIssueDetails({bool isRefresh = false}) async {
-    debugPrint('🔄 [IssueDetailsController] Fetching details for Issue #$issueId (isRefresh: $isRefresh)');
+    debugPrint(
+        '🔄 [IssueDetailsController] Fetching details for Issue #$issueId (isRefresh: $isRefresh)');
 
     if (!isRefresh && _issue == null) {
       _isLoading = true;
@@ -78,9 +79,11 @@ class IssueDetailsController extends ChangeNotifier {
     } on AppException catch (e) {
       debugPrint('⚠️ [IssueDetailsController] AppException: ${e.message}');
       _isLoading = false;
-      if (e.statusCode == 404 || e.message.toLowerCase().contains('not found')) {
+      if (e.statusCode == 404 ||
+          e.message.toLowerCase().contains('not found')) {
         _isNotFound = true;
-        _errorMessage = 'Issue details not found. It may have been resolved or deleted.';
+        _errorMessage =
+            'Issue details not found. It may have been resolved or deleted.';
       } else {
         _errorMessage = e.message;
       }

@@ -39,7 +39,8 @@ class _AppShimmerState extends State<AppShimmer>
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final base = widget.baseColor ?? (isDark ? const Color(0xFF1E293B) : const Color(0xFFE2E8F0));
+    final base = widget.baseColor ??
+        (isDark ? const Color(0xFF1E293B) : const Color(0xFFE2E8F0));
     final highlight = widget.highlightColor ??
         (isDark ? const Color(0xFF334155) : const Color(0xFFF8FAFC));
 
@@ -71,7 +72,8 @@ class _SlidingGradientTransform extends GradientTransform {
 
   @override
   Matrix4? transform(Rect bounds, {TextDirection? textDirection}) {
-    return Matrix4.translationValues(bounds.width * (slidePercent * 2 - 1), 0.0, 0.0);
+    return Matrix4.translationValues(
+        bounds.width * (slidePercent * 2 - 1), 0.0, 0.0);
   }
 }
 
@@ -95,7 +97,8 @@ class ShimmerBox extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final bg = color ?? (isDark ? const Color(0xFF1E293B) : const Color(0xFFE2E8F0));
+    final bg =
+        color ?? (isDark ? const Color(0xFF1E293B) : const Color(0xFFE2E8F0));
 
     return Container(
       width: width,
@@ -125,7 +128,8 @@ class ShimmerCircle extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final bg = color ?? (isDark ? const Color(0xFF1E293B) : const Color(0xFFE2E8F0));
+    final bg =
+        color ?? (isDark ? const Color(0xFF1E293B) : const Color(0xFFE2E8F0));
 
     return Container(
       width: size,

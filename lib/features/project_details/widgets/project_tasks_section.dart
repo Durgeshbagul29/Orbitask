@@ -57,7 +57,8 @@ class _ProjectTasksSectionState extends State<ProjectTasksSection> {
                 ),
                 const SizedBox(width: 8),
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                   decoration: BoxDecoration(
                     color: c.accentSoft,
                     borderRadius: BorderRadius.circular(12),
@@ -260,7 +261,8 @@ class _ProjectTasksSectionState extends State<ProjectTasksSection> {
 
                 // Status chip
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                   decoration: BoxDecoration(
                     color: c.pageBg,
                     borderRadius: BorderRadius.circular(6),

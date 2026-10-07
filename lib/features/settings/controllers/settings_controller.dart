@@ -1,10 +1,10 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
-import '../../../app_state.dart';
+import 'package:sarachat/app/app_state.dart';
 import '../../../core/error/app_exception.dart';
 import '../../../core/storage/session_manager.dart';
 import '../../../features/auth/models/user_model.dart';
-import '../../../utils/app_toast.dart';
+import 'package:sarachat/core/utils/app_toast.dart';
 import '../models/preferences_model.dart';
 import '../models/profile_model.dart';
 import '../services/settings_service.dart';
@@ -27,9 +27,11 @@ class SettingsController extends ChangeNotifier {
   String selectedAvatarColor = '#6D5BD0';
 
   // Password Form Controllers
-  final TextEditingController currentPasswordController = TextEditingController();
+  final TextEditingController currentPasswordController =
+      TextEditingController();
   final TextEditingController newPasswordController = TextEditingController();
-  final TextEditingController confirmPasswordController = TextEditingController();
+  final TextEditingController confirmPasswordController =
+      TextEditingController();
 
   // Password Visibility Toggles
   bool obscureCurrent = true;
@@ -131,7 +133,8 @@ class SettingsController extends ChangeNotifier {
       notifyListeners();
       return false;
     }
-    if (email.isEmpty || !RegExp(r'^[\w\.-]+@([\w-]+\.)+[\w-]{2,4}$').hasMatch(email)) {
+    if (email.isEmpty ||
+        !RegExp(r'^[\w\.-]+@([\w-]+\.)+[\w-]{2,4}$').hasMatch(email)) {
       _profileError = 'Please enter a valid email address.';
       notifyListeners();
       return false;
@@ -170,7 +173,9 @@ class SettingsController extends ChangeNotifier {
 
       _isProfileSaving = false;
       notifyListeners();
-      AppToast.success(res.message.isNotEmpty ? res.message : 'Profile updated successfully');
+      AppToast.success(res.message.isNotEmpty
+          ? res.message
+          : 'Profile updated successfully');
       return true;
     } on AppException catch (e) {
       _isProfileSaving = false;
@@ -319,15 +324,18 @@ class SettingsController extends ChangeNotifier {
     _passwordFieldErrors.clear();
 
     if (currentPassword.isEmpty) {
-      _passwordFieldErrors['current_password'] = 'Current password is required.';
+      _passwordFieldErrors['current_password'] =
+          'Current password is required.';
     }
     if (newPassword.isEmpty) {
       _passwordFieldErrors['password'] = 'New password is required.';
     } else if (newPassword.length < 8) {
-      _passwordFieldErrors['password'] = 'Password must be at least 8 characters.';
+      _passwordFieldErrors['password'] =
+          'Password must be at least 8 characters.';
     }
     if (confirmPassword.isEmpty) {
-      _passwordFieldErrors['password_confirmation'] = 'Please confirm your new password.';
+      _passwordFieldErrors['password_confirmation'] =
+          'Please confirm your new password.';
     } else if (newPassword != confirmPassword) {
       _passwordFieldErrors['password_confirmation'] = 'Passwords do not match.';
     }
@@ -355,7 +363,8 @@ class SettingsController extends ChangeNotifier {
 
       _isPasswordSaving = false;
       notifyListeners();
-      AppToast.success(res['message']?.toString() ?? 'Password updated successfully');
+      AppToast.success(
+          res['message']?.toString() ?? 'Password updated successfully');
       return true;
     } on AppException catch (e) {
       _isPasswordSaving = false;

@@ -1,4 +1,4 @@
-import '../../../constants/api_endpoints.dart';
+import 'package:sarachat/core/config/api_endpoints.dart';
 import '../../../core/network/api_client.dart';
 import '../models/preferences_model.dart';
 import '../models/profile_model.dart';
@@ -10,7 +10,8 @@ class SettingsService {
   const SettingsService();
 
   /// Updates current user profile: PUT /settings/profile
-  Future<ProfileUpdateResponse> updateProfile(UpdateProfileRequest request) async {
+  Future<ProfileUpdateResponse> updateProfile(
+      UpdateProfileRequest request) async {
     final responseMap = await ApiClient.put(
       ApiEndpoints.updateProfile,
       body: request.toJson(),
@@ -20,7 +21,8 @@ class SettingsService {
   }
 
   /// Uploads avatar photo: POST /settings/avatar (multipart/form-data)
-  Future<Map<String, dynamic>> uploadAvatar(String filePath, {String? mimeType}) async {
+  Future<Map<String, dynamic>> uploadAvatar(String filePath,
+      {String? mimeType}) async {
     final responseMap = await ApiClient.postMultipart(
       ApiEndpoints.avatar,
       files: {'avatar': filePath},
@@ -58,7 +60,8 @@ class SettingsService {
   }
 
   /// Updates user preferences: PUT /settings/preferences
-  Future<PreferencesModel> updatePreferences(PreferencesModel preferences) async {
+  Future<PreferencesModel> updatePreferences(
+      PreferencesModel preferences) async {
     final responseMap = await ApiClient.put(
       ApiEndpoints.updatePreferences,
       body: preferences.toRequestBody(),

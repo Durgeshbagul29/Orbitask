@@ -76,16 +76,19 @@ class MediaEmptyState extends StatelessWidget {
               onTap: onAction,
               borderRadius: BorderRadius.circular(10),
               child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                 decoration: BoxDecoration(
                   color: c.accentSoft,
                   borderRadius: BorderRadius.circular(10),
-                  border: Border.all(color: c.accentStrong.withValues(alpha: 0.3)),
+                  border:
+                      Border.all(color: c.accentStrong.withValues(alpha: 0.3)),
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Icon(Icons.refresh_rounded, size: 16, color: c.accentStrong),
+                    Icon(Icons.refresh_rounded,
+                        size: 16, color: c.accentStrong),
                     const SizedBox(width: 6),
                     Text(
                       actionLabel!,

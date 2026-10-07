@@ -32,14 +32,18 @@ class NotificationEmptyState extends StatelessWidget {
               ),
               alignment: Alignment.center,
               child: Icon(
-                isFilteredUnread ? Icons.done_all_rounded : Icons.notifications_none_rounded,
+                isFilteredUnread
+                    ? Icons.done_all_rounded
+                    : Icons.notifications_none_rounded,
                 size: 38,
                 color: c.accent,
               ),
             ),
             const SizedBox(height: 20),
             Text(
-              isFilteredUnread ? "You're all caught up!" : 'No notifications yet',
+              isFilteredUnread
+                  ? "You're all caught up!"
+                  : 'No notifications yet',
               style: const TextStyle(
                 fontFamily: 'Sora',
                 fontSize: 18,
@@ -64,8 +68,10 @@ class NotificationEmptyState extends StatelessWidget {
               style: OutlinedButton.styleFrom(
                 foregroundColor: c.accent,
                 side: BorderSide(color: c.accent.withValues(alpha: 0.5)),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(10)),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
               ),
               icon: const Icon(Icons.refresh_rounded, size: 18),
               label: const Text(

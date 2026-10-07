@@ -5,7 +5,7 @@ import '../models/message_model.dart';
 import '../models/media_download_state.dart';
 import '../services/media_download_service.dart';
 import '../services/media_storage_service.dart';
-import '../../../utils/app_toast.dart';
+import 'package:sarachat/core/utils/app_toast.dart';
 import 'media_download_button.dart';
 
 /// WhatsApp-style document / PDF attachment card with verified local caching.
@@ -127,7 +127,8 @@ class _DocumentMessageWidgetState extends State<DocumentMessageWidget> {
 
     if (file == null) return _buildFallback(c);
 
-    debugPrint('[DocumentMessageWidget] Rendering document for message $_messageId: type=${widget.message.type}, url=${file.url}');
+    debugPrint(
+        '[DocumentMessageWidget] Rendering document for message $_messageId: type=${widget.message.type}, url=${file.url}');
 
     final iconColor = _iconColor(file);
     final icon = _fileIcon(file);
@@ -146,7 +147,9 @@ class _DocumentMessageWidgetState extends State<DocumentMessageWidget> {
             decoration: BoxDecoration(
               color: widget.isMe
                   ? (c.isDark ? Colors.black26 : Colors.white.withAlpha(180))
-                  : (c.isDark ? const Color(0xFF1E293B) : const Color(0xFFF8FAFC)),
+                  : (c.isDark
+                      ? const Color(0xFF1E293B)
+                      : const Color(0xFFF8FAFC)),
               borderRadius: BorderRadius.circular(12),
               border: Border.all(color: c.border.withAlpha(80)),
             ),
@@ -177,7 +180,9 @@ class _DocumentMessageWidgetState extends State<DocumentMessageWidget> {
                           fontWeight: FontWeight.w700,
                           fontSize: 13,
                           color: widget.isMe
-                              ? (c.isDark ? Colors.white : const Color(0xFF064E3B))
+                              ? (c.isDark
+                                  ? Colors.white
+                                  : const Color(0xFF064E3B))
                               : c.textPrimary,
                         ),
                       ),
@@ -195,7 +200,8 @@ class _DocumentMessageWidgetState extends State<DocumentMessageWidget> {
                           if (file.formattedSize.isNotEmpty) ...[
                             Text(
                               ' · ${file.formattedSize}',
-                              style: TextStyle(fontSize: 11, color: c.textMuted),
+                              style:
+                                  TextStyle(fontSize: 11, color: c.textMuted),
                             ),
                           ],
                         ],
@@ -238,7 +244,8 @@ class _DocumentMessageWidgetState extends State<DocumentMessageWidget> {
                   MediaDownloadButton(
                     state: downloadState,
                     onDownload: () => _handleTap(downloadState),
-                    onCancel: () => MediaDownloadService.cancelDownload(_messageId),
+                    onCancel: () =>
+                        MediaDownloadService.cancelDownload(_messageId),
                     size: 34,
                   ),
               ],
@@ -326,7 +333,8 @@ class _DocumentMessageWidgetState extends State<DocumentMessageWidget> {
 
   String _typeLabel(MessageAttachment file) {
     final name = (file.fileName ?? file.name).toLowerCase();
-    final ext = name.contains('.') ? name.split('.').last.toUpperCase() : 'FILE';
+    final ext =
+        name.contains('.') ? name.split('.').last.toUpperCase() : 'FILE';
     return ext.length <= 5 ? ext : 'FILE';
   }
 }

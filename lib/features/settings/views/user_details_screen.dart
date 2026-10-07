@@ -45,7 +45,8 @@ class _UserDetailsScreenState extends State<UserDetailsScreen> {
     return ListenableBuilder(
       listenable: _controller,
       builder: (context, _) {
-        final title = _controller.user?.name ?? widget.userName ?? 'User Profile';
+        final title =
+            _controller.user?.name ?? widget.userName ?? 'User Profile';
 
         return Scaffold(
           backgroundColor: c.pageBg,
@@ -114,7 +115,8 @@ class _UserDetailsScreenState extends State<UserDetailsScreen> {
                 style: ElevatedButton.styleFrom(
                   backgroundColor: c.accent,
                   foregroundColor: Colors.white,
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                  shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(10)),
                 ),
               ),
             ],
@@ -166,7 +168,8 @@ class _UserDetailsScreenState extends State<UserDetailsScreen> {
             // 3. Projects Section
             UserInfoCard(
               title: 'Assigned Projects',
-              subtitle: '${projects.length} ${projects.length == 1 ? 'project' : 'projects'} involved',
+              subtitle:
+                  '${projects.length} ${projects.length == 1 ? 'project' : 'projects'} involved',
               icon: Icons.folder_outlined,
               child: ProjectsSection(projects: projects),
             ),

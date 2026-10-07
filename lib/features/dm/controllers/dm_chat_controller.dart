@@ -2,7 +2,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import '../../../core/error/app_exception.dart';
 import '../../../core/storage/session_manager.dart';
-import '../../../utils/app_toast.dart';
+import 'package:sarachat/core/utils/app_toast.dart';
 import '../models/dm_conversation_model.dart';
 import '../models/dm_message_model.dart';
 import '../services/dm_service.dart';
@@ -43,7 +43,8 @@ class DmChatController extends ChangeNotifier {
   }
 
   /// Initial load of message history
-  Future<void> fetchHistory({bool isRefresh = false, bool shouldScroll = true}) async {
+  Future<void> fetchHistory(
+      {bool isRefresh = false, bool shouldScroll = true}) async {
     if (!isRefresh && messages.isEmpty) {
       isLoading = true;
       errorMessage = null;
@@ -159,7 +160,8 @@ class DmChatController extends ChangeNotifier {
   }
 
   /// Sends a file or image attachment
-  Future<bool> sendAttachment(String filePath, String type, {String? body}) async {
+  Future<bool> sendAttachment(String filePath, String type,
+      {String? body}) async {
     isSending = true;
     notifyListeners();
 
@@ -225,7 +227,8 @@ class DmChatController extends ChangeNotifier {
 
   /// Sends a poll question with options
   Future<bool> sendPoll(String question, List<String> options) async {
-    if (question.trim().isEmpty || options.where((o) => o.trim().isNotEmpty).length < 2) {
+    if (question.trim().isEmpty ||
+        options.where((o) => o.trim().isNotEmpty).length < 2) {
       AppToast.error('Poll must have a question and at least 2 options');
       return false;
     }
@@ -310,7 +313,8 @@ class DmChatController extends ChangeNotifier {
     notifyListeners();
 
     try {
-      final results = await _service.searchConversationHistory(partnerId, query: clean);
+      final results =
+          await _service.searchConversationHistory(partnerId, query: clean);
       searchResults = results;
       isSearchingHistory = false;
       notifyListeners();

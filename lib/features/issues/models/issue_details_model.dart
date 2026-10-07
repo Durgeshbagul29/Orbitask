@@ -33,7 +33,9 @@ class IssueComment {
     }
 
     return IssueComment(
-      id: json['id'] is int ? json['id'] : int.tryParse(json['id']?.toString() ?? '0') ?? 0,
+      id: json['id'] is int
+          ? json['id']
+          : int.tryParse(json['id']?.toString() ?? '0') ?? 0,
       issueId: json['commentable_id'] is int
           ? json['commentable_id']
           : int.tryParse(json['commentable_id']?.toString() ?? ''),
@@ -88,7 +90,9 @@ class IssueActivityLog {
     }
 
     return IssueActivityLog(
-      id: json['id'] is int ? json['id'] : int.tryParse(json['id']?.toString() ?? '0') ?? 0,
+      id: json['id'] is int
+          ? json['id']
+          : int.tryParse(json['id']?.toString() ?? '0') ?? 0,
       userId: json['user_id'] is int
           ? json['user_id']
           : int.tryParse(json['user_id']?.toString() ?? ''),
@@ -124,8 +128,10 @@ class IssueActivityLog {
     if (a.contains('priority')) return Icons.priority_high_rounded;
     if (a.contains('assign')) return Icons.person_outline_rounded;
     if (a.contains('update')) return Icons.edit_outlined;
-    if (a.contains('create') || a.contains('report')) return Icons.add_circle_outline_rounded;
-    if (a.contains('delete') || a.contains('remove')) return Icons.delete_outline_rounded;
+    if (a.contains('create') || a.contains('report'))
+      return Icons.add_circle_outline_rounded;
+    if (a.contains('delete') || a.contains('remove'))
+      return Icons.delete_outline_rounded;
     return Icons.history_rounded;
   }
 
@@ -154,7 +160,9 @@ class IssueDetailsData {
   });
 
   factory IssueDetailsData.fromJson(Map<String, dynamic> data) {
-    final issueJson = data['issue'] is Map<String, dynamic> ? data['issue'] as Map<String, dynamic> : data;
+    final issueJson = data['issue'] is Map<String, dynamic>
+        ? data['issue'] as Map<String, dynamic>
+        : data;
     final parsedIssue = IssueModel.fromJson(issueJson);
 
     final List<IssueComment> parsedComments = [];

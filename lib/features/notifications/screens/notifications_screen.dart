@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../theme.dart';
-import '../../../utils/app_toast.dart';
+import 'package:sarachat/core/utils/app_toast.dart';
 import '../controllers/notifications_controller.dart';
 import '../widgets/notification_card.dart';
 import '../widgets/notification_empty_state.dart';
@@ -79,7 +79,8 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
             if (unreadCount > 0) ...[
               const SizedBox(width: 8),
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2.5),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 8, vertical: 2.5),
                 decoration: BoxDecoration(
                   color: c.accent,
                   borderRadius: BorderRadius.circular(10),
@@ -210,7 +211,8 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
               ),
               const SizedBox(height: 6),
               Text(
-                _controller.errorMessage ?? 'Please check your connection and try again.',
+                _controller.errorMessage ??
+                    'Please check your connection and try again.',
                 textAlign: TextAlign.center,
                 style: TextStyle(fontSize: 13, color: c.textMuted),
               ),
@@ -219,8 +221,10 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                 style: ElevatedButton.styleFrom(
                   backgroundColor: c.accent,
                   foregroundColor: Colors.white,
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-                  padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
+                  shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(10)),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
                 ),
                 icon: const Icon(Icons.refresh_rounded, size: 18),
                 label: const Text('Try Again'),
@@ -246,7 +250,8 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
       onRefresh: () => _controller.fetchNotifications(isRefresh: true),
       child: ListView.separated(
         controller: _scrollController,
-        physics: const AlwaysScrollableScrollPhysics(parent: BouncingScrollPhysics()),
+        physics: const AlwaysScrollableScrollPhysics(
+            parent: BouncingScrollPhysics()),
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 32),
         itemCount: notifications.length + (_controller.hasMore ? 1 : 0),
         separatorBuilder: (_, __) => const SizedBox(height: 8),

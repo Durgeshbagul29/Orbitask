@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import '../theme.dart';
-import '../app_state.dart';
-import '../main.dart';
+import 'package:sarachat/app/app_state.dart';
+import 'profile_sheet.dart';
+import '../features/notifications/screens/notifications_screen.dart';
+import '../features/settings/views/settings_screen.dart';
 import '../screens/auth/login_screen.dart';
 import '../features/auth/services/auth_service.dart';
-import '../utils/app_toast.dart';
+import 'package:sarachat/core/utils/app_toast.dart';
 import '../features/dm/views/dm_conversations_screen.dart';
 import '../features/notifications/controllers/notifications_controller.dart';
 
@@ -63,8 +65,10 @@ class SaraAppBarActions extends StatelessWidget {
                     top: 6,
                     right: 6,
                     child: Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 1),
-                      constraints: const BoxConstraints(minWidth: 16, minHeight: 16),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 4, vertical: 1),
+                      constraints:
+                          const BoxConstraints(minWidth: 16, minHeight: 16),
                       decoration: BoxDecoration(
                         color: c.accent,
                         borderRadius: BorderRadius.circular(10),
@@ -127,9 +131,12 @@ class SaraAppBarActions extends StatelessWidget {
                   value: 'profile',
                   child: Row(
                     children: [
-                      Icon(Icons.person_outline_rounded, size: 20, color: c.textPrimary),
+                      Icon(Icons.person_outline_rounded,
+                          size: 20, color: c.textPrimary),
                       const SizedBox(width: 12),
-                      const Text('Profile', style: TextStyle(fontWeight: FontWeight.w500, fontSize: 14)),
+                      const Text('Profile',
+                          style: TextStyle(
+                              fontWeight: FontWeight.w500, fontSize: 14)),
                     ],
                   ),
                 ),
@@ -137,9 +144,12 @@ class SaraAppBarActions extends StatelessWidget {
                   value: 'settings',
                   child: Row(
                     children: [
-                      Icon(Icons.settings_outlined, size: 20, color: c.textPrimary),
+                      Icon(Icons.settings_outlined,
+                          size: 20, color: c.textPrimary),
                       const SizedBox(width: 12),
-                      const Text('Settings', style: TextStyle(fontWeight: FontWeight.w500, fontSize: 14)),
+                      const Text('Settings',
+                          style: TextStyle(
+                              fontWeight: FontWeight.w500, fontSize: 14)),
                     ],
                   ),
                 ),
@@ -150,7 +160,11 @@ class SaraAppBarActions extends StatelessWidget {
                     children: [
                       Icon(Icons.logout_rounded, size: 20, color: c.danger),
                       const SizedBox(width: 12),
-                      Text('Sign out', style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14, color: c.danger)),
+                      Text('Sign out',
+                          style: TextStyle(
+                              fontWeight: FontWeight.w600,
+                              fontSize: 14,
+                              color: c.danger)),
                     ],
                   ),
                 ),

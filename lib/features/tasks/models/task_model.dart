@@ -24,9 +24,8 @@ class TaskAssignee {
       return const TaskAssignee(id: 0, name: 'Unassigned', initials: 'UN');
     }
 
-    final rawName = json['name']?.toString() ??
-        json['username']?.toString() ??
-        'User';
+    final rawName =
+        json['name']?.toString() ?? json['username']?.toString() ?? 'User';
 
     String inits = json['initials']?.toString() ?? '';
     if (inits.isEmpty && rawName.isNotEmpty) {
@@ -105,7 +104,8 @@ class TaskModel {
   final dynamic projectId;
   final String title;
   final String? description;
-  final String status; // 'todo', 'in_progress', 'review', 'testing', 'completed', 'blocked'
+  final String
+      status; // 'todo', 'in_progress', 'review', 'testing', 'completed', 'blocked'
   final String priority; // 'low', 'medium', 'high', 'urgent'
   final dynamic assignedTo;
   final dynamic createdBy;
@@ -176,12 +176,14 @@ class TaskModel {
     }
 
     // Normalizing status string
-    String rawStatus = json['status']?.toString().toLowerCase().trim() ?? 'todo';
+    String rawStatus =
+        json['status']?.toString().toLowerCase().trim() ?? 'todo';
     if (rawStatus == 'to do' || rawStatus == 'to_do') rawStatus = 'todo';
     if (rawStatus == 'in progress') rawStatus = 'in_progress';
 
     // Normalizing priority string
-    String rawPriority = json['priority']?.toString().toLowerCase().trim() ?? 'medium';
+    String rawPriority =
+        json['priority']?.toString().toLowerCase().trim() ?? 'medium';
 
     // Progress computation
     int parsedProgress = 0;
@@ -366,8 +368,18 @@ class TaskModel {
       if (diffDays == -1) return 'Yesterday';
 
       const months = [
-        'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-        'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
+        'Jan',
+        'Feb',
+        'Mar',
+        'Apr',
+        'May',
+        'Jun',
+        'Jul',
+        'Aug',
+        'Sep',
+        'Oct',
+        'Nov',
+        'Dec'
       ];
       return '${months[dt.month - 1]} ${dt.day}, ${dt.year}';
     } catch (_) {

@@ -25,7 +25,8 @@ class TaskController extends ChangeNotifier {
 
   // Filter states
   dynamic _selectedProjectId; // null means "All Projects"
-  String _selectedStatus = 'All'; // All, To Do, In Progress, Review, Testing, Completed, Blocked
+  String _selectedStatus =
+      'All'; // All, To Do, In Progress, Review, Testing, Completed, Blocked
   String _selectedPriority = 'All'; // All, Low, Medium, High, Urgent
 
   String _searchQuery = '';
@@ -45,7 +46,8 @@ class TaskController extends ChangeNotifier {
   bool get isSelectionMode => _isSelectionMode;
   Set<String> get selectedTaskIds => _selectedTaskIds;
   int get selectedCount => _selectedTaskIds.length;
-  bool isTaskSelected(dynamic taskId) => _selectedTaskIds.contains(taskId.toString());
+  bool isTaskSelected(dynamic taskId) =>
+      _selectedTaskIds.contains(taskId.toString());
   bool get isBulkActionLoading => _isBulkActionLoading;
 
   List<TaskModel> get allTasks => _allTasks;
@@ -80,7 +82,8 @@ class TaskController extends ChangeNotifier {
   }
 
   /// Current active tasks list based on selected tab
-  List<TaskModel> get tasks => _tabIndex == 0 ? filteredAllTasks : filteredMyTasks;
+  List<TaskModel> get tasks =>
+      _tabIndex == 0 ? filteredAllTasks : filteredMyTasks;
 
   /// Loading state of currently active tab
   bool get isLoading => _tabIndex == 0 ? _isAllTasksLoading : _isMyTasksLoading;
@@ -106,7 +109,8 @@ class TaskController extends ChangeNotifier {
   /// Sets active tab index (e.g. via swipe or tab tap) and loads data if needed
   void setTabIndex(int index) {
     if (_tabIndex != index) {
-      debugPrint('📑 [TaskController] Switch tab: $index (${index == 0 ? "All Tasks" : "My Tasks"})');
+      debugPrint(
+          '📑 [TaskController] Switch tab: $index (${index == 0 ? "All Tasks" : "My Tasks"})');
       _tabIndex = index;
       exitSelectionMode();
       notifyListeners();
@@ -168,7 +172,8 @@ class TaskController extends ChangeNotifier {
   void toggleSelectAll() {
     final currentTasks = tasks;
     if (currentTasks.isEmpty) return;
-    final allSelected = currentTasks.every((t) => _selectedTaskIds.contains(t.id.toString()));
+    final allSelected =
+        currentTasks.every((t) => _selectedTaskIds.contains(t.id.toString()));
     if (allSelected) {
       _selectedTaskIds.clear();
       _isSelectionMode = false;
@@ -214,7 +219,8 @@ class TaskController extends ChangeNotifier {
     required String status,
     required String priority,
   }) {
-    debugPrint('🔍 [TaskController] Apply Filters -> Project: $projectId, Status: "$status", Priority: "$priority"');
+    debugPrint(
+        '🔍 [TaskController] Apply Filters -> Project: $projectId, Status: "$status", Priority: "$priority"');
     _selectedProjectId = projectId;
     _selectedStatus = status;
     _selectedPriority = priority;
@@ -274,7 +280,8 @@ class TaskController extends ChangeNotifier {
   /// Fetches All Project Tasks:
   /// GET {{baseUrl}}/tasks?project_id={{projectId}}&status=&priority=
   Future<void> fetchAllTasks({bool isRefresh = false}) async {
-    debugPrint('🔄 [TaskController] Fetching All Tasks -> project_id: $_selectedProjectId, status: "$_selectedStatus", priority: "$_selectedPriority", isRefresh: $isRefresh');
+    debugPrint(
+        '🔄 [TaskController] Fetching All Tasks -> project_id: $_selectedProjectId, status: "$_selectedStatus", priority: "$_selectedPriority", isRefresh: $isRefresh');
 
     if (!isRefresh) {
       _isAllTasksLoading = true;
@@ -290,7 +297,8 @@ class TaskController extends ChangeNotifier {
       );
       _allTasks = result;
       _allTasksError = null;
-      debugPrint('✅ [TaskController] Successfully loaded ${_allTasks.length} All Tasks.');
+      debugPrint(
+          '✅ [TaskController] Successfully loaded ${_allTasks.length} All Tasks.');
     } on AppException catch (e) {
       _allTasksError = e.message;
       debugPrint('❌ [TaskController] AppException: ${e.message}');
@@ -306,7 +314,8 @@ class TaskController extends ChangeNotifier {
   /// Fetches My Assigned Tasks:
   /// GET {{baseUrl}}/tasks/mine
   Future<void> fetchMyTasks({bool isRefresh = false}) async {
-    debugPrint('🔄 [TaskController] Fetching My Tasks -> status: "$_selectedStatus", priority: "$_selectedPriority", isRefresh: $isRefresh');
+    debugPrint(
+        '🔄 [TaskController] Fetching My Tasks -> status: "$_selectedStatus", priority: "$_selectedPriority", isRefresh: $isRefresh');
 
     if (!isRefresh) {
       _isMyTasksLoading = true;
@@ -321,7 +330,8 @@ class TaskController extends ChangeNotifier {
       );
       _myTasks = result;
       _myTasksError = null;
-      debugPrint('✅ [TaskController] Successfully loaded ${_myTasks.length} My Tasks.');
+      debugPrint(
+          '✅ [TaskController] Successfully loaded ${_myTasks.length} My Tasks.');
     } on AppException catch (e) {
       _myTasksError = e.message;
       debugPrint('❌ [TaskController] AppException: ${e.message}');
@@ -335,8 +345,10 @@ class TaskController extends ChangeNotifier {
   }
 
   /// Updates status for a task via PUT API and reflects locally
-  Future<bool> updateTaskStatus(dynamic taskId, String newStatus, {int position = 0}) async {
-    debugPrint('🚀 [TaskController] Requesting status update for Task #$taskId to "$newStatus" (position: $position)');
+  Future<bool> updateTaskStatus(dynamic taskId, String newStatus,
+      {int position = 0}) async {
+    debugPrint(
+        '🚀 [TaskController] Requesting status update for Task #$taskId to "$newStatus" (position: $position)');
     final mappedStatus = TaskService.mapStatusToApi(newStatus);
     final isDone = mappedStatus == 'completed';
 
@@ -348,7 +360,8 @@ class TaskController extends ChangeNotifier {
       );
 
       // Update in _allTasks
-      final allIdx = _allTasks.indexWhere((t) => t.id.toString() == taskId.toString());
+      final allIdx =
+          _allTasks.indexWhere((t) => t.id.toString() == taskId.toString());
       if (allIdx != -1) {
         final cur = _allTasks[allIdx];
         _allTasks[allIdx] = cur.copyWith(
@@ -358,7 +371,8 @@ class TaskController extends ChangeNotifier {
       }
 
       // Update in _myTasks
-      final myIdx = _myTasks.indexWhere((t) => t.id.toString() == taskId.toString());
+      final myIdx =
+          _myTasks.indexWhere((t) => t.id.toString() == taskId.toString());
       if (myIdx != -1) {
         final cur = _myTasks[myIdx];
         _myTasks[myIdx] = cur.copyWith(
@@ -368,7 +382,8 @@ class TaskController extends ChangeNotifier {
       }
 
       notifyListeners();
-      debugPrint('✅ [TaskController] Task #$taskId status updated locally to "$newStatus"');
+      debugPrint(
+          '✅ [TaskController] Task #$taskId status updated locally to "$newStatus"');
       return true;
     } catch (e) {
       debugPrint('❌ [TaskController] Failed to update task status: $e');
@@ -388,7 +403,8 @@ class TaskController extends ChangeNotifier {
     num? estimatedHours,
     List<String>? subtasks,
   }) async {
-    debugPrint('🚀 [TaskController] Creating task: "$title" for Project #$projectId');
+    debugPrint(
+        '🚀 [TaskController] Creating task: "$title" for Project #$projectId');
     try {
       final response = await _service.createTask(
         projectId: projectId,
@@ -450,7 +466,8 @@ class TaskController extends ChangeNotifier {
         : _selectedTaskIds.toList();
 
     if (targetIds.isEmpty) {
-      debugPrint('⚠️ [TaskController] bulkUpdateTasks aborted: No tasks selected.');
+      debugPrint(
+          '⚠️ [TaskController] bulkUpdateTasks aborted: No tasks selected.');
       return {'success': false, 'message': 'No tasks selected'};
     }
 
@@ -458,7 +475,8 @@ class TaskController extends ChangeNotifier {
     notifyListeners();
 
     final selectedIds = Set<String>.from(targetIds);
-    debugPrint('⚡ [TaskController] Starting bulkUpdateTasks for ${targetIds.length} tasks: $targetIds (status: $status, priority: $priority)');
+    debugPrint(
+        '⚡ [TaskController] Starting bulkUpdateTasks for ${targetIds.length} tasks: $targetIds (status: $status, priority: $priority)');
 
     try {
       final response = await _service.bulkUpdateTasks(
@@ -494,15 +512,18 @@ class TaskController extends ChangeNotifier {
         }
       }
 
-      debugPrint('🔄 [TaskController] Applied optimistic update to ${selectedIds.length} tasks in local state');
+      debugPrint(
+          '🔄 [TaskController] Applied optimistic update to ${selectedIds.length} tasks in local state');
       _selectedTaskIds.clear();
       _isSelectionMode = false;
       notifyListeners();
 
       // Full reload from server with shimmer loading indicator
-      debugPrint('🔄 [TaskController] Triggering reloadAllTasks() to fetch fresh state...');
+      debugPrint(
+          '🔄 [TaskController] Triggering reloadAllTasks() to fetch fresh state...');
       await reloadAllTasks(showLoading: true);
-      debugPrint('✅ [TaskController] Bulk update and task list reload completed successfully');
+      debugPrint(
+          '✅ [TaskController] Bulk update and task list reload completed successfully');
       return response;
     } catch (e) {
       debugPrint('❌ [TaskController] Failed to bulk update tasks: $e');
@@ -526,7 +547,8 @@ class TaskController extends ChangeNotifier {
         : _selectedTaskIds.toList();
 
     if (targetIds.isEmpty) {
-      debugPrint('⚠️ [TaskController] bulkDeleteTasks aborted: No tasks selected.');
+      debugPrint(
+          '⚠️ [TaskController] bulkDeleteTasks aborted: No tasks selected.');
       return {'success': false, 'message': 'No tasks selected'};
     }
 
@@ -534,7 +556,8 @@ class TaskController extends ChangeNotifier {
     notifyListeners();
 
     final idsToDelete = Set<String>.from(targetIds);
-    debugPrint('🗑️ [TaskController] Starting bulkDeleteTasks for ${targetIds.length} tasks: $targetIds');
+    debugPrint(
+        '🗑️ [TaskController] Starting bulkDeleteTasks for ${targetIds.length} tasks: $targetIds');
 
     try {
       final response = await _service.bulkDeleteTasks(
@@ -545,15 +568,18 @@ class TaskController extends ChangeNotifier {
       _allTasks.removeWhere((t) => idsToDelete.contains(t.id.toString()));
       _myTasks.removeWhere((t) => idsToDelete.contains(t.id.toString()));
 
-      debugPrint('🔄 [TaskController] Removed ${idsToDelete.length} tasks from local state');
+      debugPrint(
+          '🔄 [TaskController] Removed ${idsToDelete.length} tasks from local state');
       _selectedTaskIds.clear();
       _isSelectionMode = false;
       notifyListeners();
 
       // Full reload from server with shimmer loading indicator
-      debugPrint('🔄 [TaskController] Triggering reloadAllTasks() after deletion...');
+      debugPrint(
+          '🔄 [TaskController] Triggering reloadAllTasks() after deletion...');
       await reloadAllTasks(showLoading: true);
-      debugPrint('✅ [TaskController] Bulk delete and task list reload completed successfully');
+      debugPrint(
+          '✅ [TaskController] Bulk delete and task list reload completed successfully');
       return response;
     } catch (e) {
       debugPrint('❌ [TaskController] Failed to bulk delete tasks: $e');

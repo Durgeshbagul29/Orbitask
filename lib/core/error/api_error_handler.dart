@@ -10,7 +10,8 @@ class ApiErrorHandler {
   ApiErrorHandler._();
 
   /// Converts any exception / HTTP response into a typed [AppException]
-  static AppException handle(dynamic error, {int? statusCode, String? rawBody}) {
+  static AppException handle(dynamic error,
+      {int? statusCode, String? rawBody}) {
     if (error is AppException) {
       return error;
     }
@@ -75,7 +76,8 @@ class ApiErrorHandler {
           errStr.contains('0:00:')) {
         cleanMessage = ErrorMessages.networkError;
       } else {
-        cleanMessage = errStr.replaceAll(RegExp(r'^[A-Za-z]+Exception:\s*'), '').trim();
+        cleanMessage =
+            errStr.replaceAll(RegExp(r'^[A-Za-z]+Exception:\s*'), '').trim();
         if (cleanMessage.isEmpty || cleanMessage.length > 100) {
           cleanMessage = ErrorMessages.unknown;
         }
@@ -194,9 +196,10 @@ class ApiErrorHandler {
           code: 'TOO_MANY_REQUESTS',
         );
       case 500:
-        final safeMsg = (customMessage != null && !_isInternalDebugTrace(customMessage))
-            ? customMessage
-            : ErrorMessages.serverError;
+        final safeMsg =
+            (customMessage != null && !_isInternalDebugTrace(customMessage))
+                ? customMessage
+                : ErrorMessages.serverError;
         return ServerException(
           message: safeMsg,
           statusCode: 500,

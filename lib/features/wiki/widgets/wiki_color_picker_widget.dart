@@ -26,7 +26,8 @@ class WikiColorPickerWidget extends StatelessWidget {
     '#1E293B', // Charcoal
   ];
 
-  static Color parseHex(String hex, {Color fallback = const Color(0xFF6D5BD0)}) {
+  static Color parseHex(String hex,
+      {Color fallback = const Color(0xFF6D5BD0)}) {
     try {
       final clean = hex.replaceAll('#', '').trim();
       if (clean.length == 6) {
@@ -44,8 +45,7 @@ class WikiColorPickerWidget extends StatelessWidget {
       spacing: 10,
       runSpacing: 10,
       children: presetColors.map((hex) {
-        final isSelected =
-            hex.toLowerCase() == selectedColorHex.toLowerCase();
+        final isSelected = hex.toLowerCase() == selectedColorHex.toLowerCase();
         final color = parseHex(hex);
 
         return GestureDetector(

@@ -7,7 +7,8 @@ class ApiConfig {
 
   /// Base domain and API Base URL pointing to the OrbiTask / ProjectChat backend
   static const String domain = 'https://projectchat.abraca-dabra.com';
-  static const String defaultBaseUrl = 'https://projectchat.abraca-dabra.com/api/v1';
+  static const String defaultBaseUrl =
+      'https://projectchat.abraca-dabra.com/api/v1';
   static const String localBaseUrl = 'http://127.0.0.1:8000/api/v1';
   static const String androidEmulatorBaseUrl = 'http://10.0.2.2:8000/api/v1';
 
@@ -49,7 +50,8 @@ class ApiEndpoints {
 
   // Broadcasting auth endpoint for Pusher private/presence channel authentication
   // POST https://domain.com/api/broadcasting/auth
-  static String get broadcastingAuth => '${ApiConfig.domain}/api/broadcasting/auth';
+  static String get broadcastingAuth =>
+      '${ApiConfig.domain}/api/broadcasting/auth';
 
   // ==========================================
   // Pusher Credentials (from mobile guide)
@@ -106,8 +108,10 @@ class ApiEndpoints {
     return '$_base/projects';
   }
 
-  static String projectDetails(dynamic projectId) => '$_base/projects/$projectId';
-  static String deleteProject(dynamic projectId) => '$_base/projects/$projectId';
+  static String projectDetails(dynamic projectId) =>
+      '$_base/projects/$projectId';
+  static String deleteProject(dynamic projectId) =>
+      '$_base/projects/$projectId';
   static String updateProjectProgress(dynamic projectId) =>
       '$_base/projects/$projectId/progress';
   static String projectMembers(dynamic projectId) =>
@@ -158,8 +162,7 @@ class ApiEndpoints {
   static String sendDirectMessage(dynamic userId) => '$_base/dm/$userId';
   static String voteDmPoll(dynamic messageId) =>
       '$_base/dm/messages/$messageId/poll-vote';
-  static String markDmMessagesRead(dynamic userId) =>
-      '$_base/dm/$userId/read';
+  static String markDmMessagesRead(dynamic userId) => '$_base/dm/$userId/read';
   static String searchDmHistory(dynamic userId, {required String query}) =>
       '$_base/dm/$userId/search?q=${Uri.encodeQueryComponent(query)}';
   static String deleteDirectMessage(dynamic messageId) =>
@@ -192,7 +195,9 @@ class ApiEndpoints {
     }
 
     // When filter is All or empty, send blank parameter e.g. priority=
-    if (priority != null && priority.isNotEmpty && priority.toLowerCase() != 'all') {
+    if (priority != null &&
+        priority.isNotEmpty &&
+        priority.toLowerCase() != 'all') {
       params.add('priority=${Uri.encodeQueryComponent(priority)}');
     } else if (includeEmptyFilterParams) {
       params.add('priority=');
@@ -259,9 +264,7 @@ class ApiEndpoints {
         quickFilter.toLowerCase() != 'all') {
       params.add('quick_filter=${Uri.encodeQueryComponent(quickFilter)}');
     }
-    if (status != null &&
-        status.isNotEmpty &&
-        status.toLowerCase() != 'all') {
+    if (status != null && status.isNotEmpty && status.toLowerCase() != 'all') {
       params.add('status=${Uri.encodeQueryComponent(status)}');
     }
     if (priority != null &&
@@ -295,8 +298,7 @@ class ApiEndpoints {
   }
 
   static String fileDetails(dynamic fileId) => '$_base/files/$fileId';
-  static String downloadFile(dynamic fileId) =>
-      '$_base/files/$fileId/download';
+  static String downloadFile(dynamic fileId) => '$_base/files/$fileId/download';
 
   // ==========================================
   // 10. Calendar & Milestones
@@ -331,11 +333,11 @@ class ApiEndpoints {
     if (page != null) params.add('page=$page');
     return '$_base/notifications?${params.join('&')}';
   }
+
   static String get notificationCount => '$_base/notifications/count';
   static String markNotificationRead(dynamic notificationId) =>
       '$_base/notifications/$notificationId/read';
-  static String get markAllNotificationsRead =>
-      '$_base/notifications/read-all';
+  static String get markAllNotificationsRead => '$_base/notifications/read-all';
 
   // ==========================================
   // 13. Users & Profiles

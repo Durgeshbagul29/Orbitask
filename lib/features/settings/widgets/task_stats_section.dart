@@ -138,8 +138,14 @@ class TaskStatsSection extends StatelessWidget {
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('Logged Hours', style: TextStyle(fontSize: 10.5, color: c.textMuted)),
-                        Text('${stats.loggedHours}h', style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: c.textPrimary)),
+                        Text('Logged Hours',
+                            style:
+                                TextStyle(fontSize: 10.5, color: c.textMuted)),
+                        Text('${stats.loggedHours}h',
+                            style: TextStyle(
+                                fontSize: 13,
+                                fontWeight: FontWeight.bold,
+                                color: c.textPrimary)),
                       ],
                     ),
                   ],
@@ -161,8 +167,14 @@ class TaskStatsSection extends StatelessWidget {
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('Estimated Hours', style: TextStyle(fontSize: 10.5, color: c.textMuted)),
-                        Text('${stats.estimatedHours}h', style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: c.textPrimary)),
+                        Text('Estimated Hours',
+                            style:
+                                TextStyle(fontSize: 10.5, color: c.textMuted)),
+                        Text('${stats.estimatedHours}h',
+                            style: TextStyle(
+                                fontSize: 13,
+                                fontWeight: FontWeight.bold,
+                                color: c.textPrimary)),
                       ],
                     ),
                   ],

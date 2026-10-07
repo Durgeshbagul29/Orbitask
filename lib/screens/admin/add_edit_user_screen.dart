@@ -3,7 +3,7 @@ import '../../theme.dart';
 import '../../models/user.dart';
 import '../../models/admin_models.dart';
 import '../../services/admin_store.dart';
-import '../../utils/app_toast.dart';
+import 'package:sarachat/core/utils/app_toast.dart';
 import 'permission_assignment_widget.dart';
 
 class AddEditUserScreen extends StatefulWidget {
@@ -157,7 +157,8 @@ class _AddEditUserScreenState extends State<AddEditUserScreen> {
       appBar: AppBar(
         title: Text(_isEditing ? 'Edit User' : 'Add New User'),
         leading: IconButton(
-          icon: Icon(Icons.arrow_back_ios_new_rounded, size: 20, color: c.textPrimary),
+          icon: Icon(Icons.arrow_back_ios_new_rounded,
+              size: 20, color: c.textPrimary),
           onPressed: () => Navigator.pop(context),
         ),
         actions: [
@@ -166,7 +167,10 @@ class _AddEditUserScreenState extends State<AddEditUserScreen> {
             child: TextButton.icon(
               onPressed: _isSaving ? null : _saveUser,
               icon: _isSaving
-                  ? const SizedBox(width: 14, height: 14, child: CircularProgressIndicator(strokeWidth: 2))
+                  ? const SizedBox(
+                      width: 14,
+                      height: 14,
+                      child: CircularProgressIndicator(strokeWidth: 2))
                   : const Icon(Icons.check_rounded, size: 18),
               label: Text(_isEditing ? 'Update' : 'Save'),
             ),
@@ -183,7 +187,8 @@ class _AddEditUserScreenState extends State<AddEditUserScreen> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 // 1. Basic Information Section
-                _buildSectionHeader('Basic Information', Icons.person_outline_rounded, c),
+                _buildSectionHeader(
+                    'Basic Information', Icons.person_outline_rounded, c),
                 TextFormField(
                   controller: _nameCtrl,
                   textCapitalization: TextCapitalization.words,
@@ -193,8 +198,10 @@ class _AddEditUserScreenState extends State<AddEditUserScreen> {
                     prefixIcon: Icon(Icons.badge_outlined),
                   ),
                   validator: (val) {
-                    if (val == null || val.trim().isEmpty) return 'Full name is required';
-                    if (val.trim().length < 2) return 'Name must be at least 2 characters';
+                    if (val == null || val.trim().isEmpty)
+                      return 'Full name is required';
+                    if (val.trim().length < 2)
+                      return 'Name must be at least 2 characters';
                     return null;
                   },
                 ),
@@ -209,9 +216,12 @@ class _AddEditUserScreenState extends State<AddEditUserScreen> {
                     prefixIcon: Icon(Icons.email_outlined),
                   ),
                   validator: (val) {
-                    if (val == null || val.trim().isEmpty) return 'Email address is required';
-                    final emailRegex = RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$');
-                    if (!emailRegex.hasMatch(val.trim())) return 'Enter a valid email address';
+                    if (val == null || val.trim().isEmpty)
+                      return 'Email address is required';
+                    final emailRegex =
+                        RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$');
+                    if (!emailRegex.hasMatch(val.trim()))
+                      return 'Enter a valid email address';
                     return null;
                   },
                 ),
@@ -226,7 +236,8 @@ class _AddEditUserScreenState extends State<AddEditUserScreen> {
                     prefixIcon: Icon(Icons.phone_outlined),
                   ),
                   validator: (val) {
-                    if (val == null || val.trim().isEmpty) return 'Phone number is required';
+                    if (val == null || val.trim().isEmpty)
+                      return 'Phone number is required';
                     return null;
                   },
                 ),
@@ -245,10 +256,14 @@ class _AddEditUserScreenState extends State<AddEditUserScreen> {
                 const Divider(height: 36, thickness: 1),
 
                 // 2. Role & Placement Section
-                _buildSectionHeader('Role & Organization', Icons.business_outlined, c),
+                _buildSectionHeader(
+                    'Role & Organization', Icons.business_outlined, c),
                 Text(
                   'Account Role *',
-                  style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: c.textMuted),
+                  style: TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w600,
+                      color: c.textMuted),
                 ),
                 const SizedBox(height: 8),
 
@@ -282,7 +297,9 @@ class _AddEditUserScreenState extends State<AddEditUserScreen> {
                     prefixIcon: Icon(Icons.account_tree_outlined),
                   ),
                   items: _store.departments
-                      .map((d) => DropdownMenuItem(value: d, child: Text(d, style: const TextStyle(fontSize: 13))))
+                      .map((d) => DropdownMenuItem(
+                          value: d,
+                          child: Text(d, style: const TextStyle(fontSize: 13))))
                       .toList(),
                   onChanged: (val) {
                     if (val != null) setState(() => _selectedDepartment = val);
@@ -297,7 +314,9 @@ class _AddEditUserScreenState extends State<AddEditUserScreen> {
                     prefixIcon: Icon(Icons.location_city_outlined),
                   ),
                   items: _store.branches
-                      .map((b) => DropdownMenuItem(value: b, child: Text(b, style: const TextStyle(fontSize: 13))))
+                      .map((b) => DropdownMenuItem(
+                          value: b,
+                          child: Text(b, style: const TextStyle(fontSize: 13))))
                       .toList(),
                   onChanged: (val) {
                     if (val != null) setState(() => _selectedBranch = val);
@@ -322,7 +341,9 @@ class _AddEditUserScreenState extends State<AddEditUserScreen> {
                       ),
                       const SizedBox(width: 8),
                       Text(
-                        _isActive ? 'User Status: Active' : 'User Status: Inactive / Suspended',
+                        _isActive
+                            ? 'User Status: Active'
+                            : 'User Status: Inactive / Suspended',
                         style: TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.w700,
@@ -332,7 +353,9 @@ class _AddEditUserScreenState extends State<AddEditUserScreen> {
                     ],
                   ),
                   subtitle: Text(
-                    _isActive ? 'User can log in and access workspace' : 'Account access is temporarily suspended',
+                    _isActive
+                        ? 'User can log in and access workspace'
+                        : 'Account access is temporarily suspended',
                     style: TextStyle(fontSize: 12, color: c.textMuted),
                   ),
                 ),
@@ -360,14 +383,19 @@ class _AddEditUserScreenState extends State<AddEditUserScreen> {
                         ? const Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              SizedBox(width: 18, height: 18, child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2)),
+                              SizedBox(
+                                  width: 18,
+                                  height: 18,
+                                  child: CircularProgressIndicator(
+                                      color: Colors.white, strokeWidth: 2)),
                               SizedBox(width: 12),
                               Text('Saving...'),
                             ],
                           )
                         : Text(
                             _isEditing ? 'Save Changes' : 'Create User',
-                            style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
+                            style: const TextStyle(
+                                fontSize: 15, fontWeight: FontWeight.w700),
                           ),
                   ),
                 ),

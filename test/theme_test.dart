@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sarachat/core/theme/theme_colors.dart';
 import 'package:sarachat/core/theme/app_theme.dart';
 
 void main() {
@@ -42,16 +41,20 @@ void main() {
   });
 
   test('ThemeColors.get resolves correctly based on themeChoice', () {
-    final currentL = ThemeColors.get(themeChoice: 'current', brightness: Brightness.light);
+    final currentL =
+        ThemeColors.get(themeChoice: 'current', brightness: Brightness.light);
     expect(currentL.accent, const Color(0xFF209D77));
 
-    final currentD = ThemeColors.get(themeChoice: 'current', brightness: Brightness.dark);
+    final currentD =
+        ThemeColors.get(themeChoice: 'current', brightness: Brightness.dark);
     expect(currentD.accent, const Color(0xFF209D77));
 
-    final logoL = ThemeColors.get(themeChoice: 'logo', brightness: Brightness.light);
+    final logoL =
+        ThemeColors.get(themeChoice: 'logo', brightness: Brightness.light);
     expect(logoL.accent, const Color(0xFF7C3AED));
 
-    final logoD = ThemeColors.get(themeChoice: 'logo', brightness: Brightness.dark);
+    final logoD =
+        ThemeColors.get(themeChoice: 'logo', brightness: Brightness.dark);
     expect(logoD.accent, const Color(0xFFA855F7));
   });
 

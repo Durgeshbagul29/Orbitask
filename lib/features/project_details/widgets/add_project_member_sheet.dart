@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../../core/error/api_error_handler.dart';
 import '../../../theme.dart';
-import '../../../utils/app_toast.dart';
+import 'package:sarachat/core/utils/app_toast.dart';
 import '../../projects/models/project_member_model.dart';
 import '../../projects/services/project_service.dart';
 
@@ -115,7 +115,8 @@ class _AddProjectMemberSheetState extends State<AddProjectMemberSheet> {
       if (mounted) {
         Navigator.pop(context);
         if (successCount == 1) {
-          AppToast.success(lastMessage.isNotEmpty ? lastMessage : 'Member added to project');
+          AppToast.success(
+              lastMessage.isNotEmpty ? lastMessage : 'Member added to project');
         } else if (successCount > 1) {
           AppToast.success('Added $successCount members to project');
         }
@@ -198,8 +199,12 @@ class _AddProjectMemberSheetState extends State<AddProjectMemberSheet> {
                         : '${_selectedMemberIds.length} member${_selectedMemberIds.length == 1 ? '' : 's'} selected',
                     style: TextStyle(
                       fontSize: 12.5,
-                      color: _selectedMemberIds.isEmpty ? c.textMuted : c.accentStrong,
-                      fontWeight: _selectedMemberIds.isEmpty ? FontWeight.w400 : FontWeight.w600,
+                      color: _selectedMemberIds.isEmpty
+                          ? c.textMuted
+                          : c.accentStrong,
+                      fontWeight: _selectedMemberIds.isEmpty
+                          ? FontWeight.w400
+                          : FontWeight.w600,
                     ),
                   ),
                 ],
@@ -226,14 +231,16 @@ class _AddProjectMemberSheetState extends State<AddProjectMemberSheet> {
               decoration: InputDecoration(
                 hintText: 'Search by name, title, or @username...',
                 hintStyle: TextStyle(fontSize: 13, color: c.textMuted),
-                prefixIcon: Icon(Icons.search_rounded, size: 19, color: c.textMuted),
+                prefixIcon:
+                    Icon(Icons.search_rounded, size: 19, color: c.textMuted),
                 suffixIcon: _searchQuery.isNotEmpty
                     ? GestureDetector(
                         onTap: () {
                           _searchController.clear();
                           setState(() => _searchQuery = '');
                         },
-                        child: Icon(Icons.cancel_rounded, size: 17, color: c.textMuted),
+                        child: Icon(Icons.cancel_rounded,
+                            size: 17, color: c.textMuted),
                       )
                     : null,
                 border: InputBorder.none,
@@ -313,7 +320,8 @@ class _AddProjectMemberSheetState extends State<AddProjectMemberSheet> {
     return ListView.separated(
       itemCount: 5,
       physics: const NeverScrollableScrollPhysics(),
-      separatorBuilder: (_, __) => Divider(height: 1, color: c.border.withValues(alpha: 0.3)),
+      separatorBuilder: (_, __) =>
+          Divider(height: 1, color: c.border.withValues(alpha: 0.3)),
       itemBuilder: (_, __) => Padding(
         padding: const EdgeInsets.symmetric(vertical: 10),
         child: Row(
@@ -364,7 +372,8 @@ class _AddProjectMemberSheetState extends State<AddProjectMemberSheet> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(Icons.error_outline_rounded, size: 36, color: Colors.red.withValues(alpha: 0.7)),
+            Icon(Icons.error_outline_rounded,
+                size: 36, color: Colors.red.withValues(alpha: 0.7)),
             const SizedBox(height: 10),
             Text(
               _errorMessage ?? 'Failed to load available members',
@@ -377,7 +386,8 @@ class _AddProjectMemberSheetState extends State<AddProjectMemberSheet> {
               icon: const Icon(Icons.refresh_rounded, size: 16),
               label: const Text('Retry'),
               style: OutlinedButton.styleFrom(
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(8)),
               ),
             ),
           ],
@@ -394,7 +404,9 @@ class _AddProjectMemberSheetState extends State<AddProjectMemberSheet> {
           mainAxisSize: MainAxisSize.min,
           children: [
             Icon(
-              _searchQuery.isNotEmpty ? Icons.search_off_rounded : Icons.people_outline_rounded,
+              _searchQuery.isNotEmpty
+                  ? Icons.search_off_rounded
+                  : Icons.people_outline_rounded,
               size: 42,
               color: c.textMuted.withValues(alpha: 0.4),
             ),
@@ -451,7 +463,9 @@ class _AddProjectMemberSheetState extends State<AddProjectMemberSheet> {
             duration: const Duration(milliseconds: 150),
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
             decoration: BoxDecoration(
-              color: isSelected ? c.accentSoft.withValues(alpha: 0.4) : Colors.transparent,
+              color: isSelected
+                  ? c.accentSoft.withValues(alpha: 0.4)
+                  : Colors.transparent,
               borderRadius: BorderRadius.circular(10),
             ),
             child: Row(
@@ -506,11 +520,17 @@ class _AddProjectMemberSheetState extends State<AddProjectMemberSheet> {
                       Text(
                         member.title.isNotEmpty
                             ? member.title
-                            : (member.email.isNotEmpty ? member.email : 'Team Member'),
+                            : (member.email.isNotEmpty
+                                ? member.email
+                                : 'Team Member'),
                         style: TextStyle(
                           fontSize: 12,
-                          color: member.title.isNotEmpty ? c.accentStrong : c.textMuted,
-                          fontWeight: member.title.isNotEmpty ? FontWeight.w500 : FontWeight.w400,
+                          color: member.title.isNotEmpty
+                              ? c.accentStrong
+                              : c.textMuted,
+                          fontWeight: member.title.isNotEmpty
+                              ? FontWeight.w500
+                              : FontWeight.w400,
                         ),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,

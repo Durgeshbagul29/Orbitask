@@ -62,7 +62,8 @@ class ProjectController extends ChangeNotifier {
     }
 
     try {
-      final statusParam = _selectedStatus.trim().isEmpty ? null : _selectedStatus.trim();
+      final statusParam =
+          _selectedStatus.trim().isEmpty ? null : _selectedStatus.trim();
       final result = await _service.getProjects(status: statusParam);
       _projects = result;
       _errorMessage = null;
@@ -107,7 +108,8 @@ class ProjectController extends ChangeNotifier {
     dynamic projectId,
     int progress,
   ) async {
-    final responseMap = await _service.updateProjectProgress(projectId, progress);
+    final responseMap =
+        await _service.updateProjectProgress(projectId, progress);
     final data = responseMap['data'];
     int newProgress = progress;
     if (data is Map && data['progress'] != null) {

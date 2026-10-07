@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_markdown/flutter_markdown.dart';
 import '../../../theme.dart';
-import '../../../utils/app_toast.dart';
+import 'package:sarachat/core/utils/app_toast.dart';
 import '../../../widgets/shimmer_loading.dart';
 import '../controllers/wiki_page_detail_controller.dart';
 import '../models/wiki_page_model.dart';
@@ -149,7 +149,8 @@ class _WikiPageDetailScreenState extends State<WikiPageDetailScreen> {
                   ),
                   child: Row(
                     children: [
-                      Icon(Icons.arrow_right_rounded, size: 18, color: c.accent),
+                      Icon(Icons.arrow_right_rounded,
+                          size: 18, color: c.accent),
                       const SizedBox(width: 4),
                       Expanded(
                         child: Text(
@@ -181,7 +182,8 @@ class _WikiPageDetailScreenState extends State<WikiPageDetailScreen> {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
         title: const Text(
           'Delete Document?',
-          style: TextStyle(fontFamily: 'Sora', fontWeight: FontWeight.w700, fontSize: 16),
+          style: TextStyle(
+              fontFamily: 'Sora', fontWeight: FontWeight.w700, fontSize: 16),
         ),
         content: const Text(
           'Are you sure you want to delete this document? This action cannot be undone.',
@@ -193,7 +195,8 @@ class _WikiPageDetailScreenState extends State<WikiPageDetailScreen> {
             child: Text('Cancel', style: TextStyle(color: c.textMuted)),
           ),
           ElevatedButton(
-            style: ElevatedButton.styleFrom(backgroundColor: c.danger, foregroundColor: Colors.white),
+            style: ElevatedButton.styleFrom(
+                backgroundColor: c.danger, foregroundColor: Colors.white),
             onPressed: () async {
               Navigator.pop(ctx);
               try {
@@ -251,7 +254,8 @@ class _WikiPageDetailScreenState extends State<WikiPageDetailScreen> {
                 ),
                 const SizedBox(height: 16),
                 ElevatedButton.icon(
-                  style: ElevatedButton.styleFrom(backgroundColor: c.accent, foregroundColor: Colors.white),
+                  style: ElevatedButton.styleFrom(
+                      backgroundColor: c.accent, foregroundColor: Colors.white),
                   icon: const Icon(Icons.refresh_rounded, size: 18),
                   label: const Text('Try Again'),
                   onPressed: () => _controller.fetchDetails(),
@@ -281,7 +285,8 @@ class _WikiPageDetailScreenState extends State<WikiPageDetailScreen> {
                 color: Colors.black.withAlpha(80),
                 shape: BoxShape.circle,
               ),
-              child: const Icon(Icons.arrow_back_rounded, color: Colors.white, size: 18),
+              child: const Icon(Icons.arrow_back_rounded,
+                  color: Colors.white, size: 18),
             ),
             onPressed: () => Navigator.pop(context),
           ),
@@ -296,7 +301,8 @@ class _WikiPageDetailScreenState extends State<WikiPageDetailScreen> {
                     color: Colors.black.withAlpha(80),
                     shape: BoxShape.circle,
                   ),
-                  child: const Icon(Icons.format_list_bulleted_rounded, color: Colors.white, size: 18),
+                  child: const Icon(Icons.format_list_bulleted_rounded,
+                      color: Colors.white, size: 18),
                 ),
                 onPressed: () => _showTableOfContents(page.tableOfContents, c),
               ),
@@ -311,7 +317,9 @@ class _WikiPageDetailScreenState extends State<WikiPageDetailScreen> {
                   shape: BoxShape.circle,
                 ),
                 child: Icon(
-                  page.isPinned ? Icons.push_pin_rounded : Icons.push_pin_outlined,
+                  page.isPinned
+                      ? Icons.push_pin_rounded
+                      : Icons.push_pin_outlined,
                   color: Colors.white,
                   size: 18,
                 ),
@@ -319,7 +327,8 @@ class _WikiPageDetailScreenState extends State<WikiPageDetailScreen> {
               onPressed: () async {
                 try {
                   final isPinned = await _controller.togglePin();
-                  AppToast.success(isPinned ? 'Document pinned' : 'Document unpinned');
+                  AppToast.success(
+                      isPinned ? 'Document pinned' : 'Document unpinned');
                 } catch (e) {
                   AppToast.error('Failed to toggle pin: $e');
                 }
@@ -344,7 +353,8 @@ class _WikiPageDetailScreenState extends State<WikiPageDetailScreen> {
               onPressed: () async {
                 try {
                   final isLocked = await _controller.toggleLock();
-                  AppToast.success(isLocked ? 'Document locked' : 'Document unlocked');
+                  AppToast.success(
+                      isLocked ? 'Document locked' : 'Document unlocked');
                 } catch (e) {
                   AppToast.error('Failed to toggle lock: $e');
                 }
@@ -360,7 +370,8 @@ class _WikiPageDetailScreenState extends State<WikiPageDetailScreen> {
                   color: Colors.black.withAlpha(80),
                   shape: BoxShape.circle,
                 ),
-                child: const Icon(Icons.history_rounded, color: Colors.white, size: 18),
+                child: const Icon(Icons.history_rounded,
+                    color: Colors.white, size: 18),
               ),
               onPressed: _openRevisionsSheet,
             ),
@@ -374,7 +385,8 @@ class _WikiPageDetailScreenState extends State<WikiPageDetailScreen> {
                   color: Colors.black.withAlpha(80),
                   shape: BoxShape.circle,
                 ),
-                child: const Icon(Icons.edit_rounded, color: Colors.white, size: 18),
+                child: const Icon(Icons.edit_rounded,
+                    color: Colors.white, size: 18),
               ),
               onPressed: () => _openEditScreen(page),
             ),
@@ -387,10 +399,12 @@ class _WikiPageDetailScreenState extends State<WikiPageDetailScreen> {
                   color: Colors.black.withAlpha(80),
                   shape: BoxShape.circle,
                 ),
-                child: const Icon(Icons.more_vert_rounded, color: Colors.white, size: 18),
+                child: const Icon(Icons.more_vert_rounded,
+                    color: Colors.white, size: 18),
               ),
               color: c.surface,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+              shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12)),
               onSelected: (val) {
                 if (val == 'delete') _confirmDelete();
               },
@@ -399,9 +413,11 @@ class _WikiPageDetailScreenState extends State<WikiPageDetailScreen> {
                   value: 'delete',
                   child: Row(
                     children: [
-                      Icon(Icons.delete_outline_rounded, color: c.danger, size: 18),
+                      Icon(Icons.delete_outline_rounded,
+                          color: c.danger, size: 18),
                       const SizedBox(width: 8),
-                      Text('Delete Document', style: TextStyle(color: c.danger, fontSize: 13)),
+                      Text('Delete Document',
+                          style: TextStyle(color: c.danger, fontSize: 13)),
                     ],
                   ),
                 ),
@@ -446,7 +462,8 @@ class _WikiPageDetailScreenState extends State<WikiPageDetailScreen> {
             child: Container(
               decoration: BoxDecoration(
                 color: c.pageBg,
-                borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
+                borderRadius:
+                    const BorderRadius.vertical(top: Radius.circular(28)),
               ),
               padding: const EdgeInsets.fromLTRB(20, 20, 20, 40),
               child: Column(
@@ -459,7 +476,8 @@ class _WikiPageDetailScreenState extends State<WikiPageDetailScreen> {
                     decoration: BoxDecoration(
                       color: coverColor.withAlpha(30),
                       borderRadius: BorderRadius.circular(16),
-                      border: Border.all(color: coverColor.withAlpha(80), width: 1.5),
+                      border: Border.all(
+                          color: coverColor.withAlpha(80), width: 1.5),
                       boxShadow: [
                         BoxShadow(
                           color: coverColor.withAlpha(40),
@@ -469,7 +487,8 @@ class _WikiPageDetailScreenState extends State<WikiPageDetailScreen> {
                       ],
                     ),
                     alignment: Alignment.center,
-                    child: Text(page.icon, style: const TextStyle(fontSize: 30)),
+                    child:
+                        Text(page.icon, style: const TextStyle(fontSize: 30)),
                   ),
                   const SizedBox(height: 16),
 
@@ -501,13 +520,20 @@ class _WikiPageDetailScreenState extends State<WikiPageDetailScreen> {
                               radius: 10,
                               backgroundColor: coverColor,
                               child: Text(
-                                (page.updatedBy?.initials ?? page.createdBy?.initials ?? 'U'),
-                                style: const TextStyle(fontSize: 9, color: Colors.white, fontWeight: FontWeight.bold),
+                                (page.updatedBy?.initials ??
+                                    page.createdBy?.initials ??
+                                    'U'),
+                                style: const TextStyle(
+                                    fontSize: 9,
+                                    color: Colors.white,
+                                    fontWeight: FontWeight.bold),
                               ),
                             ),
                             const SizedBox(width: 6),
                             Text(
-                              page.updatedBy?.name ?? page.createdBy?.name ?? 'Admin',
+                              page.updatedBy?.name ??
+                                  page.createdBy?.name ??
+                                  'Admin',
                               style: TextStyle(
                                 fontSize: 12,
                                 fontWeight: FontWeight.w600,
@@ -522,7 +548,8 @@ class _WikiPageDetailScreenState extends State<WikiPageDetailScreen> {
                       Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Icon(Icons.schedule_rounded, size: 14, color: c.textMuted),
+                          Icon(Icons.schedule_rounded,
+                              size: 14, color: c.textMuted),
                           const SizedBox(width: 4),
                           Text(
                             '${page.readingTime} min read',
@@ -535,7 +562,8 @@ class _WikiPageDetailScreenState extends State<WikiPageDetailScreen> {
                       Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Icon(Icons.calendar_today_rounded, size: 13, color: c.textMuted),
+                          Icon(Icons.calendar_today_rounded,
+                              size: 13, color: c.textMuted),
                           const SizedBox(width: 4),
                           Text(
                             _formatDate(page.updatedAt ?? page.createdAt),
@@ -547,7 +575,8 @@ class _WikiPageDetailScreenState extends State<WikiPageDetailScreen> {
                       // Status Pills
                       if (page.isPinned)
                         Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2.5),
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 8, vertical: 2.5),
                           decoration: BoxDecoration(
                             color: c.accentSoft,
                             borderRadius: BorderRadius.circular(6),
@@ -555,11 +584,15 @@ class _WikiPageDetailScreenState extends State<WikiPageDetailScreen> {
                           child: Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              Icon(Icons.push_pin_rounded, size: 12, color: c.accent),
+                              Icon(Icons.push_pin_rounded,
+                                  size: 12, color: c.accent),
                               const SizedBox(width: 4),
                               Text(
                                 'Pinned',
-                                style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: c.accent),
+                                style: TextStyle(
+                                    fontSize: 10,
+                                    fontWeight: FontWeight.w700,
+                                    color: c.accent),
                               ),
                             ],
                           ),
@@ -567,7 +600,8 @@ class _WikiPageDetailScreenState extends State<WikiPageDetailScreen> {
 
                       if (page.isLocked)
                         Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2.5),
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 8, vertical: 2.5),
                           decoration: BoxDecoration(
                             color: c.secondary.withAlpha(25),
                             borderRadius: BorderRadius.circular(6),
@@ -575,11 +609,15 @@ class _WikiPageDetailScreenState extends State<WikiPageDetailScreen> {
                           child: Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              Icon(Icons.lock_rounded, size: 12, color: c.secondary),
+                              Icon(Icons.lock_rounded,
+                                  size: 12, color: c.secondary),
                               const SizedBox(width: 4),
                               Text(
                                 'Locked',
-                                style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: c.secondary),
+                                style: TextStyle(
+                                    fontSize: 10,
+                                    fontWeight: FontWeight.w700,
+                                    color: c.secondary),
                               ),
                             ],
                           ),
@@ -592,9 +630,12 @@ class _WikiPageDetailScreenState extends State<WikiPageDetailScreen> {
 
                   // Markdown Body Viewer
                   MarkdownBody(
-                    data: page.body.isNotEmpty ? page.body : '_No content written for this document yet._',
+                    data: page.body.isNotEmpty
+                        ? page.body
+                        : '_No content written for this document yet._',
                     selectable: true,
-                    styleSheet: MarkdownStyleSheet.fromTheme(Theme.of(context)).copyWith(
+                    styleSheet: MarkdownStyleSheet.fromTheme(Theme.of(context))
+                        .copyWith(
                       h1: const TextStyle(
                         fontFamily: 'Sora',
                         fontSize: 22,
@@ -635,7 +676,8 @@ class _WikiPageDetailScreenState extends State<WikiPageDetailScreen> {
                       blockquoteDecoration: BoxDecoration(
                         color: c.accentSoft.withAlpha(30),
                         borderRadius: BorderRadius.circular(6),
-                        border: Border(left: BorderSide(color: c.accent, width: 3)),
+                        border:
+                            Border(left: BorderSide(color: c.accent, width: 3)),
                       ),
                       listBullet: TextStyle(color: c.accent, fontSize: 15),
                     ),
@@ -648,7 +690,8 @@ class _WikiPageDetailScreenState extends State<WikiPageDetailScreen> {
                     const SizedBox(height: 20),
                     Row(
                       children: [
-                        Icon(Icons.folder_open_rounded, size: 18, color: c.accent),
+                        Icon(Icons.folder_open_rounded,
+                            size: 18, color: c.accent),
                         const SizedBox(width: 8),
                         Text(
                           'Sub-pages (${page.children.length})',
@@ -677,7 +720,8 @@ class _WikiPageDetailScreenState extends State<WikiPageDetailScreen> {
                         borderRadius: BorderRadius.circular(10),
                         child: Container(
                           margin: const EdgeInsets.only(bottom: 8),
-                          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 14, vertical: 10),
                           decoration: BoxDecoration(
                             color: c.surface,
                             borderRadius: BorderRadius.circular(10),
@@ -685,7 +729,8 @@ class _WikiPageDetailScreenState extends State<WikiPageDetailScreen> {
                           ),
                           child: Row(
                             children: [
-                              Text(child.icon, style: const TextStyle(fontSize: 16)),
+                              Text(child.icon,
+                                  style: const TextStyle(fontSize: 16)),
                               const SizedBox(width: 10),
                               Expanded(
                                 child: Text(
@@ -697,7 +742,8 @@ class _WikiPageDetailScreenState extends State<WikiPageDetailScreen> {
                                   ),
                                 ),
                               ),
-                              Icon(Icons.chevron_right_rounded, size: 18, color: c.textMuted),
+                              Icon(Icons.chevron_right_rounded,
+                                  size: 18, color: c.textMuted),
                             ],
                           ),
                         ),
@@ -728,7 +774,8 @@ class _WikiPageDetailScreenState extends State<WikiPageDetailScreen> {
             4,
             (i) => const Padding(
               padding: EdgeInsets.only(bottom: 12),
-              child: ShimmerBox(width: double.infinity, height: 50, borderRadius: 8),
+              child: ShimmerBox(
+                  width: double.infinity, height: 50, borderRadius: 8),
             ),
           ),
         ],

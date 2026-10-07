@@ -36,9 +36,8 @@ class IssueUser {
       return const IssueUser(id: 0, name: 'Unassigned', initials: 'UN');
     }
 
-    final rawName = json['name']?.toString() ??
-        json['username']?.toString() ??
-        'User';
+    final rawName =
+        json['name']?.toString() ?? json['username']?.toString() ?? 'User';
 
     String inits = json['initials']?.toString() ?? '';
     if (inits.isEmpty && rawName.isNotEmpty) {
@@ -49,7 +48,9 @@ class IssueUser {
     }
 
     return IssueUser(
-      id: json['id'] is int ? json['id'] : int.tryParse(json['id']?.toString() ?? '0') ?? 0,
+      id: json['id'] is int
+          ? json['id']
+          : int.tryParse(json['id']?.toString() ?? '0') ?? 0,
       name: rawName,
       username: json['username']?.toString() ?? '',
       email: json['email']?.toString() ?? '',
@@ -110,7 +111,9 @@ class IssueProject {
     }
 
     return IssueProject(
-      id: json['id'] is int ? json['id'] : int.tryParse(json['id']?.toString() ?? '0') ?? 0,
+      id: json['id'] is int
+          ? json['id']
+          : int.tryParse(json['id']?.toString() ?? '0') ?? 0,
       name: json['name']?.toString() ?? 'Project',
       description: json['description']?.toString(),
       status: json['status']?.toString(),
@@ -158,7 +161,9 @@ class IssuePipeline {
       return const IssuePipeline();
     }
     return IssuePipeline(
-      open: json['open'] is int ? json['open'] : int.tryParse(json['open']?.toString() ?? '0') ?? 0,
+      open: json['open'] is int
+          ? json['open']
+          : int.tryParse(json['open']?.toString() ?? '0') ?? 0,
       triaging: json['triaging'] is int
           ? json['triaging']
           : int.tryParse(json['triaging']?.toString() ?? '0') ?? 0,
@@ -198,7 +203,9 @@ class IssueKpis {
       return const IssueKpis();
     }
     return IssueKpis(
-      total: json['total'] is int ? json['total'] : int.tryParse(json['total']?.toString() ?? '0') ?? 0,
+      total: json['total'] is int
+          ? json['total']
+          : int.tryParse(json['total']?.toString() ?? '0') ?? 0,
       critical: json['critical'] is int
           ? json['critical']
           : int.tryParse(json['critical']?.toString() ?? '0') ?? 0,
@@ -269,7 +276,9 @@ class IssueModel {
     }
 
     return IssueModel(
-      id: json['id'] is int ? json['id'] : int.tryParse(json['id']?.toString() ?? '0') ?? 0,
+      id: json['id'] is int
+          ? json['id']
+          : int.tryParse(json['id']?.toString() ?? '0') ?? 0,
       projectId: json['project_id'] is int
           ? json['project_id']
           : int.tryParse(json['project_id']?.toString() ?? '0') ?? 0,
@@ -278,19 +287,31 @@ class IssueModel {
       priority: json['priority']?.toString().toLowerCase().trim() ?? 'medium',
       status: json['status']?.toString().toLowerCase().trim() ?? 'open',
       assignedTo: json['assigned_to'] != null
-          ? (json['assigned_to'] is int ? json['assigned_to'] : int.tryParse(json['assigned_to'].toString()))
+          ? (json['assigned_to'] is int
+              ? json['assigned_to']
+              : int.tryParse(json['assigned_to'].toString()))
           : null,
       reportedBy: json['reported_by'] != null
-          ? (json['reported_by'] is int ? json['reported_by'] : int.tryParse(json['reported_by'].toString()))
+          ? (json['reported_by'] is int
+              ? json['reported_by']
+              : int.tryParse(json['reported_by'].toString()))
           : null,
       linkedTaskId: json['linked_task_id'] != null
-          ? (json['linked_task_id'] is int ? json['linked_task_id'] : int.tryParse(json['linked_task_id'].toString()))
+          ? (json['linked_task_id'] is int
+              ? json['linked_task_id']
+              : int.tryParse(json['linked_task_id'].toString()))
           : null,
       createdAt: created,
       updatedAt: updated,
-      assignee: json['assignee'] != null ? IssueUser.fromJson(json['assignee']) : null,
-      reporter: json['reporter'] != null ? IssueUser.fromJson(json['reporter']) : null,
-      project: json['project'] != null ? IssueProject.fromJson(json['project']) : null,
+      assignee: json['assignee'] != null
+          ? IssueUser.fromJson(json['assignee'])
+          : null,
+      reporter: json['reporter'] != null
+          ? IssueUser.fromJson(json['reporter'])
+          : null,
+      project: json['project'] != null
+          ? IssueProject.fromJson(json['project'])
+          : null,
       stepsToReproduce: json['steps_to_reproduce']?.toString(),
       environment: json['environment']?.toString(),
       linkedTask: json['linked_task'],

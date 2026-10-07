@@ -100,7 +100,8 @@ class _ProjectChatSectionState extends State<ProjectChatSection> {
               onTap: widget.onOpenChat,
               borderRadius: BorderRadius.circular(10),
               child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                 decoration: BoxDecoration(
                   color: c.accentSoft,
                   borderRadius: BorderRadius.circular(10),
@@ -118,7 +119,8 @@ class _ProjectChatSectionState extends State<ProjectChatSection> {
                       ),
                     ),
                     const SizedBox(width: 4),
-                    Icon(Icons.arrow_forward_rounded, size: 14, color: c.accentStrong),
+                    Icon(Icons.arrow_forward_rounded,
+                        size: 14, color: c.accentStrong),
                   ],
                 ),
               ),
@@ -187,7 +189,8 @@ class _ProjectChatSectionState extends State<ProjectChatSection> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Row(
-                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
                                   children: [
                                     Text(
                                       _latestMessage!.user.name,

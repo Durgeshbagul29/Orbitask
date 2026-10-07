@@ -5,7 +5,7 @@ import '../mock_data.dart';
 import '../models/user.dart';
 import '../models/project.dart';
 import '../widgets/avatar.dart';
-import '../utils/app_toast.dart';
+import 'package:sarachat/core/utils/app_toast.dart';
 import 'call_screen.dart';
 import '../features/settings/views/user_details_screen.dart';
 
@@ -43,7 +43,11 @@ class _TeamScreenState extends State<TeamScreen> {
         final matchEmail = user.email.toLowerCase().contains(query);
         final matchPhone = user.phone.toLowerCase().contains(query);
         final matchRole = user.role.label.toLowerCase().contains(query);
-        if (!matchName && !matchTitle && !matchEmail && !matchPhone && !matchRole) {
+        if (!matchName &&
+            !matchTitle &&
+            !matchEmail &&
+            !matchPhone &&
+            !matchRole) {
           return false;
         }
       }
@@ -58,8 +62,14 @@ class _TeamScreenState extends State<TeamScreen> {
   void _showMemberDetails(AppUser user) {
     final c = context.colors;
     final projects = _getUserProjects(user.id);
-    final userTasks = _data.tasks.where((t) => t.assigneeId == user.id || t.assigneeIds.contains(user.id)).toList();
-    final userIssues = _data.issues.where((i) => i.assigneeId == user.id || i.assigneeIds.contains(user.id)).toList();
+    final userTasks = _data.tasks
+        .where(
+            (t) => t.assigneeId == user.id || t.assigneeIds.contains(user.id))
+        .toList();
+    final userIssues = _data.issues
+        .where(
+            (i) => i.assigneeId == user.id || i.assigneeIds.contains(user.id))
+        .toList();
 
     showModalBottomSheet(
       context: context,
@@ -229,7 +239,8 @@ class _TeamScreenState extends State<TeamScreen> {
                 else
                   ...projects.map((p) => Container(
                         margin: const EdgeInsets.only(bottom: 8),
-                        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 14, vertical: 10),
                         decoration: BoxDecoration(
                           color: c.pageBg,
                           borderRadius: BorderRadius.circular(12),
@@ -246,7 +257,9 @@ class _TeamScreenState extends State<TeamScreen> {
                               ),
                               alignment: Alignment.center,
                               child: Text(
-                                p.name.substring(0, p.name.length >= 2 ? 2 : 1).toUpperCase(),
+                                p.name
+                                    .substring(0, p.name.length >= 2 ? 2 : 1)
+                                    .toUpperCase(),
                                 style: TextStyle(
                                   fontWeight: FontWeight.w700,
                                   fontSize: 12,
@@ -268,7 +281,8 @@ class _TeamScreenState extends State<TeamScreen> {
                                   ),
                                   Text(
                                     '${p.doneTasks}/${p.totalTasks} tasks completed · ${p.progress}%',
-                                    style: TextStyle(fontSize: 11.5, color: c.textMuted),
+                                    style: TextStyle(
+                                        fontSize: 11.5, color: c.textMuted),
                                   ),
                                 ],
                               ),
@@ -342,9 +356,11 @@ class _TeamScreenState extends State<TeamScreen> {
                       child: ElevatedButton.icon(
                         onPressed: () {
                           Navigator.pop(ctx);
-                          AppToast.success('Opening direct conversation with ${user.name}');
+                          AppToast.success(
+                              'Opening direct conversation with ${user.name}');
                         },
-                        icon: const Icon(Icons.chat_bubble_outline_rounded, size: 18),
+                        icon: const Icon(Icons.chat_bubble_outline_rounded,
+                            size: 18),
                         label: const Text('Message'),
                         style: ElevatedButton.styleFrom(
                           padding: const EdgeInsets.symmetric(vertical: 12),
@@ -411,7 +427,8 @@ class _TeamScreenState extends State<TeamScreen> {
                   // Search Bar
                   TextField(
                     controller: _searchController,
-                    onChanged: (val) => setState(() => _searchQuery = val.trim()),
+                    onChanged: (val) =>
+                        setState(() => _searchQuery = val.trim()),
                     decoration: InputDecoration(
                       hintText: 'Search members by name, title, role...',
                       prefixIcon: const Icon(Icons.search_rounded, size: 20),
@@ -426,7 +443,8 @@ class _TeamScreenState extends State<TeamScreen> {
                           : null,
                       filled: true,
                       fillColor: c.pageBg,
-                      contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                      contentPadding: const EdgeInsets.symmetric(
+                          horizontal: 14, vertical: 10),
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(12),
                         borderSide: BorderSide(color: c.border),
@@ -446,25 +464,32 @@ class _TeamScreenState extends State<TeamScreen> {
                         _FilterChip(
                           label: 'All (${_data.users.length})',
                           isSelected: _selectedRoleFilter == null,
-                          onTap: () => setState(() => _selectedRoleFilter = null),
+                          onTap: () =>
+                              setState(() => _selectedRoleFilter = null),
                         ),
                         const SizedBox(width: 8),
                         _FilterChip(
-                          label: '👑 Admin (${_data.users.where((u) => u.role == UserRole.admin).length})',
+                          label:
+                              '👑 Admin (${_data.users.where((u) => u.role == UserRole.admin).length})',
                           isSelected: _selectedRoleFilter == UserRole.admin,
-                          onTap: () => setState(() => _selectedRoleFilter = UserRole.admin),
+                          onTap: () => setState(
+                              () => _selectedRoleFilter = UserRole.admin),
                         ),
                         const SizedBox(width: 8),
                         _FilterChip(
-                          label: '👨‍💼 Manager (${_data.users.where((u) => u.role == UserRole.manager).length})',
+                          label:
+                              '👨‍💼 Manager (${_data.users.where((u) => u.role == UserRole.manager).length})',
                           isSelected: _selectedRoleFilter == UserRole.manager,
-                          onTap: () => setState(() => _selectedRoleFilter = UserRole.manager),
+                          onTap: () => setState(
+                              () => _selectedRoleFilter = UserRole.manager),
                         ),
                         const SizedBox(width: 8),
                         _FilterChip(
-                          label: '👨‍💻 Employee (${_data.users.where((u) => u.role == UserRole.employee).length})',
+                          label:
+                              '👨‍💻 Employee (${_data.users.where((u) => u.role == UserRole.employee).length})',
                           isSelected: _selectedRoleFilter == UserRole.employee,
-                          onTap: () => setState(() => _selectedRoleFilter = UserRole.employee),
+                          onTap: () => setState(
+                              () => _selectedRoleFilter = UserRole.employee),
                         ),
                       ],
                     ),
@@ -481,7 +506,8 @@ class _TeamScreenState extends State<TeamScreen> {
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Icon(Icons.person_search_rounded, size: 54, color: c.textMuted),
+                          Icon(Icons.person_search_rounded,
+                              size: 54, color: c.textMuted),
                           const SizedBox(height: 12),
                           const Text(
                             'No team members found',
@@ -500,7 +526,8 @@ class _TeamScreenState extends State<TeamScreen> {
                       ),
                     )
                   : ListView.separated(
-                      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 16, vertical: 14),
                       itemCount: users.length,
                       separatorBuilder: (_, __) => const SizedBox(height: 10),
                       itemBuilder: (ctx, index) {
@@ -533,7 +560,8 @@ class _TeamScreenState extends State<TeamScreen> {
                                           decoration: BoxDecoration(
                                             color: const Color(0xFF10B981),
                                             shape: BoxShape.circle,
-                                            border: Border.all(color: c.surface, width: 2),
+                                            border: Border.all(
+                                                color: c.surface, width: 2),
                                           ),
                                         ),
                                       ),
@@ -542,7 +570,8 @@ class _TeamScreenState extends State<TeamScreen> {
                                   const SizedBox(width: 12),
                                   Expanded(
                                     child: Column(
-                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
                                       children: [
                                         Row(
                                           children: [
@@ -576,7 +605,8 @@ class _TeamScreenState extends State<TeamScreen> {
                                         const SizedBox(height: 8),
                                         Row(
                                           children: [
-                                            Icon(Icons.workspaces_outlined, size: 13, color: c.accent),
+                                            Icon(Icons.workspaces_outlined,
+                                                size: 13, color: c.accent),
                                             const SizedBox(width: 4),
                                             Text(
                                               '${userProjects.length} ${userProjects.length == 1 ? "project" : "projects"}',
@@ -587,7 +617,10 @@ class _TeamScreenState extends State<TeamScreen> {
                                               ),
                                             ),
                                             const SizedBox(width: 8),
-                                            Text('•', style: TextStyle(color: c.border, fontSize: 10)),
+                                            Text('•',
+                                                style: TextStyle(
+                                                    color: c.border,
+                                                    fontSize: 10)),
                                             const SizedBox(width: 8),
                                             Expanded(
                                               child: Text(
@@ -730,7 +763,8 @@ class _ContactTile extends StatelessWidget {
               ),
               Text(
                 value,
-                style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
+                style:
+                    const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
               ),
             ],
           ),

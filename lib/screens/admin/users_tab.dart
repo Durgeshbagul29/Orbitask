@@ -3,7 +3,7 @@ import '../../theme.dart';
 import '../../models/user.dart';
 import '../../models/admin_models.dart';
 import '../../services/admin_store.dart';
-import '../../utils/app_toast.dart';
+import 'package:sarachat/core/utils/app_toast.dart';
 import 'add_edit_user_screen.dart';
 
 class UsersTab extends StatefulWidget {
@@ -63,7 +63,8 @@ class _UsersTabState extends State<UsersTab> {
                 color: ctx.colors.danger.withAlpha(25),
                 shape: BoxShape.circle,
               ),
-              child: Icon(Icons.delete_outline_rounded, color: ctx.colors.danger, size: 22),
+              child: Icon(Icons.delete_outline_rounded,
+                  color: ctx.colors.danger, size: 22),
             ),
             const SizedBox(width: 12),
             const Text('Delete User?'),
@@ -95,7 +96,8 @@ class _UsersTabState extends State<UsersTab> {
   void _showPermissionsSummarySheet(AdminUser user) {
     final c = context.colors;
     final allPerms = _store.permissions;
-    final userPerms = allPerms.where((p) => user.permissions.contains(p.id)).toList();
+    final userPerms =
+        allPerms.where((p) => user.permissions.contains(p.id)).toList();
 
     showModalBottomSheet(
       context: context,
@@ -115,44 +117,68 @@ class _UsersTabState extends State<UsersTab> {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Center(child: Container(width: 40, height: 4, decoration: BoxDecoration(color: c.border, borderRadius: BorderRadius.circular(999)))),
+                Center(
+                    child: Container(
+                        width: 40,
+                        height: 4,
+                        decoration: BoxDecoration(
+                            color: c.border,
+                            borderRadius: BorderRadius.circular(999)))),
                 const SizedBox(height: 16),
                 Row(
                   children: [
                     CircleAvatar(
                       backgroundColor: colorForName(user.name),
-                      child: Text(user.initials, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700)),
+                      child: Text(user.initials,
+                          style: const TextStyle(
+                              color: Colors.white,
+                              fontWeight: FontWeight.w700)),
                     ),
                     const SizedBox(width: 12),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(user.name, style: const TextStyle(fontFamily: 'Sora', fontSize: 16, fontWeight: FontWeight.w700)),
-                          Text('${user.role.emoji} ${user.role.label} · ${user.department}', style: TextStyle(fontSize: 12, color: c.textMuted)),
+                          Text(user.name,
+                              style: const TextStyle(
+                                  fontFamily: 'Sora',
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w700)),
+                          Text(
+                              '${user.role.emoji} ${user.role.label} · ${user.department}',
+                              style:
+                                  TextStyle(fontSize: 12, color: c.textMuted)),
                         ],
                       ),
                     ),
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 10, vertical: 4),
                       decoration: BoxDecoration(
                         color: c.accentSoft,
                         borderRadius: BorderRadius.circular(10),
                       ),
-                      child: Text('${userPerms.length} Active Rights', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: c.accentStrong)),
+                      child: Text('${userPerms.length} Active Rights',
+                          style: TextStyle(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w700,
+                              color: c.accentStrong)),
                     ),
                   ],
                 ),
                 const SizedBox(height: 16),
                 const Divider(height: 1),
                 const SizedBox(height: 12),
-                const Text('Assigned Permissions', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 14)),
+                const Text('Assigned Permissions',
+                    style:
+                        TextStyle(fontWeight: FontWeight.w700, fontSize: 14)),
                 const SizedBox(height: 8),
                 if (userPerms.isEmpty)
                   Padding(
                     padding: const EdgeInsets.symmetric(vertical: 16),
                     child: Center(
-                      child: Text('No custom permissions assigned', style: TextStyle(fontSize: 13, color: c.textMuted)),
+                      child: Text('No custom permissions assigned',
+                          style: TextStyle(fontSize: 13, color: c.textMuted)),
                     ),
                   )
                 else
@@ -166,14 +192,20 @@ class _UsersTabState extends State<UsersTab> {
                         ),
                         child: Row(
                           children: [
-                            Icon(Icons.check_circle_rounded, size: 16, color: c.accent),
+                            Icon(Icons.check_circle_rounded,
+                                size: 16, color: c.accent),
                             const SizedBox(width: 10),
                             Expanded(
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Text(p.name, style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13)),
-                                  Text('${p.module} · ${p.code}', style: TextStyle(fontSize: 11, color: c.textMuted)),
+                                  Text(p.name,
+                                      style: const TextStyle(
+                                          fontWeight: FontWeight.w600,
+                                          fontSize: 13)),
+                                  Text('${p.module} · ${p.code}',
+                                      style: TextStyle(
+                                          fontSize: 11, color: c.textMuted)),
                                 ],
                               ),
                             ),
@@ -224,7 +256,8 @@ class _UsersTabState extends State<UsersTab> {
           if (_roleFilter != null && u.role != _roleFilter) return false;
 
           // Status filter
-          if (_statusFilter != null && u.isActive != _statusFilter) return false;
+          if (_statusFilter != null && u.isActive != _statusFilter)
+            return false;
 
           return true;
         }).toList();
@@ -247,7 +280,8 @@ class _UsersTabState extends State<UsersTab> {
                     decoration: InputDecoration(
                       hintText: 'Search by user name, email, department...',
                       hintStyle: TextStyle(fontSize: 13, color: c.textMuted),
-                      prefixIcon: Icon(Icons.search_rounded, size: 20, color: c.textMuted),
+                      prefixIcon: Icon(Icons.search_rounded,
+                          size: 20, color: c.textMuted),
                       suffixIcon: _searchQuery.isNotEmpty
                           ? IconButton(
                               icon: const Icon(Icons.close_rounded, size: 18),
@@ -261,10 +295,14 @@ class _UsersTabState extends State<UsersTab> {
                           : null,
                       filled: true,
                       fillColor: c.pageBg,
-                      contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-                      border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide(color: c.border)),
+                      contentPadding: const EdgeInsets.symmetric(
+                          horizontal: 14, vertical: 10),
+                      border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(12),
+                          borderSide: BorderSide(color: c.border)),
                     ),
-                    onChanged: (val) => setState(() => _searchQuery = val.trim()),
+                    onChanged: (val) =>
+                        setState(() => _searchQuery = val.trim()),
                   ),
                   const SizedBox(height: 10),
 
@@ -283,19 +321,22 @@ class _UsersTabState extends State<UsersTab> {
                         _FilterChip(
                           label: '👑 Admins',
                           isSelected: _roleFilter == UserRole.admin,
-                          onTap: () => setState(() => _roleFilter = UserRole.admin),
+                          onTap: () =>
+                              setState(() => _roleFilter = UserRole.admin),
                         ),
                         const SizedBox(width: 6),
                         _FilterChip(
                           label: '👨‍💼 Managers',
                           isSelected: _roleFilter == UserRole.manager,
-                          onTap: () => setState(() => _roleFilter = UserRole.manager),
+                          onTap: () =>
+                              setState(() => _roleFilter = UserRole.manager),
                         ),
                         const SizedBox(width: 6),
                         _FilterChip(
                           label: '👨‍💻 Employees',
                           isSelected: _roleFilter == UserRole.employee,
-                          onTap: () => setState(() => _roleFilter = UserRole.employee),
+                          onTap: () =>
+                              setState(() => _roleFilter = UserRole.employee),
                         ),
                         const SizedBox(width: 10),
                         Container(width: 1, height: 20, color: c.border),
@@ -306,14 +347,16 @@ class _UsersTabState extends State<UsersTab> {
                           label: 'Active ($activeCount)',
                           isSelected: _statusFilter == true,
                           color: c.accent,
-                          onTap: () => setState(() => _statusFilter = _statusFilter == true ? null : true),
+                          onTap: () => setState(() => _statusFilter =
+                              _statusFilter == true ? null : true),
                         ),
                         const SizedBox(width: 6),
                         _FilterChip(
                           label: 'Inactive (${totalCount - activeCount})',
                           isSelected: _statusFilter == false,
                           color: c.textMuted,
-                          onTap: () => setState(() => _statusFilter = _statusFilter == false ? null : false),
+                          onTap: () => setState(() => _statusFilter =
+                              _statusFilter == false ? null : false),
                         ),
                       ],
                     ),
@@ -330,21 +373,29 @@ class _UsersTabState extends State<UsersTab> {
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Icon(Icons.person_search_rounded, size: 54, color: c.textFaint),
+                          Icon(Icons.person_search_rounded,
+                              size: 54, color: c.textFaint),
                           const SizedBox(height: 12),
                           Text(
                             'No users found',
-                            style: TextStyle(fontFamily: 'Sora', fontSize: 16, fontWeight: FontWeight.w700, color: c.textPrimary),
+                            style: TextStyle(
+                                fontFamily: 'Sora',
+                                fontSize: 16,
+                                fontWeight: FontWeight.w700,
+                                color: c.textPrimary),
                           ),
                           const SizedBox(height: 4),
                           Text(
-                            _searchQuery.isNotEmpty ? 'Try adjusting your search query or filters.' : 'No users match current criteria.',
+                            _searchQuery.isNotEmpty
+                                ? 'Try adjusting your search query or filters.'
+                                : 'No users match current criteria.',
                             style: TextStyle(fontSize: 13, color: c.textMuted),
                           ),
                           const SizedBox(height: 16),
                           ElevatedButton.icon(
                             onPressed: _openAddUser,
-                            icon: const Icon(Icons.person_add_rounded, size: 18),
+                            icon:
+                                const Icon(Icons.person_add_rounded, size: 18),
                             label: const Text('Add New User'),
                           ),
                         ],
@@ -411,7 +462,10 @@ class _UsersTabState extends State<UsersTab> {
                       backgroundColor: colorForName(user.name),
                       child: Text(
                         user.initials,
-                        style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700, fontSize: 16),
+                        style: const TextStyle(
+                            color: Colors.white,
+                            fontWeight: FontWeight.w700,
+                            fontSize: 16),
                       ),
                     ),
                     Positioned(
@@ -452,16 +506,19 @@ class _UsersTabState extends State<UsersTab> {
                           const SizedBox(width: 6),
                           // Role Badge
                           Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 7, vertical: 2),
                             decoration: BoxDecoration(
                               color: roleColor.withAlpha(25),
                               borderRadius: BorderRadius.circular(8),
-                              border: Border.all(color: roleColor.withAlpha(70)),
+                              border:
+                                  Border.all(color: roleColor.withAlpha(70)),
                             ),
                             child: Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
-                                Text(user.role.emoji, style: const TextStyle(fontSize: 10)),
+                                Text(user.role.emoji,
+                                    style: const TextStyle(fontSize: 10)),
                                 const SizedBox(width: 4),
                                 Text(
                                   user.role.label,
@@ -479,19 +536,24 @@ class _UsersTabState extends State<UsersTab> {
                       const SizedBox(height: 2),
                       Text(
                         user.title,
-                        style: TextStyle(fontSize: 12, fontWeight: FontWeight.w500, color: c.textMuted),
+                        style: TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w500,
+                            color: c.textMuted),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                       ),
                       const SizedBox(height: 4),
                       Row(
                         children: [
-                          Icon(Icons.email_outlined, size: 12, color: c.textFaint),
+                          Icon(Icons.email_outlined,
+                              size: 12, color: c.textFaint),
                           const SizedBox(width: 4),
                           Flexible(
                             child: Text(
                               user.email,
-                              style: TextStyle(fontSize: 11, color: c.textMuted),
+                              style:
+                                  TextStyle(fontSize: 11, color: c.textMuted),
                               overflow: TextOverflow.ellipsis,
                             ),
                           ),
@@ -505,7 +567,9 @@ class _UsersTabState extends State<UsersTab> {
                 PopupMenuButton<String>(
                   icon: const Icon(Icons.more_vert_rounded),
                   tooltip: 'User options',
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14), side: BorderSide(color: c.border)),
+                  shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14),
+                      side: BorderSide(color: c.border)),
                   color: Colors.white,
                   elevation: 6,
                   onSelected: (val) {
@@ -522,9 +586,12 @@ class _UsersTabState extends State<UsersTab> {
                       value: 'edit',
                       child: Row(
                         children: [
-                          Icon(Icons.edit_outlined, size: 18, color: c.textPrimary),
+                          Icon(Icons.edit_outlined,
+                              size: 18, color: c.textPrimary),
                           const SizedBox(width: 10),
-                          const Text('Edit User', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w500)),
+                          const Text('Edit User',
+                              style: TextStyle(
+                                  fontSize: 13, fontWeight: FontWeight.w500)),
                         ],
                       ),
                     ),
@@ -533,7 +600,9 @@ class _UsersTabState extends State<UsersTab> {
                       child: Row(
                         children: [
                           Icon(
-                            user.isActive ? Icons.block_rounded : Icons.check_circle_outline_rounded,
+                            user.isActive
+                                ? Icons.block_rounded
+                                : Icons.check_circle_outline_rounded,
                             size: 18,
                             color: user.isActive ? c.secondary : c.accent,
                           ),
@@ -554,9 +623,14 @@ class _UsersTabState extends State<UsersTab> {
                       value: 'delete',
                       child: Row(
                         children: [
-                          Icon(Icons.delete_outline_rounded, size: 18, color: c.danger),
+                          Icon(Icons.delete_outline_rounded,
+                              size: 18, color: c.danger),
                           const SizedBox(width: 10),
-                          Text('Delete User', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: c.danger)),
+                          Text('Delete User',
+                              style: TextStyle(
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.w600,
+                                  color: c.danger)),
                         ],
                       ),
                     ),
@@ -571,14 +645,16 @@ class _UsersTabState extends State<UsersTab> {
           // Bottom Metadata & Permissions Summary
           InkWell(
             onTap: () => _showPermissionsSummarySheet(user),
-            borderRadius: const BorderRadius.vertical(bottom: Radius.circular(16)),
+            borderRadius:
+                const BorderRadius.vertical(bottom: Radius.circular(16)),
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
               child: Row(
                 children: [
                   // Department badge
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                     decoration: BoxDecoration(
                       color: c.pageBg,
                       borderRadius: BorderRadius.circular(8),
@@ -587,11 +663,15 @@ class _UsersTabState extends State<UsersTab> {
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Icon(Icons.account_tree_outlined, size: 11, color: c.textMuted),
+                        Icon(Icons.account_tree_outlined,
+                            size: 11, color: c.textMuted),
                         const SizedBox(width: 4),
                         Text(
                           user.department,
-                          style: TextStyle(fontSize: 10, fontWeight: FontWeight.w600, color: c.textMuted),
+                          style: TextStyle(
+                              fontSize: 10,
+                              fontWeight: FontWeight.w600,
+                              color: c.textMuted),
                         ),
                       ],
                     ),
@@ -600,11 +680,15 @@ class _UsersTabState extends State<UsersTab> {
 
                   // Status badge
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                     decoration: BoxDecoration(
                       color: user.isActive ? c.accentSoft : c.pageBg,
                       borderRadius: BorderRadius.circular(8),
-                      border: Border.all(color: user.isActive ? c.accent.withAlpha(60) : c.border),
+                      border: Border.all(
+                          color: user.isActive
+                              ? c.accent.withAlpha(60)
+                              : c.border),
                     ),
                     child: Text(
                       user.isActive ? 'Active' : 'Inactive',
@@ -622,14 +706,19 @@ class _UsersTabState extends State<UsersTab> {
                   Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Icon(Icons.shield_outlined, size: 13, color: c.accentStrong),
+                      Icon(Icons.shield_outlined,
+                          size: 13, color: c.accentStrong),
                       const SizedBox(width: 4),
                       Text(
                         '$permCount Permissions',
-                        style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: c.accentStrong),
+                        style: TextStyle(
+                            fontSize: 11,
+                            fontWeight: FontWeight.w700,
+                            color: c.accentStrong),
                       ),
                       const SizedBox(width: 2),
-                      Icon(Icons.chevron_right_rounded, size: 14, color: c.accentStrong),
+                      Icon(Icons.chevron_right_rounded,
+                          size: 14, color: c.accentStrong),
                     ],
                   ),
                 ],
@@ -678,7 +767,9 @@ class _FilterChip extends StatelessWidget {
           style: TextStyle(
             fontSize: 11,
             fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
-            color: isSelected ? (color != null ? activeColor : c.accentStrong) : c.textMuted,
+            color: isSelected
+                ? (color != null ? activeColor : c.accentStrong)
+                : c.textMuted,
           ),
         ),
       ),

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../../utils/app_toast.dart';
+import 'package:sarachat/core/utils/app_toast.dart';
 import '../models/dm_message_model.dart';
 
 /// Document / File Attachment Message Widget
@@ -69,7 +69,9 @@ class DmFileMessage extends StatelessWidget {
       constraints: const BoxConstraints(maxWidth: 260),
       padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(
-        color: isMe ? Colors.white.withValues(alpha: 0.15) : Colors.black.withValues(alpha: 0.04),
+        color: isMe
+            ? Colors.white.withValues(alpha: 0.15)
+            : Colors.black.withValues(alpha: 0.04),
         borderRadius: BorderRadius.circular(12),
       ),
       child: Row(

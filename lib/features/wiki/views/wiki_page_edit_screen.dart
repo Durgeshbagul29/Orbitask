@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_markdown/flutter_markdown.dart';
 import '../../../theme.dart';
-import '../../../utils/app_toast.dart';
+import 'package:sarachat/core/utils/app_toast.dart';
 import '../models/wiki_page_model.dart';
 import '../services/wiki_service.dart';
 import '../widgets/wiki_color_picker_widget.dart';
@@ -44,8 +44,10 @@ class _WikiPageEditScreenState extends State<WikiPageEditScreen> {
   @override
   void initState() {
     super.initState();
-    _titleController = TextEditingController(text: widget.existingPage?.title ?? '');
-    _bodyController = TextEditingController(text: widget.existingPage?.body ?? '');
+    _titleController =
+        TextEditingController(text: widget.existingPage?.title ?? '');
+    _bodyController =
+        TextEditingController(text: widget.existingPage?.body ?? '');
     _summaryController = TextEditingController();
 
     _selectedIcon = widget.existingPage?.icon ?? '📄';
@@ -70,7 +72,8 @@ class _WikiPageEditScreenState extends State<WikiPageEditScreen> {
 
     if (start < 0 || end < 0) {
       _bodyController.text = '$text$prefix$suffix';
-      _bodyController.selection = TextSelection.collapsed(offset: _bodyController.text.length);
+      _bodyController.selection =
+          TextSelection.collapsed(offset: _bodyController.text.length);
       return;
     }
 
@@ -179,14 +182,16 @@ class _WikiPageEditScreenState extends State<WikiPageEditScreen> {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    final coverColor = WikiColorPickerWidget.parseHex(_selectedCoverColor, fallback: c.accent);
+    final coverColor =
+        WikiColorPickerWidget.parseHex(_selectedCoverColor, fallback: c.accent);
 
     return Scaffold(
       backgroundColor: c.pageBg,
       appBar: AppBar(
         title: Text(
           isEditing ? 'Edit Document' : 'New Document',
-          style: const TextStyle(fontFamily: 'Sora', fontWeight: FontWeight.w700, fontSize: 16),
+          style: const TextStyle(
+              fontFamily: 'Sora', fontWeight: FontWeight.w700, fontSize: 16),
         ),
         actions: [
           Padding(
@@ -195,20 +200,24 @@ class _WikiPageEditScreenState extends State<WikiPageEditScreen> {
               style: ElevatedButton.styleFrom(
                 backgroundColor: coverColor,
                 foregroundColor: Colors.white,
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(10)),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
               ),
               onPressed: _isSaving ? null : _save,
               icon: _isSaving
                   ? const SizedBox(
                       width: 14,
                       height: 14,
-                      child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
+                      child: CircularProgressIndicator(
+                          strokeWidth: 2, color: Colors.white),
                     )
                   : const Icon(Icons.check_rounded, size: 16),
               label: Text(
                 isEditing ? 'Save' : 'Publish',
-                style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13),
+                style:
+                    const TextStyle(fontWeight: FontWeight.w600, fontSize: 13),
               ),
             ),
           ),
@@ -242,10 +251,12 @@ class _WikiPageEditScreenState extends State<WikiPageEditScreen> {
                             decoration: BoxDecoration(
                               color: coverColor.withAlpha(30),
                               borderRadius: BorderRadius.circular(14),
-                              border: Border.all(color: coverColor.withAlpha(80), width: 1.5),
+                              border: Border.all(
+                                  color: coverColor.withAlpha(80), width: 1.5),
                             ),
                             alignment: Alignment.center,
-                            child: Text(_selectedIcon, style: const TextStyle(fontSize: 26)),
+                            child: Text(_selectedIcon,
+                                style: const TextStyle(fontSize: 26)),
                           ),
                           Positioned(
                             bottom: 0,
@@ -256,7 +267,8 @@ class _WikiPageEditScreenState extends State<WikiPageEditScreen> {
                                 color: coverColor,
                                 shape: BoxShape.circle,
                               ),
-                              child: const Icon(Icons.edit_rounded, color: Colors.white, size: 10),
+                              child: const Icon(Icons.edit_rounded,
+                                  color: Colors.white, size: 10),
                             ),
                           ),
                         ],
@@ -280,7 +292,8 @@ class _WikiPageEditScreenState extends State<WikiPageEditScreen> {
                           const SizedBox(height: 8),
                           WikiColorPickerWidget(
                             selectedColorHex: _selectedCoverColor,
-                            onColorSelected: (hex) => setState(() => _selectedCoverColor = hex),
+                            onColorSelected: (hex) =>
+                                setState(() => _selectedCoverColor = hex),
                           ),
                         ],
                       ),
@@ -289,7 +302,8 @@ class _WikiPageEditScreenState extends State<WikiPageEditScreen> {
                 ),
 
                 // Parent document selector (if tree nodes provided)
-                if (widget.treeNodes != null && widget.treeNodes!.isNotEmpty) ...[
+                if (widget.treeNodes != null &&
+                    widget.treeNodes!.isNotEmpty) ...[
                   const SizedBox(height: 16),
                   const Divider(height: 1),
                   const SizedBox(height: 12),
@@ -303,7 +317,8 @@ class _WikiPageEditScreenState extends State<WikiPageEditScreen> {
                     decoration: InputDecoration(
                       filled: true,
                       fillColor: c.surface,
-                      contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                      contentPadding: const EdgeInsets.symmetric(
+                          horizontal: 12, vertical: 10),
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(10),
                         borderSide: BorderSide(color: c.border.withAlpha(50)),
@@ -319,8 +334,10 @@ class _WikiPageEditScreenState extends State<WikiPageEditScreen> {
                   const SizedBox(height: 12),
                   CheckboxListTile(
                     value: _isPinned,
-                    onChanged: (val) => setState(() => _isPinned = val ?? false),
-                    title: const Text('Pin this document to top', style: TextStyle(fontSize: 13)),
+                    onChanged: (val) =>
+                        setState(() => _isPinned = val ?? false),
+                    title: const Text('Pin this document to top',
+                        style: TextStyle(fontSize: 13)),
                     dense: true,
                     contentPadding: EdgeInsets.zero,
                     controlAffinity: ListTileControlAffinity.leading,
@@ -341,12 +358,19 @@ class _WikiPageEditScreenState extends State<WikiPageEditScreen> {
             ),
             child: TextField(
               controller: _titleController,
-              style: const TextStyle(fontFamily: 'Sora', fontSize: 18, fontWeight: FontWeight.w700),
+              style: const TextStyle(
+                  fontFamily: 'Sora',
+                  fontSize: 18,
+                  fontWeight: FontWeight.w700),
               decoration: InputDecoration(
                 hintText: 'Document Title...',
-                hintStyle: TextStyle(color: c.textMuted, fontSize: 18, fontWeight: FontWeight.w700),
+                hintStyle: TextStyle(
+                    color: c.textMuted,
+                    fontSize: 18,
+                    fontWeight: FontWeight.w700),
                 border: InputBorder.none,
-                contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                contentPadding:
+                    const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
               ),
             ),
           ),
@@ -367,7 +391,8 @@ class _WikiPageEditScreenState extends State<WikiPageEditScreen> {
                   padding: const EdgeInsets.all(4),
                   decoration: BoxDecoration(
                     color: c.surface,
-                    borderRadius: const BorderRadius.vertical(top: Radius.circular(14)),
+                    borderRadius:
+                        const BorderRadius.vertical(top: Radius.circular(14)),
                   ),
                   child: Row(
                     children: [
@@ -378,10 +403,16 @@ class _WikiPageEditScreenState extends State<WikiPageEditScreen> {
                           child: Container(
                             padding: const EdgeInsets.symmetric(vertical: 8),
                             decoration: BoxDecoration(
-                              color: _activeTab == 0 ? c.surface : Colors.transparent,
+                              color: _activeTab == 0
+                                  ? c.surface
+                                  : Colors.transparent,
                               borderRadius: BorderRadius.circular(8),
                               boxShadow: _activeTab == 0
-                                  ? [BoxShadow(color: Colors.black.withAlpha(10), blurRadius: 4)]
+                                  ? [
+                                      BoxShadow(
+                                          color: Colors.black.withAlpha(10),
+                                          blurRadius: 4)
+                                    ]
                                   : null,
                             ),
                             alignment: Alignment.center,
@@ -391,15 +422,21 @@ class _WikiPageEditScreenState extends State<WikiPageEditScreen> {
                                 Icon(
                                   Icons.edit_note_rounded,
                                   size: 16,
-                                  color: _activeTab == 0 ? coverColor : c.textMuted,
+                                  color: _activeTab == 0
+                                      ? coverColor
+                                      : c.textMuted,
                                 ),
                                 const SizedBox(width: 6),
                                 Text(
                                   'Write Markdown',
                                   style: TextStyle(
                                     fontSize: 12,
-                                    fontWeight: _activeTab == 0 ? FontWeight.w700 : FontWeight.w500,
-                                    color: _activeTab == 0 ? coverColor : c.textMuted,
+                                    fontWeight: _activeTab == 0
+                                        ? FontWeight.w700
+                                        : FontWeight.w500,
+                                    color: _activeTab == 0
+                                        ? coverColor
+                                        : c.textMuted,
                                   ),
                                 ),
                               ],
@@ -414,10 +451,16 @@ class _WikiPageEditScreenState extends State<WikiPageEditScreen> {
                           child: Container(
                             padding: const EdgeInsets.symmetric(vertical: 8),
                             decoration: BoxDecoration(
-                              color: _activeTab == 1 ? c.surface : Colors.transparent,
+                              color: _activeTab == 1
+                                  ? c.surface
+                                  : Colors.transparent,
                               borderRadius: BorderRadius.circular(8),
                               boxShadow: _activeTab == 1
-                                  ? [BoxShadow(color: Colors.black.withAlpha(10), blurRadius: 4)]
+                                  ? [
+                                      BoxShadow(
+                                          color: Colors.black.withAlpha(10),
+                                          blurRadius: 4)
+                                    ]
                                   : null,
                             ),
                             alignment: Alignment.center,
@@ -427,15 +470,21 @@ class _WikiPageEditScreenState extends State<WikiPageEditScreen> {
                                 Icon(
                                   Icons.visibility_rounded,
                                   size: 16,
-                                  color: _activeTab == 1 ? coverColor : c.textMuted,
+                                  color: _activeTab == 1
+                                      ? coverColor
+                                      : c.textMuted,
                                 ),
                                 const SizedBox(width: 6),
                                 Text(
                                   'Live Preview',
                                   style: TextStyle(
                                     fontSize: 12,
-                                    fontWeight: _activeTab == 1 ? FontWeight.w700 : FontWeight.w500,
-                                    color: _activeTab == 1 ? coverColor : c.textMuted,
+                                    fontWeight: _activeTab == 1
+                                        ? FontWeight.w700
+                                        : FontWeight.w500,
+                                    color: _activeTab == 1
+                                        ? coverColor
+                                        : c.textMuted,
                                   ),
                                 ),
                               ],
@@ -451,20 +500,29 @@ class _WikiPageEditScreenState extends State<WikiPageEditScreen> {
                 if (_activeTab == 0)
                   SingleChildScrollView(
                     scrollDirection: Axis.horizontal,
-                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                     child: Row(
                       children: [
                         _buildToolBtn('H1', () => _insertMarkdown('# ')),
                         _buildToolBtn('H2', () => _insertMarkdown('## ')),
                         _buildToolBtn('H3', () => _insertMarkdown('### ')),
-                        _buildToolIcon(Icons.format_bold_rounded, () => _insertMarkdown('**', '**')),
-                        _buildToolIcon(Icons.format_italic_rounded, () => _insertMarkdown('*', '*')),
-                        _buildToolIcon(Icons.format_list_bulleted_rounded, () => _insertMarkdown('- ')),
-                        _buildToolIcon(Icons.format_list_numbered_rounded, () => _insertMarkdown('1. ')),
-                        _buildToolIcon(Icons.code_rounded, () => _insertMarkdown('```\n', '\n```')),
-                        _buildToolIcon(Icons.format_quote_rounded, () => _insertMarkdown('> ')),
-                        _buildToolIcon(Icons.link_rounded, () => _insertMarkdown('[link title](', ')')),
-                        _buildToolIcon(Icons.check_box_outlined, () => _insertMarkdown('- [ ] ')),
+                        _buildToolIcon(Icons.format_bold_rounded,
+                            () => _insertMarkdown('**', '**')),
+                        _buildToolIcon(Icons.format_italic_rounded,
+                            () => _insertMarkdown('*', '*')),
+                        _buildToolIcon(Icons.format_list_bulleted_rounded,
+                            () => _insertMarkdown('- ')),
+                        _buildToolIcon(Icons.format_list_numbered_rounded,
+                            () => _insertMarkdown('1. ')),
+                        _buildToolIcon(Icons.code_rounded,
+                            () => _insertMarkdown('```\n', '\n```')),
+                        _buildToolIcon(Icons.format_quote_rounded,
+                            () => _insertMarkdown('> ')),
+                        _buildToolIcon(Icons.link_rounded,
+                            () => _insertMarkdown('[link title](', ')')),
+                        _buildToolIcon(Icons.check_box_outlined,
+                            () => _insertMarkdown('- [ ] ')),
                       ],
                     ),
                   ),
@@ -476,9 +534,11 @@ class _WikiPageEditScreenState extends State<WikiPageEditScreen> {
                   TextField(
                     controller: _bodyController,
                     maxLines: 16,
-                    style: const TextStyle(fontFamily: 'Outfit', fontSize: 14, height: 1.5),
+                    style: const TextStyle(
+                        fontFamily: 'Outfit', fontSize: 14, height: 1.5),
                     decoration: InputDecoration(
-                      hintText: '# Architecture Overview\n\nWrite your document using Markdown...',
+                      hintText:
+                          '# Architecture Overview\n\nWrite your document using Markdown...',
                       hintStyle: TextStyle(color: c.textMuted, fontSize: 14),
                       border: InputBorder.none,
                       contentPadding: const EdgeInsets.all(16),
@@ -492,7 +552,8 @@ class _WikiPageEditScreenState extends State<WikiPageEditScreen> {
                       data: _bodyController.text.trim().isNotEmpty
                           ? _bodyController.text
                           : '_Nothing to preview yet._',
-                      styleSheet: MarkdownStyleSheet.fromTheme(Theme.of(context)),
+                      styleSheet:
+                          MarkdownStyleSheet.fromTheme(Theme.of(context)),
                     ),
                   ),
               ],
@@ -516,7 +577,8 @@ class _WikiPageEditScreenState extends State<WikiPageEditScreen> {
                   hintText: 'e.g., Updated API endpoints and setup guide',
                   hintStyle: TextStyle(color: c.textMuted, fontSize: 12),
                   border: InputBorder.none,
-                  contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                  contentPadding:
+                      const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                 ),
               ),
             ),

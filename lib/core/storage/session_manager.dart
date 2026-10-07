@@ -21,9 +21,8 @@ class SessionManager extends ChangeNotifier {
   String get tokenType => AuthStorage.getTokenType();
   UserModel? get currentUser => _currentUser ?? AuthStorage.getUser();
   int? get userId => currentUser?.id;
-  List<String> get permissions => _permissions.isNotEmpty
-      ? _permissions
-      : AuthStorage.getPermissions();
+  List<String> get permissions =>
+      _permissions.isNotEmpty ? _permissions : AuthStorage.getPermissions();
   String get role => currentUser?.role ?? AuthStorage.getRole();
 
   /// Loads cached session data on app launch

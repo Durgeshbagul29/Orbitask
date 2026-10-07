@@ -1,6 +1,6 @@
 import 'dart:convert';
 import 'package:get_storage/get_storage.dart';
-import '../../constants/app_constants.dart';
+import 'package:sarachat/core/constants/app_constants.dart';
 import '../../features/auth/models/user_model.dart';
 
 /// Low-level persistent storage service for authentication credentials, tokens, and permissions

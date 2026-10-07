@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import '../theme.dart';
-import '../services/connectivity_service.dart';
-import '../utils/app_toast.dart';
+import 'package:sarachat/core/theme/app_theme.dart';
+import 'package:sarachat/core/network/connectivity_service.dart';
+import 'package:sarachat/core/utils/app_toast.dart';
 
 class NoInternetScreen extends StatefulWidget {
   const NoInternetScreen({super.key});
@@ -100,7 +100,8 @@ class _NoInternetScreenState extends State<NoInternetScreen> {
                             height: 22,
                             child: CircularProgressIndicator(
                               strokeWidth: 2.4,
-                              valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+                              valueColor:
+                                  AlwaysStoppedAnimation<Color>(Colors.white),
                             ),
                           )
                         : const Text(

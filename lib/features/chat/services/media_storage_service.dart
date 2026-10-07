@@ -215,7 +215,10 @@ class MediaStorageService {
     // 1. Check original filename
     if (originalFileName != null && originalFileName.contains('.')) {
       final ext = originalFileName.split('.').last.toLowerCase().trim();
-      if (ext.isNotEmpty && ext.length <= 5 && !ext.contains('?') && !ext.contains('/')) {
+      if (ext.isNotEmpty &&
+          ext.length <= 5 &&
+          !ext.contains('?') &&
+          !ext.contains('/')) {
         return ext;
       }
     }
@@ -248,7 +251,8 @@ class MediaStorageService {
     if (mime == 'application/zip') return 'zip';
     if (mime.contains('word') || mime.contains('document')) return 'docx';
     if (mime.contains('excel') || mime.contains('sheet')) return 'xlsx';
-    if (mime.contains('powerpoint') || mime.contains('presentation')) return 'pptx';
+    if (mime.contains('powerpoint') || mime.contains('presentation'))
+      return 'pptx';
 
     // 4. Fallback defaults per MediaType
     switch (type) {
@@ -309,7 +313,8 @@ class MediaStorageService {
     final cleanUrl = url.split('?').first;
     var base = preferredName ?? cleanUrl.split('/').last;
     base = base.replaceAll(RegExp(r'[<>:"/\\|?*]'), '_');
-    if (base.isEmpty) base = 'attachment_${DateTime.now().millisecondsSinceEpoch}';
+    if (base.isEmpty)
+      base = 'attachment_${DateTime.now().millisecondsSinceEpoch}';
     return '${folder.path}/$base';
   }
 
@@ -324,12 +329,14 @@ class MediaStorageService {
       if (!hasAccess) {
         final granted = await Gal.requestAccess(toAlbum: true);
         if (!granted) {
-          debugPrint('[MediaStorageService] Gallery access permission not granted');
+          debugPrint(
+              '[MediaStorageService] Gallery access permission not granted');
           return false;
         }
       }
       await Gal.putImage(filePath, album: 'OrbiTask');
-      debugPrint('[MediaStorageService] Successfully saved to Gallery: $filePath');
+      debugPrint(
+          '[MediaStorageService] Successfully saved to Gallery: $filePath');
       return true;
     } catch (e) {
       debugPrint('[MediaStorageService] Error saving to gallery: $e');
@@ -364,7 +371,8 @@ class MediaStorageService {
       // 2. Try public Download folder (/storage/emulated/0/Download/OrbiTask)
       // This is publicly visible to users in device File Managers under Internal Storage > Download > OrbiTask
       try {
-        final downloadOrbiTask = Directory('/storage/emulated/0/Download/OrbiTask');
+        final downloadOrbiTask =
+            Directory('/storage/emulated/0/Download/OrbiTask');
         if (!downloadOrbiTask.existsSync()) {
           downloadOrbiTask.createSync(recursive: true);
         }

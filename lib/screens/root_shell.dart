@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import '../theme.dart';
-import '../app_state.dart';
-import '../constants/app_constants.dart';
+import 'package:sarachat/app/app_state.dart';
+import 'package:sarachat/core/constants/app_constants.dart';
 import '../models/user.dart';
 import '../widgets/avatar.dart';
 import '../widgets/profile_sheet.dart';
@@ -174,11 +174,13 @@ class _RootShellState extends State<RootShell> {
                     )
                   : Text(tabLabels[currentIndex]),
               actions: [
-                IconButton(onPressed: _openSearch, icon: const Icon(Icons.search)),
+                IconButton(
+                    onPressed: _openSearch, icon: const Icon(Icons.search)),
                 AnimatedBuilder(
                   animation: NotificationsController.instance,
                   builder: (context, _) {
-                    final unreadCount = NotificationsController.instance.unreadCount;
+                    final unreadCount =
+                        NotificationsController.instance.unreadCount;
                     return Stack(
                       clipBehavior: Clip.none,
                       alignment: Alignment.center,
@@ -192,12 +194,15 @@ class _RootShellState extends State<RootShell> {
                             top: 6,
                             right: 6,
                             child: Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 1),
-                              constraints: const BoxConstraints(minWidth: 16, minHeight: 16),
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 4, vertical: 1),
+                              constraints: const BoxConstraints(
+                                  minWidth: 16, minHeight: 16),
                               decoration: BoxDecoration(
                                 color: c.accent,
                                 borderRadius: BorderRadius.circular(10),
-                                border: Border.all(color: Colors.white, width: 1.5),
+                                border:
+                                    Border.all(color: Colors.white, width: 1.5),
                               ),
                               child: Text(
                                 unreadCount > 99 ? '99+' : '$unreadCount',
@@ -237,14 +242,18 @@ class _RootShellState extends State<RootShell> {
           onTap: (i) => _setIndex(i),
           selectedItemColor: c.accent,
           unselectedItemColor: c.textMuted,
-          selectedLabelStyle: const TextStyle(fontWeight: FontWeight.w600, fontSize: 12),
-          unselectedLabelStyle: const TextStyle(fontWeight: FontWeight.w500, fontSize: 12),
+          selectedLabelStyle:
+              const TextStyle(fontWeight: FontWeight.w600, fontSize: 12),
+          unselectedLabelStyle:
+              const TextStyle(fontWeight: FontWeight.w500, fontSize: 12),
           type: BottomNavigationBarType.fixed,
           items: List.generate(tabLabels.length, (i) {
             return BottomNavigationBarItem(
               icon: Padding(
                 padding: const EdgeInsets.only(bottom: 3),
-                child: Icon(currentIndex == i ? tabIconsSelected[i] : tabIcons[i], size: 22),
+                child: Icon(
+                    currentIndex == i ? tabIconsSelected[i] : tabIcons[i],
+                    size: 22),
               ),
               label: tabLabels[i],
             );

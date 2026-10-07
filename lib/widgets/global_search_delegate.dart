@@ -8,7 +8,8 @@ class GlobalSearchDelegate extends SearchDelegate<void> {
   @override
   List<Widget> buildActions(BuildContext context) => [
         if (query.isNotEmpty)
-          IconButton(onPressed: () => query = '', icon: const Icon(Icons.clear)),
+          IconButton(
+              onPressed: () => query = '', icon: const Icon(Icons.clear)),
       ];
 
   @override
@@ -26,12 +27,16 @@ class GlobalSearchDelegate extends SearchDelegate<void> {
   Widget _buildBody(BuildContext context) {
     final data = MockData.instance;
     if (query.isEmpty) {
-      return const Center(child: Text('Search projects, tasks, files, and messages'));
+      return const Center(
+          child: Text('Search projects, tasks, files, and messages'));
     }
     final q = query.toLowerCase();
-    final projects = data.projects.where((p) => p.name.toLowerCase().contains(q)).toList();
-    final tasks = data.tasks.where((t) => t.title.toLowerCase().contains(q)).toList();
-    final files = data.files.where((f) => f.name.toLowerCase().contains(q)).toList();
+    final projects =
+        data.projects.where((p) => p.name.toLowerCase().contains(q)).toList();
+    final tasks =
+        data.tasks.where((t) => t.title.toLowerCase().contains(q)).toList();
+    final files =
+        data.files.where((f) => f.name.toLowerCase().contains(q)).toList();
 
     if (projects.isEmpty && tasks.isEmpty && files.isEmpty) {
       return const Center(child: Text('No results found'));
@@ -55,7 +60,8 @@ class GlobalSearchDelegate extends SearchDelegate<void> {
         ListTile(
           leading: const Icon(Icons.auto_stories_rounded),
           title: Text('Search "$query" in Knowledge Base & Wiki'),
-          subtitle: const Text('Open workspace documentation, architecture & guides'),
+          subtitle:
+              const Text('Open workspace documentation, architecture & guides'),
           trailing: const Icon(Icons.arrow_forward_ios_rounded, size: 14),
           onTap: () {
             close(context, null);

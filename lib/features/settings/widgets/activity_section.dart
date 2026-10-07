@@ -120,7 +120,8 @@ class ActivitySection extends StatelessWidget {
                       children: [
                         if (a.project != null && a.project!.isNotEmpty) ...[
                           Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1.5),
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 6, vertical: 1.5),
                             decoration: BoxDecoration(
                               color: c.surface,
                               borderRadius: BorderRadius.circular(4),
@@ -128,7 +129,10 @@ class ActivitySection extends StatelessWidget {
                             ),
                             child: Text(
                               a.project!,
-                              style: TextStyle(fontSize: 10.5, fontWeight: FontWeight.w500, color: c.textMuted),
+                              style: TextStyle(
+                                  fontSize: 10.5,
+                                  fontWeight: FontWeight.w500,
+                                  color: c.textMuted),
                             ),
                           ),
                           const SizedBox(width: 8),

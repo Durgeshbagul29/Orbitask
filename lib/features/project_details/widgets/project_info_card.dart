@@ -17,11 +17,13 @@ class ProjectInfoCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.colors;
 
-    final totalTasks = metrics.totalTasks > 0 ? metrics.totalTasks : project.tasks.length;
+    final totalTasks =
+        metrics.totalTasks > 0 ? metrics.totalTasks : project.tasks.length;
     final completedTasks = metrics.completedTasks > 0
         ? metrics.completedTasks
         : project.tasks.where((t) => t.isCompleted).length;
-    final totalIssues = metrics.totalIssues > 0 ? metrics.totalIssues : project.issues.length;
+    final totalIssues =
+        metrics.totalIssues > 0 ? metrics.totalIssues : project.issues.length;
     final totalMembers = project.members.length;
     final totalFiles = project.files.length;
 
@@ -45,7 +47,9 @@ class ProjectInfoCard extends StatelessWidget {
               child: _buildStatItem(
                 context,
                 title: 'Tasks',
-                value: totalTasks > 0 ? '$completedTasks/$totalTasks' : '$completedTasks',
+                value: totalTasks > 0
+                    ? '$completedTasks/$totalTasks'
+                    : '$completedTasks',
                 icon: Icons.check_circle_outline_rounded,
                 color: c.accent,
               ),

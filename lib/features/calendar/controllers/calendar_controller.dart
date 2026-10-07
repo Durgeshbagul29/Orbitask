@@ -30,7 +30,8 @@ class CalendarController extends ChangeNotifier {
   late DateTime _selectedMonth;
   late DateTime _selectedDate;
   dynamic _selectedProjectId = 'all';
-  String _selectedType = 'all'; // 'all', 'task', 'meeting', 'release', 'milestone', 'other'
+  String _selectedType =
+      'all'; // 'all', 'task', 'meeting', 'release', 'milestone', 'other'
 
   bool _isLoading = false;
   bool _isMonthLoading = false;
@@ -82,11 +83,13 @@ class CalendarController extends ChangeNotifier {
   List<CalendarEventModel> eventsOn(DateTime day) {
     return allMergedEvents.where((e) {
       final ed = e.date;
-      final matchesDay = ed.year == day.year && ed.month == day.month && ed.day == day.day;
+      final matchesDay =
+          ed.year == day.year && ed.month == day.month && ed.day == day.day;
       if (!matchesDay) return false;
 
       // Project filter
-      if (_selectedProjectId != null && _selectedProjectId.toString().toLowerCase() != 'all') {
+      if (_selectedProjectId != null &&
+          _selectedProjectId.toString().toLowerCase() != 'all') {
         if (e.project?.id.toString() != _selectedProjectId.toString()) {
           return false;
         }
@@ -117,7 +120,8 @@ class CalendarController extends ChangeNotifier {
   List<CalendarEventModel> get filteredUpcomingEvents {
     final list = _upcomingEvents.where((e) {
       // Project filter
-      if (_selectedProjectId != null && _selectedProjectId.toString().toLowerCase() != 'all') {
+      if (_selectedProjectId != null &&
+          _selectedProjectId.toString().toLowerCase() != 'all') {
         if (e.project?.id.toString() != _selectedProjectId.toString()) {
           return false;
         }
@@ -140,10 +144,16 @@ class CalendarController extends ChangeNotifier {
 
   // Summary statistics
   int get totalEventsCount => allMergedEvents.length;
-  int get urgentCount => allMergedEvents.where((e) => e.priority == 'urgent' || e.priority == 'high').length;
-  int get milestonesCount => allMergedEvents.where((e) => e.type == 'milestone' || e.type == 'release').length;
-  int get meetingsCount => allMergedEvents.where((e) => e.type == 'meeting').length;
-  int get tasksCount => allMergedEvents.where((e) => e.isTask || e.type == 'task').length;
+  int get urgentCount => allMergedEvents
+      .where((e) => e.priority == 'urgent' || e.priority == 'high')
+      .length;
+  int get milestonesCount => allMergedEvents
+      .where((e) => e.type == 'milestone' || e.type == 'release')
+      .length;
+  int get meetingsCount =>
+      allMergedEvents.where((e) => e.type == 'meeting').length;
+  int get tasksCount =>
+      allMergedEvents.where((e) => e.isTask || e.type == 'task').length;
 
   /// Initializes controller by loading projects, month events, and upcoming events
   Future<void> initialize() async {
@@ -158,7 +168,8 @@ class CalendarController extends ChangeNotifier {
         fetchUpcomingEvents(),
       ]);
     } catch (e) {
-      _errorMessage = e.toString().replaceFirst(RegExp(r'^[A-Za-z]+Exception:\s*'), '');
+      _errorMessage =
+          e.toString().replaceFirst(RegExp(r'^[A-Za-z]+Exception:\s*'), '');
       debugPrint('❌ [CalendarController] initialize error: $e');
     } finally {
       _isLoading = false;
@@ -188,7 +199,8 @@ class CalendarController extends ChangeNotifier {
         month: _selectedMonth.month,
       );
       _monthEvents = events;
-      debugPrint('📅 [CalendarController] Loaded ${_monthEvents.length} events for ${_selectedMonth.year}-${_selectedMonth.month}');
+      debugPrint(
+          '📅 [CalendarController] Loaded ${_monthEvents.length} events for ${_selectedMonth.year}-${_selectedMonth.month}');
     } catch (e) {
       debugPrint('⚠️ [CalendarController] fetchMonthEvents error: $e');
     } finally {
@@ -208,7 +220,8 @@ class CalendarController extends ChangeNotifier {
         projectId: _selectedProjectId,
       );
       _upcomingEvents = events;
-      debugPrint('📅 [CalendarController] Loaded ${_upcomingEvents.length} upcoming events');
+      debugPrint(
+          '📅 [CalendarController] Loaded ${_upcomingEvents.length} upcoming events');
     } catch (e) {
       debugPrint('⚠️ [CalendarController] fetchUpcomingEvents error: $e');
     } finally {
@@ -335,11 +348,13 @@ class CalendarController extends ChangeNotifier {
       );
 
       // Update in month events
-      final mIdx = _monthEvents.indexWhere((e) => e.id.toString() == eventId.toString());
+      final mIdx =
+          _monthEvents.indexWhere((e) => e.id.toString() == eventId.toString());
       if (mIdx != -1) _monthEvents[mIdx] = updated;
 
       // Update in upcoming events
-      final uIdx = _upcomingEvents.indexWhere((e) => e.id.toString() == eventId.toString());
+      final uIdx = _upcomingEvents
+          .indexWhere((e) => e.id.toString() == eventId.toString());
       if (uIdx != -1) _upcomingEvents[uIdx] = updated;
 
       notifyListeners();
@@ -363,7 +378,8 @@ class CalendarController extends ChangeNotifier {
       final success = await _calendarService.deleteEvent(eventId);
       if (success) {
         _monthEvents.removeWhere((e) => e.id.toString() == eventId.toString());
-        _upcomingEvents.removeWhere((e) => e.id.toString() == eventId.toString());
+        _upcomingEvents
+            .removeWhere((e) => e.id.toString() == eventId.toString());
         notifyListeners();
       }
       return success;

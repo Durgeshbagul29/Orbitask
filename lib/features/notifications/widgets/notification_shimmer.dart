@@ -39,7 +39,8 @@ class NotificationShimmer extends StatelessWidget {
                     children: [
                       ShimmerBox(width: 170, height: 14, borderRadius: 4),
                       SizedBox(height: 8),
-                      ShimmerBox(width: double.infinity, height: 12, borderRadius: 4),
+                      ShimmerBox(
+                          width: double.infinity, height: 12, borderRadius: 4),
                       SizedBox(height: 6),
                       ShimmerBox(width: 120, height: 12, borderRadius: 4),
                       SizedBox(height: 10),

@@ -50,7 +50,8 @@ class UserAvatar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final displayName = name ?? user?.name ?? 'User';
-    final displayInitials = initials ?? user?.initials ?? _calculateInitials(displayName);
+    final displayInitials =
+        initials ?? user?.initials ?? _calculateInitials(displayName);
 
     // Check if current user has an avatar URL from active session
     final sessionUser = SessionManager.instance.currentUser;
@@ -58,8 +59,8 @@ class UserAvatar extends StatelessWidget {
         ((user != null && sessionUser.id.toString() == user!.id) ||
             sessionUser.name.toLowerCase() == displayName.toLowerCase());
 
-    final effectiveUrl = avatarUrl ??
-        (isSessionUser ? sessionUser.avatarUrl : null);
+    final effectiveUrl =
+        avatarUrl ?? (isSessionUser ? sessionUser.avatarUrl : null);
 
     final effectiveColor = _parseAvatarColor(
       avatarColor ?? (isSessionUser ? sessionUser.avatarColor : null),
@@ -73,7 +74,8 @@ class UserAvatar extends StatelessWidget {
           width: size,
           height: size,
           fit: BoxFit.cover,
-          errorBuilder: (_, __, ___) => _buildInitials(effectiveColor, displayInitials),
+          errorBuilder: (_, __, ___) =>
+              _buildInitials(effectiveColor, displayInitials),
           loadingBuilder: (context, child, loadingProgress) {
             if (loadingProgress == null) return child;
             return _buildInitials(effectiveColor, displayInitials);

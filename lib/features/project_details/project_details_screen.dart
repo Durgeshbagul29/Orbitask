@@ -1,12 +1,12 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
-import '../../app_state.dart';
+import 'package:sarachat/app/app_state.dart';
 import '../../core/error/api_error_handler.dart';
 import '../../core/storage/session_manager.dart';
 import '../../models/project.dart';
 import '../../screens/chat_screen.dart';
 import '../../theme.dart';
-import '../../utils/app_toast.dart';
+import 'package:sarachat/core/utils/app_toast.dart';
 import '../projects/models/project_details_model.dart';
 import '../projects/models/project_member_model.dart';
 import '../projects/models/project_model.dart';
@@ -153,7 +153,8 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
   void _openProgressUpdateDialog() {
     final currentProgress = _controller.project?.progress ?? 0;
     int selectedProgress = currentProgress;
-    final textController = TextEditingController(text: selectedProgress.toString());
+    final textController =
+        TextEditingController(text: selectedProgress.toString());
     String? validationError;
     bool isSubmitting = false;
     final c = context.colors;
@@ -183,7 +184,8 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
               ),
               decoration: BoxDecoration(
                 color: c.surface,
-                borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
+                borderRadius:
+                    const BorderRadius.vertical(top: Radius.circular(24)),
                 boxShadow: [
                   BoxShadow(
                     color: Colors.black.withValues(alpha: 0.12),
@@ -217,7 +219,8 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
                             color: c.accentSoft,
                             borderRadius: BorderRadius.circular(10),
                           ),
-                          child: Icon(Icons.tune_rounded, color: c.accentStrong, size: 22),
+                          child: Icon(Icons.tune_rounded,
+                              color: c.accentStrong, size: 22),
                         ),
                         const SizedBox(width: 12),
                         Expanded(
@@ -246,7 +249,9 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
                         ),
                         IconButton(
                           icon: Icon(Icons.close, color: c.textMuted, size: 20),
-                          onPressed: isSubmitting ? null : () => Navigator.pop(sheetCtx),
+                          onPressed: isSubmitting
+                              ? null
+                              : () => Navigator.pop(sheetCtx),
                         ),
                       ],
                     ),
@@ -255,7 +260,8 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
                     // Large percentage indicator
                     Container(
                       width: double.infinity,
-                      padding: const EdgeInsets.symmetric(vertical: 18, horizontal: 16),
+                      padding: const EdgeInsets.symmetric(
+                          vertical: 18, horizontal: 16),
                       decoration: BoxDecoration(
                         color: c.pageBg,
                         borderRadius: BorderRadius.circular(16),
@@ -310,7 +316,8 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
                         thumbColor: progressColor,
                         overlayColor: progressColor.withValues(alpha: 0.15),
                         trackHeight: 6,
-                        thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 10),
+                        thumbShape:
+                            const RoundSliderThumbShape(enabledThumbRadius: 10),
                       ),
                       child: Slider(
                         value: selectedProgress.toDouble(),
@@ -322,7 +329,8 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
                             : (val) {
                                 setSheetState(() {
                                   selectedProgress = val.round();
-                                  textController.text = selectedProgress.toString();
+                                  textController.text =
+                                      selectedProgress.toString();
                                   validationError = null;
                                 });
                               },
@@ -344,7 +352,8 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
                         final parsed = int.tryParse(val.trim());
                         if (parsed == null || parsed < 0 || parsed > 100) {
                           setSheetState(() {
-                            validationError = 'Enter a valid number between 0 and 100';
+                            validationError =
+                                'Enter a valid number between 0 and 100';
                           });
                         } else {
                           setSheetState(() {
@@ -361,7 +370,9 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
                       children: [
                         Expanded(
                           child: OutlinedButton(
-                            onPressed: isSubmitting ? null : () => Navigator.pop(sheetCtx),
+                            onPressed: isSubmitting
+                                ? null
+                                : () => Navigator.pop(sheetCtx),
                             style: OutlinedButton.styleFrom(
                               padding: const EdgeInsets.symmetric(vertical: 13),
                               shape: RoundedRectangleBorder(
@@ -369,7 +380,8 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
                               ),
                               side: BorderSide(color: c.border),
                             ),
-                            child: Text('Cancel', style: TextStyle(color: c.textPrimary)),
+                            child: Text('Cancel',
+                                style: TextStyle(color: c.textPrimary)),
                           ),
                         ),
                         const SizedBox(width: 12),
@@ -379,18 +391,24 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
                             onPressed: isSubmitting
                                 ? null
                                 : () async {
-                                    final entered = int.tryParse(textController.text.trim());
-                                    if (entered == null || entered < 0 || entered > 100) {
+                                    final entered = int.tryParse(
+                                        textController.text.trim());
+                                    if (entered == null ||
+                                        entered < 0 ||
+                                        entered > 100) {
                                       setSheetState(() {
-                                        validationError = 'Progress must be between 0 and 100';
+                                        validationError =
+                                            'Progress must be between 0 and 100';
                                       });
                                       return;
                                     }
 
                                     setSheetState(() => isSubmitting = true);
                                     try {
-                                      final res = await _controller.updateProgress(entered);
-                                      if (sheetCtx.mounted) Navigator.pop(sheetCtx);
+                                      final res = await _controller
+                                          .updateProgress(entered);
+                                      if (sheetCtx.mounted)
+                                        Navigator.pop(sheetCtx);
                                       final msg = res['message']?.toString() ??
                                           'Project progress updated';
                                       AppToast.success(msg);
@@ -413,12 +431,14 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
                                     height: 18,
                                     child: CircularProgressIndicator(
                                       strokeWidth: 2,
-                                      valueColor: AlwaysStoppedAnimation(Colors.white),
+                                      valueColor:
+                                          AlwaysStoppedAnimation(Colors.white),
                                     ),
                                   )
                                 : const Text(
                                     'Save Progress',
-                                    style: TextStyle(fontWeight: FontWeight.bold),
+                                    style:
+                                        TextStyle(fontWeight: FontWeight.bold),
                                   ),
                           ),
                         ),
@@ -534,10 +554,12 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
               ),
               actions: [
                 TextButton(
-                  onPressed: isProcessing ? null : () => Navigator.pop(dialogCtx),
+                  onPressed:
+                      isProcessing ? null : () => Navigator.pop(dialogCtx),
                   child: Text(
                     'Cancel',
-                    style: TextStyle(color: c.textMuted, fontWeight: FontWeight.w600),
+                    style: TextStyle(
+                        color: c.textMuted, fontWeight: FontWeight.w600),
                   ),
                 ),
                 ElevatedButton(
@@ -551,7 +573,8 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
                             if (dialogCtx.mounted) Navigator.pop(dialogCtx);
                             AppToast.success(message);
                             if (mounted) {
-                              Navigator.of(context).popUntil((route) => route.isFirst);
+                              Navigator.of(context)
+                                  .popUntil((route) => route.isFirst);
                             }
                           } catch (e) {
                             setDialogState(() => isProcessing = false);
@@ -564,7 +587,8 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(10),
                     ),
-                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 16, vertical: 10),
                   ),
                   child: isProcessing
                       ? const SizedBox(
@@ -580,7 +604,8 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
                           children: [
                             Icon(Icons.delete_forever_rounded, size: 18),
                             SizedBox(width: 6),
-                            Text('Delete', style: TextStyle(fontWeight: FontWeight.bold)),
+                            Text('Delete',
+                                style: TextStyle(fontWeight: FontWeight.bold)),
                           ],
                         ),
                 ),
@@ -619,7 +644,6 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
               ),
             ),
             const SizedBox(height: 18),
-
             CircleAvatar(
               radius: 32,
               backgroundColor: member.color,
@@ -633,7 +657,6 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
               ),
             ),
             const SizedBox(height: 12),
-
             Text(
               member.name,
               style: TextStyle(
@@ -643,20 +666,19 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
               ),
             ),
             const SizedBox(height: 4),
-
             Text(
               member.title.isNotEmpty ? member.title : member.roleDisplay,
               style: TextStyle(fontSize: 13, color: c.textMuted),
             ),
             const SizedBox(height: 16),
-
             ListTile(
               leading: Icon(Icons.email_outlined, color: c.textMuted, size: 20),
-              title: Text(member.email, style: TextStyle(fontSize: 13.5, color: c.textPrimary)),
+              title: Text(member.email,
+                  style: TextStyle(fontSize: 13.5, color: c.textPrimary)),
               contentPadding: EdgeInsets.zero,
             ),
-
-            if (_canManageMembers() && member.id != SessionManager.instance.userId) ...[
+            if (_canManageMembers() &&
+                member.id != SessionManager.instance.userId) ...[
               const SizedBox(height: 12),
               SizedBox(
                 width: double.infinity,
@@ -670,12 +692,15 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
                       AppToast.error(e.toString());
                     }
                   },
-                  icon: const Icon(Icons.person_remove_outlined, size: 18, color: Colors.red),
-                  label: const Text('Remove from Project', style: TextStyle(color: Colors.red)),
+                  icon: const Icon(Icons.person_remove_outlined,
+                      size: 18, color: Colors.red),
+                  label: const Text('Remove from Project',
+                      style: TextStyle(color: Colors.red)),
                   style: OutlinedButton.styleFrom(
                     side: const BorderSide(color: Colors.red),
                     padding: const EdgeInsets.symmetric(vertical: 12),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                    shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10)),
                   ),
                 ),
               ),
@@ -754,8 +779,8 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
               flexibleSpace: LayoutBuilder(
                 builder: (BuildContext context, BoxConstraints constraints) {
                   final top = constraints.biggest.height;
-                  final isCollapsed =
-                      top <= kToolbarHeight + MediaQuery.of(context).padding.top + 16;
+                  final isCollapsed = top <=
+                      kToolbarHeight + MediaQuery.of(context).padding.top + 16;
 
                   return FlexibleSpaceBar(
                     centerTitle: true,
@@ -928,7 +953,8 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
               child: Container(
                 margin: const EdgeInsets.only(top: 4),
                 color: c.surface,
-                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
                 child: SingleChildScrollView(
                   scrollDirection: Axis.horizontal,
                   child: Row(
@@ -953,7 +979,8 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
             // 4. Tab View Content
             SliverToBoxAdapter(
               child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
                 child: _buildSelectedTabContent(c, project),
               ),
             ),
@@ -1132,7 +1159,8 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
                     ),
                     const SizedBox(width: 8),
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 8, vertical: 2),
                       decoration: BoxDecoration(
                         color: c.accentSoft,
                         borderRadius: BorderRadius.circular(12),
@@ -1181,7 +1209,8 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
                       style: TextStyle(fontSize: 13.5, color: c.textPrimary),
                       decoration: InputDecoration(
                         hintText: 'Search members by name or role...',
-                        hintStyle: TextStyle(fontSize: 12.5, color: c.textMuted),
+                        hintStyle:
+                            TextStyle(fontSize: 12.5, color: c.textMuted),
                         border: InputBorder.none,
                         enabledBorder: InputBorder.none,
                         focusedBorder: InputBorder.none,
@@ -1207,7 +1236,8 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
                       },
                       child: Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 10),
-                        child: Icon(Icons.cancel_rounded, size: 16, color: c.textMuted),
+                        child: Icon(Icons.cancel_rounded,
+                            size: 16, color: c.textMuted),
                       ),
                     ),
                 ],
@@ -1221,7 +1251,8 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
             InkWell(
               onTap: _openAddMemberSheet,
               child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
                 child: Row(
                   children: [
                     CircleAvatar(
@@ -1266,7 +1297,8 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
                 ),
               ),
             ),
-            Divider(height: 1, indent: 56, color: c.border.withValues(alpha: 0.3)),
+            Divider(
+                height: 1, indent: 56, color: c.border.withValues(alpha: 0.3)),
           ],
 
           // 4. Members List
@@ -1297,7 +1329,8 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
                           _memberSearchController.clear();
                           setState(() => _memberSearchQuery = '');
                         },
-                        child: const Text('Clear search', style: TextStyle(fontSize: 12)),
+                        child: const Text('Clear search',
+                            style: TextStyle(fontSize: 12)),
                       ),
                     ],
                   ],
@@ -1321,8 +1354,10 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
                 return ListTile(
                   onTap: () => _showMemberProfileSheet(member),
                   dense: true,
-                  visualDensity: const VisualDensity(horizontal: 0, vertical: -1),
-                  contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 2),
+                  visualDensity:
+                      const VisualDensity(horizontal: 0, vertical: -1),
+                  contentPadding:
+                      const EdgeInsets.symmetric(horizontal: 14, vertical: 2),
                   leading: Stack(
                     clipBehavior: Clip.none,
                     children: [
@@ -1345,7 +1380,9 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
                           width: 9,
                           height: 9,
                           decoration: BoxDecoration(
-                            color: member.isOnline ? const Color(0xFF10B981) : Colors.grey.shade400,
+                            color: member.isOnline
+                                ? const Color(0xFF10B981)
+                                : Colors.grey.shade400,
                             shape: BoxShape.circle,
                             border: Border.all(color: c.surface, width: 1.5),
                           ),
@@ -1370,7 +1407,8 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
                       if (isCurrent) ...[
                         const SizedBox(width: 6),
                         Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1),
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 5, vertical: 1),
                           decoration: BoxDecoration(
                             color: c.accentSoft,
                             borderRadius: BorderRadius.circular(4),
@@ -1390,14 +1428,17 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
                   subtitle: Text(
                     member.title.isNotEmpty
                         ? member.title
-                        : (member.email.isNotEmpty ? member.email : 'Team Member'),
+                        : (member.email.isNotEmpty
+                            ? member.email
+                            : 'Team Member'),
                     style: TextStyle(fontSize: 11.5, color: c.textMuted),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),
                   trailing: member.isAdmin || member.isManager || member.isOwner
                       ? Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2.5),
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 7, vertical: 2.5),
                           decoration: BoxDecoration(
                             color: member.isAdmin
                                 ? const Color(0xFFFEF3C7)
@@ -1407,16 +1448,20 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
                             borderRadius: BorderRadius.circular(6),
                             border: Border.all(
                               color: member.isAdmin
-                                  ? const Color(0xFFD97706).withValues(alpha: 0.3)
+                                  ? const Color(0xFFD97706)
+                                      .withValues(alpha: 0.3)
                                   : (member.isOwner
-                                      ? const Color(0xFF7C3AED).withValues(alpha: 0.3)
+                                      ? const Color(0xFF7C3AED)
+                                          .withValues(alpha: 0.3)
                                       : c.accent.withValues(alpha: 0.3)),
                             ),
                           ),
                           child: Text(
                             member.isAdmin
                                 ? 'Admin'
-                                : (member.isOwner ? 'Owner' : member.displayRole),
+                                : (member.isOwner
+                                    ? 'Owner'
+                                    : member.displayRole),
                             style: TextStyle(
                               fontSize: 9.5,
                               fontWeight: FontWeight.w700,
@@ -1442,7 +1487,8 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
   // ---------------------------------------------------------------------------
   Widget _buildOverviewTabContent(AppColors c, ProjectDetailModel project) {
     final metrics = _controller.metrics;
-    final totalTasks = metrics.totalTasks > 0 ? metrics.totalTasks : project.tasks.length;
+    final totalTasks =
+        metrics.totalTasks > 0 ? metrics.totalTasks : project.tasks.length;
     final completedTasks = metrics.completedTasks > 0
         ? metrics.completedTasks
         : project.tasks.where((t) => t.isCompleted).length;
@@ -1486,7 +1532,8 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
               const SizedBox(height: 10),
               Row(
                 children: [
-                  Icon(Icons.calendar_today_outlined, size: 14, color: c.textMuted),
+                  Icon(Icons.calendar_today_outlined,
+                      size: 14, color: c.textMuted),
                   const SizedBox(width: 6),
                   Text(
                     'Created on ${project.formattedCreatedAt}',
@@ -1722,7 +1769,9 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
                             style: TextStyle(
                               fontSize: 14,
                               fontWeight: FontWeight.w600,
-                              color: task.isCompleted ? c.textMuted : c.textPrimary,
+                              color: task.isCompleted
+                                  ? c.textMuted
+                                  : c.textPrimary,
                               decoration: task.isCompleted
                                   ? TextDecoration.lineThrough
                                   : null,
@@ -1731,7 +1780,8 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
                           const SizedBox(height: 2),
                           Text(
                             'Due: ${task.dueDateFormatted}',
-                            style: TextStyle(fontSize: 11.5, color: c.textMuted),
+                            style:
+                                TextStyle(fontSize: 11.5, color: c.textMuted),
                           ),
                         ],
                       ),
@@ -1880,7 +1930,8 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
         ),
         subtitle: Text(
           'Permanently delete this project and all data',
-          style: TextStyle(fontSize: 12, color: Colors.red.withValues(alpha: 0.7)),
+          style:
+              TextStyle(fontSize: 12, color: Colors.red.withValues(alpha: 0.7)),
         ),
         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 2),
       ),
@@ -1920,7 +1971,8 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
             ),
             const SizedBox(height: 8),
             Text(
-              _controller.errorMessage ?? 'An error occurred while fetching details.',
+              _controller.errorMessage ??
+                  'An error occurred while fetching details.',
               textAlign: TextAlign.center,
               style: TextStyle(fontSize: 13.5, color: c.textMuted),
             ),

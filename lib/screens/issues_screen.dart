@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import '../core/error/app_exception.dart';
 import '../theme.dart';
-import '../main.dart';
-import '../utils/app_toast.dart';
+import 'package:sarachat/app/app.dart';
+import 'package:sarachat/core/utils/app_toast.dart';
 import '../widgets/avatar.dart';
 import '../widgets/shimmer_loading.dart';
 import '../features/issues/models/issue_model.dart';
@@ -46,7 +46,8 @@ class _IssuesScreenState extends State<IssuesScreen> with RouteAware {
       if (_controller.issues.isEmpty && !_controller.isLoading) {
         _controller.fetchIssues();
       }
-      if (_projectController.projects.isEmpty && !_projectController.isLoading) {
+      if (_projectController.projects.isEmpty &&
+          !_projectController.isLoading) {
         _projectController.fetchProjects();
       }
     });
@@ -138,7 +139,8 @@ class _IssuesScreenState extends State<IssuesScreen> with RouteAware {
           return Container(
             decoration: BoxDecoration(
               color: c.surface,
-              borderRadius: const BorderRadius.vertical(top: Radius.circular(22)),
+              borderRadius:
+                  const BorderRadius.vertical(top: Radius.circular(22)),
             ),
             child: SafeArea(
               top: false,
@@ -166,7 +168,8 @@ class _IssuesScreenState extends State<IssuesScreen> with RouteAware {
                           children: [
                             Row(
                               children: [
-                                Icon(Icons.tune_rounded, color: c.accent, size: 22),
+                                Icon(Icons.tune_rounded,
+                                    color: c.accent, size: 22),
                                 const SizedBox(width: 8),
                                 const Text(
                                   'Filter & Sort Issues',
@@ -198,12 +201,14 @@ class _IssuesScreenState extends State<IssuesScreen> with RouteAware {
                   // Filter Content
                   Flexible(
                     child: SingleChildScrollView(
-                      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 18, vertical: 14),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           // 1. Quick Filters: critical, mine, triage, resolved
-                          _buildFilterSectionTitle('Quick Filter', Icons.bolt_rounded, c),
+                          _buildFilterSectionTitle(
+                              'Quick Filter', Icons.bolt_rounded, c),
                           Wrap(
                             spacing: 8,
                             runSpacing: 8,
@@ -212,47 +217,54 @@ class _IssuesScreenState extends State<IssuesScreen> with RouteAware {
                                 label: 'All Issues',
                                 isSelected: tempQuickFilter.isEmpty,
                                 c: c,
-                                onSelected: () => setModalState(() => tempQuickFilter = ''),
+                                onSelected: () =>
+                                    setModalState(() => tempQuickFilter = ''),
                               ),
                               _buildChoiceChip(
                                 label: 'Critical',
                                 isSelected: tempQuickFilter == 'critical',
                                 c: c,
                                 chipColor: const Color(0xFFEF4444),
-                                onSelected: () => setModalState(() => tempQuickFilter = 'critical'),
+                                onSelected: () => setModalState(
+                                    () => tempQuickFilter = 'critical'),
                               ),
                               _buildChoiceChip(
                                 label: 'Assigned to Me',
                                 isSelected: tempQuickFilter == 'mine',
                                 c: c,
                                 chipColor: const Color(0xFF6366F1),
-                                onSelected: () => setModalState(() => tempQuickFilter = 'mine'),
+                                onSelected: () => setModalState(
+                                    () => tempQuickFilter = 'mine'),
                               ),
                               _buildChoiceChip(
                                 label: 'Triage',
                                 isSelected: tempQuickFilter == 'triage',
                                 c: c,
                                 chipColor: const Color(0xFF8B5CF6),
-                                onSelected: () => setModalState(() => tempQuickFilter = 'triage'),
+                                onSelected: () => setModalState(
+                                    () => tempQuickFilter = 'triage'),
                               ),
                               _buildChoiceChip(
                                 label: 'Resolved',
                                 isSelected: tempQuickFilter == 'resolved',
                                 c: c,
                                 chipColor: const Color(0xFF10B981),
-                                onSelected: () => setModalState(() => tempQuickFilter = 'resolved'),
+                                onSelected: () => setModalState(
+                                    () => tempQuickFilter = 'resolved'),
                               ),
                             ],
                           ),
                           const SizedBox(height: 20),
 
                           // 2. Project Filter
-                          _buildFilterSectionTitle('Project', Icons.folder_outlined, c),
+                          _buildFilterSectionTitle(
+                              'Project', Icons.folder_outlined, c),
                           DropdownButtonFormField<dynamic>(
                             initialValue: tempProjectId,
                             isExpanded: true,
                             decoration: InputDecoration(
-                              contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                              contentPadding: const EdgeInsets.symmetric(
+                                  horizontal: 14, vertical: 10),
                               border: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(12),
                                 borderSide: BorderSide(color: c.border),
@@ -265,7 +277,8 @@ class _IssuesScreenState extends State<IssuesScreen> with RouteAware {
                             items: [
                               const DropdownMenuItem<dynamic>(
                                 value: null,
-                                child: Text('All Projects', style: TextStyle(fontSize: 13.5)),
+                                child: Text('All Projects',
+                                    style: TextStyle(fontSize: 13.5)),
                               ),
                               ...projects.map((p) => DropdownMenuItem<dynamic>(
                                     value: p.id,
@@ -283,7 +296,8 @@ class _IssuesScreenState extends State<IssuesScreen> with RouteAware {
                                         Expanded(
                                           child: Text(
                                             p.name,
-                                            style: const TextStyle(fontSize: 13.5),
+                                            style:
+                                                const TextStyle(fontSize: 13.5),
                                             overflow: TextOverflow.ellipsis,
                                           ),
                                         ),
@@ -291,12 +305,14 @@ class _IssuesScreenState extends State<IssuesScreen> with RouteAware {
                                     ),
                                   )),
                             ],
-                            onChanged: (val) => setModalState(() => tempProjectId = val),
+                            onChanged: (val) =>
+                                setModalState(() => tempProjectId = val),
                           ),
                           const SizedBox(height: 20),
 
                           // 3. Sort Order: Ascending / Descending
-                          _buildFilterSectionTitle('Sort By', Icons.sort_rounded, c),
+                          _buildFilterSectionTitle(
+                              'Sort By', Icons.sort_rounded, c),
                           Row(
                             children: [
                               Expanded(
@@ -306,7 +322,8 @@ class _IssuesScreenState extends State<IssuesScreen> with RouteAware {
                                   isSelected: tempSortOrder == 'desc',
                                   icon: Icons.arrow_downward_rounded,
                                   c: c,
-                                  onTap: () => setModalState(() => tempSortOrder = 'desc'),
+                                  onTap: () => setModalState(
+                                      () => tempSortOrder = 'desc'),
                                 ),
                               ),
                               const SizedBox(width: 12),
@@ -317,7 +334,8 @@ class _IssuesScreenState extends State<IssuesScreen> with RouteAware {
                                   isSelected: tempSortOrder == 'asc',
                                   icon: Icons.arrow_upward_rounded,
                                   c: c,
-                                  onTap: () => setModalState(() => tempSortOrder = 'asc'),
+                                  onTap: () => setModalState(
+                                      () => tempSortOrder = 'asc'),
                                 ),
                               ),
                             ],
@@ -347,7 +365,8 @@ class _IssuesScreenState extends State<IssuesScreen> with RouteAware {
                           if (_controller.selectedProjectId != tempProjectId) {
                             _controller.setProjectFilter(tempProjectId);
                           }
-                          if (_controller.selectedQuickFilter != tempQuickFilter) {
+                          if (_controller.selectedQuickFilter !=
+                              tempQuickFilter) {
                             _controller.setQuickFilter(tempQuickFilter);
                           }
                           if (_controller.sortOrder != tempSortOrder) {
@@ -357,7 +376,8 @@ class _IssuesScreenState extends State<IssuesScreen> with RouteAware {
                         },
                         child: const Text(
                           'Apply Filters',
-                          style: TextStyle(fontWeight: FontWeight.w700, fontSize: 15),
+                          style: TextStyle(
+                              fontWeight: FontWeight.w700, fontSize: 15),
                         ),
                       ),
                     ),
@@ -450,7 +470,8 @@ class _IssuesScreenState extends State<IssuesScreen> with RouteAware {
                     label,
                     style: TextStyle(
                       fontSize: 13,
-                      fontWeight: isSelected ? FontWeight.w700 : FontWeight.w600,
+                      fontWeight:
+                          isSelected ? FontWeight.w700 : FontWeight.w600,
                       color: isSelected ? c.accent : c.textPrimary,
                     ),
                   ),
@@ -475,8 +496,10 @@ class _IssuesScreenState extends State<IssuesScreen> with RouteAware {
     final projectName = _controller.selectedProjectId != null
         ? _projectController.projects
             .firstWhere(
-              (p) => p.id.toString() == _controller.selectedProjectId.toString(),
-              orElse: () => ProjectModel(id: 0, name: 'Project #${_controller.selectedProjectId}'),
+              (p) =>
+                  p.id.toString() == _controller.selectedProjectId.toString(),
+              orElse: () => ProjectModel(
+                  id: 0, name: 'Project #${_controller.selectedProjectId}'),
             )
             .name
         : '';
@@ -489,12 +512,16 @@ class _IssuesScreenState extends State<IssuesScreen> with RouteAware {
           children: [
             Text(
               'Active Filters:',
-              style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: c.textMuted),
+              style: TextStyle(
+                  fontSize: 11,
+                  fontWeight: FontWeight.w700,
+                  color: c.textMuted),
             ),
             const SizedBox(width: 8),
             if (_controller.selectedQuickFilter.isNotEmpty) ...[
               _ActiveFilterChip(
-                label: 'Quick: ${_controller.selectedQuickFilter.toUpperCase()}',
+                label:
+                    'Quick: ${_controller.selectedQuickFilter.toUpperCase()}',
                 onDeleted: () => _controller.setQuickFilter(''),
               ),
               const SizedBox(width: 6),
@@ -514,7 +541,8 @@ class _IssuesScreenState extends State<IssuesScreen> with RouteAware {
               const SizedBox(width: 6),
             ],
             ActionChip(
-              label: const Text('Reset All', style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700)),
+              label: const Text('Reset All',
+                  style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700)),
               onPressed: () => _controller.clearAllFilters(),
               backgroundColor: c.danger.withAlpha(20),
               labelStyle: TextStyle(color: c.danger),
@@ -724,9 +752,21 @@ class _IssuesScreenState extends State<IssuesScreen> with RouteAware {
 
     final statusOptions = [
       {'key': 'open', 'label': 'Open', 'color': const Color(0xFF3B82F6)},
-      {'key': 'triaging', 'label': 'Triaging', 'color': const Color(0xFF8B5CF6)},
-      {'key': 'in_progress', 'label': 'In Progress', 'color': const Color(0xFFF59E0B)},
-      {'key': 'resolved', 'label': 'Resolved', 'color': const Color(0xFF10B981)},
+      {
+        'key': 'triaging',
+        'label': 'Triaging',
+        'color': const Color(0xFF8B5CF6)
+      },
+      {
+        'key': 'in_progress',
+        'label': 'In Progress',
+        'color': const Color(0xFFF59E0B)
+      },
+      {
+        'key': 'resolved',
+        'label': 'Resolved',
+        'color': const Color(0xFF10B981)
+      },
       {'key': 'closed', 'label': 'Closed', 'color': const Color(0xFF6B7280)},
     ];
 
@@ -734,7 +774,11 @@ class _IssuesScreenState extends State<IssuesScreen> with RouteAware {
       {'key': 'low', 'label': 'Low', 'color': const Color(0xFF3A7BD5)},
       {'key': 'medium', 'label': 'Medium', 'color': const Color(0xFFE08A2E)},
       {'key': 'high', 'label': 'High', 'color': const Color(0xFFEA580C)},
-      {'key': 'critical', 'label': 'Critical', 'color': const Color(0xFFEF4444)},
+      {
+        'key': 'critical',
+        'label': 'Critical',
+        'color': const Color(0xFFEF4444)
+      },
     ];
 
     showModalBottomSheet(
@@ -745,7 +789,9 @@ class _IssuesScreenState extends State<IssuesScreen> with RouteAware {
       builder: (ctx) {
         return StatefulBuilder(
           builder: (context, setSheetState) {
-            final isEnabled = (selectedStatus != null || selectedPriority != null) && !isUpdating;
+            final isEnabled =
+                (selectedStatus != null || selectedPriority != null) &&
+                    !isUpdating;
 
             return PopScope(
               canPop: !isUpdating,
@@ -756,7 +802,8 @@ class _IssuesScreenState extends State<IssuesScreen> with RouteAware {
                 padding: const EdgeInsets.fromLTRB(20, 14, 20, 24),
                 decoration: BoxDecoration(
                   color: c.surface,
-                  borderRadius: const BorderRadius.vertical(top: Radius.circular(22)),
+                  borderRadius:
+                      const BorderRadius.vertical(top: Radius.circular(22)),
                 ),
                 child: SafeArea(
                   child: SingleChildScrollView(
@@ -783,7 +830,10 @@ class _IssuesScreenState extends State<IssuesScreen> with RouteAware {
                                 color: c.accent.withAlpha(25),
                                 borderRadius: BorderRadius.circular(8),
                               ),
-                              child: Icon(Icons.drive_file_rename_outline_rounded, color: c.accent, size: 20),
+                              child: Icon(
+                                  Icons.drive_file_rename_outline_rounded,
+                                  color: c.accent,
+                                  size: 20),
                             ),
                             const SizedBox(width: 12),
                             Expanded(
@@ -800,14 +850,16 @@ class _IssuesScreenState extends State<IssuesScreen> with RouteAware {
                                   ),
                                   Text(
                                     'Select status and/or priority to apply',
-                                    style: TextStyle(color: c.textMuted, fontSize: 13),
+                                    style: TextStyle(
+                                        color: c.textMuted, fontSize: 13),
                                   ),
                                 ],
                               ),
                             ),
                             IconButton(
                               icon: const Icon(Icons.close_rounded, size: 20),
-                              onPressed: isUpdating ? null : () => Navigator.pop(ctx),
+                              onPressed:
+                                  isUpdating ? null : () => Navigator.pop(ctx),
                             ),
                           ],
                         ),
@@ -839,7 +891,8 @@ class _IssuesScreenState extends State<IssuesScreen> with RouteAware {
                                   Container(
                                     width: 8,
                                     height: 8,
-                                    decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+                                    decoration: BoxDecoration(
+                                        color: color, shape: BoxShape.circle),
                                   ),
                                   const SizedBox(width: 6),
                                   Text(label),
@@ -850,7 +903,8 @@ class _IssuesScreenState extends State<IssuesScreen> with RouteAware {
                               backgroundColor: c.pageBg,
                               labelStyle: TextStyle(
                                 color: isSel ? color : c.textPrimary,
-                                fontWeight: isSel ? FontWeight.w700 : FontWeight.w500,
+                                fontWeight:
+                                    isSel ? FontWeight.w700 : FontWeight.w500,
                                 fontSize: 13,
                               ),
                               shape: RoundedRectangleBorder(
@@ -898,7 +952,8 @@ class _IssuesScreenState extends State<IssuesScreen> with RouteAware {
                                   Container(
                                     width: 8,
                                     height: 8,
-                                    decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+                                    decoration: BoxDecoration(
+                                        color: color, shape: BoxShape.circle),
                                   ),
                                   const SizedBox(width: 6),
                                   Text(label),
@@ -909,7 +964,8 @@ class _IssuesScreenState extends State<IssuesScreen> with RouteAware {
                               backgroundColor: c.pageBg,
                               labelStyle: TextStyle(
                                 color: isSel ? color : c.textPrimary,
-                                fontWeight: isSel ? FontWeight.w700 : FontWeight.w500,
+                                fontWeight:
+                                    isSel ? FontWeight.w700 : FontWeight.w500,
                                 fontSize: 13,
                               ),
                               shape: RoundedRectangleBorder(
@@ -938,26 +994,34 @@ class _IssuesScreenState extends State<IssuesScreen> with RouteAware {
                                 : () async {
                                     setSheetState(() => isUpdating = true);
                                     try {
-                                      final res = await _controller.bulkUpdateIssues(
+                                      final res =
+                                          await _controller.bulkUpdateIssues(
                                         ids: selectedIds,
                                         status: selectedStatus,
                                         priority: selectedPriority,
                                       );
                                       if (ctx.mounted) Navigator.pop(ctx);
-                                      final updatedCount = (res['data'] is Map) ? res['data']['updated_count'] : null;
+                                      final updatedCount = (res['data'] is Map)
+                                          ? res['data']['updated_count']
+                                          : null;
                                       final msg = res['message']?.toString() ??
-                                          (updatedCount != null ? 'Bulk updated $updatedCount issues' : 'Bulk updated issues successfully');
+                                          (updatedCount != null
+                                              ? 'Bulk updated $updatedCount issues'
+                                              : 'Bulk updated issues successfully');
                                       AppToast.success(msg);
                                     } catch (e) {
                                       if (ctx.mounted) Navigator.pop(ctx);
-                                      final errorMsg = e is AppException ? e.message : 'Failed to bulk update issues';
+                                      final errorMsg = e is AppException
+                                          ? e.message
+                                          : 'Failed to bulk update issues';
                                       AppToast.error(errorMsg);
                                     }
                                   },
                             style: ElevatedButton.styleFrom(
                               backgroundColor: c.accent,
                               foregroundColor: Colors.white,
-                              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                              shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(10)),
                             ),
                             child: isUpdating
                                 ? const SizedBox(
@@ -970,7 +1034,9 @@ class _IssuesScreenState extends State<IssuesScreen> with RouteAware {
                                   )
                                 : const Text(
                                     'Apply Changes',
-                                    style: TextStyle(fontWeight: FontWeight.w700, fontSize: 15),
+                                    style: TextStyle(
+                                        fontWeight: FontWeight.w700,
+                                        fontSize: 15),
                                   ),
                           ),
                         ),
@@ -989,7 +1055,8 @@ class _IssuesScreenState extends State<IssuesScreen> with RouteAware {
   void _showBulkDeleteDialog() {
     final c = context.colors;
     final selectedIds = _controller.selectedIssueIds.toList();
-    final count = selectedIds.isNotEmpty ? selectedIds.length : _controller.selectedCount;
+    final count =
+        selectedIds.isNotEmpty ? selectedIds.length : _controller.selectedCount;
     bool isDeleting = false;
 
     showDialog(
@@ -1002,7 +1069,8 @@ class _IssuesScreenState extends State<IssuesScreen> with RouteAware {
               canPop: !isDeleting,
               child: AlertDialog(
                 backgroundColor: c.surface,
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(16)),
                 titlePadding: const EdgeInsets.fromLTRB(20, 20, 20, 8),
                 contentPadding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
                 actionsPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
@@ -1014,7 +1082,8 @@ class _IssuesScreenState extends State<IssuesScreen> with RouteAware {
                         color: const Color(0xFFEF4444).withAlpha(25),
                         borderRadius: BorderRadius.circular(8),
                       ),
-                      child: const Icon(Icons.delete_outline_rounded, color: Color(0xFFEF4444), size: 20),
+                      child: const Icon(Icons.delete_outline_rounded,
+                          color: Color(0xFFEF4444), size: 20),
                     ),
                     const SizedBox(width: 12),
                     Expanded(
@@ -1048,21 +1117,29 @@ class _IssuesScreenState extends State<IssuesScreen> with RouteAware {
                                 ids: selectedIds,
                               );
                               if (ctx.mounted) Navigator.pop(ctx);
-                              final deletedCount = (res['data'] is Map) ? res['data']['deleted_count'] : null;
+                              final deletedCount = (res['data'] is Map)
+                                  ? res['data']['deleted_count']
+                                  : null;
                               final msg = res['message']?.toString() ??
-                                  (deletedCount != null ? 'Bulk deleted $deletedCount issues' : 'Bulk deleted issues successfully');
+                                  (deletedCount != null
+                                      ? 'Bulk deleted $deletedCount issues'
+                                      : 'Bulk deleted issues successfully');
                               AppToast.success(msg);
                             } catch (e) {
                               if (ctx.mounted) Navigator.pop(ctx);
-                              final errorMsg = e is AppException ? e.message : 'Failed to bulk delete issues';
+                              final errorMsg = e is AppException
+                                  ? e.message
+                                  : 'Failed to bulk delete issues';
                               AppToast.error(errorMsg);
                             }
                           },
                     style: ElevatedButton.styleFrom(
                       backgroundColor: const Color(0xFFEF4444),
                       foregroundColor: Colors.white,
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-                      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
+                      shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(10)),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 18, vertical: 10),
                     ),
                     child: isDeleting
                         ? const SizedBox(
@@ -1070,10 +1147,12 @@ class _IssuesScreenState extends State<IssuesScreen> with RouteAware {
                             height: 18,
                             child: CircularProgressIndicator(
                               strokeWidth: 2,
-                              valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+                              valueColor:
+                                  AlwaysStoppedAnimation<Color>(Colors.white),
                             ),
                           )
-                        : const Text('Delete', style: TextStyle(fontWeight: FontWeight.w700)),
+                        : const Text('Delete',
+                            style: TextStyle(fontWeight: FontWeight.w700)),
                   ),
                 ],
               ),
@@ -1104,8 +1183,11 @@ class _IssuesScreenState extends State<IssuesScreen> with RouteAware {
         backgroundColor: c.pageBg,
         appBar: AppBar(
           toolbarHeight: _controller.isSelectionMode ? 54 : null,
-          leadingWidth: (_isSearching || _controller.isSelectionMode) ? 42 : null,
-          titleSpacing: (_isSearching || _controller.isSelectionMode) ? 0 : NavigationToolbar.kMiddleSpacing,
+          leadingWidth:
+              (_isSearching || _controller.isSelectionMode) ? 42 : null,
+          titleSpacing: (_isSearching || _controller.isSelectionMode)
+              ? 0
+              : NavigationToolbar.kMiddleSpacing,
           leading: _controller.isSelectionMode
               ? IconButton(
                   icon: const Icon(Icons.close_rounded, size: 22),
@@ -1114,18 +1196,21 @@ class _IssuesScreenState extends State<IssuesScreen> with RouteAware {
                 )
               : (_isSearching
                   ? IconButton(
-                      icon: const Icon(Icons.arrow_back_ios_new_rounded, size: 18),
+                      icon: const Icon(Icons.arrow_back_ios_new_rounded,
+                          size: 18),
                       tooltip: 'Back',
                       splashRadius: 20,
                       padding: EdgeInsets.zero,
-                      constraints: const BoxConstraints(minWidth: 40, minHeight: 40),
+                      constraints:
+                          const BoxConstraints(minWidth: 40, minHeight: 40),
                       onPressed: _stopSearch,
                     )
                   : null),
           title: _controller.isSelectionMode
               ? Text(
                   '${_controller.selectedCount} selected',
-                  style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 18),
+                  style: const TextStyle(
+                      fontWeight: FontWeight.w700, fontSize: 18),
                 )
               : (_isSearching
                   ? Container(
@@ -1150,7 +1235,8 @@ class _IssuesScreenState extends State<IssuesScreen> with RouteAware {
                         ),
                         decoration: InputDecoration(
                           isDense: true,
-                          contentPadding: const EdgeInsets.symmetric(horizontal: 10, vertical: 0),
+                          contentPadding: const EdgeInsets.symmetric(
+                              horizontal: 10, vertical: 0),
                           hintText: 'Search issues or projects...',
                           hintStyle: TextStyle(
                             color: c.textMuted.withAlpha(170),
@@ -1160,8 +1246,10 @@ class _IssuesScreenState extends State<IssuesScreen> with RouteAware {
                           border: InputBorder.none,
                           focusedBorder: InputBorder.none,
                           enabledBorder: InputBorder.none,
-                          prefixIcon: Icon(Icons.search_rounded, size: 19, color: c.textMuted),
-                          prefixIconConstraints: const BoxConstraints(minWidth: 36, minHeight: 36),
+                          prefixIcon: Icon(Icons.search_rounded,
+                              size: 19, color: c.textMuted),
+                          prefixIconConstraints:
+                              const BoxConstraints(minWidth: 36, minHeight: 36),
                           suffixIcon: _searchController.text.isNotEmpty
                               ? GestureDetector(
                                   onTap: () {
@@ -1179,7 +1267,8 @@ class _IssuesScreenState extends State<IssuesScreen> with RouteAware {
                                   ),
                                 )
                               : null,
-                          suffixIconConstraints: const BoxConstraints(minWidth: 34, minHeight: 34),
+                          suffixIconConstraints:
+                              const BoxConstraints(minWidth: 34, minHeight: 34),
                         ),
                         onChanged: (val) {
                           _controller.setSearchQuery(val);
@@ -1189,7 +1278,8 @@ class _IssuesScreenState extends State<IssuesScreen> with RouteAware {
                     )
                   : const Text(
                       'Issues',
-                      style: TextStyle(fontWeight: FontWeight.w700, fontSize: 20),
+                      style:
+                          TextStyle(fontWeight: FontWeight.w700, fontSize: 20),
                     )),
           actions: [
             if (_controller.isSelectionMode) ...[
@@ -1197,13 +1287,15 @@ class _IssuesScreenState extends State<IssuesScreen> with RouteAware {
               IconButton(
                 icon: Icon(
                   filteredIssues.isNotEmpty &&
-                          filteredIssues.every((i) => _controller.isIssueSelected(i.id))
+                          filteredIssues
+                              .every((i) => _controller.isIssueSelected(i.id))
                       ? Icons.deselect_rounded
                       : Icons.select_all_rounded,
                   size: 22,
                 ),
                 tooltip: filteredIssues.isNotEmpty &&
-                        filteredIssues.every((i) => _controller.isIssueSelected(i.id))
+                        filteredIssues
+                            .every((i) => _controller.isIssueSelected(i.id))
                     ? 'Deselect All'
                     : 'Select All',
                 onPressed: () => _controller.toggleSelectAll(),
@@ -1211,18 +1303,22 @@ class _IssuesScreenState extends State<IssuesScreen> with RouteAware {
 
               // Bulk Update Action
               IconButton(
-                icon: const Icon(Icons.drive_file_rename_outline_rounded, size: 22),
+                icon: const Icon(Icons.drive_file_rename_outline_rounded,
+                    size: 22),
                 tooltip: 'Bulk Update',
-                onPressed: _controller.selectedCount == 0 || _controller.isBulkActionLoading
+                onPressed: _controller.selectedCount == 0 ||
+                        _controller.isBulkActionLoading
                     ? null
                     : _showBulkUpdateSheet,
               ),
 
               // Bulk Delete Action
               IconButton(
-                icon: const Icon(Icons.delete_outline_rounded, size: 22, color: Color(0xFFEF4444)),
+                icon: const Icon(Icons.delete_outline_rounded,
+                    size: 22, color: Color(0xFFEF4444)),
                 tooltip: 'Bulk Delete',
-                onPressed: _controller.selectedCount == 0 || _controller.isBulkActionLoading
+                onPressed: _controller.selectedCount == 0 ||
+                        _controller.isBulkActionLoading
                     ? null
                     : _showBulkDeleteDialog,
               ),
@@ -1305,7 +1401,8 @@ class _IssuesScreenState extends State<IssuesScreen> with RouteAware {
         ),
         bottomNavigationBar: _controller.isSelectionMode
             ? Container(
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
                 decoration: BoxDecoration(
                   color: c.surface,
                   border: Border(top: BorderSide(color: c.border)),
@@ -1322,30 +1419,39 @@ class _IssuesScreenState extends State<IssuesScreen> with RouteAware {
                     children: [
                       Expanded(
                         child: OutlinedButton.icon(
-                          onPressed: _controller.selectedCount == 0 || _controller.isBulkActionLoading
+                          onPressed: _controller.selectedCount == 0 ||
+                                  _controller.isBulkActionLoading
                               ? null
                               : _showBulkUpdateSheet,
-                          icon: const Icon(Icons.drive_file_rename_outline_rounded, size: 18),
-                          label: const Text('Bulk Update', style: TextStyle(fontWeight: FontWeight.w700)),
+                          icon: const Icon(
+                              Icons.drive_file_rename_outline_rounded,
+                              size: 18),
+                          label: const Text('Bulk Update',
+                              style: TextStyle(fontWeight: FontWeight.w700)),
                           style: OutlinedButton.styleFrom(
                             padding: const EdgeInsets.symmetric(vertical: 12),
-                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                            shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(10)),
                           ),
                         ),
                       ),
                       const SizedBox(width: 12),
                       Expanded(
                         child: ElevatedButton.icon(
-                          onPressed: _controller.selectedCount == 0 || _controller.isBulkActionLoading
+                          onPressed: _controller.selectedCount == 0 ||
+                                  _controller.isBulkActionLoading
                               ? null
                               : _showBulkDeleteDialog,
-                          icon: const Icon(Icons.delete_outline_rounded, size: 18),
-                          label: const Text('Bulk Delete', style: TextStyle(fontWeight: FontWeight.w700)),
+                          icon: const Icon(Icons.delete_outline_rounded,
+                              size: 18),
+                          label: const Text('Bulk Delete',
+                              style: TextStyle(fontWeight: FontWeight.w700)),
                           style: ElevatedButton.styleFrom(
                             backgroundColor: const Color(0xFFEF4444),
                             foregroundColor: Colors.white,
                             padding: const EdgeInsets.symmetric(vertical: 12),
-                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                            shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(10)),
                           ),
                         ),
                       ),
@@ -1370,7 +1476,8 @@ class _IssuesScreenState extends State<IssuesScreen> with RouteAware {
                       return _buildLoadingSkeleton(c);
                     }
 
-                    if (_controller.errorMessage != null && _controller.issues.isEmpty) {
+                    if (_controller.errorMessage != null &&
+                        _controller.issues.isEmpty) {
                       return _buildErrorState(c, _controller.errorMessage!);
                     }
 
@@ -1379,12 +1486,14 @@ class _IssuesScreenState extends State<IssuesScreen> with RouteAware {
                     }
 
                     return ListView.builder(
-                      physics: const AlwaysScrollableScrollPhysics(parent: BouncingScrollPhysics()),
+                      physics: const AlwaysScrollableScrollPhysics(
+                          parent: BouncingScrollPhysics()),
                       padding: const EdgeInsets.fromLTRB(16, 10, 16, 24),
                       itemCount: filteredIssues.length,
                       itemBuilder: (context, index) {
                         final issue = filteredIssues[index];
-                        final isSelected = _controller.isIssueSelected(issue.id);
+                        final isSelected =
+                            _controller.isIssueSelected(issue.id);
                         return _IssueCard(
                           issue: issue,
                           inSelectionMode: _controller.isSelectionMode,
@@ -1397,7 +1506,8 @@ class _IssuesScreenState extends State<IssuesScreen> with RouteAware {
                               _controller.toggleIssueSelection(issue.id);
                             }
                           },
-                          onSelectionChanged: (_) => _controller.toggleIssueSelection(issue.id),
+                          onSelectionChanged: (_) =>
+                              _controller.toggleIssueSelection(issue.id),
                         );
                       },
                     );
@@ -1423,7 +1533,8 @@ class _ActiveFilterChip extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.colors;
     return Chip(
-      label: Text(label, style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600)),
+      label: Text(label,
+          style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600)),
       deleteIcon: const Icon(Icons.close_rounded, size: 14),
       onDeleted: onDeleted,
       backgroundColor: c.accent.withAlpha(20),
@@ -1496,7 +1607,8 @@ class _IssueCard extends StatelessWidget {
                       child: Checkbox(
                         value: isSelected,
                         activeColor: c.accent,
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
+                        shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(4)),
                         onChanged: onSelectionChanged,
                       ),
                     ),
@@ -1506,149 +1618,152 @@ class _IssueCard extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                // Top row: ID, Project, Priority & Status
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                      decoration: BoxDecoration(
-                        color: c.border.withAlpha(120),
-                        borderRadius: BorderRadius.circular(5),
+                      // Top row: ID, Project, Priority & Status
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 6, vertical: 2),
+                            decoration: BoxDecoration(
+                              color: c.border.withAlpha(120),
+                              borderRadius: BorderRadius.circular(5),
+                            ),
+                            child: Text(
+                              '#${issue.id}',
+                              style: TextStyle(
+                                fontFamily: 'Sora',
+                                fontSize: 11,
+                                fontWeight: FontWeight.w700,
+                                color: c.textMuted,
+                              ),
+                            ),
+                          ),
+                          if (project != null) ...[
+                            const SizedBox(width: 8),
+                            Container(
+                              width: 7,
+                              height: 7,
+                              decoration: BoxDecoration(
+                                color: project.color,
+                                shape: BoxShape.circle,
+                              ),
+                            ),
+                            const SizedBox(width: 5),
+                            Flexible(
+                              child: Text(
+                                project.name,
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w600,
+                                  color: c.textMuted,
+                                ),
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                          ],
+                          const Spacer(),
+                          _buildPill(
+                            label: issue.priorityLabel,
+                            color: issue.priorityColor,
+                          ),
+                          const SizedBox(width: 6),
+                          _buildPill(
+                            label: issue.statusLabel,
+                            color: issue.statusColor,
+                          ),
+                        ],
                       ),
-                      child: Text(
-                        '#${issue.id}',
+                      const SizedBox(height: 10),
+
+                      // Issue Title
+                      Text(
+                        issue.title,
                         style: TextStyle(
                           fontFamily: 'Sora',
-                          fontSize: 11,
                           fontWeight: FontWeight.w700,
-                          color: c.textMuted,
+                          fontSize: 14.5,
+                          color: c.textPrimary,
+                          height: 1.25,
                         ),
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
                       ),
-                    ),
-                    if (project != null) ...[
-                      const SizedBox(width: 8),
-                      Container(
-                        width: 7,
-                        height: 7,
-                        decoration: BoxDecoration(
-                          color: project.color,
-                          shape: BoxShape.circle,
-                        ),
-                      ),
-                      const SizedBox(width: 5),
-                      Flexible(
-                        child: Text(
-                          project.name,
+
+                      // Description Snippet
+                      if (issue.description.trim().isNotEmpty) ...[
+                        const SizedBox(height: 5),
+                        Text(
+                          issue.description.trim(),
                           style: TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w600,
+                            fontSize: 12.5,
                             color: c.textMuted,
+                            height: 1.3,
                           ),
+                          maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                         ),
+                      ],
+                      const SizedBox(height: 12),
+
+                      // Footer: Assignee & Reporter/Time
+                      Row(
+                        children: [
+                          // Assignee
+                          if (assignee != null) ...[
+                            UserAvatar(
+                              name: assignee.name,
+                              initials: assignee.initials,
+                              avatarUrl: assignee.avatarUrl,
+                              avatarColor: assignee.avatarColor,
+                              size: 22,
+                            ),
+                            const SizedBox(width: 6),
+                            Text(
+                              assignee.name,
+                              style: TextStyle(
+                                fontSize: 12,
+                                fontWeight: FontWeight.w600,
+                                color: c.textPrimary,
+                              ),
+                            ),
+                          ] else ...[
+                            Icon(Icons.person_outline_rounded,
+                                size: 16, color: c.textMuted),
+                            const SizedBox(width: 4),
+                            Text(
+                              'Unassigned',
+                              style: TextStyle(
+                                fontSize: 12,
+                                color: c.textMuted,
+                                fontStyle: FontStyle.italic,
+                              ),
+                            ),
+                          ],
+                          const Spacer(),
+
+                          // Time and Reporter
+                          Icon(Icons.access_time_rounded,
+                              size: 12, color: c.textFaint),
+                          const SizedBox(width: 4),
+                          Text(
+                            reporter != null && reporter.name.isNotEmpty
+                                ? '${reporter.name.split(' ').first} · ${issue.timeAgo}'
+                                : issue.timeAgo,
+                            style: TextStyle(fontSize: 11, color: c.textFaint),
+                          ),
+                        ],
                       ),
                     ],
-                    const Spacer(),
-                    _buildPill(
-                      label: issue.priorityLabel,
-                      color: issue.priorityColor,
-                    ),
-                    const SizedBox(width: 6),
-                    _buildPill(
-                      label: issue.statusLabel,
-                      color: issue.statusColor,
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 10),
-
-                // Issue Title
-                Text(
-                  issue.title,
-                  style: TextStyle(
-                    fontFamily: 'Sora',
-                    fontWeight: FontWeight.w700,
-                    fontSize: 14.5,
-                    color: c.textPrimary,
-                    height: 1.25,
                   ),
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                ),
-
-                // Description Snippet
-                if (issue.description.trim().isNotEmpty) ...[
-                  const SizedBox(height: 5),
-                  Text(
-                    issue.description.trim(),
-                    style: TextStyle(
-                      fontSize: 12.5,
-                      color: c.textMuted,
-                      height: 1.3,
-                    ),
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                ],
-                const SizedBox(height: 12),
-
-                // Footer: Assignee & Reporter/Time
-                Row(
-                  children: [
-                    // Assignee
-                    if (assignee != null) ...[
-                      UserAvatar(
-                        name: assignee.name,
-                        initials: assignee.initials,
-                        avatarUrl: assignee.avatarUrl,
-                        avatarColor: assignee.avatarColor,
-                        size: 22,
-                      ),
-                      const SizedBox(width: 6),
-                      Text(
-                        assignee.name,
-                        style: TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w600,
-                          color: c.textPrimary,
-                        ),
-                      ),
-                    ] else ...[
-                      Icon(Icons.person_outline_rounded, size: 16, color: c.textMuted),
-                      const SizedBox(width: 4),
-                      Text(
-                        'Unassigned',
-                        style: TextStyle(
-                          fontSize: 12,
-                          color: c.textMuted,
-                          fontStyle: FontStyle.italic,
-                        ),
-                      ),
-                    ],
-                    const Spacer(),
-
-                    // Time and Reporter
-                    Icon(Icons.access_time_rounded, size: 12, color: c.textFaint),
-                    const SizedBox(width: 4),
-                    Text(
-                      reporter != null && reporter.name.isNotEmpty
-                          ? '${reporter.name.split(' ').first} · ${issue.timeAgo}'
-                          : issue.timeAgo,
-                      style: TextStyle(fontSize: 11, color: c.textFaint),
-                    ),
-                  ],
                 ),
               ],
             ),
           ),
-        ],
+        ),
       ),
-    ),
-  ),
-),
-);
-}
+    );
+  }
 
   Widget _buildPill({required String label, required Color color}) {
     return Container(
@@ -1669,4 +1784,3 @@ class _IssueCard extends StatelessWidget {
     );
   }
 }
-

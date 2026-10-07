@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../../../theme.dart';
-import '../../../utils/app_toast.dart';
+import 'package:sarachat/core/utils/app_toast.dart';
 import '../models/dm_message_model.dart';
 import 'dm_file_message.dart';
 import 'dm_image_message.dart';
@@ -60,8 +60,10 @@ class DmMessageBubble extends StatelessWidget {
                 ),
               if (isMe && !message.isDeleted && onDelete != null)
                 ListTile(
-                  leading: const Icon(Icons.delete_outline_rounded, size: 20, color: Colors.red),
-                  title: const Text('Delete Message', style: TextStyle(color: Colors.red)),
+                  leading: const Icon(Icons.delete_outline_rounded,
+                      size: 20, color: Colors.red),
+                  title: const Text('Delete Message',
+                      style: TextStyle(color: Colors.red)),
                   onTap: () {
                     Navigator.pop(ctx);
                     onDelete!();
@@ -82,7 +84,8 @@ class DmMessageBubble extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
       child: Row(
-        mainAxisAlignment: isMe ? MainAxisAlignment.end : MainAxisAlignment.start,
+        mainAxisAlignment:
+            isMe ? MainAxisAlignment.end : MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.end,
         children: [
           ConstrainedBox(
@@ -92,7 +95,8 @@ class DmMessageBubble extends StatelessWidget {
             child: GestureDetector(
               onLongPress: () => _showContextMenu(context),
               child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                 decoration: BoxDecoration(
                   color: isMe ? c.accent : c.surface,
                   borderRadius: BorderRadius.only(
@@ -113,7 +117,8 @@ class DmMessageBubble extends StatelessWidget {
                   ],
                 ),
                 child: Column(
-                  crossAxisAlignment: isMe ? CrossAxisAlignment.end : CrossAxisAlignment.start,
+                  crossAxisAlignment:
+                      isMe ? CrossAxisAlignment.end : CrossAxisAlignment.start,
                   children: [
                     // Deleted message state
                     if (isDeleted)
@@ -143,12 +148,14 @@ class DmMessageBubble extends StatelessWidget {
                       // Content by Type
                       if (message.type == 'image')
                         DmImageMessage(message: message, isMe: isMe)
-                      else if (message.type == 'file' || message.type == 'document')
+                      else if (message.type == 'file' ||
+                          message.type == 'document')
                         DmFileMessage(message: message, isMe: isMe)
                       else if (message.type == 'voice')
                         DmVoiceMessage(message: message, isMe: isMe)
                       else if (message.type == 'poll')
-                        DmPollMessage(message: message, isMe: isMe, onVote: onVotePoll)
+                        DmPollMessage(
+                            message: message, isMe: isMe, onVote: onVotePoll)
                       else
                         Text(
                           message.body,
@@ -186,9 +193,13 @@ class DmMessageBubble extends StatelessWidget {
                         if (isMe && !isDeleted) ...[
                           const SizedBox(width: 4),
                           Icon(
-                            message.isRead ? Icons.done_all_rounded : Icons.done_rounded,
+                            message.isRead
+                                ? Icons.done_all_rounded
+                                : Icons.done_rounded,
                             size: 13,
-                            color: message.isRead ? const Color(0xFF67E8F9) : Colors.white70,
+                            color: message.isRead
+                                ? const Color(0xFF67E8F9)
+                                : Colors.white70,
                           ),
                         ],
                       ],

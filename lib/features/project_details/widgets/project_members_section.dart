@@ -40,7 +40,8 @@ class ProjectMembersSection extends StatelessWidget {
                 ),
                 const SizedBox(width: 8),
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                   decoration: BoxDecoration(
                     color: c.accentSoft,
                     borderRadius: BorderRadius.circular(12),
@@ -61,7 +62,8 @@ class ProjectMembersSection extends StatelessWidget {
                 onTap: onAddMemberTap,
                 borderRadius: BorderRadius.circular(10),
                 child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                   decoration: BoxDecoration(
                     color: c.accentSoft,
                     borderRadius: BorderRadius.circular(10),
@@ -70,7 +72,8 @@ class ProjectMembersSection extends StatelessWidget {
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Icon(Icons.person_add_rounded, size: 14, color: c.accentStrong),
+                      Icon(Icons.person_add_rounded,
+                          size: 14, color: c.accentStrong),
                       const SizedBox(width: 4),
                       Text(
                         'Add Member',
@@ -166,9 +169,10 @@ class ProjectMembersSection extends StatelessWidget {
                 CircleAvatar(
                   radius: 20,
                   backgroundColor: avatarColor,
-                  backgroundImage: member.avatarUrl != null && member.avatarUrl!.isNotEmpty
-                      ? NetworkImage(member.avatarUrl!)
-                      : null,
+                  backgroundImage:
+                      member.avatarUrl != null && member.avatarUrl!.isNotEmpty
+                          ? NetworkImage(member.avatarUrl!)
+                          : null,
                   child: member.avatarUrl == null || member.avatarUrl!.isEmpty
                       ? Text(
                           member.initials,
@@ -187,7 +191,9 @@ class ProjectMembersSection extends StatelessWidget {
                     width: 10,
                     height: 10,
                     decoration: BoxDecoration(
-                      color: member.isOnline ? const Color(0xFF10B981) : Colors.grey,
+                      color: member.isOnline
+                          ? const Color(0xFF10B981)
+                          : Colors.grey,
                       shape: BoxShape.circle,
                       border: Border.all(color: c.surface, width: 2),
                     ),
@@ -235,7 +241,8 @@ class ProjectMembersSection extends StatelessWidget {
             ),
 
             // Trailing arrow or options icon
-            Icon(Icons.chevron_right_rounded, size: 20, color: c.textMuted.withValues(alpha: 0.7)),
+            Icon(Icons.chevron_right_rounded,
+                size: 20, color: c.textMuted.withValues(alpha: 0.7)),
 
             /* Audio and Video call options commented out as feature is currently unavailable
             IconButton(

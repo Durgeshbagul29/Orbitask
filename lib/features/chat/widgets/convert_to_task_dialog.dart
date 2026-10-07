@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../theme.dart';
-import '../../../utils/app_toast.dart';
+import 'package:sarachat/core/utils/app_toast.dart';
 import '../models/message_model.dart';
 
 /// Modal dialog for converting a chat message into a project task.
@@ -117,8 +117,18 @@ class _ConvertToTaskDialogState extends State<ConvertToTaskDialog> {
   String get _formattedDeadlineDisplay {
     if (_selectedDeadline == null) return 'No deadline set';
     const months = [
-      'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-      'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
+      'Jan',
+      'Feb',
+      'Mar',
+      'Apr',
+      'May',
+      'Jun',
+      'Jul',
+      'Aug',
+      'Sep',
+      'Oct',
+      'Nov',
+      'Dec'
     ];
     return '${_selectedDeadline!.day} ${months[_selectedDeadline!.month - 1]} ${_selectedDeadline!.year}';
   }
@@ -207,8 +217,11 @@ class _ConvertToTaskDialogState extends State<ConvertToTaskDialog> {
                       ),
                     ),
                     IconButton(
-                      icon: Icon(Icons.close_rounded, color: c.textMuted, size: 20),
-                      onPressed: _isSubmitting ? null : () => Navigator.of(context).pop(false),
+                      icon: Icon(Icons.close_rounded,
+                          color: c.textMuted, size: 20),
+                      onPressed: _isSubmitting
+                          ? null
+                          : () => Navigator.of(context).pop(false),
                       padding: EdgeInsets.zero,
                       constraints: const BoxConstraints(),
                     ),
@@ -220,7 +233,8 @@ class _ConvertToTaskDialogState extends State<ConvertToTaskDialog> {
                 if (widget.message.body.isNotEmpty) ...[
                   Container(
                     width: double.infinity,
-                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                     decoration: BoxDecoration(
                       color: c.pageBg,
                       borderRadius: BorderRadius.circular(10),
@@ -258,17 +272,22 @@ class _ConvertToTaskDialogState extends State<ConvertToTaskDialog> {
                   style: TextStyle(fontSize: 14, color: c.textPrimary),
                   decoration: InputDecoration(
                     hintText: 'Enter task title',
-                    hintStyle: TextStyle(color: c.textMuted.withValues(alpha: 0.6), fontSize: 13.5),
+                    hintStyle: TextStyle(
+                        color: c.textMuted.withValues(alpha: 0.6),
+                        fontSize: 13.5),
                     filled: true,
                     fillColor: c.pageBg,
-                    contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                    contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 14, vertical: 12),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
-                      borderSide: BorderSide(color: c.border.withValues(alpha: 0.6)),
+                      borderSide:
+                          BorderSide(color: c.border.withValues(alpha: 0.6)),
                     ),
                     enabledBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
-                      borderSide: BorderSide(color: c.border.withValues(alpha: 0.6)),
+                      borderSide:
+                          BorderSide(color: c.border.withValues(alpha: 0.6)),
                     ),
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
@@ -296,11 +315,14 @@ class _ConvertToTaskDialogState extends State<ConvertToTaskDialog> {
                 const SizedBox(height: 8),
                 Row(
                   children: [
-                    _buildPriorityChip('low', 'Low', const Color(0xFF3B82F6), c),
+                    _buildPriorityChip(
+                        'low', 'Low', const Color(0xFF3B82F6), c),
                     const SizedBox(width: 8),
-                    _buildPriorityChip('medium', 'Medium', const Color(0xFFF59E0B), c),
+                    _buildPriorityChip(
+                        'medium', 'Medium', const Color(0xFFF59E0B), c),
                     const SizedBox(width: 8),
-                    _buildPriorityChip('high', 'High', const Color(0xFFEF4444), c),
+                    _buildPriorityChip(
+                        'high', 'High', const Color(0xFFEF4444), c),
                   ],
                 ),
                 const SizedBox(height: 16),
@@ -319,18 +341,22 @@ class _ConvertToTaskDialogState extends State<ConvertToTaskDialog> {
                   onTap: _isSubmitting ? null : _pickDeadline,
                   borderRadius: BorderRadius.circular(12),
                   child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 14, vertical: 12),
                     decoration: BoxDecoration(
                       color: c.pageBg,
                       borderRadius: BorderRadius.circular(12),
-                      border: Border.all(color: c.border.withValues(alpha: 0.6)),
+                      border:
+                          Border.all(color: c.border.withValues(alpha: 0.6)),
                     ),
                     child: Row(
                       children: [
                         Icon(
                           Icons.calendar_today_rounded,
                           size: 16,
-                          color: _selectedDeadline != null ? c.accentStrong : c.textMuted,
+                          color: _selectedDeadline != null
+                              ? c.accentStrong
+                              : c.textMuted,
                         ),
                         const SizedBox(width: 10),
                         Expanded(
@@ -338,17 +364,23 @@ class _ConvertToTaskDialogState extends State<ConvertToTaskDialog> {
                             _formattedDeadlineDisplay,
                             style: TextStyle(
                               fontSize: 13.5,
-                              color: _selectedDeadline != null ? c.textPrimary : c.textMuted,
-                              fontWeight: _selectedDeadline != null ? FontWeight.w600 : FontWeight.w400,
+                              color: _selectedDeadline != null
+                                  ? c.textPrimary
+                                  : c.textMuted,
+                              fontWeight: _selectedDeadline != null
+                                  ? FontWeight.w600
+                                  : FontWeight.w400,
                             ),
                           ),
                         ),
                         if (_selectedDeadline != null && !_isSubmitting)
                           IconButton(
-                            icon: Icon(Icons.close_rounded, size: 16, color: c.textMuted),
+                            icon: Icon(Icons.close_rounded,
+                                size: 16, color: c.textMuted),
                             padding: EdgeInsets.zero,
                             constraints: const BoxConstraints(),
-                            onPressed: () => setState(() => _selectedDeadline = null),
+                            onPressed: () =>
+                                setState(() => _selectedDeadline = null),
                             tooltip: 'Clear deadline',
                           ),
                       ],
@@ -362,13 +394,17 @@ class _ConvertToTaskDialogState extends State<ConvertToTaskDialog> {
                   mainAxisAlignment: MainAxisAlignment.end,
                   children: [
                     TextButton(
-                      onPressed: _isSubmitting ? null : () => Navigator.of(context).pop(false),
+                      onPressed: _isSubmitting
+                          ? null
+                          : () => Navigator.of(context).pop(false),
                       style: TextButton.styleFrom(
-                        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 16, vertical: 10),
                       ),
                       child: Text(
                         'Cancel',
-                        style: TextStyle(color: c.textMuted, fontWeight: FontWeight.w600),
+                        style: TextStyle(
+                            color: c.textMuted, fontWeight: FontWeight.w600),
                       ),
                     ),
                     const SizedBox(width: 10),
@@ -378,8 +414,10 @@ class _ConvertToTaskDialogState extends State<ConvertToTaskDialog> {
                         backgroundColor: c.accentStrong,
                         foregroundColor: Colors.white,
                         elevation: 0,
-                        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 20, vertical: 12),
+                        shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(12)),
                       ),
                       child: _isSubmitting
                           ? const SizedBox(
@@ -392,7 +430,8 @@ class _ConvertToTaskDialogState extends State<ConvertToTaskDialog> {
                             )
                           : const Text(
                               'Convert to Task',
-                              style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600),
+                              style: TextStyle(
+                                  fontSize: 13.5, fontWeight: FontWeight.w600),
                             ),
                     ),
                   ],
@@ -405,12 +444,15 @@ class _ConvertToTaskDialogState extends State<ConvertToTaskDialog> {
     );
   }
 
-  Widget _buildPriorityChip(String key, String label, Color color, AppColors c) {
+  Widget _buildPriorityChip(
+      String key, String label, Color color, AppColors c) {
     final isSelected = _selectedPriority == key;
 
     return Expanded(
       child: InkWell(
-        onTap: _isSubmitting ? null : () => setState(() => _selectedPriority = key),
+        onTap: _isSubmitting
+            ? null
+            : () => setState(() => _selectedPriority = key),
         borderRadius: BorderRadius.circular(10),
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 150),

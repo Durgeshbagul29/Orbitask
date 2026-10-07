@@ -1,4 +1,4 @@
-import '../../../constants/api_endpoints.dart';
+import 'package:sarachat/core/config/api_endpoints.dart';
 import '../../../core/network/api_client.dart';
 import '../../../core/storage/auth_storage.dart';
 import '../../../core/storage/session_manager.dart';

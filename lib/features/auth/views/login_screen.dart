@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import '../../../theme.dart';
-import '../../../app_state.dart';
-import '../../../constants/app_constants.dart';
+import 'package:sarachat/app/app_state.dart';
+import 'package:sarachat/core/constants/app_constants.dart';
 import '../../../core/error/app_exception.dart';
 import '../../../core/error/error_messages.dart';
-import '../../../utils/app_toast.dart';
-import '../../../main.dart';
+import 'package:sarachat/core/utils/app_toast.dart';
+import '../../../screens/root_shell.dart';
 import '../controllers/login_controller.dart';
 import 'forgot_password_screen.dart';
 
@@ -186,11 +186,14 @@ class _LoginScreenState extends State<LoginScreen> {
                     style: TextStyle(color: c.textPrimary, fontSize: 14),
                     decoration: InputDecoration(
                       hintText: 'name@company.com',
-                      hintStyle: TextStyle(color: c.textMuted.withAlpha(120), fontSize: 14),
-                      prefixIcon: Icon(Icons.mail_outline_rounded, size: 20, color: c.textMuted),
+                      hintStyle: TextStyle(
+                          color: c.textMuted.withAlpha(120), fontSize: 14),
+                      prefixIcon: Icon(Icons.mail_outline_rounded,
+                          size: 20, color: c.textMuted),
                       filled: true,
                       fillColor: c.surface,
-                      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                      contentPadding: const EdgeInsets.symmetric(
+                          horizontal: 16, vertical: 14),
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(12),
                         borderSide: BorderSide(color: c.border),
@@ -205,7 +208,8 @@ class _LoginScreenState extends State<LoginScreen> {
                       ),
                       errorBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(12),
-                        borderSide: const BorderSide(color: Colors.redAccent, width: 1),
+                        borderSide:
+                            const BorderSide(color: Colors.redAccent, width: 1),
                       ),
                     ),
                     validator: (val) {
@@ -213,7 +217,8 @@ class _LoginScreenState extends State<LoginScreen> {
                       if (trimmed.isEmpty) {
                         return ErrorMessages.emailRequired;
                       }
-                      if (!RegExp(r'^[\w\.-]+@([\w-]+\.)+[\w-]{2,4}$').hasMatch(trimmed)) {
+                      if (!RegExp(r'^[\w\.-]+@([\w-]+\.)+[\w-]{2,4}$')
+                          .hasMatch(trimmed)) {
                         return ErrorMessages.emailInvalid;
                       }
                       return null;
@@ -242,19 +247,25 @@ class _LoginScreenState extends State<LoginScreen> {
                     style: TextStyle(color: c.textPrimary, fontSize: 14),
                     decoration: InputDecoration(
                       hintText: '••••••••',
-                      hintStyle: TextStyle(color: c.textMuted.withAlpha(120), fontSize: 14),
-                      prefixIcon: Icon(Icons.lock_outline_rounded, size: 20, color: c.textMuted),
+                      hintStyle: TextStyle(
+                          color: c.textMuted.withAlpha(120), fontSize: 14),
+                      prefixIcon: Icon(Icons.lock_outline_rounded,
+                          size: 20, color: c.textMuted),
                       suffixIcon: IconButton(
                         icon: Icon(
-                          _obscurePassword ? Icons.visibility_outlined : Icons.visibility_off_outlined,
+                          _obscurePassword
+                              ? Icons.visibility_outlined
+                              : Icons.visibility_off_outlined,
                           size: 20,
                           color: c.textMuted,
                         ),
-                        onPressed: () => setState(() => _obscurePassword = !_obscurePassword),
+                        onPressed: () => setState(
+                            () => _obscurePassword = !_obscurePassword),
                       ),
                       filled: true,
                       fillColor: c.surface,
-                      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                      contentPadding: const EdgeInsets.symmetric(
+                          horizontal: 16, vertical: 14),
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(12),
                         borderSide: BorderSide(color: c.border),
@@ -269,7 +280,8 @@ class _LoginScreenState extends State<LoginScreen> {
                       ),
                       errorBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(12),
-                        borderSide: const BorderSide(color: Colors.redAccent, width: 1),
+                        borderSide:
+                            const BorderSide(color: Colors.redAccent, width: 1),
                       ),
                     ),
                     validator: (val) {
@@ -296,7 +308,8 @@ class _LoginScreenState extends State<LoginScreen> {
                               );
                             },
                       style: TextButton.styleFrom(
-                        padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 4, vertical: 4),
                         minimumSize: Size.zero,
                         tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                         foregroundColor: c.accent,
@@ -316,15 +329,18 @@ class _LoginScreenState extends State<LoginScreen> {
                   if (_loginController.errorMessage != null) ...[
                     const SizedBox(height: 14),
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 12, vertical: 8),
                       decoration: BoxDecoration(
                         color: Colors.redAccent.withAlpha(25),
                         borderRadius: BorderRadius.circular(8),
-                        border: Border.all(color: Colors.redAccent.withAlpha(80)),
+                        border:
+                            Border.all(color: Colors.redAccent.withAlpha(80)),
                       ),
                       child: Row(
                         children: [
-                          const Icon(Icons.error_outline_rounded, size: 16, color: Colors.redAccent),
+                          const Icon(Icons.error_outline_rounded,
+                              size: 16, color: Colors.redAccent),
                           const SizedBox(width: 8),
                           Expanded(
                             child: Text(

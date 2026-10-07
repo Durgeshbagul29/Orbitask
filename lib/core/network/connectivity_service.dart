@@ -28,19 +28,17 @@ class ConnectivityService extends ChangeNotifier {
 
     // Safely try subscribing to the platform stream
     try {
-      _subscription = _connectivity.onConnectivityChanged
-          .handleError((error) {
-            // If platform channel is missing before full restart, fall back to periodic reachability check
-            _startFallbackPolling();
-          })
-          .listen(
-            (results) {
-              _scheduleCheck();
-            },
-            onError: (error) {
-              _startFallbackPolling();
-            },
-          );
+      _subscription = _connectivity.onConnectivityChanged.handleError((error) {
+        // If platform channel is missing before full restart, fall back to periodic reachability check
+        _startFallbackPolling();
+      }).listen(
+        (results) {
+          _scheduleCheck();
+        },
+        onError: (error) {
+          _startFallbackPolling();
+        },
+      );
     } catch (_) {
       _startFallbackPolling();
     }

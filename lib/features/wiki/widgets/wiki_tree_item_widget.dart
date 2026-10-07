@@ -32,7 +32,8 @@ class WikiTreeItemWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.colors;
     final hasChildren = node.children.isNotEmpty;
-    final coverColor = WikiColorPickerWidget.parseHex(node.coverColor, fallback: c.accent);
+    final coverColor =
+        WikiColorPickerWidget.parseHex(node.coverColor, fallback: c.accent);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -78,7 +79,8 @@ class WikiTreeItemWidget extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: coverColor.withAlpha(25),
                     borderRadius: BorderRadius.circular(7),
-                    border: Border.all(color: coverColor.withAlpha(60), width: 0.8),
+                    border:
+                        Border.all(color: coverColor.withAlpha(60), width: 0.8),
                   ),
                   alignment: Alignment.center,
                   child: Text(
@@ -97,7 +99,8 @@ class WikiTreeItemWidget extends StatelessWidget {
                     style: TextStyle(
                       fontFamily: 'Sora',
                       fontSize: level == 0 ? 14 : 13,
-                      fontWeight: level == 0 ? FontWeight.w600 : FontWeight.w500,
+                      fontWeight:
+                          level == 0 ? FontWeight.w600 : FontWeight.w500,
                       color: c.textPrimary,
                     ),
                   ),
@@ -117,10 +120,12 @@ class WikiTreeItemWidget extends StatelessWidget {
 
                 // Actions 3-dot popup menu
                 PopupMenuButton<String>(
-                  icon: Icon(Icons.more_vert_rounded, size: 18, color: c.textMuted),
+                  icon: Icon(Icons.more_vert_rounded,
+                      size: 18, color: c.textMuted),
                   padding: EdgeInsets.zero,
                   constraints: const BoxConstraints(),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                  shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12)),
                   color: c.surface,
                   onSelected: (val) {
                     switch (val) {
@@ -146,9 +151,11 @@ class WikiTreeItemWidget extends StatelessWidget {
                       value: 'open',
                       child: Row(
                         children: [
-                          Icon(Icons.open_in_new_rounded, size: 16, color: c.textPrimary),
+                          Icon(Icons.open_in_new_rounded,
+                              size: 16, color: c.textPrimary),
                           const SizedBox(width: 10),
-                          const Text('Open Document', style: TextStyle(fontSize: 13)),
+                          const Text('Open Document',
+                              style: TextStyle(fontSize: 13)),
                         ],
                       ),
                     ),
@@ -156,9 +163,11 @@ class WikiTreeItemWidget extends StatelessWidget {
                       value: 'subpage',
                       child: Row(
                         children: [
-                          Icon(Icons.add_circle_outline_rounded, size: 16, color: c.accent),
+                          Icon(Icons.add_circle_outline_rounded,
+                              size: 16, color: c.accent),
                           const SizedBox(width: 10),
-                          const Text('Add Sub-page', style: TextStyle(fontSize: 13)),
+                          const Text('Add Sub-page',
+                              style: TextStyle(fontSize: 13)),
                         ],
                       ),
                     ),
@@ -186,7 +195,9 @@ class WikiTreeItemWidget extends StatelessWidget {
                       child: Row(
                         children: [
                           Icon(
-                            node.isLocked ? Icons.lock_open_rounded : Icons.lock_outline_rounded,
+                            node.isLocked
+                                ? Icons.lock_open_rounded
+                                : Icons.lock_outline_rounded,
                             size: 16,
                             color: c.secondary,
                           ),
@@ -203,7 +214,8 @@ class WikiTreeItemWidget extends StatelessWidget {
                       value: 'delete',
                       child: Row(
                         children: [
-                          Icon(Icons.delete_outline_rounded, size: 16, color: c.danger),
+                          Icon(Icons.delete_outline_rounded,
+                              size: 16, color: c.danger),
                           const SizedBox(width: 10),
                           Text(
                             'Delete Page',

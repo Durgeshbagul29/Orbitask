@@ -90,10 +90,13 @@ class _DeleteMessageDialogState extends State<DeleteMessageDialog> {
               children: [
                 // Cancel
                 TextButton(
-                  onPressed: _isDeleting ? null : () => Navigator.of(context).pop(false),
+                  onPressed: _isDeleting
+                      ? null
+                      : () => Navigator.of(context).pop(false),
                   style: TextButton.styleFrom(
                     foregroundColor: c.textMuted,
-                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
                   ),
                   child: const Text(
                     'Cancel',
@@ -112,7 +115,8 @@ class _DeleteMessageDialogState extends State<DeleteMessageDialog> {
                     backgroundColor: c.danger,
                     foregroundColor: Colors.white,
                     elevation: 0,
-                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(10),
                     ),

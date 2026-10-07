@@ -16,7 +16,8 @@ class DmShimmerLoader extends StatefulWidget {
   State<DmShimmerLoader> createState() => _DmShimmerLoaderState();
 }
 
-class _DmShimmerLoaderState extends State<DmShimmerLoader> with SingleTickerProviderStateMixin {
+class _DmShimmerLoaderState extends State<DmShimmerLoader>
+    with SingleTickerProviderStateMixin {
   late final AnimationController _controller;
   late final Animation<double> _animation;
 
@@ -46,7 +47,8 @@ class _DmShimmerLoaderState extends State<DmShimmerLoader> with SingleTickerProv
     return AnimatedBuilder(
       animation: _animation,
       builder: (context, _) {
-        final shimmerColor = (c.isDark ? Colors.white : Colors.black).withValues(alpha: _animation.value * 0.08);
+        final shimmerColor = (c.isDark ? Colors.white : Colors.black)
+            .withValues(alpha: _animation.value * 0.08);
 
         if (widget.isChat) {
           return ListView.builder(

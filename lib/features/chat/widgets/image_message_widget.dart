@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:open_filex/open_filex.dart';
 import '../../../core/storage/auth_storage.dart';
 import '../../../theme.dart';
-import '../../../utils/app_toast.dart';
+import 'package:sarachat/core/utils/app_toast.dart';
 import '../models/message_model.dart';
 import '../models/media_download_state.dart';
 import '../services/media_download_service.dart';
@@ -79,7 +79,8 @@ class _ImageMessageWidgetState extends State<ImageMessageWidget> {
       url: rawUrl,
       messageId: _messageId,
       type: MediaType.image,
-      originalFileName: widget.message.attachment?.fileName ?? widget.message.attachment?.name,
+      originalFileName: widget.message.attachment?.fileName ??
+          widget.message.attachment?.name,
       mimeType: widget.message.attachment?.mimeType,
       context: mounted ? context : null,
       openAfter: false,
@@ -111,13 +112,15 @@ class _ImageMessageWidgetState extends State<ImageMessageWidget> {
     final attachment = widget.message.attachment;
     final rawUrl = attachment?.url;
 
-    debugPrint('[ImageMessageWidget] Message $_messageId: type=${widget.message.type}, url=$rawUrl, hasLocal=${_localPath != null}');
+    debugPrint(
+        '[ImageMessageWidget] Message $_messageId: type=${widget.message.type}, url=$rawUrl, hasLocal=${_localPath != null}');
 
     // If local file exists and is valid, display it directly
     final hasValidLocal = MediaStorageService.isFileValid(_localPath);
 
     return GestureDetector(
-      onTap: () => _openFullscreen(context, hasValidLocal ? _localPath : null, rawUrl),
+      onTap: () =>
+          _openFullscreen(context, hasValidLocal ? _localPath : null, rawUrl),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(10),
         child: Container(
@@ -134,7 +137,8 @@ class _ImageMessageWidgetState extends State<ImageMessageWidget> {
                   child: Image.file(
                     File(_localPath!),
                     fit: BoxFit.cover,
-                    errorBuilder: (_, __, ___) => _buildNetworkOrPlaceholder(c, rawUrl),
+                    errorBuilder: (_, __, ___) =>
+                        _buildNetworkOrPlaceholder(c, rawUrl),
                   ),
                 )
               else if (rawUrl != null && rawUrl.isNotEmpty)
@@ -166,7 +170,9 @@ class _ImageMessageWidgetState extends State<ImageMessageWidget> {
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    if (!hasValidLocal && rawUrl != null && rawUrl.isNotEmpty) ...[
+                    if (!hasValidLocal &&
+                        rawUrl != null &&
+                        rawUrl.isNotEmpty) ...[
                       GestureDetector(
                         onTap: _saveLocally,
                         child: Container(
@@ -236,7 +242,8 @@ class _ImageMessageWidgetState extends State<ImageMessageWidget> {
           );
         },
         errorBuilder: (context, error, stackTrace) {
-          debugPrint('[ImageMessageWidget] Network load failed for message $_messageId ($url): $error');
+          debugPrint(
+              '[ImageMessageWidget] Network load failed for message $_messageId ($url): $error');
           return _buildErrorState(c);
         },
       ),
@@ -267,7 +274,8 @@ class _ImageMessageWidgetState extends State<ImageMessageWidget> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(Icons.broken_image_rounded, color: Colors.white70, size: 30),
+            const Icon(Icons.broken_image_rounded,
+                color: Colors.white70, size: 30),
             const SizedBox(height: 6),
             GestureDetector(
               onTap: () {
@@ -276,7 +284,8 @@ class _ImageMessageWidgetState extends State<ImageMessageWidget> {
                 });
               },
               child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
                 decoration: BoxDecoration(
                   color: Colors.white24,
                   borderRadius: BorderRadius.circular(16),
@@ -304,7 +313,8 @@ class _ImageMessageWidgetState extends State<ImageMessageWidget> {
     );
   }
 
-  void _openFullscreen(BuildContext context, String? localPath, String? remoteUrl) {
+  void _openFullscreen(
+      BuildContext context, String? localPath, String? remoteUrl) {
     Navigator.of(context).push(
       MaterialPageRoute(
         builder: (_) => _FullscreenImageViewer(
@@ -377,7 +387,8 @@ class _FullscreenImageViewerState extends State<_FullscreenImageViewer> {
             onTap: _toggleBars,
             onDoubleTap: () {
               if (_transformController.value.isIdentity()) {
-                _transformController.value = Matrix4.diagonal3Values(2.5, 2.5, 1.0);
+                _transformController.value =
+                    Matrix4.diagonal3Values(2.5, 2.5, 1.0);
               } else {
                 _resetZoom();
               }
@@ -421,13 +432,15 @@ class _FullscreenImageViewerState extends State<_FullscreenImageViewer> {
                 child: SafeArea(
                   bottom: false,
                   child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
                     child: Row(
                       children: [
                         IconButton(
                           tooltip: 'Back',
                           onPressed: () => Navigator.pop(context),
-                          icon: const Icon(Icons.arrow_back_rounded, color: Colors.white, size: 24),
+                          icon: const Icon(Icons.arrow_back_rounded,
+                              color: Colors.white, size: 24),
                         ),
                         const SizedBox(width: 8),
                         Expanded(
@@ -445,13 +458,15 @@ class _FullscreenImageViewerState extends State<_FullscreenImageViewer> {
                         IconButton(
                           tooltip: 'Reset Zoom',
                           onPressed: _resetZoom,
-                          icon: const Icon(Icons.fit_screen_rounded, color: Colors.white, size: 22),
+                          icon: const Icon(Icons.fit_screen_rounded,
+                              color: Colors.white, size: 22),
                         ),
                         if (widget.onSaveLocally != null)
                           IconButton(
                             tooltip: 'Save to Device',
                             onPressed: widget.onSaveLocally,
-                            icon: const Icon(Icons.download_rounded, color: Colors.white, size: 22),
+                            icon: const Icon(Icons.download_rounded,
+                                color: Colors.white, size: 22),
                           ),
                         if (widget.localPath != null)
                           IconButton(
@@ -459,7 +474,8 @@ class _FullscreenImageViewerState extends State<_FullscreenImageViewer> {
                             onPressed: () {
                               OpenFilex.open(widget.localPath!);
                             },
-                            icon: const Icon(Icons.open_in_new_rounded, color: Colors.white, size: 22),
+                            icon: const Icon(Icons.open_in_new_rounded,
+                                color: Colors.white, size: 22),
                           ),
                       ],
                     ),
@@ -507,14 +523,16 @@ class _FullscreenImageViewerState extends State<_FullscreenImageViewer> {
             children: [
               Icon(Icons.broken_image_rounded, color: Colors.white60, size: 48),
               SizedBox(height: 8),
-              Text('Failed to load image', style: TextStyle(color: Colors.white60)),
+              Text('Failed to load image',
+                  style: TextStyle(color: Colors.white60)),
             ],
           ),
         ),
       );
     }
     return const Center(
-      child: Icon(Icons.image_not_supported_rounded, color: Colors.white60, size: 48),
+      child: Icon(Icons.image_not_supported_rounded,
+          color: Colors.white60, size: 48),
     );
   }
 }

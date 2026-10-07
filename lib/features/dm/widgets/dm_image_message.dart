@@ -23,7 +23,8 @@ class DmImageMessage extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(Icons.broken_image_rounded, size: 24, color: Colors.grey),
+            const Icon(Icons.broken_image_rounded,
+                size: 24, color: Colors.grey),
             const SizedBox(width: 8),
             Text(
               message.body.isNotEmpty ? message.body : 'Image unavailable',
@@ -73,7 +74,8 @@ class DmImageMessage extends StatelessWidget {
                       child: CircularProgressIndicator(
                         strokeWidth: 2,
                         value: progress.expectedTotalBytes != null
-                            ? progress.cumulativeBytesLoaded / progress.expectedTotalBytes!
+                            ? progress.cumulativeBytesLoaded /
+                                progress.expectedTotalBytes!
                             : null,
                         color: isMe ? Colors.white : null,
                       ),
@@ -88,9 +90,11 @@ class DmImageMessage extends StatelessWidget {
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Icon(Icons.broken_image_rounded, size: 36, color: Colors.grey),
+                        Icon(Icons.broken_image_rounded,
+                            size: 36, color: Colors.grey),
                         SizedBox(height: 6),
-                        Text('Image failed to load', style: TextStyle(fontSize: 11, color: Colors.grey)),
+                        Text('Image failed to load',
+                            style: TextStyle(fontSize: 11, color: Colors.grey)),
                       ],
                     ),
                   ),
@@ -103,10 +107,14 @@ class DmImageMessage extends StatelessWidget {
                   left: 0,
                   right: 0,
                   child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                     decoration: BoxDecoration(
                       gradient: LinearGradient(
-                        colors: [Colors.transparent, Colors.black.withValues(alpha: 0.65)],
+                        colors: [
+                          Colors.transparent,
+                          Colors.black.withValues(alpha: 0.65)
+                        ],
                         begin: Alignment.topCenter,
                         end: Alignment.bottomCenter,
                       ),

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../theme.dart';
-import '../../../utils/app_toast.dart';
+import 'package:sarachat/core/utils/app_toast.dart';
 import '../controllers/calendar_controller.dart';
 import '../models/calendar_event_model.dart';
 
@@ -24,7 +24,8 @@ class CalendarDeleteDialog extends StatefulWidget {
     return showDialog<bool>(
       context: context,
       barrierDismissible: false,
-      builder: (_) => CalendarDeleteDialog(event: event, controller: controller),
+      builder: (_) =>
+          CalendarDeleteDialog(event: event, controller: controller),
     );
   }
 
@@ -52,7 +53,8 @@ class _CalendarDeleteDialogState extends State<CalendarDeleteDialog> {
     } catch (e) {
       if (mounted) {
         setState(() => _isDeleting = false);
-        final raw = e.toString().replaceFirst(RegExp(r'^[A-Za-z]+Exception:\s*'), '');
+        final raw =
+            e.toString().replaceFirst(RegExp(r'^[A-Za-z]+Exception:\s*'), '');
         AppToast.error(raw.isEmpty ? 'Failed to delete event' : raw);
       }
     }
@@ -175,7 +177,9 @@ class _CalendarDeleteDialogState extends State<CalendarDeleteDialog> {
               children: [
                 Expanded(
                   child: OutlinedButton(
-                    onPressed: _isDeleting ? null : () => Navigator.of(context).pop(false),
+                    onPressed: _isDeleting
+                        ? null
+                        : () => Navigator.of(context).pop(false),
                     style: OutlinedButton.styleFrom(
                       foregroundColor: c.textPrimary,
                       side: BorderSide(color: c.border),
@@ -184,7 +188,8 @@ class _CalendarDeleteDialogState extends State<CalendarDeleteDialog> {
                         borderRadius: BorderRadius.circular(10),
                       ),
                     ),
-                    child: const Text('Cancel', style: TextStyle(fontWeight: FontWeight.w600)),
+                    child: const Text('Cancel',
+                        style: TextStyle(fontWeight: FontWeight.w600)),
                   ),
                 ),
                 const SizedBox(width: 12),
@@ -209,7 +214,8 @@ class _CalendarDeleteDialogState extends State<CalendarDeleteDialog> {
                               color: Colors.white,
                             ),
                           )
-                        : const Text('Delete', style: TextStyle(fontWeight: FontWeight.w700)),
+                        : const Text('Delete',
+                            style: TextStyle(fontWeight: FontWeight.w700)),
                   ),
                 ),
               ],

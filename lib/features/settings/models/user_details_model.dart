@@ -18,8 +18,10 @@ class UserDetailsModel {
         : json;
 
     return UserDetailsModel(
-      user: UserProfileData.fromJson(data['user'] as Map<String, dynamic>? ?? {}),
-      taskStats: UserTaskStats.fromJson(data['task_stats'] as Map<String, dynamic>? ?? {}),
+      user:
+          UserProfileData.fromJson(data['user'] as Map<String, dynamic>? ?? {}),
+      taskStats: UserTaskStats.fromJson(
+          data['task_stats'] as Map<String, dynamic>? ?? {}),
       projects: (data['projects'] as List<dynamic>?)
               ?.map((e) => UserProjectItem.fromJson(e as Map<String, dynamic>))
               .toList() ??

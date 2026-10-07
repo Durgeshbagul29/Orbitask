@@ -389,7 +389,8 @@ class PreferencesSection extends StatelessWidget {
                     label,
                     style: TextStyle(
                       fontSize: 13,
-                      fontWeight: isSelected ? FontWeight.w700 : FontWeight.w600,
+                      fontWeight:
+                          isSelected ? FontWeight.w700 : FontWeight.w600,
                       color: isSelected ? c.accent : c.textPrimary,
                       fontFamily: 'Sora',
                     ),

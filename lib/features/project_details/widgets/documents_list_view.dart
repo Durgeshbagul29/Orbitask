@@ -23,7 +23,8 @@ class DocumentsListView extends StatelessWidget {
       return MediaEmptyState(
         icon: Icons.folder_open_outlined,
         title: 'No files shared yet',
-        subtitle: 'Documents, PDFs, audio notes, and attachments shared in this project will appear here.',
+        subtitle:
+            'Documents, PDFs, audio notes, and attachments shared in this project will appear here.',
         onAction: onRefresh,
         actionLabel: onRefresh != null ? 'Refresh' : null,
       );

@@ -77,7 +77,8 @@ class ProjectHeader extends StatelessWidget {
                 onTap: onOpenChat,
                 borderRadius: BorderRadius.circular(12),
                 child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                   decoration: BoxDecoration(
                     color: c.accentSoft,
                     borderRadius: BorderRadius.circular(12),
@@ -86,7 +87,8 @@ class ProjectHeader extends StatelessWidget {
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Icon(Icons.chat_bubble_outline_rounded, size: 16, color: c.accentStrong),
+                      Icon(Icons.chat_bubble_outline_rounded,
+                          size: 16, color: c.accentStrong),
                       const SizedBox(width: 6),
                       Text(
                         'Chat',
@@ -174,7 +176,8 @@ class ProjectHeader extends StatelessWidget {
                       const SizedBox(height: 4),
                       Row(
                         children: [
-                          Icon(Icons.person_outline_rounded, size: 13, color: c.textMuted),
+                          Icon(Icons.person_outline_rounded,
+                              size: 13, color: c.textMuted),
                           const SizedBox(width: 4),
                           Expanded(
                             child: Text(
@@ -224,7 +227,8 @@ class ProjectHeader extends StatelessWidget {
 
               // Deadline Chip
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
                 decoration: BoxDecoration(
                   color: c.pageBg,
                   borderRadius: BorderRadius.circular(20),
@@ -233,7 +237,8 @@ class ProjectHeader extends StatelessWidget {
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Icon(Icons.calendar_today_rounded, size: 12, color: c.textMuted),
+                    Icon(Icons.calendar_today_rounded,
+                        size: 12, color: c.textMuted),
                     const SizedBox(width: 5),
                     Text(
                       project.formattedDeadline,
@@ -253,7 +258,8 @@ class ProjectHeader extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: projectColor.withValues(alpha: 0.09),
                   borderRadius: BorderRadius.circular(20),
-                  border: Border.all(color: projectColor.withValues(alpha: 0.2)),
+                  border:
+                      Border.all(color: projectColor.withValues(alpha: 0.2)),
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,

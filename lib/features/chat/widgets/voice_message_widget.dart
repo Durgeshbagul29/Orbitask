@@ -82,8 +82,8 @@ class _VoiceMessageWidgetState extends State<VoiceMessageWidget> {
     _player.playerStateStream.listen((state) {
       if (!mounted) return;
       setState(() {
-        _isPlaying = state.playing &&
-            state.processingState != ProcessingState.completed;
+        _isPlaying =
+            state.playing && state.processingState != ProcessingState.completed;
         _isLoading = state.processingState == ProcessingState.loading ||
             state.processingState == ProcessingState.buffering;
         if (state.processingState == ProcessingState.completed) {
@@ -112,7 +112,8 @@ class _VoiceMessageWidgetState extends State<VoiceMessageWidget> {
     final rawUrl = widget.message.attachment?.url;
     final hasValidLocal = MediaStorageService.isFileValid(_localPath);
 
-    debugPrint('[VoiceMessageWidget] Toggle playback for message $_messageId: local=$_localPath, url=$rawUrl');
+    debugPrint(
+        '[VoiceMessageWidget] Toggle playback for message $_messageId: local=$_localPath, url=$rawUrl');
 
     if (!_audioSourceLoaded) {
       setState(() {
@@ -122,7 +123,8 @@ class _VoiceMessageWidgetState extends State<VoiceMessageWidget> {
 
       try {
         if (hasValidLocal) {
-          debugPrint('[VoiceMessageWidget] Playing from local file: $_localPath');
+          debugPrint(
+              '[VoiceMessageWidget] Playing from local file: $_localPath');
           await _player.setFilePath(_localPath!);
         } else if (rawUrl != null && rawUrl.isNotEmpty) {
           // Pre-fetch voice note to local storage for fast, reliable offline-ready playback
@@ -132,26 +134,31 @@ class _VoiceMessageWidgetState extends State<VoiceMessageWidget> {
               url: rawUrl,
               messageId: _messageId,
               type: MediaType.voice,
-              originalFileName: widget.message.attachment?.fileName ?? widget.message.attachment?.name,
+              originalFileName: widget.message.attachment?.fileName ??
+                  widget.message.attachment?.name,
               mimeType: widget.message.attachment?.mimeType,
               openAfter: false,
             );
           } catch (e) {
-            debugPrint('[VoiceMessageWidget] Local download pre-fetch failed, falling back to stream: $e');
+            debugPrint(
+                '[VoiceMessageWidget] Local download pre-fetch failed, falling back to stream: $e');
           }
 
           if (local != null && MediaStorageService.isFileValid(local)) {
             if (mounted) setState(() => _localPath = local);
-            debugPrint('[VoiceMessageWidget] Playing downloaded local file: $local');
+            debugPrint(
+                '[VoiceMessageWidget] Playing downloaded local file: $local');
             await _player.setFilePath(local);
           } else {
-            debugPrint('[VoiceMessageWidget] Playing directly from backend URL: $rawUrl');
+            debugPrint(
+                '[VoiceMessageWidget] Playing directly from backend URL: $rawUrl');
             // Check if URL is public storage; omit custom headers if public to prevent local proxy overhead
             final isPublicStorage = rawUrl.contains('/storage/');
             final token = AuthStorage.getToken();
-            final headers = (!isPublicStorage && token != null && token.isNotEmpty)
-                ? {'Authorization': 'Bearer $token'}
-                : null;
+            final headers =
+                (!isPublicStorage && token != null && token.isNotEmpty)
+                    ? {'Authorization': 'Bearer $token'}
+                    : null;
             await _player.setUrl(rawUrl, headers: headers);
             _cacheInBackground(rawUrl);
           }
@@ -165,7 +172,8 @@ class _VoiceMessageWidgetState extends State<VoiceMessageWidget> {
 
         _audioSourceLoaded = true;
       } catch (e) {
-        debugPrint('[VoiceMessageWidget] Audio load error for message $_messageId: $e');
+        debugPrint(
+            '[VoiceMessageWidget] Audio load error for message $_messageId: $e');
         if (mounted) {
           setState(() {
             _isLoading = false;
@@ -183,17 +191,21 @@ class _VoiceMessageWidgetState extends State<VoiceMessageWidget> {
   }
 
   void _cacheInBackground(String url) {
-    _downloader.downloadMedia(
+    _downloader
+        .downloadMedia(
       url: url,
       messageId: _messageId,
       type: MediaType.voice,
-      originalFileName: widget.message.attachment?.fileName ?? widget.message.attachment?.name,
+      originalFileName: widget.message.attachment?.fileName ??
+          widget.message.attachment?.name,
       mimeType: widget.message.attachment?.mimeType,
       openAfter: false,
-    ).then((local) {
+    )
+        .then((local) {
       if (local != null && mounted) {
         setState(() => _localPath = local);
-        debugPrint('[VoiceMessageWidget] Background cache completed for message $_messageId: $local');
+        debugPrint(
+            '[VoiceMessageWidget] Background cache completed for message $_messageId: $local');
       }
     }).catchError((_) {});
   }
@@ -226,15 +238,16 @@ class _VoiceMessageWidgetState extends State<VoiceMessageWidget> {
     final c = context.colors;
     final isMe = widget.isMe;
 
-    final totalDuration =
-        _duration > Duration.zero ? _duration : _parseDurationString(_bodyDuration);
+    final totalDuration = _duration > Duration.zero
+        ? _duration
+        : _parseDurationString(_bodyDuration);
     final progress = totalDuration.inMilliseconds > 0
-        ? (_position.inMilliseconds / totalDuration.inMilliseconds).clamp(0.0, 1.0)
+        ? (_position.inMilliseconds / totalDuration.inMilliseconds)
+            .clamp(0.0, 1.0)
         : 0.0;
 
-    final waveColor = isMe
-        ? (c.isDark ? Colors.white70 : const Color(0xFF047857))
-        : c.accent;
+    final waveColor =
+        isMe ? (c.isDark ? Colors.white70 : const Color(0xFF047857)) : c.accent;
     final trackBg = isMe
         ? (c.isDark ? Colors.white24 : const Color(0xFF047857).withAlpha(40))
         : c.border;
@@ -315,7 +328,9 @@ class _VoiceMessageWidgetState extends State<VoiceMessageWidget> {
                         fontSize: 10.5,
                         fontWeight: FontWeight.w600,
                         color: isMe
-                            ? (c.isDark ? Colors.white70 : const Color(0xFF047857))
+                            ? (c.isDark
+                                ? Colors.white70
+                                : const Color(0xFF047857))
                             : c.textMuted,
                       ),
                     ),
@@ -329,10 +344,29 @@ class _VoiceMessageWidgetState extends State<VoiceMessageWidget> {
     );
   }
 
-  Widget _buildWaveform(Color activeColor, Color inactiveColor, double progress) {
+  Widget _buildWaveform(
+      Color activeColor, Color inactiveColor, double progress) {
     const bars = [
-      0.3, 0.6, 0.9, 0.4, 0.7, 1.0, 0.5, 0.8, 0.3, 0.9,
-      0.6, 0.4, 0.8, 0.5, 1.0, 0.7, 0.3, 0.6, 0.8, 0.4,
+      0.3,
+      0.6,
+      0.9,
+      0.4,
+      0.7,
+      1.0,
+      0.5,
+      0.8,
+      0.3,
+      0.9,
+      0.6,
+      0.4,
+      0.8,
+      0.5,
+      1.0,
+      0.7,
+      0.3,
+      0.6,
+      0.8,
+      0.4,
     ];
 
     return Row(

@@ -32,7 +32,9 @@ class DmPollMessage extends StatelessWidget {
       constraints: const BoxConstraints(maxWidth: 280),
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: isMe ? Colors.white.withValues(alpha: 0.12) : Colors.black.withValues(alpha: 0.03),
+        color: isMe
+            ? Colors.white.withValues(alpha: 0.12)
+            : Colors.black.withValues(alpha: 0.03),
         borderRadius: BorderRadius.circular(12),
       ),
       child: Column(
@@ -40,7 +42,8 @@ class DmPollMessage extends StatelessWidget {
         children: [
           Row(
             children: [
-              const Icon(Icons.poll_rounded, size: 18, color: Color(0xFF10B981)),
+              const Icon(Icons.poll_rounded,
+                  size: 18, color: Color(0xFF10B981)),
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
@@ -66,9 +69,11 @@ class DmPollMessage extends StatelessWidget {
               onTap: onVote != null ? () => onVote!(opt.index) : null,
               child: Container(
                 margin: const EdgeInsets.only(bottom: 8),
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
                 decoration: BoxDecoration(
-                  color: isMe ? Colors.white.withValues(alpha: 0.1) : Colors.white,
+                  color:
+                      isMe ? Colors.white.withValues(alpha: 0.1) : Colors.white,
                   borderRadius: BorderRadius.circular(8),
                   border: Border.all(
                     color: hasVoted
@@ -83,7 +88,8 @@ class DmPollMessage extends StatelessWidget {
                     Row(
                       children: [
                         if (hasVoted) ...[
-                          const Icon(Icons.check_circle_rounded, size: 14, color: Color(0xFF10B981)),
+                          const Icon(Icons.check_circle_rounded,
+                              size: 14, color: Color(0xFF10B981)),
                           const SizedBox(width: 6),
                         ],
                         Expanded(
@@ -91,7 +97,8 @@ class DmPollMessage extends StatelessWidget {
                             opt.text,
                             style: TextStyle(
                               fontSize: 12.5,
-                              fontWeight: hasVoted ? FontWeight.w700 : FontWeight.w500,
+                              fontWeight:
+                                  hasVoted ? FontWeight.w700 : FontWeight.w500,
                               color: isMe ? Colors.white : Colors.black87,
                             ),
                           ),
@@ -112,9 +119,14 @@ class DmPollMessage extends StatelessWidget {
                       child: LinearProgressIndicator(
                         value: percentage,
                         minHeight: 4,
-                        backgroundColor: isMe ? Colors.white24 : Colors.grey.shade200,
+                        backgroundColor:
+                            isMe ? Colors.white24 : Colors.grey.shade200,
                         valueColor: AlwaysStoppedAnimation(
-                          hasVoted ? const Color(0xFF10B981) : (isMe ? Colors.white70 : const Color(0xFF209D77)),
+                          hasVoted
+                              ? const Color(0xFF10B981)
+                              : (isMe
+                                  ? Colors.white70
+                                  : const Color(0xFF209D77)),
                         ),
                       ),
                     ),

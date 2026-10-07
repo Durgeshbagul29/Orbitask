@@ -19,7 +19,7 @@ import '../features/chat/widgets/emoji_picker_dialog.dart';
 import '../core/error/app_exception.dart';
 import '../core/storage/session_manager.dart';
 import '../widgets/shimmer_loading.dart';
-import '../utils/app_toast.dart';
+import 'package:sarachat/core/utils/app_toast.dart';
 import '../features/project_details/project_details_screen.dart';
 
 /// Production-grade WhatsApp-style Project Chat Screen powered by live messages API
@@ -53,7 +53,8 @@ class _ChatScreenState extends State<ChatScreen> {
   void initState() {
     super.initState();
     _projectId = widget.projectId ?? widget.initialProject?.id ?? 1;
-    _projectName = widget.projectName ?? widget.initialProject?.name ?? 'Project Chat';
+    _projectName =
+        widget.projectName ?? widget.initialProject?.name ?? 'Project Chat';
 
     _controller = ChatController(projectId: _projectId);
     _controller.addListener(_onControllerUpdate);
@@ -95,7 +96,8 @@ class _ChatScreenState extends State<ChatScreen> {
 
   void _onScroll() {
     // When scrolling towards the top of the chat (end of reverse list), trigger older messages pagination
-    if (_scrollController.position.pixels >= _scrollController.position.maxScrollExtent - 200) {
+    if (_scrollController.position.pixels >=
+        _scrollController.position.maxScrollExtent - 200) {
       _controller.loadOlderMessages();
     }
   }
@@ -109,7 +111,9 @@ class _ChatScreenState extends State<ChatScreen> {
         final selection = _textController.selection;
         final newText = StringBuffer();
 
-        if (selection.isValid && selection.baseOffset >= 0 && selection.extentOffset >= 0) {
+        if (selection.isValid &&
+            selection.baseOffset >= 0 &&
+            selection.extentOffset >= 0) {
           final start = selection.start;
           final end = selection.end;
           newText.write(text.substring(0, start));
@@ -181,8 +185,7 @@ class _ChatScreenState extends State<ChatScreen> {
         AppToast.error(_controller.errorMessage ?? 'Failed to send image');
       } else if (success && _scrollController.hasClients) {
         _scrollController.animateTo(0.0,
-            duration: const Duration(milliseconds: 250),
-            curve: Curves.easeOut);
+            duration: const Duration(milliseconds: 250), curve: Curves.easeOut);
       }
     } catch (e) {
       AppToast.error('Image picker error: ${e.toString()}');
@@ -216,17 +219,14 @@ class _ChatScreenState extends State<ChatScreen> {
   }
 
   /// Called when the voice recording widget has a recorded file ready to send.
-  Future<void> _handleVoiceReady(
-      String filePath, String duration) async {
+  Future<void> _handleVoiceReady(String filePath, String duration) async {
     setState(() => _isRecording = false);
-    final success =
-        await _controller.sendVoiceNote(filePath, duration);
+    final success = await _controller.sendVoiceNote(filePath, duration);
     if (!success && mounted) {
       AppToast.error(_controller.errorMessage ?? 'Failed to send voice note');
     } else if (success && _scrollController.hasClients) {
       _scrollController.animateTo(0.0,
-          duration: const Duration(milliseconds: 250),
-          curve: Curves.easeOut);
+          duration: const Duration(milliseconds: 250), curve: Curves.easeOut);
     }
   }
 
@@ -244,16 +244,14 @@ class _ChatScreenState extends State<ChatScreen> {
       }
       final success = await _controller.sendFileAttachment(
         file.path!,
-        mimeType: file.extension != null
-            ? _mimeFromExtension(file.extension!)
-            : null,
+        mimeType:
+            file.extension != null ? _mimeFromExtension(file.extension!) : null,
       );
       if (!success && mounted) {
         AppToast.error(_controller.errorMessage ?? 'Failed to send file');
       } else if (success && _scrollController.hasClients) {
         _scrollController.animateTo(0.0,
-            duration: const Duration(milliseconds: 250),
-            curve: Curves.easeOut);
+            duration: const Duration(milliseconds: 250), curve: Curves.easeOut);
       }
     } catch (e) {
       AppToast.error('File picker error: ${e.toString()}');
@@ -262,17 +260,32 @@ class _ChatScreenState extends State<ChatScreen> {
 
   String? _mimeFromExtension(String ext) {
     switch (ext.toLowerCase()) {
-      case 'pdf': return 'application/pdf';
-      case 'doc': case 'docx': return 'application/msword';
-      case 'xls': case 'xlsx': return 'application/vnd.ms-excel';
-      case 'ppt': case 'pptx': return 'application/vnd.ms-powerpoint';
-      case 'png': return 'image/png';
-      case 'jpg': case 'jpeg': return 'image/jpeg';
-      case 'gif': return 'image/gif';
-      case 'mp4': return 'video/mp4';
-      case 'zip': return 'application/zip';
-      case 'rar': return 'application/x-rar-compressed';
-      default: return null;
+      case 'pdf':
+        return 'application/pdf';
+      case 'doc':
+      case 'docx':
+        return 'application/msword';
+      case 'xls':
+      case 'xlsx':
+        return 'application/vnd.ms-excel';
+      case 'ppt':
+      case 'pptx':
+        return 'application/vnd.ms-powerpoint';
+      case 'png':
+        return 'image/png';
+      case 'jpg':
+      case 'jpeg':
+        return 'image/jpeg';
+      case 'gif':
+        return 'image/gif';
+      case 'mp4':
+        return 'video/mp4';
+      case 'zip':
+        return 'application/zip';
+      case 'rar':
+        return 'application/x-rar-compressed';
+      default:
+        return null;
     }
   }
 
@@ -292,11 +305,13 @@ class _ChatScreenState extends State<ChatScreen> {
   void _showMessageOptions(ProjectMessage message) {
     if (message.isDeleted) return;
 
-    final currentUserId = SessionManager.instance.userId ?? SessionManager.instance.currentUser?.id;
+    final currentUserId = SessionManager.instance.userId ??
+        SessionManager.instance.currentUser?.id;
     final currentRole = SessionManager.instance.role.toLowerCase().trim();
     final bool isMyMessage = currentUserId != null &&
         (message.userId == currentUserId || message.user.id == currentUserId);
-    final bool isAdminOrManager = currentRole == 'admin' || currentRole == 'manager';
+    final bool isAdminOrManager =
+        currentRole == 'admin' || currentRole == 'manager';
 
     MessageContextMenu.show(
       context,
@@ -391,7 +406,9 @@ class _ChatScreenState extends State<ChatScreen> {
 
     if (confirmed == true) {
       AppToast.success('Message deleted');
-    } else if (confirmed == false && _controller.errorMessage != null && mounted) {
+    } else if (confirmed == false &&
+        _controller.errorMessage != null &&
+        mounted) {
       AppToast.error(_controller.errorMessage!);
     }
   }
@@ -404,7 +421,8 @@ class _ChatScreenState extends State<ChatScreen> {
     final pinned = _controller.pinnedMessages;
 
     return Scaffold(
-      backgroundColor: c.isDark ? const Color(0xFF0F172A) : const Color(0xFFF1F5F9),
+      backgroundColor:
+          c.isDark ? const Color(0xFF0F172A) : const Color(0xFFF1F5F9),
       appBar: AppBar(
         titleSpacing: 0,
         title: InkWell(
@@ -418,7 +436,9 @@ class _ChatScreenState extends State<ChatScreen> {
                   radius: 19,
                   backgroundColor: c.accent,
                   child: Text(
-                    _projectName.isNotEmpty ? _projectName.substring(0, 1).toUpperCase() : 'P',
+                    _projectName.isNotEmpty
+                        ? _projectName.substring(0, 1).toUpperCase()
+                        : 'P',
                     style: const TextStyle(
                       color: Colors.white,
                       fontWeight: FontWeight.w700,
@@ -452,11 +472,16 @@ class _ChatScreenState extends State<ChatScreen> {
                           fontSize: 11.5,
                           color: _controller.someoneTyping
                               ? c.accent
-                              : (_controller.onlineCount > 0 ? const Color(0xFF10B981) : c.textMuted),
-                          fontWeight: _controller.someoneTyping || _controller.onlineCount > 0
+                              : (_controller.onlineCount > 0
+                                  ? const Color(0xFF10B981)
+                                  : c.textMuted),
+                          fontWeight: _controller.someoneTyping ||
+                                  _controller.onlineCount > 0
                               ? FontWeight.w600
                               : FontWeight.w500,
-                          fontStyle: _controller.someoneTyping ? FontStyle.italic : FontStyle.normal,
+                          fontStyle: _controller.someoneTyping
+                              ? FontStyle.italic
+                              : FontStyle.normal,
                         ),
                       ),
                     ],
@@ -477,8 +502,7 @@ class _ChatScreenState extends State<ChatScreen> {
       body: Column(
         children: [
           // Pinned Message Banner
-          if (pinned.isNotEmpty)
-            _buildPinnedBanner(c, pinned.first),
+          if (pinned.isNotEmpty) _buildPinnedBanner(c, pinned.first),
 
           // Message Stream Area
           Expanded(
@@ -486,8 +510,7 @@ class _ChatScreenState extends State<ChatScreen> {
           ),
 
           // Typing indicator banner
-          if (_controller.someoneTyping)
-            _buildTypingIndicator(c),
+          if (_controller.someoneTyping) _buildTypingIndicator(c),
 
           // Edit message preview bar OR Replying to preview bar
           if (_controller.isEditingMessage)
@@ -663,7 +686,8 @@ class _ChatScreenState extends State<ChatScreen> {
               child: SizedBox(
                 width: 20,
                 height: 20,
-                child: CircularProgressIndicator(strokeWidth: 2, color: c.accent),
+                child:
+                    CircularProgressIndicator(strokeWidth: 2, color: c.accent),
               ),
             ),
           );
@@ -678,8 +702,7 @@ class _ChatScreenState extends State<ChatScreen> {
 
         return Column(
           children: [
-            if (isLastInGroup)
-              _buildDateHeader(c, message.dateGroupKey),
+            if (isLastInGroup) _buildDateHeader(c, message.dateGroupKey),
             _buildMessageBubble(c, message, isMe),
           ],
         );
@@ -718,7 +741,8 @@ class _ChatScreenState extends State<ChatScreen> {
     return Padding(
       padding: const EdgeInsets.only(bottom: 6),
       child: Row(
-        mainAxisAlignment: isMe ? MainAxisAlignment.end : MainAxisAlignment.start,
+        mainAxisAlignment:
+            isMe ? MainAxisAlignment.end : MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.end,
         children: [
           // Sender avatar for received messages
@@ -760,7 +784,8 @@ class _ChatScreenState extends State<ChatScreen> {
           // Bubble Box
           Flexible(
             child: GestureDetector(
-              onLongPress: message.isDeleted ? null : () => _showMessageOptions(message),
+              onLongPress:
+                  message.isDeleted ? null : () => _showMessageOptions(message),
               child: Container(
                 constraints: BoxConstraints(
                   maxWidth: MediaQuery.of(context).size.width * 0.78,
@@ -783,7 +808,8 @@ class _ChatScreenState extends State<ChatScreen> {
                   ],
                 ),
                 child: Column(
-                  crossAxisAlignment: isMe ? CrossAxisAlignment.end : CrossAxisAlignment.start,
+                  crossAxisAlignment:
+                      isMe ? CrossAxisAlignment.end : CrossAxisAlignment.start,
                   children: [
                     // Sender Name Header (for other users)
                     if (!isMe) ...[
@@ -798,10 +824,12 @@ class _ChatScreenState extends State<ChatScreen> {
                               color: message.user.color,
                             ),
                           ),
-                          if (message.user.role == 'manager' || message.user.role == 'admin') ...[
+                          if (message.user.role == 'manager' ||
+                              message.user.role == 'admin') ...[
                             const SizedBox(width: 4),
                             Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 1),
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 4, vertical: 1),
                               decoration: BoxDecoration(
                                 color: message.user.color.withAlpha(20),
                                 borderRadius: BorderRadius.circular(4),
@@ -827,7 +855,9 @@ class _ChatScreenState extends State<ChatScreen> {
                         margin: const EdgeInsets.only(bottom: 6),
                         padding: const EdgeInsets.all(6),
                         decoration: BoxDecoration(
-                          color: c.isDark ? Colors.black26 : Colors.black.withAlpha(10),
+                          color: c.isDark
+                              ? Colors.black26
+                              : Colors.black.withAlpha(10),
                           borderRadius: BorderRadius.circular(6),
                           border: Border(
                             left: BorderSide(color: c.accent, width: 3),
@@ -848,7 +878,8 @@ class _ChatScreenState extends State<ChatScreen> {
                               message.replyTo!.body,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
-                              style: TextStyle(fontSize: 11, color: c.textMuted),
+                              style:
+                                  TextStyle(fontSize: 11, color: c.textMuted),
                             ),
                           ],
                         ),
@@ -864,7 +895,9 @@ class _ChatScreenState extends State<ChatScreen> {
                             Icons.block_rounded,
                             size: 15,
                             color: isMe
-                                ? (c.isDark ? Colors.white60 : const Color(0xFF065F46).withAlpha(160))
+                                ? (c.isDark
+                                    ? Colors.white60
+                                    : const Color(0xFF065F46).withAlpha(160))
                                 : c.textMuted,
                           ),
                           const SizedBox(width: 6),
@@ -874,7 +907,9 @@ class _ChatScreenState extends State<ChatScreen> {
                               fontSize: 13.5,
                               fontStyle: FontStyle.italic,
                               color: isMe
-                                  ? (c.isDark ? Colors.white70 : const Color(0xFF065F46).withAlpha(180))
+                                  ? (c.isDark
+                                      ? Colors.white70
+                                      : const Color(0xFF065F46).withAlpha(180))
                                   : c.textMuted,
                             ),
                           ),
@@ -882,7 +917,8 @@ class _ChatScreenState extends State<ChatScreen> {
                       )
                     else if (message.type == 'voice' ||
                         message.type == 'audio' ||
-                        (message.attachment != null && message.attachment!.isVoice))
+                        (message.attachment != null &&
+                            message.attachment!.isVoice))
                       VoiceMessageWidget(
                         message: message,
                         isMe: isMe,
@@ -927,22 +963,27 @@ class _ChatScreenState extends State<ChatScreen> {
                       mainAxisAlignment: MainAxisAlignment.end,
                       children: [
                         // Task Conversion Badge Indicator
-                        if (message.isConvertedToTask || message.taskId != null) ...[
+                        if (message.isConvertedToTask ||
+                            message.taskId != null) ...[
                           Container(
                             margin: const EdgeInsets.only(right: 5),
-                            padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1.5),
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 5, vertical: 1.5),
                             decoration: BoxDecoration(
-                              color: const Color(0xFF10B981).withValues(alpha: 0.14),
+                              color: const Color(0xFF10B981)
+                                  .withValues(alpha: 0.14),
                               borderRadius: BorderRadius.circular(6),
                               border: Border.all(
-                                color: const Color(0xFF10B981).withValues(alpha: 0.35),
+                                color: const Color(0xFF10B981)
+                                    .withValues(alpha: 0.35),
                                 width: 0.8,
                               ),
                             ),
                             child: const Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
-                                Icon(Icons.task_alt_rounded, size: 10.5, color: Color(0xFF10B981)),
+                                Icon(Icons.task_alt_rounded,
+                                    size: 10.5, color: Color(0xFF10B981)),
                                 SizedBox(width: 3),
                                 Text(
                                   'Task',
@@ -957,7 +998,8 @@ class _ChatScreenState extends State<ChatScreen> {
                           ),
                         ],
                         if (message.isPinned) ...[
-                          Icon(Icons.push_pin_rounded, size: 11, color: c.textMuted),
+                          Icon(Icons.push_pin_rounded,
+                              size: 11, color: c.textMuted),
                           const SizedBox(width: 3),
                         ],
                         if (message.isEdited) ...[
@@ -975,7 +1017,9 @@ class _ChatScreenState extends State<ChatScreen> {
                           style: TextStyle(
                             fontSize: 10.5,
                             color: isMe
-                                ? (c.isDark ? Colors.white70 : const Color(0xFF047857))
+                                ? (c.isDark
+                                    ? Colors.white70
+                                    : const Color(0xFF047857))
                                 : c.textMuted,
                           ),
                         ),
@@ -984,7 +1028,9 @@ class _ChatScreenState extends State<ChatScreen> {
                           Icon(
                             Icons.done_all_rounded,
                             size: 14,
-                            color: c.isDark ? Colors.white70 : const Color(0xFF059669),
+                            color: c.isDark
+                                ? Colors.white70
+                                : const Color(0xFF059669),
                           ),
                         ],
                       ],
@@ -1002,28 +1048,36 @@ class _ChatScreenState extends State<ChatScreen> {
                               onTap: () => _handleReact(message, r.emoji),
                               borderRadius: BorderRadius.circular(12),
                               child: Container(
-                                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 6, vertical: 2),
                                 decoration: BoxDecoration(
                                   color: r.reactedByMe
                                       ? c.accent.withAlpha(30)
-                                      : (c.isDark ? const Color(0xFF334155) : const Color(0xFFE2E8F0)),
+                                      : (c.isDark
+                                          ? const Color(0xFF334155)
+                                          : const Color(0xFFE2E8F0)),
                                   borderRadius: BorderRadius.circular(12),
                                   border: Border.all(
-                                    color: r.reactedByMe ? c.accent : Colors.transparent,
+                                    color: r.reactedByMe
+                                        ? c.accent
+                                        : Colors.transparent,
                                     width: 1,
                                   ),
                                 ),
                                 child: Row(
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
-                                    Text(r.emoji, style: const TextStyle(fontSize: 12)),
+                                    Text(r.emoji,
+                                        style: const TextStyle(fontSize: 12)),
                                     const SizedBox(width: 3),
                                     Text(
                                       '${r.count}',
                                       style: TextStyle(
                                         fontSize: 10,
                                         fontWeight: FontWeight.w700,
-                                        color: r.reactedByMe ? c.accent : c.textPrimary,
+                                        color: r.reactedByMe
+                                            ? c.accent
+                                            : c.textPrimary,
                                       ),
                                     ),
                                   ],
@@ -1043,8 +1097,6 @@ class _ChatScreenState extends State<ChatScreen> {
       ),
     );
   }
-
-
 
   /// WhatsApp-style Composer Area (or voice recording bar when recording)
   Widget _buildComposer(AppColors c) {
@@ -1093,8 +1145,7 @@ class _ChatScreenState extends State<ChatScreen> {
                         keyboardType: TextInputType.multiline,
                         textInputAction: TextInputAction.newline,
                         textCapitalization: TextCapitalization.sentences,
-                        style:
-                            TextStyle(color: c.textPrimary, fontSize: 14.5),
+                        style: TextStyle(color: c.textPrimary, fontSize: 14.5),
                         decoration: InputDecoration(
                           hintText: 'Type a message...',
                           hintStyle:
@@ -1147,16 +1198,22 @@ class _ChatScreenState extends State<ChatScreen> {
                       icon: Icon(
                         _controller.isEditingMessage
                             ? Icons.check_rounded
-                            : (_isComposing ? Icons.send_rounded : Icons.mic_rounded),
+                            : (_isComposing
+                                ? Icons.send_rounded
+                                : Icons.mic_rounded),
                         color: Colors.white,
                         size: 20,
                       ),
                       tooltip: _controller.isEditingMessage
                           ? 'Update message'
-                          : (_isComposing ? 'Send message' : 'Record voice note'),
+                          : (_isComposing
+                              ? 'Send message'
+                              : 'Record voice note'),
                       onPressed: _controller.isEditingMessage
                           ? _handleUpdateMessage
-                          : (_isComposing ? _handleSendMessage : _openVoiceRecorder),
+                          : (_isComposing
+                              ? _handleSendMessage
+                              : _openVoiceRecorder),
                     ),
             ),
           ],
@@ -1214,7 +1271,8 @@ class _ChatScreenState extends State<ChatScreen> {
                 color: c.accent.withAlpha(20),
                 shape: BoxShape.circle,
               ),
-              child: Icon(Icons.chat_bubble_outline_rounded, size: 48, color: c.accent),
+              child: Icon(Icons.chat_bubble_outline_rounded,
+                  size: 48, color: c.accent),
             ),
             const SizedBox(height: 16),
             Text(

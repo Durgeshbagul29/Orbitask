@@ -58,7 +58,8 @@ class AdminStore extends ChangeNotifier {
         code: 'dashboard.view',
         module: 'Dashboard',
         action: 'View',
-        description: 'View executive metrics, team productivity stats, and activity charts.',
+        description:
+            'View executive metrics, team productivity stats, and activity charts.',
         isSystem: true,
         defaultRoles: [UserRole.admin, UserRole.manager, UserRole.employee],
       ),
@@ -68,7 +69,8 @@ class AdminStore extends ChangeNotifier {
         code: 'dashboard.export',
         module: 'Dashboard',
         action: 'Manage',
-        description: 'Export system dashboard data and KPI summaries as PDF/CSV.',
+        description:
+            'Export system dashboard data and KPI summaries as PDF/CSV.',
         isSystem: false,
         defaultRoles: [UserRole.admin, UserRole.manager],
       ),
@@ -80,7 +82,8 @@ class AdminStore extends ChangeNotifier {
         code: 'users.view',
         module: 'Users',
         action: 'View',
-        description: 'Browse workspace member directory, profiles, and contact details.',
+        description:
+            'Browse workspace member directory, profiles, and contact details.',
         isSystem: true,
         defaultRoles: [UserRole.admin, UserRole.manager, UserRole.employee],
       ),
@@ -100,7 +103,8 @@ class AdminStore extends ChangeNotifier {
         code: 'users.edit',
         module: 'Users',
         action: 'Edit',
-        description: 'Update user designation, department, branch, and role classification.',
+        description:
+            'Update user designation, department, branch, and role classification.',
         isSystem: true,
         defaultRoles: [UserRole.admin],
       ),
@@ -110,7 +114,8 @@ class AdminStore extends ChangeNotifier {
         code: 'users.delete',
         module: 'Users',
         action: 'Delete',
-        description: 'Suspend workspace access or remove user profiles permanently.',
+        description:
+            'Suspend workspace access or remove user profiles permanently.',
         isSystem: true,
         defaultRoles: [UserRole.admin],
       ),
@@ -122,7 +127,8 @@ class AdminStore extends ChangeNotifier {
         code: 'roles.manage',
         module: 'Roles',
         action: 'Manage',
-        description: 'Configure and assign workspace roles (Admin, Manager, Staff).',
+        description:
+            'Configure and assign workspace roles (Admin, Manager, Staff).',
         isSystem: true,
         defaultRoles: [UserRole.admin],
       ),
@@ -132,7 +138,8 @@ class AdminStore extends ChangeNotifier {
         code: 'permissions.assign',
         module: 'Permissions',
         action: 'Manage',
-        description: 'Grant or revoke granular module access permissions per user.',
+        description:
+            'Grant or revoke granular module access permissions per user.',
         isSystem: true,
         defaultRoles: [UserRole.admin],
       ),
@@ -154,7 +161,8 @@ class AdminStore extends ChangeNotifier {
         code: 'projects.view',
         module: 'Projects & Tasks',
         action: 'View',
-        description: 'Access assigned team channels, task boards, and timelines.',
+        description:
+            'Access assigned team channels, task boards, and timelines.',
         isSystem: true,
         defaultRoles: [UserRole.admin, UserRole.manager, UserRole.employee],
       ),
@@ -164,7 +172,8 @@ class AdminStore extends ChangeNotifier {
         code: 'projects.create',
         module: 'Projects & Tasks',
         action: 'Create',
-        description: 'Initialize new project spaces, assign team leads, and create channels.',
+        description:
+            'Initialize new project spaces, assign team leads, and create channels.',
         isSystem: true,
         defaultRoles: [UserRole.admin, UserRole.manager],
       ),
@@ -174,7 +183,8 @@ class AdminStore extends ChangeNotifier {
         code: 'projects.edit',
         module: 'Projects & Tasks',
         action: 'Edit',
-        description: 'Modify task deadlines, priority levels, and member assignments.',
+        description:
+            'Modify task deadlines, priority levels, and member assignments.',
         isSystem: true,
         defaultRoles: [UserRole.admin, UserRole.manager, UserRole.employee],
       ),
@@ -184,7 +194,8 @@ class AdminStore extends ChangeNotifier {
         code: 'projects.delete',
         module: 'Projects & Tasks',
         action: 'Delete',
-        description: 'Remove deprecated project spaces or delete completed task records.',
+        description:
+            'Remove deprecated project spaces or delete completed task records.',
         isSystem: false,
         defaultRoles: [UserRole.admin],
       ),
@@ -196,7 +207,8 @@ class AdminStore extends ChangeNotifier {
         code: 'files.upload',
         module: 'Files & Storage',
         action: 'Create',
-        description: 'Share documents, code snippets, photos, and project assets.',
+        description:
+            'Share documents, code snippets, photos, and project assets.',
         isSystem: true,
         defaultRoles: [UserRole.admin, UserRole.manager, UserRole.employee],
       ),
@@ -218,7 +230,8 @@ class AdminStore extends ChangeNotifier {
         code: 'reports.view',
         module: 'Reports & Analytics',
         action: 'View',
-        description: 'Access sprint velocity, issue resolution time, and workload summaries.',
+        description:
+            'Access sprint velocity, issue resolution time, and workload summaries.',
         isSystem: false,
         defaultRoles: [UserRole.admin, UserRole.manager],
       ),
@@ -228,7 +241,8 @@ class AdminStore extends ChangeNotifier {
         code: 'reports.export',
         module: 'Reports & Analytics',
         action: 'Manage',
-        description: 'Download compliance audit logs, user login history, and security trails.',
+        description:
+            'Download compliance audit logs, user login history, and security trails.',
         isSystem: false,
         defaultRoles: [UserRole.admin],
       ),
@@ -240,7 +254,8 @@ class AdminStore extends ChangeNotifier {
         code: 'settings.manage',
         module: 'System Settings',
         action: 'Manage',
-        description: 'Configure organization name, authentication policies, and integrations.',
+        description:
+            'Configure organization name, authentication policies, and integrations.',
         isSystem: true,
         defaultRoles: [UserRole.admin],
       ),
@@ -300,7 +315,8 @@ class AdminStore extends ChangeNotifier {
           title: u.title,
           department: deptList[i % deptList.length],
           branch: branchList[i % branchList.length],
-          isActive: i != 5, // make Ravi Kulkarni or someone inactive for demonstration
+          isActive: i !=
+              5, // make Ravi Kulkarni or someone inactive for demonstration
           permissions: perms,
           createdAt: DateTime.now().subtract(Duration(days: 30 + (i * 12))),
           lastActive: i == 0 ? 'Active Now' : '${(i * 3) + 2}m ago',
@@ -321,7 +337,8 @@ class AdminStore extends ChangeNotifier {
         timestamp: now.subtract(const Duration(minutes: 8)),
         timeFormatted: '8m ago',
         status: ActivityStatus.success,
-        details: 'Enabled mandatory two-factor authentication for all manager and admin accounts.',
+        details:
+            'Enabled mandatory two-factor authentication for all manager and admin accounts.',
         ipAddress: '192.168.1.104',
       ),
       AdminActivityLog(
@@ -334,7 +351,8 @@ class AdminStore extends ChangeNotifier {
         timestamp: now.subtract(const Duration(minutes: 32)),
         timeFormatted: '32m ago',
         status: ActivityStatus.info,
-        details: 'Granted permissions: files.upload, projects.edit, dashboard.view.',
+        details:
+            'Granted permissions: files.upload, projects.edit, dashboard.view.',
         ipAddress: '192.168.1.104',
       ),
       AdminActivityLog(
@@ -347,7 +365,8 @@ class AdminStore extends ChangeNotifier {
         timestamp: now.subtract(const Duration(hours: 2, minutes: 15)),
         timeFormatted: '2h ago',
         status: ActivityStatus.success,
-        details: 'Initialized project repository and assigned 4 developers from Engineering.',
+        details:
+            'Initialized project repository and assigned 4 developers from Engineering.',
         ipAddress: '192.168.1.118',
       ),
       AdminActivityLog(
@@ -360,7 +379,8 @@ class AdminStore extends ChangeNotifier {
         timestamp: now.subtract(const Duration(hours: 5)),
         timeFormatted: '5h ago',
         status: ActivityStatus.warning,
-        details: 'Account temporarily suspended pending security credential audit.',
+        details:
+            'Account temporarily suspended pending security credential audit.',
         ipAddress: '192.168.1.104',
       ),
       AdminActivityLog(
@@ -373,7 +393,8 @@ class AdminStore extends ChangeNotifier {
         timestamp: now.subtract(const Duration(days: 1, hours: 3)),
         timeFormatted: 'Yesterday, 3:45 PM',
         status: ActivityStatus.info,
-        details: 'Generated Figma-SaraChat design sprint velocity analytics report (PDF).',
+        details:
+            'Generated Figma-SaraChat design sprint velocity analytics report (PDF).',
         ipAddress: '192.168.1.142',
       ),
       AdminActivityLog(
@@ -386,7 +407,8 @@ class AdminStore extends ChangeNotifier {
         timestamp: now.subtract(const Duration(days: 2)),
         timeFormatted: '2 days ago',
         status: ActivityStatus.success,
-        details: 'Created granular policy to allow managers to export compliance trails.',
+        details:
+            'Created granular policy to allow managers to export compliance trails.',
         ipAddress: '192.168.1.104',
       ),
       AdminActivityLog(
@@ -399,7 +421,8 @@ class AdminStore extends ChangeNotifier {
         timestamp: now.subtract(const Duration(days: 4)),
         timeFormatted: '4 days ago',
         status: ActivityStatus.success,
-        details: 'Registered user with default employee access matrix for Pune branch.',
+        details:
+            'Registered user with default employee access matrix for Pune branch.',
         ipAddress: '192.168.1.104',
       ),
     ]);
@@ -412,7 +435,8 @@ class AdminStore extends ChangeNotifier {
       action: 'Created new user "${user.name}" (${user.role.label})',
       module: 'Users',
       status: ActivityStatus.success,
-      details: 'Registered ${user.email} in ${user.department}, ${user.branch} with ${user.permissions.length} permissions.',
+      details:
+          'Registered ${user.email} in ${user.department}, ${user.branch} with ${user.permissions.length} permissions.',
     );
     notifyListeners();
   }
@@ -425,7 +449,8 @@ class AdminStore extends ChangeNotifier {
         action: 'Updated profile & permissions for "${updatedUser.name}"',
         module: 'Users',
         status: ActivityStatus.info,
-        details: 'Role: ${updatedUser.role.label} | Department: ${updatedUser.department} | Permissions: ${updatedUser.permissions.length}.',
+        details:
+            'Role: ${updatedUser.role.label} | Department: ${updatedUser.department} | Permissions: ${updatedUser.permissions.length}.',
       );
       notifyListeners();
     }
@@ -452,7 +477,8 @@ class AdminStore extends ChangeNotifier {
   }
 
   void deleteUser(String userId) {
-    final user = _users.firstWhere((u) => u.id == userId, orElse: () => _users.first);
+    final user =
+        _users.firstWhere((u) => u.id == userId, orElse: () => _users.first);
     _users.removeWhere((u) => u.id == userId);
     _logAction(
       action: 'Deleted user "${user.name}" from workspace',
@@ -467,10 +493,12 @@ class AdminStore extends ChangeNotifier {
   void addPermission(AdminPermission permission) {
     _permissions.insert(0, permission);
     _logAction(
-      action: 'Created new permission "${permission.name}" (${permission.code})',
+      action:
+          'Created new permission "${permission.name}" (${permission.code})',
       module: 'Permissions',
       status: ActivityStatus.success,
-      details: 'Module: ${permission.module} | Action: ${permission.action} | Description: ${permission.description}',
+      details:
+          'Module: ${permission.module} | Action: ${permission.action} | Description: ${permission.description}',
     );
     notifyListeners();
   }
@@ -490,12 +518,14 @@ class AdminStore extends ChangeNotifier {
   }
 
   void deletePermission(String permissionId) {
-    final p = _permissions.firstWhere((item) => item.id == permissionId, orElse: () => _permissions.first);
+    final p = _permissions.firstWhere((item) => item.id == permissionId,
+        orElse: () => _permissions.first);
     _permissions.removeWhere((item) => item.id == permissionId);
     // Also remove from all users
     for (int i = 0; i < _users.length; i++) {
       if (_users[i].permissions.contains(permissionId)) {
-        final newSet = Set<String>.from(_users[i].permissions)..remove(permissionId);
+        final newSet = Set<String>.from(_users[i].permissions)
+          ..remove(permissionId);
         _users[i] = _users[i].copyWith(permissions: newSet);
       }
     }
@@ -538,7 +568,9 @@ class AdminStore extends ChangeNotifier {
         return _permissions.map((p) => p.id).toSet();
       case UserRole.manager:
         return _permissions
-            .where((p) => p.defaultRoles.contains(UserRole.manager) || p.defaultRoles.contains(UserRole.employee))
+            .where((p) =>
+                p.defaultRoles.contains(UserRole.manager) ||
+                p.defaultRoles.contains(UserRole.employee))
             .map((p) => p.id)
             .toSet();
       case UserRole.employee:

@@ -4,7 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:just_audio/just_audio.dart';
 import 'package:open_filex/open_filex.dart';
 import '../../../theme.dart';
-import '../../../utils/app_toast.dart';
+import 'package:sarachat/core/utils/app_toast.dart';
 import '../../../widgets/shimmer_loading.dart';
 import '../models/project_file_model.dart';
 import '../services/file_service.dart';
@@ -70,7 +70,8 @@ class _FileDetailsScreenState extends State<FileDetailsScreen> {
   }
 
   Future<void> _fetchDetails({bool isRefresh = false}) async {
-    debugPrint('⚡ [FileDetailsScreen] Fetching details for file ID: ${widget.fileId} (refresh: $isRefresh)');
+    debugPrint(
+        '⚡ [FileDetailsScreen] Fetching details for file ID: ${widget.fileId} (refresh: $isRefresh)');
     if (!isRefresh && _file == null) {
       setState(() => _isLoading = true);
     }
@@ -83,7 +84,8 @@ class _FileDetailsScreenState extends State<FileDetailsScreen> {
           _file = fetched;
           _isLoading = false;
         });
-        debugPrint('✅ [FileDetailsScreen] Loaded file: "${fetched.name}" (${fetched.formattedSize}, ${fetched.category}, is_image: ${fetched.isImage}, is_pdf: ${fetched.isPdf})');
+        debugPrint(
+            '✅ [FileDetailsScreen] Loaded file: "${fetched.name}" (${fetched.formattedSize}, ${fetched.category}, is_image: ${fetched.isImage}, is_pdf: ${fetched.isPdf})');
         _checkLocalPath();
         if (fetched.isAudio) {
           _initAudioPlayer();
@@ -277,7 +279,8 @@ class _FileDetailsScreenState extends State<FileDetailsScreen> {
                     break;
                   case 'copy_url':
                     if (_file != null && _file!.resolvedUrl.isNotEmpty) {
-                      Clipboard.setData(ClipboardData(text: _file!.resolvedUrl));
+                      Clipboard.setData(
+                          ClipboardData(text: _file!.resolvedUrl));
                       AppToast.success('Download link copied');
                     }
                     break;
@@ -288,7 +291,8 @@ class _FileDetailsScreenState extends State<FileDetailsScreen> {
                     if (_file != null) {
                       final currentFile = _file!;
                       final nav = Navigator.of(context);
-                      final deleted = await FileDeleteDialog.show(context, file: currentFile);
+                      final deleted = await FileDeleteDialog.show(context,
+                          file: currentFile);
                       if (deleted == true && mounted) {
                         nav.pop(true);
                       }
@@ -303,7 +307,8 @@ class _FileDetailsScreenState extends State<FileDetailsScreen> {
                     children: [
                       Icon(Icons.refresh_rounded, size: 18, color: c.accent),
                       const SizedBox(width: 10),
-                      Text('Refresh Details', style: TextStyle(color: c.textPrimary)),
+                      Text('Refresh Details',
+                          style: TextStyle(color: c.textPrimary)),
                     ],
                   ),
                 ),
@@ -321,9 +326,11 @@ class _FileDetailsScreenState extends State<FileDetailsScreen> {
                   value: 'open',
                   child: Row(
                     children: [
-                      Icon(Icons.open_in_new_rounded, size: 18, color: c.textPrimary),
+                      Icon(Icons.open_in_new_rounded,
+                          size: 18, color: c.textPrimary),
                       const SizedBox(width: 10),
-                      Text(_localPath != null ? 'Open File' : 'Download & Open', style: TextStyle(color: c.textPrimary)),
+                      Text(_localPath != null ? 'Open File' : 'Download & Open',
+                          style: TextStyle(color: c.textPrimary)),
                     ],
                   ),
                 ),
@@ -332,7 +339,8 @@ class _FileDetailsScreenState extends State<FileDetailsScreen> {
                   value: 'delete',
                   child: Row(
                     children: [
-                      Icon(Icons.delete_outline_rounded, size: 18, color: Colors.redAccent),
+                      Icon(Icons.delete_outline_rounded,
+                          size: 18, color: Colors.redAccent),
                       SizedBox(width: 10),
                       Text(
                         'Delete File',
@@ -426,7 +434,9 @@ class _FileDetailsScreenState extends State<FileDetailsScreen> {
             const SizedBox(height: 14),
 
             // 3. Text content view (if text file)
-            if (file.isText && file.textContent != null && file.textContent!.isNotEmpty) ...[
+            if (file.isText &&
+                file.textContent != null &&
+                file.textContent!.isNotEmpty) ...[
               _buildTextContentCard(c, file),
               const SizedBox(height: 14),
             ],
@@ -470,13 +480,15 @@ class _FileDetailsScreenState extends State<FileDetailsScreen> {
                     child: Image.network(
                       file.resolvedUrl,
                       fit: BoxFit.contain,
-                      errorBuilder: (_, __, ___) => _buildFallbackHeroBox(c, file),
+                      errorBuilder: (_, __, ___) =>
+                          _buildFallbackHeroBox(c, file),
                       loadingBuilder: (ctx, child, progress) {
                         if (progress == null) return child;
                         return Center(
                           child: CircularProgressIndicator(
                             value: progress.expectedTotalBytes != null
-                                ? progress.cumulativeBytesLoaded / progress.expectedTotalBytes!
+                                ? progress.cumulativeBytesLoaded /
+                                    progress.expectedTotalBytes!
                                 : null,
                             color: c.accent,
                           ),
@@ -488,7 +500,8 @@ class _FileDetailsScreenState extends State<FileDetailsScreen> {
                     bottom: 12,
                     right: 12,
                     child: Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 10, vertical: 5),
                       decoration: BoxDecoration(
                         color: Colors.black.withAlpha(160),
                         borderRadius: BorderRadius.circular(8),
@@ -496,7 +509,8 @@ class _FileDetailsScreenState extends State<FileDetailsScreen> {
                       child: const Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Icon(Icons.fullscreen_rounded, size: 16, color: Colors.white),
+                          Icon(Icons.fullscreen_rounded,
+                              size: 16, color: Colors.white),
                           SizedBox(width: 4),
                           Text(
                             'Full Screen',
@@ -537,7 +551,8 @@ class _FileDetailsScreenState extends State<FileDetailsScreen> {
                     color: file.typeColor.withAlpha(25),
                     shape: BoxShape.circle,
                   ),
-                  child: Icon(Icons.graphic_eq_rounded, size: 32, color: file.typeColor),
+                  child: Icon(Icons.graphic_eq_rounded,
+                      size: 32, color: file.typeColor),
                 ),
                 const SizedBox(width: 14),
                 Expanded(
@@ -583,7 +598,9 @@ class _FileDetailsScreenState extends State<FileDetailsScreen> {
                             ),
                           )
                         : Icon(
-                            _isPlaying ? Icons.pause_rounded : Icons.play_arrow_rounded,
+                            _isPlaying
+                                ? Icons.pause_rounded
+                                : Icons.play_arrow_rounded,
                             color: Colors.white,
                             size: 28,
                           ),
@@ -652,7 +669,8 @@ class _FileDetailsScreenState extends State<FileDetailsScreen> {
               decoration: BoxDecoration(
                 color: file.typeColor.withAlpha(25),
                 borderRadius: BorderRadius.circular(20),
-                border: Border.all(color: file.typeColor.withAlpha(60), width: 1.5),
+                border:
+                    Border.all(color: file.typeColor.withAlpha(60), width: 1.5),
               ),
               child: Icon(file.typeIcon, size: 64, color: file.typeColor),
             ),
@@ -674,18 +692,23 @@ class _FileDetailsScreenState extends State<FileDetailsScreen> {
             OutlinedButton.icon(
               onPressed: _downloadOrOpenFile,
               icon: Icon(
-                _localPath != null ? Icons.folder_open_rounded : Icons.download_rounded,
+                _localPath != null
+                    ? Icons.folder_open_rounded
+                    : Icons.download_rounded,
                 size: 18,
                 color: file.typeColor,
               ),
               label: Text(
                 _localPath != null ? 'Open Document' : 'Download Document',
-                style: TextStyle(color: file.typeColor, fontWeight: FontWeight.w700),
+                style: TextStyle(
+                    color: file.typeColor, fontWeight: FontWeight.w700),
               ),
               style: OutlinedButton.styleFrom(
                 side: BorderSide(color: file.typeColor),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(10)),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
               ),
             ),
           ],
@@ -701,7 +724,8 @@ class _FileDetailsScreenState extends State<FileDetailsScreen> {
   }
 
   /// File Header Card with title, size pill, category, and date
-  Widget _buildFileHeaderCard(AppColors c, ProjectFileModel file, Color projectColor) {
+  Widget _buildFileHeaderCard(
+      AppColors c, ProjectFileModel file, Color projectColor) {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -752,7 +776,8 @@ class _FileDetailsScreenState extends State<FileDetailsScreen> {
             children: [
               if (file.project != null)
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                   decoration: BoxDecoration(
                     color: projectColor.withAlpha(25),
                     borderRadius: BorderRadius.circular(6),
@@ -761,7 +786,8 @@ class _FileDetailsScreenState extends State<FileDetailsScreen> {
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Icon(Icons.workspaces_rounded, size: 13, color: projectColor),
+                      Icon(Icons.workspaces_rounded,
+                          size: 13, color: projectColor),
                       const SizedBox(width: 5),
                       Text(
                         file.project!.name,
@@ -792,7 +818,8 @@ class _FileDetailsScreenState extends State<FileDetailsScreen> {
               ),
               if (file.formattedDate.isNotEmpty)
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                   decoration: BoxDecoration(
                     color: c.pageBg,
                     borderRadius: BorderRadius.circular(6),
@@ -801,7 +828,8 @@ class _FileDetailsScreenState extends State<FileDetailsScreen> {
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Icon(Icons.calendar_today_rounded, size: 12, color: c.textMuted),
+                      Icon(Icons.calendar_today_rounded,
+                          size: 12, color: c.textMuted),
                       const SizedBox(width: 5),
                       Text(
                         file.formattedDate,
@@ -887,7 +915,8 @@ class _FileDetailsScreenState extends State<FileDetailsScreen> {
   }
 
   /// Complete metadata table
-  Widget _buildMetadataCard(AppColors c, ProjectFileModel file, Color projectColor) {
+  Widget _buildMetadataCard(
+      AppColors c, ProjectFileModel file, Color projectColor) {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -916,19 +945,24 @@ class _FileDetailsScreenState extends State<FileDetailsScreen> {
           Divider(height: 1, color: c.border.withAlpha(80)),
           const SizedBox(height: 12),
           _buildMetaRow(c, 'File Name', file.name),
-          _buildMetaRow(c, 'File Type', '${file.typeLabel} (${file.extension})'),
-          _buildMetaRow(c, 'MIME Type', file.mimeType.isNotEmpty ? file.mimeType : 'Unknown'),
-          _buildMetaRow(c, 'Size', '${file.formattedSize} (${file.size} bytes)'),
+          _buildMetaRow(
+              c, 'File Type', '${file.typeLabel} (${file.extension})'),
+          _buildMetaRow(c, 'MIME Type',
+              file.mimeType.isNotEmpty ? file.mimeType : 'Unknown'),
+          _buildMetaRow(
+              c, 'Size', '${file.formattedSize} (${file.size} bytes)'),
           if (file.createdAt != null)
             _buildMetaRow(c, 'Created At', file.createdAt!),
           if (file.downloadUrl.isNotEmpty)
-            _buildMetaRow(c, 'Download Endpoint', file.downloadUrl, isLink: true),
+            _buildMetaRow(c, 'Download Endpoint', file.downloadUrl,
+                isLink: true),
         ],
       ),
     );
   }
 
-  Widget _buildMetaRow(AppColors c, String label, String value, {bool isLink = false}) {
+  Widget _buildMetaRow(AppColors c, String label, String value,
+      {bool isLink = false}) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 6),
       child: Row(
@@ -961,7 +995,8 @@ class _FileDetailsScreenState extends State<FileDetailsScreen> {
   }
 
   /// Uploader metadata card
-  Widget _buildUploaderCard(AppColors c, ProjectFileModel file, Color projectColor) {
+  Widget _buildUploaderCard(
+      AppColors c, ProjectFileModel file, Color projectColor) {
     if (file.uploader == null) return const SizedBox.shrink();
 
     final uploader = file.uploader!;
@@ -977,9 +1012,10 @@ class _FileDetailsScreenState extends State<FileDetailsScreen> {
           CircleAvatar(
             radius: 20,
             backgroundColor: uploader.parsedAvatarColor,
-            backgroundImage: uploader.avatarUrl != null && uploader.avatarUrl!.isNotEmpty
-                ? NetworkImage(uploader.avatarUrl!)
-                : null,
+            backgroundImage:
+                uploader.avatarUrl != null && uploader.avatarUrl!.isNotEmpty
+                    ? NetworkImage(uploader.avatarUrl!)
+                    : null,
             child: (uploader.avatarUrl == null || uploader.avatarUrl!.isEmpty)
                 ? Text(
                     uploader.initials ?? 'U',
@@ -1062,8 +1098,10 @@ class _FileDetailsScreenState extends State<FileDetailsScreen> {
               },
               style: OutlinedButton.styleFrom(
                 side: BorderSide(color: c.border),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12)),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
               ),
               child: Icon(Icons.link_rounded, color: c.textPrimary, size: 20),
             ),
@@ -1083,19 +1121,24 @@ class _FileDetailsScreenState extends State<FileDetailsScreen> {
                         ),
                       )
                     : Icon(
-                        isCached ? Icons.folder_open_rounded : Icons.download_rounded,
+                        isCached
+                            ? Icons.folder_open_rounded
+                            : Icons.download_rounded,
                         size: 20,
                       ),
                 label: Text(
                   _isDownloading
                       ? 'Downloading...'
                       : (isCached ? 'Open in System Viewer' : 'Download File'),
-                  style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15),
+                  style: const TextStyle(
+                      fontWeight: FontWeight.w700, fontSize: 15),
                 ),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: isCached ? const Color(0xFF10B981) : c.accent,
+                  backgroundColor:
+                      isCached ? const Color(0xFF10B981) : c.accent,
                   foregroundColor: Colors.white,
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                  shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12)),
                   padding: const EdgeInsets.symmetric(vertical: 14),
                   elevation: 0,
                 ),

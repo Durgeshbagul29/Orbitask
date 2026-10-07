@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import '../theme.dart';
-import '../utils/app_toast.dart';
+import 'package:sarachat/core/utils/app_toast.dart';
 import '../core/error/app_exception.dart';
 import '../features/tasks/controllers/task_controller.dart';
 import '../features/projects/controllers/project_controller.dart';
@@ -33,7 +33,8 @@ class _CreateTaskScreenState extends State<CreateTaskScreen> {
   ProjectMemberModel? _selectedAssignee;
 
   String _selectedPriority = 'medium'; // low, medium, high, urgent
-  String _selectedStatus = 'todo'; // todo, in_progress, review, testing, completed, blocked
+  String _selectedStatus =
+      'todo'; // todo, in_progress, review, testing, completed, blocked
 
   final List<String> _subtasks = [];
   List<ProjectMemberModel> _projectMembers = [];
@@ -262,7 +263,8 @@ class _CreateTaskScreenState extends State<CreateTaskScreen> {
     Color bgColor;
     if (member.avatarColor != null && member.avatarColor!.isNotEmpty) {
       try {
-        bgColor = Color(int.parse(member.avatarColor!.replaceFirst('#', '0xFF')));
+        bgColor =
+            Color(int.parse(member.avatarColor!.replaceFirst('#', '0xFF')));
       } catch (_) {
         bgColor = colorForName(member.name);
       }
@@ -310,7 +312,8 @@ class _CreateTaskScreenState extends State<CreateTaskScreen> {
               height: MediaQuery.of(context).size.height * 0.65,
               decoration: BoxDecoration(
                 color: c.surface,
-                borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
+                borderRadius:
+                    const BorderRadius.vertical(top: Radius.circular(20)),
               ),
               child: SafeArea(
                 top: false,
@@ -346,14 +349,17 @@ class _CreateTaskScreenState extends State<CreateTaskScreen> {
                       ),
                     ),
                     Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 20, vertical: 8),
                       child: TextField(
                         decoration: InputDecoration(
                           hintText: 'Search members...',
-                          prefixIcon: const Icon(Icons.search_rounded, size: 20),
+                          prefixIcon:
+                              const Icon(Icons.search_rounded, size: 20),
                           filled: true,
                           fillColor: c.pageBg,
-                          contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                          contentPadding: const EdgeInsets.symmetric(
+                              horizontal: 14, vertical: 10),
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(10),
                             borderSide: BorderSide(color: c.border),
@@ -377,7 +383,8 @@ class _CreateTaskScreenState extends State<CreateTaskScreen> {
                                 color: c.border.withAlpha(128),
                                 shape: BoxShape.circle,
                               ),
-                              child: Icon(Icons.person_off_outlined, size: 18, color: c.textMuted),
+                              child: Icon(Icons.person_off_outlined,
+                                  size: 18, color: c.textMuted),
                             ),
                             title: Text(
                               'Unassigned',
@@ -390,7 +397,8 @@ class _CreateTaskScreenState extends State<CreateTaskScreen> {
                               ),
                             ),
                             trailing: _selectedAssigneeId == null
-                                ? Icon(Icons.check_circle_rounded, color: c.accentStrong, size: 20)
+                                ? Icon(Icons.check_circle_rounded,
+                                    color: c.accentStrong, size: 20)
                                 : null,
                             onTap: () {
                               setState(() {
@@ -404,7 +412,9 @@ class _CreateTaskScreenState extends State<CreateTaskScreen> {
                           if (_isLoadingMembers)
                             const Padding(
                               padding: EdgeInsets.all(24.0),
-                              child: Center(child: CircularProgressIndicator(strokeWidth: 2)),
+                              child: Center(
+                                  child: CircularProgressIndicator(
+                                      strokeWidth: 2)),
                             )
                           else if (filtered.isEmpty)
                             Padding(
@@ -412,29 +422,37 @@ class _CreateTaskScreenState extends State<CreateTaskScreen> {
                               child: Center(
                                 child: Text(
                                   'No team members found',
-                                  style: TextStyle(color: c.textMuted, fontSize: 13),
+                                  style: TextStyle(
+                                      color: c.textMuted, fontSize: 13),
                                 ),
                               ),
                             )
                           else
                             ...filtered.map((member) {
-                              final isSelected = _selectedAssigneeId == member.id;
+                              final isSelected =
+                                  _selectedAssigneeId == member.id;
                               return ListTile(
                                 leading: _buildMemberAvatar(member, size: 36),
                                 title: Text(
                                   member.name,
                                   style: TextStyle(
                                     color: c.textPrimary,
-                                    fontWeight: isSelected ? FontWeight.w700 : FontWeight.w600,
+                                    fontWeight: isSelected
+                                        ? FontWeight.w700
+                                        : FontWeight.w600,
                                     fontSize: 14,
                                   ),
                                 ),
                                 subtitle: Text(
-                                  member.title.isNotEmpty ? member.title : member.role,
-                                  style: TextStyle(color: c.textMuted, fontSize: 12),
+                                  member.title.isNotEmpty
+                                      ? member.title
+                                      : member.role,
+                                  style: TextStyle(
+                                      color: c.textMuted, fontSize: 12),
                                 ),
                                 trailing: isSelected
-                                    ? Icon(Icons.check_circle_rounded, color: c.accentStrong, size: 20)
+                                    ? Icon(Icons.check_circle_rounded,
+                                        color: c.accentStrong, size: 20)
                                     : null,
                                 onTap: () {
                                   setState(() {
@@ -512,7 +530,8 @@ class _CreateTaskScreenState extends State<CreateTaskScreen> {
                   style: TextStyle(color: c.textPrimary, fontSize: 14),
                   decoration: const InputDecoration(
                     labelText: 'Description (Optional)',
-                    hintText: 'Support Sign in with Google on web and mobile client...',
+                    hintText:
+                        'Support Sign in with Google on web and mobile client...',
                     prefixIcon: Icon(Icons.notes_rounded),
                   ),
                 ),
@@ -520,8 +539,9 @@ class _CreateTaskScreenState extends State<CreateTaskScreen> {
                 const Divider(height: 36, thickness: 1),
 
                 // 2. Project & Assignee
-                _buildSectionHeader('Project & Assignee', Icons.workspaces_outlined, c),
-                
+                _buildSectionHeader(
+                    'Project & Assignee', Icons.workspaces_outlined, c),
+
                 // Project Dropdown
                 AnimatedBuilder(
                   animation: _projectController,
@@ -538,7 +558,8 @@ class _CreateTaskScreenState extends State<CreateTaskScreen> {
                         return projects.map<Widget>((ProjectModel p) {
                           Color dotColor;
                           try {
-                            dotColor = Color(int.parse(p.colorHex.replaceFirst('#', '0xFF')));
+                            dotColor = Color(int.parse(
+                                p.colorHex.replaceFirst('#', '0xFF')));
                           } catch (_) {
                             dotColor = colorForName(p.name);
                           }
@@ -571,7 +592,8 @@ class _CreateTaskScreenState extends State<CreateTaskScreen> {
                       items: projects.map((ProjectModel p) {
                         Color dotColor;
                         try {
-                          dotColor = Color(int.parse(p.colorHex.replaceFirst('#', '0xFF')));
+                          dotColor = Color(
+                              int.parse(p.colorHex.replaceFirst('#', '0xFF')));
                         } catch (_) {
                           dotColor = colorForName(p.name);
                         }
@@ -634,7 +656,8 @@ class _CreateTaskScreenState extends State<CreateTaskScreen> {
                               child: SizedBox(
                                 width: 16,
                                 height: 16,
-                                child: CircularProgressIndicator(strokeWidth: 2),
+                                child:
+                                    CircularProgressIndicator(strokeWidth: 2),
                               ),
                             )
                           : const Icon(Icons.arrow_drop_down_rounded),
@@ -670,11 +693,15 @@ class _CreateTaskScreenState extends State<CreateTaskScreen> {
                 const Divider(height: 36, thickness: 1),
 
                 // 3. Priority & Status
-                _buildSectionHeader('Priority & Status', Icons.flag_outlined, c),
-                
+                _buildSectionHeader(
+                    'Priority & Status', Icons.flag_outlined, c),
+
                 Text(
                   'Priority *',
-                  style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: c.textMuted),
+                  style: TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w600,
+                      color: c.textMuted),
                 ),
                 const SizedBox(height: 8),
                 Wrap(
@@ -690,7 +717,8 @@ class _CreateTaskScreenState extends State<CreateTaskScreen> {
                       selectedColor: pColor.withAlpha(45),
                       labelStyle: TextStyle(
                         color: selected ? pColor : c.textPrimary,
-                        fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+                        fontWeight:
+                            selected ? FontWeight.w700 : FontWeight.w500,
                         fontSize: 13,
                       ),
                       backgroundColor: c.surface,
@@ -710,7 +738,10 @@ class _CreateTaskScreenState extends State<CreateTaskScreen> {
 
                 Text(
                   'Initial Status *',
-                  style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: c.textMuted),
+                  style: TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w600,
+                      color: c.textMuted),
                 ),
                 const SizedBox(height: 8),
                 Wrap(
@@ -727,7 +758,8 @@ class _CreateTaskScreenState extends State<CreateTaskScreen> {
                       selectedColor: sColor.withAlpha(45),
                       labelStyle: TextStyle(
                         color: selected ? sColor : c.textPrimary,
-                        fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+                        fontWeight:
+                            selected ? FontWeight.w700 : FontWeight.w500,
                         fontSize: 13,
                       ),
                       backgroundColor: c.surface,
@@ -747,7 +779,8 @@ class _CreateTaskScreenState extends State<CreateTaskScreen> {
                 const Divider(height: 36, thickness: 1),
 
                 // 4. Schedule & Estimation
-                _buildSectionHeader('Schedule & Estimation', Icons.calendar_today_outlined, c),
+                _buildSectionHeader(
+                    'Schedule & Estimation', Icons.calendar_today_outlined, c),
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -775,7 +808,8 @@ class _CreateTaskScreenState extends State<CreateTaskScreen> {
                       flex: 5,
                       child: TextFormField(
                         controller: _estimatedHoursController,
-                        keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                        keyboardType: const TextInputType.numberWithOptions(
+                            decimal: true),
                         style: TextStyle(color: c.textPrimary, fontSize: 14),
                         decoration: const InputDecoration(
                           labelText: 'Est. Hours',
@@ -793,11 +827,13 @@ class _CreateTaskScreenState extends State<CreateTaskScreen> {
                 Row(
                   children: [
                     Expanded(
-                      child: _buildSectionHeader('Subtasks', Icons.checklist_rounded, c),
+                      child: _buildSectionHeader(
+                          'Subtasks', Icons.checklist_rounded, c),
                     ),
                     if (_subtasks.isNotEmpty)
                       Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 8, vertical: 3),
                         margin: const EdgeInsets.only(bottom: 12),
                         decoration: BoxDecoration(
                           color: c.accentStrong.withAlpha(30),
@@ -826,10 +862,12 @@ class _CreateTaskScreenState extends State<CreateTaskScreen> {
                         style: TextStyle(color: c.textPrimary, fontSize: 14),
                         decoration: InputDecoration(
                           hintText: 'Add a subtask...',
-                          prefixIcon: const Icon(Icons.add_task_rounded, size: 20),
+                          prefixIcon:
+                              const Icon(Icons.add_task_rounded, size: 20),
                           filled: true,
                           fillColor: c.surface,
-                          contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                          contentPadding: const EdgeInsets.symmetric(
+                              horizontal: 14, vertical: 12),
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(10),
                             borderSide: BorderSide(color: c.border),
@@ -845,12 +883,14 @@ class _CreateTaskScreenState extends State<CreateTaskScreen> {
                     ElevatedButton(
                       onPressed: _addSubtask,
                       style: ElevatedButton.styleFrom(
-                        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 16, vertical: 14),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(10),
                         ),
                       ),
-                      child: const Text('Add', style: TextStyle(fontWeight: FontWeight.w700)),
+                      child: const Text('Add',
+                          style: TextStyle(fontWeight: FontWeight.w700)),
                     ),
                   ],
                 ),
@@ -862,7 +902,8 @@ class _CreateTaskScreenState extends State<CreateTaskScreen> {
                     final subtaskText = entry.value;
                     return Container(
                       margin: const EdgeInsets.only(bottom: 8),
-                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 12, vertical: 10),
                       decoration: BoxDecoration(
                         color: c.surface,
                         borderRadius: BorderRadius.circular(10),
@@ -887,7 +928,8 @@ class _CreateTaskScreenState extends State<CreateTaskScreen> {
                             ),
                           ),
                           IconButton(
-                            icon: Icon(Icons.close_rounded, size: 18, color: c.textMuted),
+                            icon: Icon(Icons.close_rounded,
+                                size: 18, color: c.textMuted),
                             splashRadius: 18,
                             constraints: const BoxConstraints(),
                             padding: EdgeInsets.zero,

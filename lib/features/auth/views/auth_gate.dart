@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get_storage/get_storage.dart';
 import '../../../theme.dart';
-import '../../../app_state.dart';
+import 'package:sarachat/app/app_state.dart';
 import '../../../core/storage/session_manager.dart';
-import '../../../utils/app_toast.dart';
-import '../../../main.dart';
+import 'package:sarachat/core/utils/app_toast.dart';
+import '../../../screens/root_shell.dart';
 import '../../../screens/onboarding/onboarding_screen.dart';
 import '../services/auth_service.dart';
 import 'login_screen.dart';

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import '../theme.dart';
-import '../app_state.dart';
+import 'package:sarachat/app/app_state.dart';
 import '../widgets/pills.dart';
 import '../widgets/section_card.dart';
 import '../features/dashboard/controllers/dashboard_controller.dart';
@@ -83,7 +83,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
       color: c.accent,
       onRefresh: () => _controller.fetchDashboardData(isRefresh: true),
       child: ListView(
-        physics: const AlwaysScrollableScrollPhysics(parent: BouncingScrollPhysics()),
+        physics: const AlwaysScrollableScrollPhysics(
+            parent: BouncingScrollPhysics()),
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 32),
         children: [
           // Header Greeting & Role Badge
@@ -109,7 +110,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
                         ),
                         const SizedBox(width: 8),
                         Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2.5),
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 7, vertical: 2.5),
                           decoration: BoxDecoration(
                             color: c.accent.withAlpha(25),
                             borderRadius: BorderRadius.circular(6),
@@ -167,7 +169,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
               _StatCard(
                 label: 'Due This Week',
                 value: '${stats.tasksDueWeek}',
-                trend: stats.tasksDueWeek > 0 ? 'Action required' : 'On schedule',
+                trend:
+                    stats.tasksDueWeek > 0 ? 'Action required' : 'On schedule',
                 up: stats.tasksDueWeek == 0 ? true : null,
                 icon: Icons.event_note_rounded,
                 color: const Color(0xFFF59E0B),
@@ -175,7 +178,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
               _StatCard(
                 label: 'On-Time Delivery',
                 value: '${stats.onTimeRate}%',
-                trend: stats.onTimeRate >= 80 ? 'Target achieved' : 'Needs attention',
+                trend: stats.onTimeRate >= 80
+                    ? 'Target achieved'
+                    : 'Needs attention',
                 up: stats.onTimeRate >= 80,
                 icon: Icons.verified_rounded,
                 color: const Color(0xFF10B981),
@@ -254,7 +259,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 color: c.accentSoft,
                 borderRadius: BorderRadius.circular(12),
               ),
-              child: Icon(Icons.auto_stories_rounded, color: c.accent, size: 22),
+              child:
+                  Icon(Icons.auto_stories_rounded, color: c.accent, size: 22),
             ),
             const SizedBox(width: 14),
             Expanded(
@@ -286,7 +292,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
   /// Weekly Activity Bar Chart
   Widget _buildWeeklyActivityCard(AppColors c, List<WeeklyActivityItem> items) {
-    final maxCount = items.fold<int>(1, (max, item) => item.count > max ? item.count : max);
+    final maxCount =
+        items.fold<int>(1, (max, item) => item.count > max ? item.count : max);
 
     return SectionCard(
       title: 'Weekly Velocity',
@@ -299,7 +306,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
               mainAxisAlignment: MainAxisAlignment.spaceAround,
               crossAxisAlignment: CrossAxisAlignment.end,
               children: items.map((item) {
-                final ratio = maxCount > 0 ? (item.count / maxCount).clamp(0.08, 1.0) : 0.08;
+                final ratio = maxCount > 0
+                    ? (item.count / maxCount).clamp(0.08, 1.0)
+                    : 0.08;
                 final isHighlight = item.count > 0;
                 return Column(
                   mainAxisAlignment: MainAxisAlignment.end,
@@ -330,7 +339,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       item.day,
                       style: TextStyle(
                         fontSize: 11,
-                        fontWeight: isHighlight ? FontWeight.w700 : FontWeight.w500,
+                        fontWeight:
+                            isHighlight ? FontWeight.w700 : FontWeight.w500,
                         color: isHighlight ? c.textPrimary : c.textMuted,
                       ),
                     ),
@@ -351,7 +361,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
       trailing: TextButton.icon(
         onPressed: widget.onOpenChat,
         icon: const Icon(Icons.arrow_forward_rounded, size: 14),
-        label: const Text('View all', style: TextStyle(fontWeight: FontWeight.w600, fontSize: 13)),
+        label: const Text('View all',
+            style: TextStyle(fontWeight: FontWeight.w600, fontSize: 13)),
         style: TextButton.styleFrom(
           visualDensity: VisualDensity.compact,
           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
@@ -420,13 +431,19 @@ class _DashboardScreenState extends State<DashboardScreen> {
                         const SizedBox(height: 5),
                         Row(
                           children: [
-                            Icon(Icons.task_alt_rounded, size: 12, color: c.textMuted),
+                            Icon(Icons.task_alt_rounded,
+                                size: 12, color: c.textMuted),
                             const SizedBox(width: 3),
-                            Text('${p.tasksCount} tasks', style: TextStyle(fontSize: 11, color: c.textMuted)),
+                            Text('${p.tasksCount} tasks',
+                                style: TextStyle(
+                                    fontSize: 11, color: c.textMuted)),
                             const SizedBox(width: 10),
-                            Icon(Icons.people_outline_rounded, size: 12, color: c.textMuted),
+                            Icon(Icons.people_outline_rounded,
+                                size: 12, color: c.textMuted),
                             const SizedBox(width: 3),
-                            Text('${p.membersCount} members', style: TextStyle(fontSize: 11, color: c.textMuted)),
+                            Text('${p.membersCount} members',
+                                style: TextStyle(
+                                    fontSize: 11, color: c.textMuted)),
                             if (p.role != null) ...[
                               const Spacer(),
                               Text(
@@ -464,7 +481,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
           );
         },
         icon: const Icon(Icons.arrow_forward_rounded, size: 14),
-        label: const Text('View all', style: TextStyle(fontWeight: FontWeight.w600, fontSize: 13)),
+        label: const Text('View all',
+            style: TextStyle(fontWeight: FontWeight.w600, fontSize: 13)),
         style: TextButton.styleFrom(
           visualDensity: VisualDensity.compact,
           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
@@ -500,7 +518,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
                         t.title,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13),
+                        style: const TextStyle(
+                            fontWeight: FontWeight.w600, fontSize: 13),
                       ),
                       const SizedBox(height: 2),
                       Row(
@@ -508,15 +527,20 @@ class _DashboardScreenState extends State<DashboardScreen> {
                           if (t.projectName.isNotEmpty)
                             Text(
                               t.projectName,
-                              style: TextStyle(fontSize: 11, color: c.textMuted, fontWeight: FontWeight.w500),
+                              style: TextStyle(
+                                  fontSize: 11,
+                                  color: c.textMuted,
+                                  fontWeight: FontWeight.w500),
                             ),
                           if (t.deadline != null) ...[
                             Text(' · ', style: TextStyle(color: c.textMuted)),
-                            Icon(Icons.calendar_today_rounded, size: 10, color: c.textMuted),
+                            Icon(Icons.calendar_today_rounded,
+                                size: 10, color: c.textMuted),
                             const SizedBox(width: 2),
                             Text(
                               _formatDate(t.deadline),
-                              style: TextStyle(fontSize: 11, color: c.textMuted),
+                              style:
+                                  TextStyle(fontSize: 11, color: c.textMuted),
                             ),
                           ],
                         ],
@@ -546,7 +570,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
       radius: radius,
       backgroundColor: bgColor ?? const Color(0xFF6D5BD0),
       child: Text(
-        initials.isNotEmpty ? initials : (name.isNotEmpty ? name[0].toUpperCase() : 'U'),
+        initials.isNotEmpty
+            ? initials
+            : (name.isNotEmpty ? name[0].toUpperCase() : 'U'),
         style: TextStyle(
           color: Colors.white,
           fontSize: radius * 0.7,
@@ -586,7 +612,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
           );
         },
         icon: const Icon(Icons.arrow_forward_rounded, size: 14),
-        label: const Text('Open Chat', style: TextStyle(fontWeight: FontWeight.w600, fontSize: 13)),
+        label: const Text('Open Chat',
+            style: TextStyle(fontWeight: FontWeight.w600, fontSize: 13)),
         style: TextButton.styleFrom(
           visualDensity: VisualDensity.compact,
           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
@@ -595,7 +622,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
       child: Column(
         children: dms.take(3).map((dm) {
           final u = dm.otherUser;
-          final avatarColor = _parseHexColor(u.avatarColor ?? '#00B8A9', c.accent);
+          final avatarColor =
+              _parseHexColor(u.avatarColor ?? '#00B8A9', c.accent);
 
           return InkWell(
             onTap: () {
@@ -625,14 +653,17 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       children: [
                         Text(
                           u.name,
-                          style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13),
+                          style: const TextStyle(
+                              fontWeight: FontWeight.w600, fontSize: 13),
                         ),
                         const SizedBox(height: 2),
                         Text(
                           dm.lastMessage,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: TextStyle(fontSize: 12, color: dm.unread ? c.textPrimary : c.textMuted),
+                          style: TextStyle(
+                              fontSize: 12,
+                              color: dm.unread ? c.textPrimary : c.textMuted),
                         ),
                       ],
                     ),
@@ -652,7 +683,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
   }
 
   /// Upcoming Deadlines Section
-  Widget _buildDeadlinesSection(AppColors c, List<DashboardDeadline> deadlines) {
+  Widget _buildDeadlinesSection(
+      AppColors c, List<DashboardDeadline> deadlines) {
     return SectionCard(
       title: 'Upcoming Deadlines & Events',
       child: Column(
@@ -714,14 +746,16 @@ class _DashboardScreenState extends State<DashboardScreen> {
   }
 
   /// Activity Logs Section
-  Widget _buildActivityLogsSection(AppColors c, List<DashboardActivityLog> logs) {
+  Widget _buildActivityLogsSection(
+      AppColors c, List<DashboardActivityLog> logs) {
     return SectionCard(
       title: 'Recent Activity Feed',
       child: Column(
         children: logs.take(6).map((log) {
           final uName = log.user?.name ?? 'Team Member';
           final uInitials = log.user?.initials ?? 'TM';
-          final uColor = _parseHexColor(log.user?.avatarColor ?? '#6D5BD0', c.accent);
+          final uColor =
+              _parseHexColor(log.user?.avatarColor ?? '#6D5BD0', c.accent);
 
           return Padding(
             padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 2),
@@ -742,11 +776,13 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     children: [
                       RichText(
                         text: TextSpan(
-                          style: TextStyle(color: c.textPrimary, fontSize: 12.5),
+                          style:
+                              TextStyle(color: c.textPrimary, fontSize: 12.5),
                           children: [
                             TextSpan(
                               text: '$uName ',
-                              style: const TextStyle(fontWeight: FontWeight.w700),
+                              style:
+                                  const TextStyle(fontWeight: FontWeight.w700),
                             ),
                             TextSpan(text: log.description),
                           ],
@@ -755,10 +791,14 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       const SizedBox(height: 2),
                       Row(
                         children: [
-                          if (log.projectName != null && log.projectName!.isNotEmpty) ...[
+                          if (log.projectName != null &&
+                              log.projectName!.isNotEmpty) ...[
                             Text(
                               log.projectName!,
-                              style: TextStyle(fontSize: 11, color: c.accent, fontWeight: FontWeight.w600),
+                              style: TextStyle(
+                                  fontSize: 11,
+                                  color: c.accent,
+                                  fontWeight: FontWeight.w600),
                             ),
                             Text(' · ', style: TextStyle(color: c.textMuted)),
                           ],
@@ -902,7 +942,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   mainAxisAlignment: MainAxisAlignment.spaceAround,
                   children: List.generate(
                     7,
-                    (i) => const ShimmerBox(width: 20, height: 10, borderRadius: 3),
+                    (i) => const ShimmerBox(
+                        width: 20, height: 10, borderRadius: 3),
                   ),
                 ),
               ],
@@ -941,11 +982,13 @@ class _DashboardScreenState extends State<DashboardScreen> {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              ShimmerBox(width: 140, height: 14, borderRadius: 4),
+                              ShimmerBox(
+                                  width: 140, height: 14, borderRadius: 4),
                               SizedBox(height: 8),
                               ShimmerBox(height: 5, borderRadius: 4),
                               SizedBox(height: 8),
-                              ShimmerBox(width: 110, height: 10, borderRadius: 4),
+                              ShimmerBox(
+                                  width: 110, height: 10, borderRadius: 4),
                             ],
                           ),
                         ),
@@ -975,11 +1018,15 @@ class _DashboardScreenState extends State<DashboardScreen> {
               const SizedBox(height: 16),
               const Text(
                 'Unable to load dashboard',
-                style: TextStyle(fontFamily: 'Sora', fontSize: 17, fontWeight: FontWeight.w700),
+                style: TextStyle(
+                    fontFamily: 'Sora',
+                    fontSize: 17,
+                    fontWeight: FontWeight.w700),
               ),
               const SizedBox(height: 6),
               Text(
-                _controller.errorMessage ?? 'Something went wrong while fetching workspace data.',
+                _controller.errorMessage ??
+                    'Something went wrong while fetching workspace data.',
                 textAlign: TextAlign.center,
                 style: TextStyle(color: c.textMuted, fontSize: 13),
               ),
@@ -989,7 +1036,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 style: ElevatedButton.styleFrom(
                   backgroundColor: c.accent,
                   foregroundColor: Colors.white,
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                  shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(10)),
                 ),
                 icon: const Icon(Icons.refresh_rounded, size: 18),
                 label: const Text('Try Again'),
@@ -1022,7 +1070,8 @@ class _StatCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    final trendColor = up == null ? c.textMuted : (up! ? const Color(0xFF10B981) : c.danger);
+    final trendColor =
+        up == null ? c.textMuted : (up! ? const Color(0xFF10B981) : c.danger);
     final trendIcon = up == null
         ? Icons.horizontal_rule_rounded
         : (up! ? Icons.trending_up_rounded : Icons.trending_down_rounded);
@@ -1079,7 +1128,8 @@ class _StatCard extends StatelessWidget {
           const SizedBox(height: 1),
           Text(
             label,
-            style: TextStyle(fontSize: 12, color: c.textMuted, fontWeight: FontWeight.w500),
+            style: TextStyle(
+                fontSize: 12, color: c.textMuted, fontWeight: FontWeight.w500),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
           ),

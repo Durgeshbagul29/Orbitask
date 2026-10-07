@@ -25,7 +25,8 @@ class ProjectDetailsController extends ChangeNotifier {
 
   ProjectDetailsData? get data => _data;
   ProjectDetailModel? get project => _data?.project;
-  ProjectMetricsModel get metrics => _data?.metrics ?? const ProjectMetricsModel();
+  ProjectMetricsModel get metrics =>
+      _data?.metrics ?? const ProjectMetricsModel();
   List<ProjectMemberModel> get members => _data?.project.members ?? const [];
   List<ProjectTaskDetailModel> get tasks => _data?.project.tasks ?? const [];
 
@@ -47,7 +48,8 @@ class ProjectDetailsController extends ChangeNotifier {
       final response = await _service.getProjectDetails(projectId);
       if (response.success && response.data != null) {
         final sortedData = response.data!;
-        final sortedMembers = List<ProjectMemberModel>.from(sortedData.project.members);
+        final sortedMembers =
+            List<ProjectMemberModel>.from(sortedData.project.members);
         sortedMembers.sort((a, b) {
           final roleComp = a.rolePriority.compareTo(b.rolePriority);
           if (roleComp != 0) return roleComp;
@@ -92,7 +94,8 @@ class ProjectDetailsController extends ChangeNotifier {
       }
 
       // Synchronize with global ProjectController
-      ProjectController.instance.updateLocalProjectProgress(projectId, newProgress);
+      ProjectController.instance
+          .updateLocalProjectProgress(projectId, newProgress);
       unawaited(ProjectController.instance.fetchProjects(isRefresh: true));
 
       notifyListeners();
@@ -116,7 +119,8 @@ class ProjectDetailsController extends ChangeNotifier {
     notifyListeners();
 
     try {
-      final message = await _service.addMemberToProject(projectId, userId, role: role);
+      final message =
+          await _service.addMemberToProject(projectId, userId, role: role);
       await fetchProjectDetails(isRefresh: true);
       return message;
     } finally {

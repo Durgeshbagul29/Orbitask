@@ -67,7 +67,26 @@ class _DmVoiceMessageState extends State<DmVoiceMessage> {
               children: [
                 Row(
                   children: List.generate(18, (index) {
-                    final heights = [12.0, 18.0, 8.0, 22.0, 16.0, 10.0, 24.0, 14.0, 8.0, 20.0, 12.0, 18.0, 26.0, 10.0, 14.0, 20.0, 12.0, 8.0];
+                    final heights = [
+                      12.0,
+                      18.0,
+                      8.0,
+                      22.0,
+                      16.0,
+                      10.0,
+                      24.0,
+                      14.0,
+                      8.0,
+                      20.0,
+                      12.0,
+                      18.0,
+                      26.0,
+                      10.0,
+                      14.0,
+                      20.0,
+                      12.0,
+                      8.0
+                    ];
                     final barHeight = heights[index % heights.length];
                     final isPlayed = (index / 18) <= _progress;
 

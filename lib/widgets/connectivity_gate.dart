@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import '../services/connectivity_service.dart';
-import '../utils/app_toast.dart';
-import '../screens/no_internet_screen.dart';
+import 'package:sarachat/core/network/connectivity_service.dart';
+import 'package:sarachat/core/utils/app_toast.dart';
+import 'package:sarachat/core/network/no_internet_screen.dart';
 
 /// Wraps child widget and shows NoInternetScreen when offline
 class ConnectivityGate extends StatefulWidget {

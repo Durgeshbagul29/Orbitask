@@ -16,8 +16,18 @@ class MonthCalendarWidget extends StatelessWidget {
 
   static const List<String> _weekdays = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
   static const List<String> _monthNames = [
-    'January', 'February', 'March', 'April', 'May', 'June',
-    'July', 'August', 'September', 'October', 'November', 'December'
+    'January',
+    'February',
+    'March',
+    'April',
+    'May',
+    'June',
+    'July',
+    'August',
+    'September',
+    'October',
+    'November',
+    'December'
   ];
 
   @override
@@ -32,20 +42,24 @@ class MonthCalendarWidget extends StatelessWidget {
     final year = selectedMonth.year;
 
     // Calculate grid dates
-    final firstDayOfMonth = DateTime(selectedMonth.year, selectedMonth.month, 1);
-    final daysInMonth = DateTime(selectedMonth.year, selectedMonth.month + 1, 0).day;
+    final firstDayOfMonth =
+        DateTime(selectedMonth.year, selectedMonth.month, 1);
+    final daysInMonth =
+        DateTime(selectedMonth.year, selectedMonth.month + 1, 0).day;
 
     // Monday is 1, Sunday is 7 in Dart DateTime
     final startWeekday = firstDayOfMonth.weekday; // 1 = Mon ... 7 = Sun
     final daysBefore = startWeekday - 1;
 
-    final daysInPrevMonth = DateTime(selectedMonth.year, selectedMonth.month, 0).day;
+    final daysInPrevMonth =
+        DateTime(selectedMonth.year, selectedMonth.month, 0).day;
 
     final List<DateTime> gridDates = [];
 
     // 1. Previous month trailing days
     for (int i = daysBefore - 1; i >= 0; i--) {
-      gridDates.add(DateTime(selectedMonth.year, selectedMonth.month - 1, daysInPrevMonth - i));
+      gridDates.add(DateTime(
+          selectedMonth.year, selectedMonth.month - 1, daysInPrevMonth - i));
     }
 
     // 2. Current month days
@@ -93,7 +107,8 @@ class MonthCalendarWidget extends StatelessWidget {
                 SizedBox(
                   width: 14,
                   height: 14,
-                  child: CircularProgressIndicator(strokeWidth: 2, color: c.accent),
+                  child: CircularProgressIndicator(
+                      strokeWidth: 2, color: c.accent),
                 ),
               ],
               const Spacer(),
@@ -103,7 +118,8 @@ class MonthCalendarWidget extends StatelessWidget {
                 onTap: controller.goToToday,
                 borderRadius: BorderRadius.circular(8),
                 child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
                   decoration: BoxDecoration(
                     color: c.pageBg,
                     borderRadius: BorderRadius.circular(8),
@@ -243,7 +259,8 @@ class MonthCalendarWidget extends StatelessWidget {
               '${date.day}',
               style: TextStyle(
                 fontSize: 12.5,
-                fontWeight: isSelected || isToday ? FontWeight.w700 : FontWeight.w500,
+                fontWeight:
+                    isSelected || isToday ? FontWeight.w700 : FontWeight.w500,
                 color: textColor,
               ),
             ),

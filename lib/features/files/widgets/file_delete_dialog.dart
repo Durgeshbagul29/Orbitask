@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../theme.dart';
-import '../../../utils/app_toast.dart';
+import 'package:sarachat/core/utils/app_toast.dart';
 import '../models/project_file_model.dart';
 import '../controllers/files_controller.dart';
 import '../services/file_service.dart';
@@ -54,8 +54,10 @@ class _FileDeleteDialogState extends State<FileDeleteDialog> {
     } catch (e) {
       if (mounted) {
         setState(() => _isDeleting = false);
-        final raw = e.toString().replaceFirst(RegExp(r'^[A-Za-z]+Exception:\s*'), '');
-        AppToast.error(raw.isEmpty ? 'Failed to delete file. Please try again.' : raw);
+        final raw =
+            e.toString().replaceFirst(RegExp(r'^[A-Za-z]+Exception:\s*'), '');
+        AppToast.error(
+            raw.isEmpty ? 'Failed to delete file. Please try again.' : raw);
       }
     }
   }
@@ -192,7 +194,9 @@ class _FileDeleteDialogState extends State<FileDeleteDialog> {
               children: [
                 Expanded(
                   child: OutlinedButton(
-                    onPressed: _isDeleting ? null : () => Navigator.of(context).pop(false),
+                    onPressed: _isDeleting
+                        ? null
+                        : () => Navigator.of(context).pop(false),
                     style: OutlinedButton.styleFrom(
                       foregroundColor: c.textPrimary,
                       side: BorderSide(color: c.border),

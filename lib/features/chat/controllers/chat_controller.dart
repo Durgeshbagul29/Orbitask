@@ -3,7 +3,7 @@ import 'package:flutter/foundation.dart';
 import '../../../core/error/app_exception.dart';
 import '../../../core/error/error_messages.dart';
 import '../../../core/storage/session_manager.dart';
-import '../../../services/realtime_chat_service.dart';
+import 'package:sarachat/core/realtime/realtime_chat_service.dart';
 import '../models/message_model.dart';
 import '../services/chat_service.dart';
 
@@ -79,7 +79,8 @@ class ChatController extends ChangeNotifier {
   bool isUserOnline(int userId) => _onlineUserIds.contains(userId);
 
   bool isReacting(dynamic messageId) => _reactingMessageIds.contains(messageId);
-  bool isConvertingToTask(dynamic messageId) => _convertingMessageIds.contains(messageId);
+  bool isConvertingToTask(dynamic messageId) =>
+      _convertingMessageIds.contains(messageId);
 
   /// Pinned messages in this conversation
   List<ProjectMessage> get pinnedMessages =>
@@ -123,14 +124,16 @@ class ChatController extends ChangeNotifier {
           notifyListeners();
         },
         onMemberAdded: (member) {
-          final id = int.tryParse(member['id']?.toString() ?? member['user_id']?.toString() ?? '');
+          final id = int.tryParse(
+              member['id']?.toString() ?? member['user_id']?.toString() ?? '');
           if (id != null && id > 0) {
             _onlineUserIds.add(id);
             notifyListeners();
           }
         },
         onMemberRemoved: (member) {
-          final id = int.tryParse(member['id']?.toString() ?? member['user_id']?.toString() ?? '');
+          final id = int.tryParse(
+              member['id']?.toString() ?? member['user_id']?.toString() ?? '');
           if (id != null && id > 0) {
             _onlineUserIds.remove(id);
             notifyListeners();
@@ -164,7 +167,8 @@ class ChatController extends ChangeNotifier {
       // Deduplication: skip if already present
       final exists = _messages.any((m) => m.id == incoming.id);
       if (exists) {
-        debugPrint('[ChatController] Duplicate message ignored: ${incoming.id}');
+        debugPrint(
+            '[ChatController] Duplicate message ignored: ${incoming.id}');
         return;
       }
 
@@ -183,9 +187,8 @@ class ChatController extends ChangeNotifier {
     try {
       // Expected shape: { message_id: int, reactions: [...] }
       final rawId = json['message_id'];
-      final messageId = rawId is int
-          ? rawId
-          : int.tryParse(rawId?.toString() ?? '') ?? -1;
+      final messageId =
+          rawId is int ? rawId : int.tryParse(rawId?.toString() ?? '') ?? -1;
 
       if (messageId == -1) return;
 
@@ -246,9 +249,8 @@ class ChatController extends ChangeNotifier {
   void _handleRealtimeMessageDeleted(Map<String, dynamic> json) {
     try {
       final rawId = json['message_id'] ?? json['id'] ?? json['message']?['id'];
-      final messageId = rawId is int
-          ? rawId
-          : int.tryParse(rawId?.toString() ?? '') ?? -1;
+      final messageId =
+          rawId is int ? rawId : int.tryParse(rawId?.toString() ?? '') ?? -1;
 
       if (messageId == -1) return;
 
@@ -279,7 +281,8 @@ class ChatController extends ChangeNotifier {
       }
       // Reset/start auto-clear timer (4 seconds)
       _typingUserTimers[typing.userName]?.cancel();
-      _typingUserTimers[typing.userName] = Timer(const Duration(seconds: 4), () {
+      _typingUserTimers[typing.userName] =
+          Timer(const Duration(seconds: 4), () {
         _typingUsers.remove(typing.userName);
         _typingUserTimers.remove(typing.userName);
         notifyListeners();
@@ -473,12 +476,14 @@ class ChatController extends ChangeNotifier {
       if (!exists) {
         _messages.insert(0, sentMessage);
       }
-      debugPrint('[ChatController] Message sent successfully (ID: ${sentMessage.id})');
+      debugPrint(
+          '[ChatController] Message sent successfully (ID: ${sentMessage.id})');
       _isSending = false;
       notifyListeners();
       return true;
     } on AppException catch (e) {
-      debugPrint('[ChatController] sendMessage error (AppException): ${e.message}');
+      debugPrint(
+          '[ChatController] sendMessage error (AppException): ${e.message}');
       _errorMessage = e.message;
       _isSending = false;
       notifyListeners();
@@ -639,7 +644,8 @@ class ChatController extends ChangeNotifier {
 
       // Handle success: false as a real API error
       if (res['success'] == false) {
-        final errorMsg = res['message']?.toString() ?? 'Failed to update reaction';
+        final errorMsg =
+            res['message']?.toString() ?? 'Failed to update reaction';
         throw AppException(message: errorMsg);
       }
 
@@ -653,7 +659,8 @@ class ChatController extends ChangeNotifier {
                 .whereType<Map<String, dynamic>>()
                 .map((r) => MessageReaction.fromJson(r))
                 .toList();
-            _messages[idx] = _messages[idx].copyWith(reactions: updatedReactions);
+            _messages[idx] =
+                _messages[idx].copyWith(reactions: updatedReactions);
             notifyListeners();
           }
         }
@@ -670,7 +677,8 @@ class ChatController extends ChangeNotifier {
         if (fresh != null && idx != -1) {
           _messages[idx] = _messages[idx].copyWith(
             reactions: fresh.reactions,
-            isConvertedToTask: fresh.isConvertedToTask || _convertedMessageIds.contains(fresh.id),
+            isConvertedToTask: fresh.isConvertedToTask ||
+                _convertedMessageIds.contains(fresh.id),
           );
           notifyListeners();
         }
@@ -710,13 +718,12 @@ class ChatController extends ChangeNotifier {
       );
 
       if (res['success'] == false) {
-        final errorMsg = res['message']?.toString() ?? 'Failed to convert message to task';
+        final errorMsg =
+            res['message']?.toString() ?? 'Failed to convert message to task';
         throw AppException(message: errorMsg);
       }
 
-      final rawTaskId = res['data']?['id'] ??
-          res['task']?['id'] ??
-          res['id'];
+      final rawTaskId = res['data']?['id'] ?? res['task']?['id'] ?? res['id'];
       final int? taskId = rawTaskId is int
           ? rawTaskId
           : int.tryParse(rawTaskId?.toString() ?? '');

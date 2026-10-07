@@ -75,7 +75,9 @@ class DmMessageModel {
     }
 
     return DmMessageModel(
-      id: json['id'] is num ? (json['id'] as num).toInt() : int.tryParse(json['id']?.toString() ?? '0') ?? 0,
+      id: json['id'] is num
+          ? (json['id'] as num).toInt()
+          : int.tryParse(json['id']?.toString() ?? '0') ?? 0,
       senderId: json['sender_id'] is num
           ? (json['sender_id'] as num).toInt()
           : int.tryParse(json['sender_id']?.toString() ?? '0') ?? 0,
@@ -95,9 +97,10 @@ class DmMessageModel {
       sender: json['sender'] != null && json['sender'] is Map<String, dynamic>
           ? DmMessageUser.fromJson(json['sender'] as Map<String, dynamic>)
           : null,
-      receiver: json['receiver'] != null && json['receiver'] is Map<String, dynamic>
-          ? DmMessageUser.fromJson(json['receiver'] as Map<String, dynamic>)
-          : null,
+      receiver:
+          json['receiver'] != null && json['receiver'] is Map<String, dynamic>
+              ? DmMessageUser.fromJson(json['receiver'] as Map<String, dynamic>)
+              : null,
     );
   }
 
@@ -143,11 +146,15 @@ class DmMessageModel {
         return metaUrl;
       }
       final metaPath = metadata!['file_path']?.toString();
-      if (metaPath != null && metaPath.isNotEmpty && metaPath.startsWith('http')) {
+      if (metaPath != null &&
+          metaPath.isNotEmpty &&
+          metaPath.startsWith('http')) {
         return metaPath;
       }
     }
-    if (filePath != null && filePath!.isNotEmpty && filePath!.startsWith('http')) {
+    if (filePath != null &&
+        filePath!.isNotEmpty &&
+        filePath!.startsWith('http')) {
       return filePath;
     }
     return fileUrl ?? filePath;
@@ -177,7 +184,8 @@ class DmMessageModel {
       final bytes = int.tryParse(metadata!['file_size'].toString());
       if (bytes != null && bytes > 0) {
         if (bytes < 1024) return '$bytes B';
-        if (bytes < 1024 * 1024) return '${(bytes / 1024).toStringAsFixed(1)} KB';
+        if (bytes < 1024 * 1024)
+          return '${(bytes / 1024).toStringAsFixed(1)} KB';
         return '${(bytes / (1024 * 1024)).toStringAsFixed(1)} MB';
       }
     }
@@ -234,7 +242,9 @@ class DmMessageUser {
 
   factory DmMessageUser.fromJson(Map<String, dynamic> json) {
     return DmMessageUser(
-      id: json['id'] is num ? (json['id'] as num).toInt() : int.tryParse(json['id']?.toString() ?? '0') ?? 0,
+      id: json['id'] is num
+          ? (json['id'] as num).toInt()
+          : int.tryParse(json['id']?.toString() ?? '0') ?? 0,
       name: json['name']?.toString() ?? 'User',
       username: json['username']?.toString() ?? '',
       initials: json['initials']?.toString() ?? 'U',
@@ -280,7 +290,8 @@ class DmPollData {
     return DmPollData(question: q, options: opts);
   }
 
-  int get totalVotes => options.fold<int>(0, (sum, opt) => sum + opt.votes.length);
+  int get totalVotes =>
+      options.fold<int>(0, (sum, opt) => sum + opt.votes.length);
 }
 
 /// Single Poll Option inside a poll
@@ -297,7 +308,10 @@ class DmPollOption {
 
   factory DmPollOption.fromJson(Map<String, dynamic> json, int index) {
     final rawVotes = json['votes'] as List<dynamic>? ?? [];
-    final vList = rawVotes.map((v) => int.tryParse(v.toString()) ?? 0).where((v) => v > 0).toList();
+    final vList = rawVotes
+        .map((v) => int.tryParse(v.toString()) ?? 0)
+        .where((v) => v > 0)
+        .toList();
 
     return DmPollOption(
       index: index,

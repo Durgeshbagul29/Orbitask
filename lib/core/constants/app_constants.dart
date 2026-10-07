@@ -50,7 +50,13 @@ class TaskStatus {
   static const String completed = 'completed';
   static const String cancelled = 'cancelled';
 
-  static const List<String> all = [todo, inProgress, review, completed, cancelled];
+  static const List<String> all = [
+    todo,
+    inProgress,
+    review,
+    completed,
+    cancelled
+  ];
 
   static String label(String status) {
     switch (status.toLowerCase()) {

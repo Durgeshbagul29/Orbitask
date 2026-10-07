@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:get_storage/get_storage.dart';
 import '../../theme.dart';
-import '../../app_state.dart';
+import 'package:sarachat/app/app_state.dart';
 import '../../models/user.dart';
-import '../../main.dart';
-import '../../utils/app_toast.dart';
-import '../../constants/app_constants.dart';
+import '../root_shell.dart';
+import 'package:sarachat/core/utils/app_toast.dart';
+import 'package:sarachat/core/constants/app_constants.dart';
 
 class RegisterScreen extends StatefulWidget {
   const RegisterScreen({super.key});
@@ -127,7 +127,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     controller: _nameController,
                     decoration: InputDecoration(
                       hintText: 'e.g. Alex Rivera',
-                      prefixIcon: Icon(Icons.person_outline_rounded, color: c.textMuted, size: 20),
+                      prefixIcon: Icon(Icons.person_outline_rounded,
+                          color: c.textMuted, size: 20),
                     ),
                     validator: (value) {
                       if (value == null || value.trim().isEmpty) {
@@ -153,7 +154,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     keyboardType: TextInputType.emailAddress,
                     decoration: InputDecoration(
                       hintText: 'name@company.com',
-                      prefixIcon: Icon(Icons.mail_outline_rounded, color: c.textMuted, size: 20),
+                      prefixIcon: Icon(Icons.mail_outline_rounded,
+                          color: c.textMuted, size: 20),
                     ),
                     validator: (value) {
                       if (value == null || value.trim().isEmpty) {
@@ -179,10 +181,13 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     obscureText: _obscurePassword,
                     decoration: InputDecoration(
                       hintText: 'Create a password',
-                      prefixIcon: Icon(Icons.lock_outline_rounded, color: c.textMuted, size: 20),
+                      prefixIcon: Icon(Icons.lock_outline_rounded,
+                          color: c.textMuted, size: 20),
                       suffixIcon: IconButton(
                         icon: Icon(
-                          _obscurePassword ? Icons.visibility_off_outlined : Icons.visibility_outlined,
+                          _obscurePassword
+                              ? Icons.visibility_off_outlined
+                              : Icons.visibility_outlined,
                           color: c.textMuted,
                           size: 20,
                         ),
@@ -218,15 +223,19 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     obscureText: _obscureConfirmPassword,
                     decoration: InputDecoration(
                       hintText: 'Re-enter your password',
-                      prefixIcon: Icon(Icons.lock_reset_outlined, color: c.textMuted, size: 20),
+                      prefixIcon: Icon(Icons.lock_reset_outlined,
+                          color: c.textMuted, size: 20),
                       suffixIcon: IconButton(
                         icon: Icon(
-                          _obscureConfirmPassword ? Icons.visibility_off_outlined : Icons.visibility_outlined,
+                          _obscureConfirmPassword
+                              ? Icons.visibility_off_outlined
+                              : Icons.visibility_outlined,
                           color: c.textMuted,
                           size: 20,
                         ),
                         onPressed: () {
-                          setState(() => _obscureConfirmPassword = !_obscureConfirmPassword);
+                          setState(() => _obscureConfirmPassword =
+                              !_obscureConfirmPassword);
                         },
                       ),
                     ),

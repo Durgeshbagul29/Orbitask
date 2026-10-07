@@ -113,9 +113,11 @@ class ProjectDetailsShimmer extends StatelessWidget {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                ShimmerBox(width: 130, height: 15, borderRadius: 4),
+                                ShimmerBox(
+                                    width: 130, height: 15, borderRadius: 4),
                                 SizedBox(height: 6),
-                                ShimmerBox(width: 90, height: 12, borderRadius: 4),
+                                ShimmerBox(
+                                    width: 90, height: 12, borderRadius: 4),
                               ],
                             ),
                           ),

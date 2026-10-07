@@ -14,9 +14,13 @@ class CalendarProject {
 
   factory CalendarProject.fromJson(Map<String, dynamic> json) {
     return CalendarProject(
-      id: json['id'] is int ? json['id'] : int.tryParse(json['id']?.toString() ?? '') ?? 0,
+      id: json['id'] is int
+          ? json['id']
+          : int.tryParse(json['id']?.toString() ?? '') ?? 0,
       name: json['name']?.toString() ?? 'Project',
-      colorHex: json['color']?.toString() ?? json['color_hex']?.toString() ?? '#209D77',
+      colorHex: json['color']?.toString() ??
+          json['color_hex']?.toString() ??
+          '#209D77',
     );
   }
 
@@ -55,7 +59,9 @@ class CalendarAssignee {
 
   factory CalendarAssignee.fromJson(Map<String, dynamic> json) {
     return CalendarAssignee(
-      id: json['id'] is int ? json['id'] : int.tryParse(json['id']?.toString() ?? '') ?? 0,
+      id: json['id'] is int
+          ? json['id']
+          : int.tryParse(json['id']?.toString() ?? '') ?? 0,
       name: json['name']?.toString() ?? 'User',
       username: json['username']?.toString(),
       avatarUrl: json['avatar_url']?.toString(),
@@ -85,7 +91,8 @@ class CalendarAssignee {
 class CalendarEventModel {
   final dynamic id; // int or String (e.g. "task-12")
   final String title;
-  final String type; // 'meeting', 'task', 'task_deadline', 'release', 'milestone', 'other'
+  final String
+      type; // 'meeting', 'task', 'task_deadline', 'release', 'milestone', 'other'
   final String eventDate; // e.g. "2026-09-30" or ISO
   final String? eventTime; // e.g. "15:00" or ISO or null
   final String priority; // 'low', 'normal', 'medium', 'high', 'urgent'
@@ -126,7 +133,8 @@ class CalendarEventModel {
       assignee: json['assignee'] is Map<String, dynamic>
           ? CalendarAssignee.fromJson(json['assignee'] as Map<String, dynamic>)
           : null,
-      isTask: json['is_task'] == true || (json['id'] != null && json['id'].toString().startsWith('task-')),
+      isTask: json['is_task'] == true ||
+          (json['id'] != null && json['id'].toString().startsWith('task-')),
       taskId: json['task_id'] is int
           ? json['task_id']
           : int.tryParse(json['task_id']?.toString() ?? ''),
@@ -163,8 +171,18 @@ class CalendarEventModel {
     final d = date;
     if (d.year == 1970) return eventDate;
     const months = [
-      'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-      'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
+      'Jan',
+      'Feb',
+      'Mar',
+      'Apr',
+      'May',
+      'Jun',
+      'Jul',
+      'Aug',
+      'Sep',
+      'Oct',
+      'Nov',
+      'Dec'
     ];
     return '${months[d.month - 1]} ${d.day}, ${d.year}';
   }
@@ -190,7 +208,8 @@ class CalendarEventModel {
     try {
       final dt = DateTime.parse(eventTime!).toLocal();
       final period = dt.hour >= 12 ? 'PM' : 'AM';
-      final displayHour = dt.hour == 0 ? 12 : (dt.hour > 12 ? dt.hour - 12 : dt.hour);
+      final displayHour =
+          dt.hour == 0 ? 12 : (dt.hour > 12 ? dt.hour - 12 : dt.hour);
       final displayMinute = dt.minute.toString().padLeft(2, '0');
       return '$displayHour:$displayMinute $period';
     } catch (_) {
@@ -247,7 +266,9 @@ class CalendarEventModel {
       case 'milestone':
         return 'Milestone';
       default:
-        return type.isEmpty ? 'Event' : '${type[0].toUpperCase()}${type.substring(1)}';
+        return type.isEmpty
+            ? 'Event'
+            : '${type[0].toUpperCase()}${type.substring(1)}';
     }
   }
 

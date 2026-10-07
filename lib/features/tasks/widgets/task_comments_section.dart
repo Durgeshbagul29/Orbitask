@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../theme.dart';
-import '../../../utils/app_toast.dart';
+import 'package:sarachat/core/utils/app_toast.dart';
 import '../../../widgets/avatar.dart';
 import '../../../widgets/shimmer_loading.dart';
 import '../../../core/storage/session_manager.dart';
@@ -77,7 +77,9 @@ class TaskCommentCard extends StatelessWidget {
                               fontWeight: FontWeight.w500,
                             ),
                           ),
-                        if (user != null && user.role.isNotEmpty && user.role.toLowerCase() != 'member')
+                        if (user != null &&
+                            user.role.isNotEmpty &&
+                            user.role.toLowerCase() != 'member')
                           Container(
                             padding: const EdgeInsets.symmetric(
                               horizontal: 6,
@@ -273,7 +275,8 @@ class _TaskCommentInputState extends State<TaskCommentInput> {
                         height: 18,
                         child: CircularProgressIndicator(
                           strokeWidth: 2,
-                          valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+                          valueColor:
+                              AlwaysStoppedAnimation<Color>(Colors.white),
                         ),
                       )
                     : const Icon(Icons.send_rounded, size: 18),
@@ -451,7 +454,8 @@ class TaskCommentsSection extends StatelessWidget {
               color: c.accent.withAlpha(20),
               shape: BoxShape.circle,
             ),
-            child: Icon(Icons.chat_bubble_outline_rounded, size: 28, color: c.accent),
+            child: Icon(Icons.chat_bubble_outline_rounded,
+                size: 28, color: c.accent),
           ),
           const SizedBox(height: 12),
           Text(
@@ -484,7 +488,8 @@ class TaskCommentsSection extends StatelessWidget {
       ),
       child: Row(
         children: [
-          const Icon(Icons.error_outline_rounded, color: Color(0xFFEF4444), size: 22),
+          const Icon(Icons.error_outline_rounded,
+              color: Color(0xFFEF4444), size: 22),
           const SizedBox(width: 12),
           Expanded(
             child: Text(
@@ -494,7 +499,8 @@ class TaskCommentsSection extends StatelessWidget {
           ),
           TextButton(
             onPressed: () => controller.fetchComments(isRefresh: true),
-            child: const Text('Retry', style: TextStyle(fontWeight: FontWeight.w700)),
+            child: const Text('Retry',
+                style: TextStyle(fontWeight: FontWeight.w700)),
           ),
         ],
       ),

@@ -43,7 +43,8 @@ class _ProjectFilesTabState extends State<ProjectFilesTab> {
       return MediaEmptyState(
         icon: Icons.folder_open_rounded,
         title: 'No files shared yet',
-        subtitle: 'Documents, photos, voice notes, and attachments shared in this project will appear here.',
+        subtitle:
+            'Documents, photos, voice notes, and attachments shared in this project will appear here.',
         onAction: widget.onRefresh != null ? () => widget.onRefresh!() : null,
         actionLabel: widget.onRefresh != null ? 'Refresh' : null,
       );
@@ -70,13 +71,15 @@ class _ProjectFilesTabState extends State<ProjectFilesTab> {
           ImageGridView(
             images: images,
             projectId: widget.project.id,
-            onRefresh: widget.onRefresh != null ? () => widget.onRefresh!() : null,
+            onRefresh:
+                widget.onRefresh != null ? () => widget.onRefresh!() : null,
           )
         else
           DocumentsListView(
             files: otherFiles,
             projectId: widget.project.id,
-            onRefresh: widget.onRefresh != null ? () => widget.onRefresh!() : null,
+            onRefresh:
+                widget.onRefresh != null ? () => widget.onRefresh!() : null,
           ),
       ],
     );

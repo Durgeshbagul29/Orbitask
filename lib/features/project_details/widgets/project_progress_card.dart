@@ -66,7 +66,8 @@ class ProjectProgressCard extends StatelessWidget {
                       color: progressColor.withValues(alpha: 0.12),
                       borderRadius: BorderRadius.circular(10),
                     ),
-                    child: Icon(Icons.trending_up_rounded, color: progressColor, size: 20),
+                    child: Icon(Icons.trending_up_rounded,
+                        color: progressColor, size: 20),
                   ),
                   const SizedBox(width: 10),
                   Column(
@@ -170,7 +171,8 @@ class ProjectProgressCard extends StatelessWidget {
                 onTap: isUpdating ? null : onUpdateTap,
                 borderRadius: BorderRadius.circular(10),
                 child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
                   decoration: BoxDecoration(
                     color: c.pageBg,
                     borderRadius: BorderRadius.circular(10),
@@ -190,7 +192,8 @@ class ProjectProgressCard extends StatelessWidget {
                         ),
                         const SizedBox(width: 6),
                       ] else ...[
-                        Icon(Icons.tune_rounded, size: 14, color: c.textPrimary),
+                        Icon(Icons.tune_rounded,
+                            size: 14, color: c.textPrimary),
                         const SizedBox(width: 5),
                       ],
                       Text(

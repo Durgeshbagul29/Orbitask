@@ -1,6 +1,6 @@
 import 'dart:convert';
 import 'package:flutter/foundation.dart';
-import '../../../constants/api_endpoints.dart';
+import 'package:sarachat/core/config/api_endpoints.dart';
 import '../../../core/network/api_client.dart';
 import '../../../core/error/app_exception.dart';
 import '../models/issue_model.dart';
@@ -12,7 +12,9 @@ class IssueService {
 
   /// Normalizes quick filter for the API query
   static String mapQuickFilterToApi(String? filter) {
-    if (filter == null || filter.trim().isEmpty || filter.toLowerCase() == 'all') {
+    if (filter == null ||
+        filter.trim().isEmpty ||
+        filter.toLowerCase() == 'all') {
       return '';
     }
     final clean = filter.toLowerCase().trim();
@@ -36,7 +38,9 @@ class IssueService {
 
   /// Normalizes status for API query
   static String mapStatusToApi(String? status) {
-    if (status == null || status.trim().isEmpty || status.toLowerCase() == 'all') {
+    if (status == null ||
+        status.trim().isEmpty ||
+        status.toLowerCase() == 'all') {
       return '';
     }
     switch (status.toLowerCase().trim()) {
@@ -59,7 +63,9 @@ class IssueService {
 
   /// Normalizes priority for API query
   static String mapPriorityToApi(String? priority) {
-    if (priority == null || priority.trim().isEmpty || priority.toLowerCase() == 'all') {
+    if (priority == null ||
+        priority.trim().isEmpty ||
+        priority.toLowerCase() == 'all') {
       return '';
     }
     return priority.toLowerCase().trim();
@@ -109,16 +115,20 @@ class IssueService {
 
       final success = responseMap['success'] == true;
       if (!success) {
-        final message = responseMap['message']?.toString() ?? 'Failed to retrieve issues';
+        final message =
+            responseMap['message']?.toString() ?? 'Failed to retrieve issues';
         throw AppException(message: message);
       }
 
       final dataMap = responseMap['data'] as Map<String, dynamic>?;
       final parsedData = IssuesResponseData.fromJson(dataMap);
 
-      debugPrint('✅ [IssueService] Successfully fetched ${parsedData.issues.length} issues');
-      debugPrint('   - Pipeline: Open: ${parsedData.pipeline.open}, Triaging: ${parsedData.pipeline.triaging}, InProgress: ${parsedData.pipeline.inProgress}, Resolved: ${parsedData.pipeline.resolved}, Closed: ${parsedData.pipeline.closed}');
-      debugPrint('   - KPIs: Total: ${parsedData.kpis.total}, Critical: ${parsedData.kpis.critical}, Mine: ${parsedData.kpis.assignedToMe}, Resolution Rate: ${parsedData.kpis.resolutionRate}%');
+      debugPrint(
+          '✅ [IssueService] Successfully fetched ${parsedData.issues.length} issues');
+      debugPrint(
+          '   - Pipeline: Open: ${parsedData.pipeline.open}, Triaging: ${parsedData.pipeline.triaging}, InProgress: ${parsedData.pipeline.inProgress}, Resolved: ${parsedData.pipeline.resolved}, Closed: ${parsedData.pipeline.closed}');
+      debugPrint(
+          '   - KPIs: Total: ${parsedData.kpis.total}, Critical: ${parsedData.kpis.critical}, Mine: ${parsedData.kpis.assignedToMe}, Resolution Rate: ${parsedData.kpis.resolutionRate}%');
 
       return parsedData;
     } catch (e) {
@@ -151,7 +161,8 @@ class IssueService {
 
       final success = responseMap['success'] == true;
       if (!success) {
-        final message = responseMap['message']?.toString() ?? 'Failed to retrieve issue details';
+        final message = responseMap['message']?.toString() ??
+            'Failed to retrieve issue details';
         throw AppException(message: message);
       }
 
@@ -161,10 +172,12 @@ class IssueService {
       }
 
       final parsedData = IssueDetailsData.fromJson(dataMap);
-      debugPrint('✅ [IssueService] Successfully parsed Issue #${parsedData.issue.id} with ${parsedData.comments.length} comments and ${parsedData.activityLogs.length} activity logs');
+      debugPrint(
+          '✅ [IssueService] Successfully parsed Issue #${parsedData.issue.id} with ${parsedData.comments.length} comments and ${parsedData.activityLogs.length} activity logs');
       return parsedData;
     } catch (e) {
-      debugPrint('❌ [IssueService] Failed to retrieve issue details for #$issueId: $e');
+      debugPrint(
+          '❌ [IssueService] Failed to retrieve issue details for #$issueId: $e');
       rethrow;
     }
   }
@@ -215,14 +228,17 @@ class IssueService {
 
     final success = responseMap['success'] == true;
     if (!success) {
-      final message = responseMap['message']?.toString() ?? 'Failed to report issue';
+      final message =
+          responseMap['message']?.toString() ?? 'Failed to report issue';
       throw AppException(message: message);
     }
 
     final data = responseMap['data'] as Map<String, dynamic>? ?? responseMap;
-    final issueJson = data['issue'] is Map<String, dynamic> ? data['issue'] : data;
+    final issueJson =
+        data['issue'] is Map<String, dynamic> ? data['issue'] : data;
     final issue = IssueModel.fromJson(issueJson as Map<String, dynamic>);
-    final message = responseMap['message']?.toString() ?? 'Issue reported successfully';
+    final message =
+        responseMap['message']?.toString() ?? 'Issue reported successfully';
 
     return {
       'issue': issue,
@@ -259,12 +275,14 @@ class IssueService {
 
     final success = responseMap['success'] == true;
     if (!success) {
-      final message = responseMap['message']?.toString() ?? 'Failed to post comment';
+      final message =
+          responseMap['message']?.toString() ?? 'Failed to post comment';
       throw AppException(message: message);
     }
 
     final data = responseMap['data'] as Map<String, dynamic>? ?? responseMap;
-    final commentJson = data['comment'] is Map<String, dynamic> ? data['comment'] : data;
+    final commentJson =
+        data['comment'] is Map<String, dynamic> ? data['comment'] : data;
     return IssueComment.fromJson(commentJson as Map<String, dynamic>);
   }
 
@@ -277,7 +295,8 @@ class IssueService {
     final endpoint = ApiEndpoints.issueDetails(issueId);
     final payload = <String, dynamic>{
       if (status != null && status.isNotEmpty) 'status': mapStatusToApi(status),
-      if (priority != null && priority.isNotEmpty) 'priority': mapPriorityToApi(priority),
+      if (priority != null && priority.isNotEmpty)
+        'priority': mapPriorityToApi(priority),
     };
 
     debugPrint('🔄 [IssueService] PUT Update Issue #$issueId: $endpoint');
@@ -299,12 +318,14 @@ class IssueService {
 
     final success = responseMap['success'] == true;
     if (!success) {
-      final message = responseMap['message']?.toString() ?? 'Failed to update issue';
+      final message =
+          responseMap['message']?.toString() ?? 'Failed to update issue';
       throw AppException(message: message);
     }
 
     final data = responseMap['data'] as Map<String, dynamic>? ?? responseMap;
-    final issueJson = data['issue'] is Map<String, dynamic> ? data['issue'] : data;
+    final issueJson =
+        data['issue'] is Map<String, dynamic> ? data['issue'] : data;
     return IssueModel.fromJson(issueJson as Map<String, dynamic>);
   }
 
@@ -326,7 +347,8 @@ class IssueService {
 
     final success = responseMap['success'] == true;
     if (!success) {
-      final message = responseMap['message']?.toString() ?? 'Failed to retrieve issue history';
+      final message = responseMap['message']?.toString() ??
+          'Failed to retrieve issue history';
       throw AppException(message: message);
     }
 
@@ -360,7 +382,8 @@ class IssueService {
 
     final success = responseMap['success'] == true;
     if (!success) {
-      final message = responseMap['message']?.toString() ?? 'Failed to retrieve issue comments';
+      final message = responseMap['message']?.toString() ??
+          'Failed to retrieve issue comments';
       throw AppException(message: message);
     }
 
@@ -394,7 +417,8 @@ class IssueService {
 
     final success = responseMap['success'] == true;
     if (!success) {
-      final message = responseMap['message']?.toString() ?? 'Failed to delete issue';
+      final message =
+          responseMap['message']?.toString() ?? 'Failed to delete issue';
       throw AppException(message: message);
     }
     return true;
@@ -411,7 +435,8 @@ class IssueService {
     final apiStatus = mapStatusToApi(status);
     final apiPriority = mapPriorityToApi(priority);
 
-    final parsedIds = ids.map((id) => int.tryParse(id.toString()) ?? id).toList();
+    final parsedIds =
+        ids.map((id) => int.tryParse(id.toString()) ?? id).toList();
 
     final body = <String, dynamic>{
       'ids': parsedIds,
@@ -429,18 +454,23 @@ class IssueService {
         body: body,
         requiresAuth: true,
       );
-      debugPrint('✅ [IssueService] BULK UPDATE ISSUES SUCCESS RESPONSE: $responseMap');
+      debugPrint(
+          '✅ [IssueService] BULK UPDATE ISSUES SUCCESS RESPONSE: $responseMap');
       return responseMap;
     } on AppException catch (e) {
-      if (e is NotFoundException || e.statusCode == 404 || e.statusCode == 405) {
+      if (e is NotFoundException ||
+          e.statusCode == 404 ||
+          e.statusCode == 405) {
         try {
-          debugPrint('🔄 [IssueService] POST returned ${e.statusCode}, attempting PUT fallback on $endpoint');
+          debugPrint(
+              '🔄 [IssueService] POST returned ${e.statusCode}, attempting PUT fallback on $endpoint');
           final putResp = await ApiClient.put(
             endpoint,
             body: body,
             requiresAuth: true,
           );
-          debugPrint('✅ [IssueService] PUT fallback for bulk update succeeded: $putResp');
+          debugPrint(
+              '✅ [IssueService] PUT fallback for bulk update succeeded: $putResp');
           return putResp;
         } catch (putError) {
           debugPrint('⚠️ [IssueService] PUT fallback also failed: $putError');
@@ -460,7 +490,8 @@ class IssueService {
     required List<dynamic> ids,
   }) async {
     final endpoint = ApiEndpoints.bulkDeleteIssues;
-    final parsedIds = ids.map((id) => int.tryParse(id.toString()) ?? id).toList();
+    final parsedIds =
+        ids.map((id) => int.tryParse(id.toString()) ?? id).toList();
 
     final body = <String, dynamic>{
       'ids': parsedIds,
@@ -476,21 +507,27 @@ class IssueService {
         body: body,
         requiresAuth: true,
       );
-      debugPrint('✅ [IssueService] BULK DELETE ISSUES SUCCESS RESPONSE: $responseMap');
+      debugPrint(
+          '✅ [IssueService] BULK DELETE ISSUES SUCCESS RESPONSE: $responseMap');
       return responseMap;
     } on AppException catch (e) {
-      if (e is NotFoundException || e.statusCode == 404 || e.statusCode == 405) {
+      if (e is NotFoundException ||
+          e.statusCode == 404 ||
+          e.statusCode == 405) {
         try {
-          debugPrint('🔄 [IssueService] POST returned ${e.statusCode}, attempting DELETE fallback on $endpoint');
+          debugPrint(
+              '🔄 [IssueService] POST returned ${e.statusCode}, attempting DELETE fallback on $endpoint');
           final deleteResp = await ApiClient.delete(
             endpoint,
             body: body,
             requiresAuth: true,
           );
-          debugPrint('✅ [IssueService] DELETE fallback for bulk delete succeeded: $deleteResp');
+          debugPrint(
+              '✅ [IssueService] DELETE fallback for bulk delete succeeded: $deleteResp');
           return deleteResp;
         } catch (delError) {
-          debugPrint('⚠️ [IssueService] DELETE fallback also failed: $delError');
+          debugPrint(
+              '⚠️ [IssueService] DELETE fallback also failed: $delError');
         }
       }
       debugPrint('❌ [IssueService] BULK DELETE ISSUES FAILED: $e');

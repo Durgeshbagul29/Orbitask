@@ -52,11 +52,13 @@ class CalendarEventCard extends StatelessWidget {
               children: [
                 // Type Badge
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
                   decoration: BoxDecoration(
                     color: event.typeColor.withAlpha(22),
                     borderRadius: BorderRadius.circular(6),
-                    border: Border.all(color: event.typeColor.withAlpha(60), width: 0.8),
+                    border: Border.all(
+                        color: event.typeColor.withAlpha(60), width: 0.8),
                   ),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
@@ -78,7 +80,8 @@ class CalendarEventCard extends StatelessWidget {
 
                 // Priority Chip
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
                   decoration: BoxDecoration(
                     color: event.priorityColor.withAlpha(18),
                     borderRadius: BorderRadius.circular(6),
@@ -111,7 +114,8 @@ class CalendarEventCard extends StatelessWidget {
                 if (event.isTask && event.status != null) ...[
                   const SizedBox(width: 6),
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
                     decoration: BoxDecoration(
                       color: c.pageBg,
                       borderRadius: BorderRadius.circular(6),
@@ -198,11 +202,13 @@ class CalendarEventCard extends StatelessWidget {
                 // Project Badge
                 if (event.project != null) ...[
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                     decoration: BoxDecoration(
                       color: projectColor.withAlpha(20),
                       borderRadius: BorderRadius.circular(5),
-                      border: Border.all(color: projectColor.withAlpha(60), width: 0.8),
+                      border: Border.all(
+                          color: projectColor.withAlpha(60), width: 0.8),
                     ),
                     child: Text(
                       event.project!.name,
@@ -297,9 +303,11 @@ class CalendarEventCard extends StatelessWidget {
             height: 38,
             child: Row(
               children: [
-                Icon(Icons.info_outline_rounded, size: 16, color: c.textPrimary),
+                Icon(Icons.info_outline_rounded,
+                    size: 16, color: c.textPrimary),
                 const SizedBox(width: 8),
-                Text('View Details', style: TextStyle(fontSize: 12.5, color: c.textPrimary)),
+                Text('View Details',
+                    style: TextStyle(fontSize: 12.5, color: c.textPrimary)),
               ],
             ),
           ),
@@ -311,7 +319,8 @@ class CalendarEventCard extends StatelessWidget {
                 children: [
                   Icon(Icons.task_alt_rounded, size: 16, color: c.accent),
                   const SizedBox(width: 8),
-                  Text('Go to Task #${event.taskId}', style: TextStyle(fontSize: 12.5, color: c.textPrimary)),
+                  Text('Go to Task #${event.taskId}',
+                      style: TextStyle(fontSize: 12.5, color: c.textPrimary)),
                 ],
               ),
             ),
@@ -324,7 +333,8 @@ class CalendarEventCard extends StatelessWidget {
                 children: [
                   Icon(Icons.edit_outlined, size: 16, color: c.textPrimary),
                   const SizedBox(width: 8),
-                  Text('Edit Event', style: TextStyle(fontSize: 12.5, color: c.textPrimary)),
+                  Text('Edit Event',
+                      style: TextStyle(fontSize: 12.5, color: c.textPrimary)),
                 ],
               ),
             ),
@@ -334,7 +344,8 @@ class CalendarEventCard extends StatelessWidget {
               height: 38,
               child: Row(
                 children: [
-                  Icon(Icons.delete_outline_rounded, size: 16, color: Colors.redAccent),
+                  Icon(Icons.delete_outline_rounded,
+                      size: 16, color: Colors.redAccent),
                   SizedBox(width: 8),
                   Text(
                     'Delete Event',

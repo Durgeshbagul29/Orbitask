@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:just_audio/just_audio.dart';
 import '../../../core/storage/auth_storage.dart';
 import '../../../theme.dart';
-import '../../../utils/app_toast.dart';
+import 'package:sarachat/core/utils/app_toast.dart';
 import '../../chat/models/media_download_state.dart';
 import '../../chat/services/media_download_service.dart';
 import '../../chat/services/media_storage_service.dart';
@@ -125,7 +125,8 @@ class _VoiceFileCardState extends State<VoiceFileCard> {
               mimeType: widget.file.mimeType,
             );
           } catch (e) {
-            debugPrint('[VoiceFileCard] Local download pre-fetch failed, falling back to stream: $e');
+            debugPrint(
+                '[VoiceFileCard] Local download pre-fetch failed, falling back to stream: $e');
           }
 
           if (local != null && MediaStorageService.isFileValid(local)) {
@@ -134,9 +135,10 @@ class _VoiceFileCardState extends State<VoiceFileCard> {
           } else {
             final isPublicStorage = rawUrl.contains('/storage/');
             final token = AuthStorage.getToken();
-            final headers = (!isPublicStorage && token != null && token.isNotEmpty)
-                ? {'Authorization': 'Bearer $token'}
-                : null;
+            final headers =
+                (!isPublicStorage && token != null && token.isNotEmpty)
+                    ? {'Authorization': 'Bearer $token'}
+                    : null;
             await _player.setUrl(rawUrl, headers: headers);
             _cacheInBackground(rawUrl);
           }
@@ -175,13 +177,15 @@ class _VoiceFileCardState extends State<VoiceFileCard> {
   }
 
   void _cacheInBackground(String url) {
-    _downloader.downloadMedia(
+    _downloader
+        .downloadMedia(
       url: url,
       messageId: 'file_${widget.file.id}',
       type: MediaType.voice,
       originalFileName: widget.file.name,
       mimeType: widget.file.mimeType,
-    ).then((path) {
+    )
+        .then((path) {
       if (path != null && mounted) {
         setState(() => _localPath = path);
       }
@@ -197,15 +201,16 @@ class _VoiceFileCardState extends State<VoiceFileCard> {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    final displayName = widget.file.name.isNotEmpty && !widget.file.name.startsWith('file_')
-        ? widget.file.name
-        : 'Voice message';
+    final displayName =
+        widget.file.name.isNotEmpty && !widget.file.name.startsWith('file_')
+            ? widget.file.name
+            : 'Voice message';
 
-    final totalDuration = _duration.inMilliseconds > 0
-        ? _duration
-        : const Duration(seconds: 0);
+    final totalDuration =
+        _duration.inMilliseconds > 0 ? _duration : const Duration(seconds: 0);
     final maxMs = totalDuration.inMilliseconds.toDouble();
-    final posMs = _position.inMilliseconds.toDouble().clamp(0.0, maxMs > 0 ? maxMs : 1.0);
+    final posMs =
+        _position.inMilliseconds.toDouble().clamp(0.0, maxMs > 0 ? maxMs : 1.0);
 
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
@@ -296,9 +301,8 @@ class _VoiceFileCardState extends State<VoiceFileCard> {
                   width: 38,
                   height: 38,
                   decoration: BoxDecoration(
-                    color: _hasError
-                        ? Colors.red.withAlpha(31)
-                        : c.accentStrong,
+                    color:
+                        _hasError ? Colors.red.withAlpha(31) : c.accentStrong,
                     shape: BoxShape.circle,
                   ),
                   child: _isLoading
@@ -315,7 +319,9 @@ class _VoiceFileCardState extends State<VoiceFileCard> {
                       : Icon(
                           _hasError
                               ? Icons.refresh_rounded
-                              : (_isPlaying ? Icons.pause_rounded : Icons.play_arrow_rounded),
+                              : (_isPlaying
+                                  ? Icons.pause_rounded
+                                  : Icons.play_arrow_rounded),
                           color: _hasError ? Colors.red : Colors.white,
                           size: 22,
                         ),
@@ -328,8 +334,10 @@ class _VoiceFileCardState extends State<VoiceFileCard> {
                 child: SliderTheme(
                   data: SliderTheme.of(context).copyWith(
                     trackHeight: 3.5,
-                    thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 6),
-                    overlayShape: const RoundSliderOverlayShape(overlayRadius: 12),
+                    thumbShape:
+                        const RoundSliderThumbShape(enabledThumbRadius: 6),
+                    overlayShape:
+                        const RoundSliderOverlayShape(overlayRadius: 12),
                     activeTrackColor: c.accentStrong,
                     inactiveTrackColor: c.border.withAlpha(204),
                     thumbColor: c.accentStrong,

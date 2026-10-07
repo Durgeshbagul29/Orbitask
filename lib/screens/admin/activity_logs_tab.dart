@@ -3,7 +3,7 @@ import '../../theme.dart';
 import '../../models/user.dart';
 import '../../models/admin_models.dart';
 import '../../services/admin_store.dart';
-import '../../utils/app_toast.dart';
+import 'package:sarachat/core/utils/app_toast.dart';
 
 class ActivityLogsTab extends StatefulWidget {
   const ActivityLogsTab({super.key});
@@ -41,13 +41,17 @@ class _ActivityLogsTabState extends State<ActivityLogsTab> {
                 color: _getStatusColor(log.status, c).withAlpha(25),
                 shape: BoxShape.circle,
               ),
-              child: Icon(_getStatusIcon(log.status), color: _getStatusColor(log.status, c), size: 20),
+              child: Icon(_getStatusIcon(log.status),
+                  color: _getStatusColor(log.status, c), size: 20),
             ),
             const SizedBox(width: 12),
             const Expanded(
               child: Text(
                 'Audit Log Details',
-                style: TextStyle(fontFamily: 'Sora', fontSize: 16, fontWeight: FontWeight.w700),
+                style: TextStyle(
+                    fontFamily: 'Sora',
+                    fontSize: 16,
+                    fontWeight: FontWeight.w700),
               ),
             ),
           ],
@@ -57,15 +61,19 @@ class _ActivityLogsTabState extends State<ActivityLogsTab> {
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
             children: [
-              _buildDetailRow('Actor / User', '${log.userName} (${log.userRole.label})'),
+              _buildDetailRow(
+                  'Actor / User', '${log.userName} (${log.userRole.label})'),
               _buildDetailRow('Action', log.action),
               _buildDetailRow('Module', log.module),
               _buildDetailRow('Status', log.status.name.toUpperCase()),
-              _buildDetailRow('Timestamp', '${log.timestamp.toLocal()} (${log.timeFormatted})'),
+              _buildDetailRow('Timestamp',
+                  '${log.timestamp.toLocal()} (${log.timeFormatted})'),
               _buildDetailRow('IP Address', log.ipAddress),
               if (log.details.isNotEmpty) ...[
                 const SizedBox(height: 8),
-                const Text('Operation Details:', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 12)),
+                const Text('Operation Details:',
+                    style:
+                        TextStyle(fontWeight: FontWeight.w700, fontSize: 12)),
                 const SizedBox(height: 4),
                 Container(
                   width: double.infinity,
@@ -77,7 +85,10 @@ class _ActivityLogsTabState extends State<ActivityLogsTab> {
                   ),
                   child: Text(
                     log.details,
-                    style: TextStyle(fontSize: 12, color: ctx.colors.textPrimary, height: 1.35),
+                    style: TextStyle(
+                        fontSize: 12,
+                        color: ctx.colors.textPrimary,
+                        height: 1.35),
                   ),
                 ),
               ],
@@ -104,7 +115,10 @@ class _ActivityLogsTabState extends State<ActivityLogsTab> {
             width: 90,
             child: Text(
               label,
-              style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: context.colors.textMuted),
+              style: TextStyle(
+                  fontSize: 11,
+                  fontWeight: FontWeight.w700,
+                  color: context.colors.textMuted),
             ),
           ),
           Expanded(
@@ -163,8 +177,10 @@ class _ActivityLogsTabState extends State<ActivityLogsTab> {
             if (!matches) return false;
           }
 
-          if (_moduleFilter != null && log.module != _moduleFilter) return false;
-          if (_statusFilter != null && log.status != _statusFilter) return false;
+          if (_moduleFilter != null && log.module != _moduleFilter)
+            return false;
+          if (_statusFilter != null && log.status != _statusFilter)
+            return false;
 
           return true;
         }).toList();
@@ -186,12 +202,16 @@ class _ActivityLogsTabState extends State<ActivityLogsTab> {
                           controller: _searchCtrl,
                           style: const TextStyle(fontSize: 14),
                           decoration: InputDecoration(
-                            hintText: 'Search audit logs by actor, action, module...',
-                            hintStyle: TextStyle(fontSize: 13, color: c.textMuted),
-                            prefixIcon: Icon(Icons.search_rounded, size: 20, color: c.textMuted),
+                            hintText:
+                                'Search audit logs by actor, action, module...',
+                            hintStyle:
+                                TextStyle(fontSize: 13, color: c.textMuted),
+                            prefixIcon: Icon(Icons.search_rounded,
+                                size: 20, color: c.textMuted),
                             suffixIcon: _searchQuery.isNotEmpty
                                 ? IconButton(
-                                    icon: const Icon(Icons.close_rounded, size: 18),
+                                    icon: const Icon(Icons.close_rounded,
+                                        size: 18),
                                     onPressed: () {
                                       setState(() {
                                         _searchCtrl.clear();
@@ -202,17 +222,22 @@ class _ActivityLogsTabState extends State<ActivityLogsTab> {
                                 : null,
                             filled: true,
                             fillColor: c.pageBg,
-                            contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-                            border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide(color: c.border)),
+                            contentPadding: const EdgeInsets.symmetric(
+                                horizontal: 14, vertical: 10),
+                            border: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(12),
+                                borderSide: BorderSide(color: c.border)),
                           ),
-                          onChanged: (val) => setState(() => _searchQuery = val.trim()),
+                          onChanged: (val) =>
+                              setState(() => _searchQuery = val.trim()),
                         ),
                       ),
                       const SizedBox(width: 8),
                       IconButton(
                         icon: const Icon(Icons.download_rounded),
                         tooltip: 'Export Audit Logs (CSV)',
-                        onPressed: () => AppToast.success('Audit logs exported successfully as CSV'),
+                        onPressed: () => AppToast.success(
+                            'Audit logs exported successfully as CSV'),
                       ),
                     ],
                   ),
@@ -229,14 +254,17 @@ class _ActivityLogsTabState extends State<ActivityLogsTab> {
                           onTap: () => setState(() => _moduleFilter = null),
                         ),
                         ..._store.modules.map((m) {
-                          final count = allLogs.where((l) => l.module == m).length;
-                          if (count == 0 && _moduleFilter != m) return const SizedBox.shrink();
+                          final count =
+                              allLogs.where((l) => l.module == m).length;
+                          if (count == 0 && _moduleFilter != m)
+                            return const SizedBox.shrink();
                           return Padding(
                             padding: const EdgeInsets.only(left: 6),
                             child: _LogFilterChip(
                               label: '$m ($count)',
                               isSelected: _moduleFilter == m,
-                              onTap: () => setState(() => _moduleFilter = _moduleFilter == m ? null : m),
+                              onTap: () => setState(() => _moduleFilter =
+                                  _moduleFilter == m ? null : m),
                             ),
                           );
                         }),
@@ -247,21 +275,30 @@ class _ActivityLogsTabState extends State<ActivityLogsTab> {
                           label: 'Success',
                           isSelected: _statusFilter == ActivityStatus.success,
                           color: c.accent,
-                          onTap: () => setState(() => _statusFilter = _statusFilter == ActivityStatus.success ? null : ActivityStatus.success),
+                          onTap: () => setState(() => _statusFilter =
+                              _statusFilter == ActivityStatus.success
+                                  ? null
+                                  : ActivityStatus.success),
                         ),
                         const SizedBox(width: 6),
                         _LogFilterChip(
                           label: 'Warning',
                           isSelected: _statusFilter == ActivityStatus.warning,
                           color: c.secondary,
-                          onTap: () => setState(() => _statusFilter = _statusFilter == ActivityStatus.warning ? null : ActivityStatus.warning),
+                          onTap: () => setState(() => _statusFilter =
+                              _statusFilter == ActivityStatus.warning
+                                  ? null
+                                  : ActivityStatus.warning),
                         ),
                         const SizedBox(width: 6),
                         _LogFilterChip(
                           label: 'Info',
                           isSelected: _statusFilter == ActivityStatus.info,
                           color: c.info,
-                          onTap: () => setState(() => _statusFilter = _statusFilter == ActivityStatus.info ? null : ActivityStatus.info),
+                          onTap: () => setState(() => _statusFilter =
+                              _statusFilter == ActivityStatus.info
+                                  ? null
+                                  : ActivityStatus.info),
                         ),
                       ],
                     ),
@@ -278,11 +315,19 @@ class _ActivityLogsTabState extends State<ActivityLogsTab> {
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Icon(Icons.history_rounded, size: 54, color: c.textFaint),
+                          Icon(Icons.history_rounded,
+                              size: 54, color: c.textFaint),
                           const SizedBox(height: 12),
-                          Text('No activity logs found', style: TextStyle(fontFamily: 'Sora', fontSize: 16, fontWeight: FontWeight.w700, color: c.textPrimary)),
+                          Text('No activity logs found',
+                              style: TextStyle(
+                                  fontFamily: 'Sora',
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w700,
+                                  color: c.textPrimary)),
                           const SizedBox(height: 4),
-                          Text('No actions match current filters.', style: TextStyle(fontSize: 13, color: c.textMuted)),
+                          Text('No actions match current filters.',
+                              style:
+                                  TextStyle(fontSize: 13, color: c.textMuted)),
                         ],
                       ),
                     )
@@ -320,10 +365,16 @@ class _ActivityLogsTabState extends State<ActivityLogsTab> {
                                   children: [
                                     CircleAvatar(
                                       radius: 14,
-                                      backgroundColor: colorForName(log.userName),
+                                      backgroundColor:
+                                          colorForName(log.userName),
                                       child: Text(
-                                        log.userName.isNotEmpty ? log.userName[0] : 'U',
-                                        style: const TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.w700),
+                                        log.userName.isNotEmpty
+                                            ? log.userName[0]
+                                            : 'U',
+                                        style: const TextStyle(
+                                            color: Colors.white,
+                                            fontSize: 11,
+                                            fontWeight: FontWeight.w700),
                                       ),
                                     ),
                                     const SizedBox(width: 8),
@@ -333,14 +384,17 @@ class _ActivityLogsTabState extends State<ActivityLogsTab> {
                                           Flexible(
                                             child: Text(
                                               log.userName,
-                                              style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13),
+                                              style: const TextStyle(
+                                                  fontWeight: FontWeight.w700,
+                                                  fontSize: 13),
                                               overflow: TextOverflow.ellipsis,
                                             ),
                                           ),
                                           const SizedBox(width: 6),
                                           Text(
                                             log.userRole.emoji,
-                                            style: const TextStyle(fontSize: 12),
+                                            style:
+                                                const TextStyle(fontSize: 12),
                                           ),
                                         ],
                                       ),
@@ -348,16 +402,19 @@ class _ActivityLogsTabState extends State<ActivityLogsTab> {
 
                                     // Status Badge
                                     Container(
-                                      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
+                                      padding: const EdgeInsets.symmetric(
+                                          horizontal: 7, vertical: 3),
                                       decoration: BoxDecoration(
                                         color: statusColor.withAlpha(25),
                                         borderRadius: BorderRadius.circular(8),
-                                        border: Border.all(color: statusColor.withAlpha(70)),
+                                        border: Border.all(
+                                            color: statusColor.withAlpha(70)),
                                       ),
                                       child: Row(
                                         mainAxisSize: MainAxisSize.min,
                                         children: [
-                                          Icon(statusIcon, size: 12, color: statusColor),
+                                          Icon(statusIcon,
+                                              size: 12, color: statusColor),
                                           const SizedBox(width: 4),
                                           Text(
                                             log.status.name.toUpperCase(),
@@ -388,7 +445,10 @@ class _ActivityLogsTabState extends State<ActivityLogsTab> {
                                   const SizedBox(height: 4),
                                   Text(
                                     log.details,
-                                    style: TextStyle(fontSize: 11, color: c.textMuted, height: 1.3),
+                                    style: TextStyle(
+                                        fontSize: 11,
+                                        color: c.textMuted,
+                                        height: 1.3),
                                     maxLines: 2,
                                     overflow: TextOverflow.ellipsis,
                                   ),
@@ -399,7 +459,8 @@ class _ActivityLogsTabState extends State<ActivityLogsTab> {
                                 Row(
                                   children: [
                                     Container(
-                                      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+                                      padding: const EdgeInsets.symmetric(
+                                          horizontal: 7, vertical: 2),
                                       decoration: BoxDecoration(
                                         color: c.pageBg,
                                         borderRadius: BorderRadius.circular(6),
@@ -407,15 +468,20 @@ class _ActivityLogsTabState extends State<ActivityLogsTab> {
                                       ),
                                       child: Text(
                                         '📁 ${log.module}',
-                                        style: TextStyle(fontSize: 10, fontWeight: FontWeight.w600, color: c.textMuted),
+                                        style: TextStyle(
+                                            fontSize: 10,
+                                            fontWeight: FontWeight.w600,
+                                            color: c.textMuted),
                                       ),
                                     ),
                                     const Spacer(),
-                                    Icon(Icons.access_time_rounded, size: 12, color: c.textFaint),
+                                    Icon(Icons.access_time_rounded,
+                                        size: 12, color: c.textFaint),
                                     const SizedBox(width: 4),
                                     Text(
                                       log.timeFormatted,
-                                      style: TextStyle(fontSize: 11, color: c.textMuted),
+                                      style: TextStyle(
+                                          fontSize: 11, color: c.textMuted),
                                     ),
                                   ],
                                 ),
@@ -469,7 +535,9 @@ class _LogFilterChip extends StatelessWidget {
           style: TextStyle(
             fontSize: 11,
             fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
-            color: isSelected ? (color != null ? activeColor : c.accentStrong) : c.textMuted,
+            color: isSelected
+                ? (color != null ? activeColor : c.accentStrong)
+                : c.textMuted,
           ),
         ),
       ),

@@ -1,5 +1,5 @@
 import 'package:flutter/foundation.dart';
-import '../../../constants/api_endpoints.dart';
+import 'package:sarachat/core/config/api_endpoints.dart';
 import '../../../core/network/api_client.dart';
 import '../models/message_model.dart';
 
@@ -13,7 +13,8 @@ class ChatService {
     int perPage = 30,
     int page = 1,
   }) async {
-    final endpoint = ApiEndpoints.projectMessages(projectId, perPage: perPage, page: page);
+    final endpoint =
+        ApiEndpoints.projectMessages(projectId, perPage: perPage, page: page);
     final responseMap = await ApiClient.get(endpoint, requiresAuth: true);
     return ProjectMessagesResponse.fromJson(responseMap);
   }
@@ -40,7 +41,8 @@ class ChatService {
         ? <String, String>{'X-Socket-ID': socketId}
         : null;
 
-    debugPrint('[ChatService] POST $endpoint - payload: $payload, headers: $extraHeaders');
+    debugPrint(
+        '[ChatService] POST $endpoint - payload: $payload, headers: $extraHeaders');
 
     final responseMap = await ApiClient.post(
       endpoint,
@@ -70,7 +72,8 @@ class ChatService {
 
   /// Reacts with an emoji to a chat message (or toggles reaction)
   /// POST {{baseUrl}}/messages/{{messageId}}/react
-  Future<Map<String, dynamic>> reactMessage(dynamic messageId, String emoji) async {
+  Future<Map<String, dynamic>> reactMessage(
+      dynamic messageId, String emoji) async {
     final endpoint = ApiEndpoints.reactMessage(messageId);
     return await ApiClient.post(
       endpoint,
@@ -91,7 +94,8 @@ class ChatService {
     final body = <String, dynamic>{
       'title': title,
       'priority': priority.toLowerCase(),
-      if (deadline != null && deadline.trim().isNotEmpty) 'deadline': deadline.trim(),
+      if (deadline != null && deadline.trim().isNotEmpty)
+        'deadline': deadline.trim(),
     };
     return await ApiClient.post(
       endpoint,
@@ -144,7 +148,8 @@ class ChatService {
       'metadata': {
         'question': question,
         'options': options
-            .map((text) => <String, dynamic>{'text': text, 'votes': <dynamic>[]})
+            .map(
+                (text) => <String, dynamic>{'text': text, 'votes': <dynamic>[]})
             .toList(),
       },
     };
@@ -153,7 +158,8 @@ class ChatService {
         ? <String, String>{'X-Socket-ID': socketId}
         : null;
 
-    debugPrint('[ChatService] POST poll $endpoint - question: "$question", options: $options');
+    debugPrint(
+        '[ChatService] POST poll $endpoint - question: "$question", options: $options');
 
     final responseMap = await ApiClient.post(
       endpoint,
@@ -186,15 +192,20 @@ class ChatService {
         ? <String, String>{'X-Socket-ID': socketId}
         : null;
 
-    debugPrint('[ChatService] POST voice multipart $endpoint duration=$duration');
+    debugPrint(
+        '[ChatService] POST voice multipart $endpoint duration=$duration');
 
     // Derive MIME type from file extension
     final ext = filePath.split('.').last.toLowerCase();
-    final mimeType = ext == 'webm' ? 'audio/webm'
-        : ext == 'opus' ? 'audio/ogg'
-        : ext == 'mp3' ? 'audio/mpeg'
-        : ext == 'wav' ? 'audio/wav'
-        : 'audio/m4a';
+    final mimeType = ext == 'webm'
+        ? 'audio/webm'
+        : ext == 'opus'
+            ? 'audio/ogg'
+            : ext == 'mp3'
+                ? 'audio/mpeg'
+                : ext == 'wav'
+                    ? 'audio/wav'
+                    : 'audio/m4a';
 
     debugPrint('[ChatService] Uploading voice note as $mimeType (ext: .$ext)');
 
@@ -302,4 +313,3 @@ class ChatService {
         responseMap['message'] != null;
   }
 }
-

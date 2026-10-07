@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:open_filex/open_filex.dart';
 import '../../../theme.dart';
-import '../../../utils/app_toast.dart';
+import 'package:sarachat/core/utils/app_toast.dart';
 import '../../chat/models/media_download_state.dart';
 import '../../chat/services/media_download_service.dart';
 import '../../chat/services/media_storage_service.dart';
@@ -114,8 +114,10 @@ class _DocumentFileCardState extends State<DocumentFileCard> {
     return ValueListenableBuilder<MediaDownloadState>(
       valueListenable: _notifier,
       builder: (context, downloadState, _) {
-        final isDownloaded = (downloadState.isDownloaded || _localPath != null) &&
-            MediaStorageService.isFileValid(downloadState.localPath ?? _localPath);
+        final isDownloaded =
+            (downloadState.isDownloaded || _localPath != null) &&
+                MediaStorageService.isFileValid(
+                    downloadState.localPath ?? _localPath);
         final isDownloading = downloadState.isDownloading;
 
         return Material(

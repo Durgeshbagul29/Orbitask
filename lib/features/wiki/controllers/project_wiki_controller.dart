@@ -48,6 +48,7 @@ class ProjectWikiController extends ChangeNotifier {
         }
       }
     }
+
     collectIds(tree);
     notifyListeners();
   }

@@ -12,7 +12,8 @@ class FileEmptyState extends StatelessWidget {
     super.key,
     this.icon = Icons.folder_open_rounded,
     this.title = 'No files found',
-    this.message = 'There are no files uploaded yet in this project or matching your filters.',
+    this.message =
+        'There are no files uploaded yet in this project or matching your filters.',
     this.actionLabel,
     this.onAction,
   });
@@ -72,7 +73,8 @@ class FileEmptyState extends StatelessWidget {
                 style: ElevatedButton.styleFrom(
                   backgroundColor: c.accent,
                   foregroundColor: Colors.white,
-                  padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(12),
                   ),

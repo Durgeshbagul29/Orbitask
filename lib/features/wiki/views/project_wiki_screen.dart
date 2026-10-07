@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../theme.dart';
-import '../../../utils/app_toast.dart';
+import 'package:sarachat/core/utils/app_toast.dart';
 import '../../../widgets/shimmer_loading.dart';
 import '../controllers/project_wiki_controller.dart';
 import '../models/wiki_page_model.dart';
@@ -90,7 +90,8 @@ class _ProjectWikiScreenState extends State<ProjectWikiScreen> {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
         title: const Text(
           'Delete Document?',
-          style: TextStyle(fontFamily: 'Sora', fontWeight: FontWeight.w700, fontSize: 16),
+          style: TextStyle(
+              fontFamily: 'Sora', fontWeight: FontWeight.w700, fontSize: 16),
         ),
         content: Text(
           'Are you sure you want to delete "${node.title}"? Any sub-pages under it will also be deleted.',
@@ -105,7 +106,8 @@ class _ProjectWikiScreenState extends State<ProjectWikiScreen> {
             style: ElevatedButton.styleFrom(
               backgroundColor: c.danger,
               foregroundColor: Colors.white,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+              shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(10)),
             ),
             onPressed: () async {
               Navigator.pop(ctx);
@@ -130,7 +132,8 @@ class _ProjectWikiScreenState extends State<ProjectWikiScreen> {
     if (widget.projectColor is Color) {
       projColor = widget.projectColor as Color;
     } else if (widget.projectColor is String) {
-      projColor = WikiColorPickerWidget.parseHex(widget.projectColor as String, fallback: c.accent);
+      projColor = WikiColorPickerWidget.parseHex(widget.projectColor as String,
+          fallback: c.accent);
     } else {
       projColor = c.accent;
     }
@@ -212,7 +215,8 @@ class _ProjectWikiScreenState extends State<ProjectWikiScreen> {
               ),
               const SizedBox(height: 16),
               ElevatedButton.icon(
-                style: ElevatedButton.styleFrom(backgroundColor: projColor, foregroundColor: Colors.white),
+                style: ElevatedButton.styleFrom(
+                    backgroundColor: projColor, foregroundColor: Colors.white),
                 icon: const Icon(Icons.refresh_rounded, size: 18),
                 label: const Text('Try Again'),
                 onPressed: () => _controller.fetchWikiTree(),
@@ -227,7 +231,8 @@ class _ProjectWikiScreenState extends State<ProjectWikiScreen> {
     final pinned = _controller.pinnedPages;
 
     return ListView(
-      physics: const AlwaysScrollableScrollPhysics(parent: BouncingScrollPhysics()),
+      physics:
+          const AlwaysScrollableScrollPhysics(parent: BouncingScrollPhysics()),
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 80),
       children: [
         // Search bar
@@ -243,7 +248,8 @@ class _ProjectWikiScreenState extends State<ProjectWikiScreen> {
             decoration: InputDecoration(
               hintText: 'Search in project wiki...',
               hintStyle: TextStyle(color: c.textMuted, fontSize: 13),
-              prefixIcon: Icon(Icons.search_rounded, color: c.textMuted, size: 20),
+              prefixIcon:
+                  Icon(Icons.search_rounded, color: c.textMuted, size: 20),
               suffixIcon: _searchController.text.isNotEmpty
                   ? IconButton(
                       icon: const Icon(Icons.clear_rounded, size: 18),
@@ -254,7 +260,8 @@ class _ProjectWikiScreenState extends State<ProjectWikiScreen> {
                     )
                   : null,
               border: InputBorder.none,
-              contentPadding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
+              contentPadding:
+                  const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
             ),
           ),
         ),
@@ -351,7 +358,8 @@ class _ProjectWikiScreenState extends State<ProjectWikiScreen> {
             alignment: Alignment.center,
             child: Column(
               children: [
-                Icon(Icons.auto_stories_outlined, size: 48, color: c.textMuted.withAlpha(120)),
+                Icon(Icons.auto_stories_outlined,
+                    size: 48, color: c.textMuted.withAlpha(120)),
                 const SizedBox(height: 12),
                 const Text(
                   'No Documentation Yet',
@@ -372,7 +380,8 @@ class _ProjectWikiScreenState extends State<ProjectWikiScreen> {
                   style: ElevatedButton.styleFrom(
                     backgroundColor: projColor,
                     foregroundColor: Colors.white,
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                    shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10)),
                   ),
                   icon: const Icon(Icons.add_rounded, size: 18),
                   label: const Text('Create First Page'),
@@ -401,7 +410,8 @@ class _ProjectWikiScreenState extends State<ProjectWikiScreen> {
                   onTogglePin: (n) async {
                     try {
                       final isPinned = await _controller.togglePin(n.id);
-                      AppToast.success(isPinned ? 'Document pinned' : 'Document unpinned');
+                      AppToast.success(
+                          isPinned ? 'Document pinned' : 'Document unpinned');
                     } catch (e) {
                       AppToast.error('Failed to toggle pin: $e');
                     }
@@ -409,7 +419,8 @@ class _ProjectWikiScreenState extends State<ProjectWikiScreen> {
                   onToggleLock: (n) async {
                     try {
                       final isLocked = await _controller.toggleLock(n.id);
-                      AppToast.success(isLocked ? 'Document locked' : 'Document unlocked');
+                      AppToast.success(
+                          isLocked ? 'Document locked' : 'Document unlocked');
                     } catch (e) {
                       AppToast.error('Failed to toggle lock: $e');
                     }
@@ -428,9 +439,11 @@ class _ProjectWikiScreenState extends State<ProjectWikiScreen> {
       child: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          const ShimmerBox(width: double.infinity, height: 44, borderRadius: 12),
+          const ShimmerBox(
+              width: double.infinity, height: 44, borderRadius: 12),
           const SizedBox(height: 16),
-          const ShimmerBox(width: double.infinity, height: 80, borderRadius: 12),
+          const ShimmerBox(
+              width: double.infinity, height: 80, borderRadius: 12),
           const SizedBox(height: 20),
           ...List.generate(
             5,

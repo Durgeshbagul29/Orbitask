@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../../../theme.dart';
-import '../../../utils/app_toast.dart';
+import 'package:sarachat/core/utils/app_toast.dart';
 import '../models/project_file_model.dart';
 import '../controllers/files_controller.dart';
 import '../screens/file_details_screen.dart';
@@ -96,7 +96,8 @@ class _FilePreviewSheetState extends State<FilePreviewSheet> {
                 ),
                 const SizedBox(width: 10),
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                   decoration: BoxDecoration(
                     color: file.typeColor.withAlpha(25),
                     borderRadius: BorderRadius.circular(8),
@@ -212,7 +213,8 @@ class _FilePreviewSheetState extends State<FilePreviewSheet> {
                       ),
                     ),
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 8, vertical: 3),
                       decoration: BoxDecoration(
                         color: c.accent.withAlpha(20),
                         borderRadius: BorderRadius.circular(6),
@@ -268,8 +270,10 @@ class _FilePreviewSheetState extends State<FilePreviewSheet> {
                         : () async {
                             final nav = Navigator.of(context);
                             setState(() => _isProcessing = true);
-                            AppToast.info('Opening / downloading ${file.name}...');
-                            final success = await widget.controller.downloadOrOpenFile(file);
+                            AppToast.info(
+                                'Opening / downloading ${file.name}...');
+                            final success = await widget.controller
+                                .downloadOrOpenFile(file);
                             if (mounted) {
                               setState(() => _isProcessing = false);
                               if (success) {
@@ -323,7 +327,8 @@ class _FilePreviewSheetState extends State<FilePreviewSheet> {
                         ),
                       );
                     },
-                    icon: Icon(Icons.info_outline_rounded, size: 18, color: c.accent),
+                    icon: Icon(Icons.info_outline_rounded,
+                        size: 18, color: c.accent),
                     label: Text(
                       'View Details',
                       style: TextStyle(
@@ -338,9 +343,11 @@ class _FilePreviewSheetState extends State<FilePreviewSheet> {
                 TextButton.icon(
                   onPressed: () async {
                     Navigator.pop(context);
-                    await FileDeleteDialog.show(context, file: file, controller: widget.controller);
+                    await FileDeleteDialog.show(context,
+                        file: file, controller: widget.controller);
                   },
-                  icon: const Icon(Icons.delete_outline_rounded, size: 18, color: Colors.redAccent),
+                  icon: const Icon(Icons.delete_outline_rounded,
+                      size: 18, color: Colors.redAccent),
                   label: const Text(
                     'Delete File',
                     style: TextStyle(
@@ -404,7 +411,8 @@ class _FilePreviewSheetState extends State<FilePreviewSheet> {
                   return Center(
                     child: CircularProgressIndicator(
                       value: progress.expectedTotalBytes != null
-                          ? progress.cumulativeBytesLoaded / progress.expectedTotalBytes!
+                          ? progress.cumulativeBytesLoaded /
+                              progress.expectedTotalBytes!
                           : null,
                       color: c.accent,
                     ),
@@ -415,7 +423,8 @@ class _FilePreviewSheetState extends State<FilePreviewSheet> {
                 bottom: 8,
                 right: 8,
                 child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                   decoration: BoxDecoration(
                     color: Colors.black54,
                     borderRadius: BorderRadius.circular(6),
@@ -423,7 +432,8 @@ class _FilePreviewSheetState extends State<FilePreviewSheet> {
                   child: const Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Icon(Icons.zoom_in_rounded, size: 14, color: Colors.white),
+                      Icon(Icons.zoom_in_rounded,
+                          size: 14, color: Colors.white),
                       SizedBox(width: 4),
                       Text(
                         'Full Preview',

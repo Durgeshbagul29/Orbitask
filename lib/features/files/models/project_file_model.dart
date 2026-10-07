@@ -11,7 +11,8 @@ class ProjectFileModel {
   final String path;
   final String mimeType;
   final int size;
-  final String category; // 'audio', 'video', 'image', 'document', 'archive', etc.
+  final String
+      category; // 'audio', 'video', 'image', 'document', 'archive', etc.
   final String? createdAt;
   final String? updatedAt;
   final String url;
@@ -55,12 +56,19 @@ class ProjectFileModel {
     FileUploaderModel? parsedUploader;
     if (json['uploader'] is Map<String, dynamic>) {
       parsedUploader = FileUploaderModel.fromJson(json['uploader']);
-    } else if (json['uploaded_by'] is String && (json['uploaded_by'] as String).isNotEmpty) {
+    } else if (json['uploaded_by'] is String &&
+        (json['uploaded_by'] as String).isNotEmpty) {
       final nameStr = json['uploaded_by'] as String;
       parsedUploader = FileUploaderModel(
         id: 0,
         name: nameStr,
-        initials: nameStr.trim().split(' ').map((e) => e.isNotEmpty ? e[0] : '').take(2).join().toUpperCase(),
+        initials: nameStr
+            .trim()
+            .split(' ')
+            .map((e) => e.isNotEmpty ? e[0] : '')
+            .take(2)
+            .join()
+            .toUpperCase(),
       );
     }
 
@@ -82,9 +90,7 @@ class ProjectFileModel {
           json['original_name']?.toString() ??
           'Untitled File',
       path: json['path']?.toString() ?? '',
-      mimeType: json['mime_type']?.toString() ??
-          json['mime']?.toString() ??
-          '',
+      mimeType: json['mime_type']?.toString() ?? json['mime']?.toString() ?? '',
       size: json['size'] is int
           ? json['size']
           : int.tryParse(json['size']?.toString() ?? '0') ?? 0,
@@ -156,7 +162,8 @@ class ProjectFileModel {
     final mime = mimeType.toLowerCase();
     return category == 'audio' ||
         mime.startsWith('audio/') ||
-        ['mp3', 'wav', 'ogg', 'm4a', 'aac', 'flac', 'opus', 'webm'].contains(ext) &&
+        ['mp3', 'wav', 'ogg', 'm4a', 'aac', 'flac', 'opus', 'webm']
+                .contains(ext) &&
             !isVideo;
   }
 
@@ -179,7 +186,8 @@ class ProjectFileModel {
     if (isTextFlag == true) return true;
     final ext = extLower;
     final mime = mimeType.toLowerCase();
-    return ['txt', 'md', 'json', 'log', 'xml', 'csv', 'yaml', 'yml'].contains(ext) ||
+    return ['txt', 'md', 'json', 'log', 'xml', 'csv', 'yaml', 'yml']
+            .contains(ext) ||
         mime.startsWith('text/') ||
         (textContent != null && textContent!.isNotEmpty);
   }
@@ -215,11 +223,31 @@ class ProjectFileModel {
 
   bool get isCode {
     final ext = extLower;
-    return ['dart', 'js', 'ts', 'html', 'css', 'json', 'py', 'java', 'cpp', 'c', 'php', 'sql', 'xml', 'yaml', 'yml'].contains(ext);
+    return [
+      'dart',
+      'js',
+      'ts',
+      'html',
+      'css',
+      'json',
+      'py',
+      'java',
+      'cpp',
+      'c',
+      'php',
+      'sql',
+      'xml',
+      'yaml',
+      'yml'
+    ].contains(ext);
   }
 
   bool get isDocument {
-    return isPdf || isSpreadsheet || isWordDoc || isPresentation || category == 'document';
+    return isPdf ||
+        isSpreadsheet ||
+        isWordDoc ||
+        isPresentation ||
+        category == 'document';
   }
 
   /// Normalized filter category
@@ -288,8 +316,18 @@ class ProjectFileModel {
       if (diff.inDays < 7) return '${diff.inDays}d ago';
 
       const months = [
-        'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-        'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
+        'Jan',
+        'Feb',
+        'Mar',
+        'Apr',
+        'May',
+        'Jun',
+        'Jul',
+        'Aug',
+        'Sep',
+        'Oct',
+        'Nov',
+        'Dec'
       ];
       final month = months[dt.month - 1];
       if (dt.year == now.year) {
@@ -332,7 +370,14 @@ class FileUploaderModel {
       avatarPath: json['avatar_path']?.toString(),
       initials: json['initials']?.toString() ??
           (json['name'] != null && json['name'].toString().isNotEmpty
-              ? json['name'].toString().trim().split(' ').map((e) => e.isNotEmpty ? e[0] : '').take(2).join().toUpperCase()
+              ? json['name']
+                  .toString()
+                  .trim()
+                  .split(' ')
+                  .map((e) => e.isNotEmpty ? e[0] : '')
+                  .take(2)
+                  .join()
+                  .toUpperCase()
               : 'U'),
       avatarUrl: json['avatar_url']?.toString(),
       username: json['username']?.toString(),

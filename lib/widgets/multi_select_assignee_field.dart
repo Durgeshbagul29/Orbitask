@@ -19,7 +19,8 @@ class MultiSelectAssigneeField extends StatefulWidget {
   });
 
   @override
-  State<MultiSelectAssigneeField> createState() => _MultiSelectAssigneeFieldState();
+  State<MultiSelectAssigneeField> createState() =>
+      _MultiSelectAssigneeFieldState();
 }
 
 class _MultiSelectAssigneeFieldState extends State<MultiSelectAssigneeField> {
@@ -54,7 +55,8 @@ class _MultiSelectAssigneeFieldState extends State<MultiSelectAssigneeField> {
               height: MediaQuery.of(context).size.height * 0.72,
               decoration: BoxDecoration(
                 color: c.surface,
-                borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
+                borderRadius:
+                    const BorderRadius.vertical(top: Radius.circular(20)),
               ),
               child: SafeArea(
                 top: false,
@@ -96,11 +98,14 @@ class _MultiSelectAssigneeFieldState extends State<MultiSelectAssigneeField> {
                                           currentSelected.clear();
                                         } else {
                                           currentSelected.clear();
-                                          currentSelected.addAll(allUsers.map((u) => u.id));
+                                          currentSelected.addAll(
+                                              allUsers.map((u) => u.id));
                                         }
                                       });
                                     },
-                                    child: Text(allSelected ? 'Clear All' : 'Select All'),
+                                    child: Text(allSelected
+                                        ? 'Clear All'
+                                        : 'Select All'),
                                   ),
                                 ],
                               ),
@@ -112,11 +117,14 @@ class _MultiSelectAssigneeFieldState extends State<MultiSelectAssigneeField> {
                             style: const TextStyle(fontSize: 13),
                             decoration: InputDecoration(
                               hintText: 'Search team members...',
-                              prefixIcon: Icon(Icons.search, size: 18, color: c.textMuted),
-                              contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                              prefixIcon: Icon(Icons.search,
+                                  size: 18, color: c.textMuted),
+                              contentPadding: const EdgeInsets.symmetric(
+                                  horizontal: 12, vertical: 8),
                               isDense: true,
                             ),
-                            onChanged: (val) => setModalState(() => searchQuery = val.trim()),
+                            onChanged: (val) =>
+                                setModalState(() => searchQuery = val.trim()),
                           ),
                         ],
                       ),
@@ -128,7 +136,8 @@ class _MultiSelectAssigneeFieldState extends State<MultiSelectAssigneeField> {
                       child: ListView.separated(
                         padding: const EdgeInsets.symmetric(vertical: 4),
                         itemCount: filteredUsers.length,
-                        separatorBuilder: (_, __) => const Divider(height: 1, indent: 64),
+                        separatorBuilder: (_, __) =>
+                            const Divider(height: 1, indent: 64),
                         itemBuilder: (context, i) {
                           final user = filteredUsers[i];
                           final isChecked = currentSelected.contains(user.id);
@@ -136,7 +145,8 @@ class _MultiSelectAssigneeFieldState extends State<MultiSelectAssigneeField> {
                           return CheckboxListTile(
                             value: isChecked,
                             activeColor: c.accent,
-                            contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 2),
+                            contentPadding: const EdgeInsets.symmetric(
+                                horizontal: 16, vertical: 2),
                             secondary: UserAvatar(user: user, size: 36),
                             title: Row(
                               children: [
@@ -144,7 +154,9 @@ class _MultiSelectAssigneeFieldState extends State<MultiSelectAssigneeField> {
                                   child: Text(
                                     user.name,
                                     style: TextStyle(
-                                      fontWeight: isChecked ? FontWeight.w700 : FontWeight.w600,
+                                      fontWeight: isChecked
+                                          ? FontWeight.w700
+                                          : FontWeight.w600,
                                       fontSize: 14,
                                     ),
                                   ),
@@ -157,7 +169,8 @@ class _MultiSelectAssigneeFieldState extends State<MultiSelectAssigneeField> {
                             ),
                             subtitle: Text(
                               '${user.role.label} · ${user.title}',
-                              style: TextStyle(fontSize: 12, color: c.textMuted),
+                              style:
+                                  TextStyle(fontSize: 12, color: c.textMuted),
                             ),
                             onChanged: (val) {
                               setModalState(() {
@@ -212,7 +225,8 @@ class _MultiSelectAssigneeFieldState extends State<MultiSelectAssigneeField> {
   Widget build(BuildContext context) {
     final c = context.colors;
     final allUsers = _data.users;
-    final selectedUsers = allUsers.where((u) => widget.selectedUserIds.contains(u.id)).toList();
+    final selectedUsers =
+        allUsers.where((u) => widget.selectedUserIds.contains(u.id)).toList();
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -252,7 +266,9 @@ class _MultiSelectAssigneeFieldState extends State<MultiSelectAssigneeField> {
               color: c.pageBg,
               borderRadius: BorderRadius.circular(10),
               border: Border.all(
-                color: selectedUsers.isNotEmpty ? c.accent.withAlpha(90) : c.border,
+                color: selectedUsers.isNotEmpty
+                    ? c.accent.withAlpha(90)
+                    : c.border,
               ),
             ),
             child: Row(
@@ -301,7 +317,8 @@ class _MultiSelectAssigneeFieldState extends State<MultiSelectAssigneeField> {
                 avatar: UserAvatar(user: user, size: 20),
                 label: Text(
                   user.name,
-                  style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
+                  style: const TextStyle(
+                      fontSize: 12, fontWeight: FontWeight.w600),
                 ),
                 deleteIcon: const Icon(Icons.close_rounded, size: 14),
                 onDeleted: () => _removeAssignee(user.id),

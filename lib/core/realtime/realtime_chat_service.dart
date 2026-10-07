@@ -3,8 +3,8 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 import 'package:pusher_channels_flutter/pusher_channels_flutter.dart';
-import '../constants/api_endpoints.dart';
-import '../core/storage/auth_storage.dart';
+import 'package:sarachat/core/config/api_endpoints.dart';
+import 'package:sarachat/core/storage/auth_storage.dart';
 
 /// Payload for typing indicator whisper events
 class TypingIndicatorPayload {
@@ -54,7 +54,8 @@ class RealtimeChatService {
   /// Exposed socket ID — used in X-Socket-ID header when sending messages.
   String? socketId;
 
-  bool get isConnected => _isConnected && socketId != null && socketId!.isNotEmpty;
+  bool get isConnected =>
+      _isConnected && socketId != null && socketId!.isNotEmpty;
 
   /// Whether Pusher Channels Client Events are enabled in the Pusher Dashboard.
   /// If the dashboard has Client Events disabled, Pusher emits error 4301.
@@ -117,19 +118,22 @@ class RealtimeChatService {
                 if (id.isNotEmpty && id != 'null') {
                   socketId = id;
                   debugPrint('[Pusher] Socket ID: $socketId');
-                  if (_connectCompleter != null && !_connectCompleter!.isCompleted) {
+                  if (_connectCompleter != null &&
+                      !_connectCompleter!.isCompleted) {
                     _connectCompleter!.complete(socketId);
                   }
                 }
               } catch (e) {
-                debugPrint('[Pusher] Connection error: Failed to get socket ID - $e');
+                debugPrint(
+                    '[Pusher] Connection error: Failed to get socket ID - $e');
               }
             } else if (current == 'DISCONNECTED') {
               _isConnected = false;
             } else if (current == 'FAILED') {
               _isConnected = false;
               debugPrint('[Pusher] Connection error: State FAILED');
-              if (_connectCompleter != null && !_connectCompleter!.isCompleted) {
+              if (_connectCompleter != null &&
+                  !_connectCompleter!.isCompleted) {
                 _connectCompleter!.completeError('Pusher connection failed');
               }
             }
@@ -143,13 +147,15 @@ class RealtimeChatService {
 
             if (isClientEventError) {
               _clientEventsSupported = false;
-              debugPrint('[Pusher] Client event error: client-typing - $message');
+              debugPrint(
+                  '[Pusher] Client event error: client-typing - $message');
               // Graceful fallback: Do NOT treat as connection error or fail connection.
               // Server-side events (message.sent, message.reacted), presence, and REST continue normally.
               return;
             }
 
-            debugPrint('[Pusher] Connection error: $message (code: $code, error: $error)');
+            debugPrint(
+                '[Pusher] Connection error: $message (code: $code, error: $error)');
             if (_connectCompleter != null && !_connectCompleter!.isCompleted) {
               _connectCompleter!.completeError(message);
             }
@@ -196,7 +202,8 @@ class RealtimeChatService {
       final id = await _connectCompleter!.future.timeout(
         const Duration(seconds: 15),
         onTimeout: () {
-          debugPrint('[Pusher] Connection error: Timeout waiting for CONNECTED state');
+          debugPrint(
+              '[Pusher] Connection error: Timeout waiting for CONNECTED state');
           throw TimeoutException('Pusher connection timed out');
         },
       );
@@ -222,20 +229,18 @@ class RealtimeChatService {
     }
 
     try {
-      final response = await http
-          .post(
-            Uri.parse(ApiEndpoints.broadcastingAuth),
-            headers: {
-              'Authorization': 'Bearer $token',
-              'Accept': 'application/json',
-              'Content-Type': 'application/x-www-form-urlencoded',
-            },
-            body: {
-              'socket_id': pusherSocketId,
-              'channel_name': channelName,
-            },
-          )
-          .timeout(const Duration(seconds: 15));
+      final response = await http.post(
+        Uri.parse(ApiEndpoints.broadcastingAuth),
+        headers: {
+          'Authorization': 'Bearer $token',
+          'Accept': 'application/json',
+          'Content-Type': 'application/x-www-form-urlencoded',
+        },
+        body: {
+          'socket_id': pusherSocketId,
+          'channel_name': channelName,
+        },
+      ).timeout(const Duration(seconds: 15));
 
       if (response.statusCode == 200) {
         final decoded = jsonDecode(response.body);
@@ -250,7 +255,8 @@ class RealtimeChatService {
         return {};
       }
     } catch (e) {
-      debugPrint('[Pusher] Subscription error: Channel auth exception for $channelName: $e');
+      debugPrint(
+          '[Pusher] Subscription error: Channel auth exception for $channelName: $e');
       return {};
     }
   }
@@ -283,10 +289,13 @@ class RealtimeChatService {
     _onNewMessage[channelName] = onNewMessage;
     _onReaction[channelName] = onReaction;
     _onTyping[channelName] = onTyping;
-    if (onMessageUpdated != null) _onMessageUpdated[channelName] = onMessageUpdated;
-    if (onMessageDeleted != null) _onMessageDeleted[channelName] = onMessageDeleted;
+    if (onMessageUpdated != null)
+      _onMessageUpdated[channelName] = onMessageUpdated;
+    if (onMessageDeleted != null)
+      _onMessageDeleted[channelName] = onMessageDeleted;
     if (onMemberAdded != null) _onMemberAdded[channelName] = onMemberAdded;
-    if (onMemberRemoved != null) _onMemberRemoved[channelName] = onMemberRemoved;
+    if (onMemberRemoved != null)
+      _onMemberRemoved[channelName] = onMemberRemoved;
     if (onPresenceChanged != null) {
       _onPresenceChanged[channelName] = onPresenceChanged;
       if (_channelOnlineUsers.containsKey(channelName)) {
@@ -296,7 +305,8 @@ class RealtimeChatService {
 
     // 3. If already subscribed, do not duplicate subscription
     if (_subscribedChannels.contains(channelName)) {
-      debugPrint('[Pusher] Already subscribed: $channelName — updated listeners');
+      debugPrint(
+          '[Pusher] Already subscribed: $channelName — updated listeners');
       return;
     }
 
@@ -314,7 +324,8 @@ class RealtimeChatService {
       await completer.future.timeout(
         const Duration(seconds: 15),
         onTimeout: () {
-          debugPrint('[Pusher] Subscription error: Timeout subscribing to $channelName');
+          debugPrint(
+              '[Pusher] Subscription error: Timeout subscribing to $channelName');
           throw TimeoutException('Subscription to $channelName timed out');
         },
       );
@@ -345,7 +356,8 @@ class RealtimeChatService {
       try {
         await _pusher.unsubscribe(channelName: channelName);
       } catch (e) {
-        debugPrint('[Pusher] Subscription error: Failed to unsubscribe $channelName - $e');
+        debugPrint(
+            '[Pusher] Subscription error: Failed to unsubscribe $channelName - $e');
       }
     }
   }
@@ -393,7 +405,8 @@ class RealtimeChatService {
       final userId = int.tryParse(member.userId) ?? 0;
       if (userId > 0) {
         _channelOnlineUsers.putIfAbsent(channelName, () => {}).add(userId);
-        _onPresenceChanged[channelName]?.call(_channelOnlineUsers[channelName]!);
+        _onPresenceChanged[channelName]
+            ?.call(_channelOnlineUsers[channelName]!);
       }
       final data = member.userInfo is Map
           ? Map<String, dynamic>.from(member.userInfo as Map)
@@ -409,7 +422,8 @@ class RealtimeChatService {
       final userId = int.tryParse(member.userId) ?? 0;
       if (userId > 0) {
         _channelOnlineUsers[channelName]?.remove(userId);
-        _onPresenceChanged[channelName]?.call(_channelOnlineUsers[channelName] ?? {});
+        _onPresenceChanged[channelName]
+            ?.call(_channelOnlineUsers[channelName] ?? {});
       }
       final data = member.userInfo is Map
           ? Map<String, dynamic>.from(member.userInfo as Map)
@@ -428,7 +442,8 @@ class RealtimeChatService {
     final channelName = event.channelName;
     final eventName = event.eventName;
 
-    if (eventName.startsWith('pusher:') || eventName.startsWith('pusher_internal:')) {
+    if (eventName.startsWith('pusher:') ||
+        eventName.startsWith('pusher_internal:')) {
       return;
     }
 
@@ -476,7 +491,8 @@ class RealtimeChatService {
           debugPrint('[Pusher] Unhandled event: $eventName on $channelName');
       }
     } catch (e) {
-      debugPrint('[Pusher] Event error: Failed to parse event "$eventName" - $e');
+      debugPrint(
+          '[Pusher] Event error: Failed to parse event "$eventName" - $e');
     }
   }
 

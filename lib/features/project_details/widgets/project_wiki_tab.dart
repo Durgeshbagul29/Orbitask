@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../theme.dart';
-import '../../../utils/app_toast.dart';
+import 'package:sarachat/core/utils/app_toast.dart';
 import '../../../widgets/shimmer_loading.dart';
 import '../../wiki/controllers/project_wiki_controller.dart';
 import '../../wiki/models/wiki_page_model.dart';
@@ -88,7 +88,8 @@ class _ProjectWikiTabState extends State<ProjectWikiTab> {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
         title: const Text(
           'Delete Document?',
-          style: TextStyle(fontFamily: 'Sora', fontWeight: FontWeight.w700, fontSize: 16),
+          style: TextStyle(
+              fontFamily: 'Sora', fontWeight: FontWeight.w700, fontSize: 16),
         ),
         content: Text(
           'Are you sure you want to delete "${node.title}"?',
@@ -100,7 +101,8 @@ class _ProjectWikiTabState extends State<ProjectWikiTab> {
             child: Text('Cancel', style: TextStyle(color: c.textMuted)),
           ),
           ElevatedButton(
-            style: ElevatedButton.styleFrom(backgroundColor: c.danger, foregroundColor: Colors.white),
+            style: ElevatedButton.styleFrom(
+                backgroundColor: c.danger, foregroundColor: Colors.white),
             onPressed: () async {
               Navigator.pop(ctx);
               try {
@@ -144,7 +146,8 @@ class _ProjectWikiTabState extends State<ProjectWikiTab> {
           children: [
             Icon(Icons.error_outline_rounded, color: c.danger, size: 36),
             const SizedBox(height: 8),
-            Text(_controller.errorMessage!, style: TextStyle(color: c.danger, fontSize: 13)),
+            Text(_controller.errorMessage!,
+                style: TextStyle(color: c.danger, fontSize: 13)),
             const SizedBox(height: 12),
             ElevatedButton(
               onPressed: () => _controller.fetchWikiTree(),
@@ -205,9 +208,11 @@ class _ProjectWikiTabState extends State<ProjectWikiTab> {
                   style: ElevatedButton.styleFrom(
                     backgroundColor: c.accent,
                     foregroundColor: Colors.white,
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                    shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(8)),
                     visualDensity: VisualDensity.compact,
-                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                   ),
                   icon: const Icon(Icons.add_rounded, size: 16),
                   label: const Text('Add Page', style: TextStyle(fontSize: 12)),
@@ -279,11 +284,15 @@ class _ProjectWikiTabState extends State<ProjectWikiTab> {
             alignment: Alignment.center,
             child: Column(
               children: [
-                Icon(Icons.menu_book_rounded, size: 40, color: c.textMuted.withAlpha(120)),
+                Icon(Icons.menu_book_rounded,
+                    size: 40, color: c.textMuted.withAlpha(120)),
                 const SizedBox(height: 8),
                 const Text(
                   'No Wiki Pages Yet',
-                  style: TextStyle(fontFamily: 'Sora', fontWeight: FontWeight.w700, fontSize: 14),
+                  style: TextStyle(
+                      fontFamily: 'Sora',
+                      fontWeight: FontWeight.w700,
+                      fontSize: 14),
                 ),
                 const SizedBox(height: 4),
                 Text(
@@ -296,7 +305,8 @@ class _ProjectWikiTabState extends State<ProjectWikiTab> {
                   style: ElevatedButton.styleFrom(
                     backgroundColor: c.accent,
                     foregroundColor: Colors.white,
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                    shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(8)),
                   ),
                   icon: const Icon(Icons.add_rounded, size: 16),
                   label: const Text('Create Page'),
@@ -325,7 +335,8 @@ class _ProjectWikiTabState extends State<ProjectWikiTab> {
                   onTogglePin: (n) async {
                     try {
                       final isPinned = await _controller.togglePin(n.id);
-                      AppToast.success(isPinned ? 'Document pinned' : 'Document unpinned');
+                      AppToast.success(
+                          isPinned ? 'Document pinned' : 'Document unpinned');
                     } catch (e) {
                       AppToast.error('Failed to toggle pin: $e');
                     }
@@ -333,7 +344,8 @@ class _ProjectWikiTabState extends State<ProjectWikiTab> {
                   onToggleLock: (n) async {
                     try {
                       final isLocked = await _controller.toggleLock(n.id);
-                      AppToast.success(isLocked ? 'Document locked' : 'Document unlocked');
+                      AppToast.success(
+                          isLocked ? 'Document locked' : 'Document unlocked');
                     } catch (e) {
                       AppToast.error('Failed to toggle lock: $e');
                     }

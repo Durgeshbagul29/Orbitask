@@ -62,7 +62,8 @@ class AvatarSection extends StatelessWidget {
                 color: c.dangerSoft,
                 borderRadius: BorderRadius.circular(10),
               ),
-              child: Icon(Icons.delete_outline_rounded, color: c.danger, size: 20),
+              child:
+                  Icon(Icons.delete_outline_rounded, color: c.danger, size: 20),
             ),
             const SizedBox(width: 12),
             Expanded(
@@ -89,7 +90,9 @@ class AvatarSection extends StatelessWidget {
             style: TextButton.styleFrom(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
             ),
-            child: Text('Cancel', style: TextStyle(color: c.textMuted, fontWeight: FontWeight.w600)),
+            child: Text('Cancel',
+                style:
+                    TextStyle(color: c.textMuted, fontWeight: FontWeight.w600)),
           ),
           ElevatedButton(
             onPressed: () {
@@ -101,9 +104,11 @@ class AvatarSection extends StatelessWidget {
               foregroundColor: Colors.white,
               elevation: 0,
               padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+              shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(10)),
             ),
-            child: const Text('Remove Photo', style: TextStyle(fontWeight: FontWeight.w600)),
+            child: const Text('Remove Photo',
+                style: TextStyle(fontWeight: FontWeight.w600)),
           ),
         ],
       ),
@@ -158,7 +163,8 @@ class AvatarSection extends StatelessWidget {
                   ),
                   const Spacer(),
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                     decoration: BoxDecoration(
                       color: c.accentSoft,
                       borderRadius: BorderRadius.circular(6),
@@ -176,8 +182,10 @@ class AvatarSection extends StatelessWidget {
               ),
               const SizedBox(height: 16),
               ListTile(
-                contentPadding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                contentPadding:
+                    const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12)),
                 leading: Container(
                   width: 42,
                   height: 42,
@@ -185,7 +193,8 @@ class AvatarSection extends StatelessWidget {
                     color: c.accentSoft,
                     borderRadius: BorderRadius.circular(12),
                   ),
-                  child: Icon(Icons.photo_library_rounded, color: c.accent, size: 20),
+                  child: Icon(Icons.photo_library_rounded,
+                      color: c.accent, size: 20),
                 ),
                 title: Text(
                   'Choose from Gallery',
@@ -199,7 +208,8 @@ class AvatarSection extends StatelessWidget {
                   'Upload JPG, PNG or WEBP image',
                   style: TextStyle(color: c.textMuted, fontSize: 12),
                 ),
-                trailing: Icon(Icons.chevron_right_rounded, color: c.textMuted, size: 20),
+                trailing: Icon(Icons.chevron_right_rounded,
+                    color: c.textMuted, size: 20),
                 onTap: () {
                   Navigator.pop(sheetCtx);
                   _pickImage(context);
@@ -208,8 +218,10 @@ class AvatarSection extends StatelessWidget {
               if (hasAvatar) ...[
                 const SizedBox(height: 4),
                 ListTile(
-                  contentPadding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                  contentPadding:
+                      const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                  shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12)),
                   leading: Container(
                     width: 42,
                     height: 42,
@@ -217,7 +229,8 @@ class AvatarSection extends StatelessWidget {
                       color: c.dangerSoft,
                       borderRadius: BorderRadius.circular(12),
                     ),
-                    child: Icon(Icons.delete_outline_rounded, color: c.danger, size: 20),
+                    child: Icon(Icons.delete_outline_rounded,
+                        color: c.danger, size: 20),
                   ),
                   title: Text(
                     'Remove Current Photo',
@@ -231,7 +244,8 @@ class AvatarSection extends StatelessWidget {
                     'Reset to your color-accented initials',
                     style: TextStyle(color: c.textMuted, fontSize: 12),
                   ),
-                  trailing: Icon(Icons.chevron_right_rounded, color: c.danger.withValues(alpha: 0.6), size: 20),
+                  trailing: Icon(Icons.chevron_right_rounded,
+                      color: c.danger.withValues(alpha: 0.6), size: 20),
                   onTap: () {
                     Navigator.pop(sheetCtx);
                     _showRemoveConfirmation(context);
@@ -256,7 +270,8 @@ class AvatarSection extends StatelessWidget {
       c.accent,
     );
 
-    final isLoading = controller.isAvatarUploading || controller.isAvatarRemoving;
+    final isLoading =
+        controller.isAvatarUploading || controller.isAvatarRemoving;
     final size = compact ? 84.0 : 100.0;
 
     return Center(
@@ -391,13 +406,13 @@ class AvatarSection extends StatelessWidget {
               ),
             ],
           ),
-
           if (!compact) ...[
             const SizedBox(height: 12),
             GestureDetector(
               onTap: isLoading ? null : () => _showPhotoOptions(context),
               child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
                 decoration: BoxDecoration(
                   color: c.accentSoft,
                   borderRadius: BorderRadius.circular(20),

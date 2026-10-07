@@ -81,7 +81,8 @@ class ProjectModel {
         ? json['project'] as Map<String, dynamic>
         : json;
 
-    final rawId = map['id'] ?? map['project_id'] ?? map['projectId'] ?? map['_id'];
+    final rawId =
+        map['id'] ?? map['project_id'] ?? map['projectId'] ?? map['_id'];
     int parsedId = 0;
     if (rawId is int) {
       parsedId = rawId;
@@ -210,8 +211,18 @@ class ProjectModel {
     try {
       final dt = DateTime.parse(deadline!);
       final months = [
-        'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-        'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
+        'Jan',
+        'Feb',
+        'Mar',
+        'Apr',
+        'May',
+        'Jun',
+        'Jul',
+        'Aug',
+        'Sep',
+        'Oct',
+        'Nov',
+        'Dec'
       ];
       return '${months[dt.month - 1]} ${dt.day}, ${dt.year}';
     } catch (_) {

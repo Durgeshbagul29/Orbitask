@@ -5,7 +5,7 @@ import '../controllers/files_controller.dart';
 import '../screens/file_details_screen.dart';
 import 'file_preview_sheet.dart';
 
-import '../../../utils/app_toast.dart';
+import 'package:sarachat/core/utils/app_toast.dart';
 import 'file_delete_dialog.dart';
 
 class FileCardGrid extends StatelessWidget {
@@ -35,7 +35,8 @@ class FileCardGrid extends StatelessWidget {
           ),
         );
       },
-      onLongPress: () => FilePreviewSheet.show(context, file: file, controller: controller),
+      onLongPress: () =>
+          FilePreviewSheet.show(context, file: file, controller: controller),
       borderRadius: BorderRadius.circular(16),
       child: Container(
         decoration: BoxDecoration(
@@ -86,11 +87,13 @@ class FileCardGrid extends StatelessWidget {
                     // Project Badge
                     if (file.project != null)
                       Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 5, vertical: 2),
                         decoration: BoxDecoration(
                           color: projectColor.withAlpha(20),
                           borderRadius: BorderRadius.circular(5),
-                          border: Border.all(color: projectColor.withAlpha(60), width: 0.8),
+                          border: Border.all(
+                              color: projectColor.withAlpha(60), width: 0.8),
                         ),
                         child: Text(
                           file.project!.name,
@@ -144,7 +147,8 @@ class FileCardGrid extends StatelessWidget {
                         ] else
                           const Spacer(),
                         Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1.5),
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 5, vertical: 1.5),
                           decoration: BoxDecoration(
                             color: c.pageBg,
                             borderRadius: BorderRadius.circular(4),
@@ -239,7 +243,8 @@ class FileCardGrid extends StatelessWidget {
               decoration: BoxDecoration(
                 color: file.typeColor.withAlpha(35),
                 borderRadius: BorderRadius.circular(4),
-                border: Border.all(color: file.typeColor.withAlpha(70), width: 0.8),
+                border:
+                    Border.all(color: file.typeColor.withAlpha(70), width: 0.8),
               ),
               child: Text(
                 file.extension,
@@ -292,9 +297,11 @@ class FileCardGrid extends StatelessWidget {
             height: 38,
             child: Row(
               children: [
-                Icon(Icons.info_outline_rounded, size: 16, color: c.textPrimary),
+                Icon(Icons.info_outline_rounded,
+                    size: 16, color: c.textPrimary),
                 const SizedBox(width: 8),
-                Text('Details', style: TextStyle(fontSize: 12.5, color: c.textPrimary)),
+                Text('Details',
+                    style: TextStyle(fontSize: 12.5, color: c.textPrimary)),
               ],
             ),
           ),
@@ -305,7 +312,8 @@ class FileCardGrid extends StatelessWidget {
               children: [
                 Icon(Icons.download_rounded, size: 16, color: c.textPrimary),
                 const SizedBox(width: 8),
-                Text('Download', style: TextStyle(fontSize: 12.5, color: c.textPrimary)),
+                Text('Download',
+                    style: TextStyle(fontSize: 12.5, color: c.textPrimary)),
               ],
             ),
           ),
@@ -315,7 +323,8 @@ class FileCardGrid extends StatelessWidget {
             height: 38,
             child: Row(
               children: [
-                Icon(Icons.delete_outline_rounded, size: 16, color: Colors.redAccent),
+                Icon(Icons.delete_outline_rounded,
+                    size: 16, color: Colors.redAccent),
                 SizedBox(width: 8),
                 Text(
                   'Delete',

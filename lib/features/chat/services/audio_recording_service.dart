@@ -52,7 +52,8 @@ class AudioRecordingService {
       final dir = await getTemporaryDirectory();
 
       // Prefer Opus in WebM container for voice notes (.webm)
-      final supportsOpus = await _recorder.isEncoderSupported(AudioEncoder.opus);
+      final supportsOpus =
+          await _recorder.isEncoderSupported(AudioEncoder.opus);
       final encoder = supportsOpus ? AudioEncoder.opus : AudioEncoder.aacLc;
       final ext = supportsOpus ? 'webm' : 'm4a';
       final sampleRate = supportsOpus ? 48000 : 44100;
@@ -76,7 +77,8 @@ class AudioRecordingService {
         onTick?.call(elapsedSeconds);
       });
 
-      debugPrint('[AudioRecordingService] Recording started: $filePath (encoder: $encoder)');
+      debugPrint(
+          '[AudioRecordingService] Recording started: $filePath (encoder: $encoder)');
       return true;
     } catch (e) {
       debugPrint('[AudioRecordingService] Start error: $e');

@@ -154,7 +154,8 @@ class ProfileForm extends StatelessWidget {
                       shape: BoxShape.circle,
                       boxShadow: [
                         BoxShadow(
-                          color: _parseHexColor(controller.selectedAvatarColor).withValues(alpha: 0.3),
+                          color: _parseHexColor(controller.selectedAvatarColor)
+                              .withValues(alpha: 0.3),
                           blurRadius: 6,
                           offset: const Offset(0, 2),
                         ),
@@ -193,7 +194,8 @@ class ProfileForm extends StatelessWidget {
                     ),
                   ),
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                     decoration: BoxDecoration(
                       color: c.surface,
                       borderRadius: BorderRadius.circular(6),
@@ -216,11 +218,15 @@ class ProfileForm extends StatelessWidget {
                 spacing: 12,
                 runSpacing: 12,
                 children: SettingsController.avatarColorPalette.map((hex) {
-                  final isSelected = controller.selectedAvatarColor.toLowerCase() == hex.toLowerCase();
+                  final isSelected =
+                      controller.selectedAvatarColor.toLowerCase() ==
+                          hex.toLowerCase();
                   final color = _parseHexColor(hex);
 
                   return GestureDetector(
-                    onTap: isSaving ? null : () => controller.selectAvatarColor(hex),
+                    onTap: isSaving
+                        ? null
+                        : () => controller.selectAvatarColor(hex),
                     child: AnimatedContainer(
                       duration: const Duration(milliseconds: 200),
                       width: 38,
@@ -269,7 +275,8 @@ class ProfileForm extends StatelessWidget {
         SizedBox(
           height: 48,
           child: ElevatedButton(
-            onPressed: isSaving ? null : () => controller.updateProfile(context),
+            onPressed:
+                isSaving ? null : () => controller.updateProfile(context),
             style: ElevatedButton.styleFrom(
               backgroundColor: c.accent,
               foregroundColor: Colors.white,
@@ -309,7 +316,8 @@ class ProfileForm extends StatelessWidget {
     );
   }
 
-  Widget _buildFieldLabel(AppColors c, String label, {bool isRequired = false}) {
+  Widget _buildFieldLabel(AppColors c, String label,
+      {bool isRequired = false}) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 6, left: 2),
       child: Row(
@@ -365,7 +373,8 @@ class ProfileForm extends StatelessWidget {
         ),
         decoration: InputDecoration(
           isDense: true,
-          contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+          contentPadding:
+              const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
           border: InputBorder.none,
           enabledBorder: InputBorder.none,
           focusedBorder: OutlineInputBorder(

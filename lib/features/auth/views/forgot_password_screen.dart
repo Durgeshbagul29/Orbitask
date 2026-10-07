@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import '../../../theme.dart';
 import '../../../core/error/app_exception.dart';
 import '../../../core/error/error_messages.dart';
-import '../../../utils/app_toast.dart';
+import 'package:sarachat/core/utils/app_toast.dart';
 import '../controllers/forgot_password_controller.dart';
 
 /// Production-ready Forgot Password Screen with inline validation,
@@ -82,7 +82,8 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
         backgroundColor: Colors.transparent,
         elevation: 0,
         leading: IconButton(
-          icon: Icon(Icons.arrow_back_ios_new_rounded, color: c.textPrimary, size: 20),
+          icon: Icon(Icons.arrow_back_ios_new_rounded,
+              color: c.textPrimary, size: 20),
           onPressed: () => Navigator.pop(context),
           tooltip: 'Back to Login',
         ),
@@ -92,9 +93,8 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
           child: SingleChildScrollView(
             physics: const BouncingScrollPhysics(),
             padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 16),
-            child: isSuccess
-                ? _buildSuccessView(c)
-                : _buildFormView(c, isLoading),
+            child:
+                isSuccess ? _buildSuccessView(c) : _buildFormView(c, isLoading),
           ),
         ),
       ),
@@ -190,11 +190,14 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
             style: TextStyle(color: c.textPrimary, fontSize: 14),
             decoration: InputDecoration(
               hintText: 'name@company.com',
-              hintStyle: TextStyle(color: c.textMuted.withAlpha(120), fontSize: 14),
-              prefixIcon: Icon(Icons.mail_outline_rounded, size: 20, color: c.textMuted),
+              hintStyle:
+                  TextStyle(color: c.textMuted.withAlpha(120), fontSize: 14),
+              prefixIcon: Icon(Icons.mail_outline_rounded,
+                  size: 20, color: c.textMuted),
               filled: true,
               fillColor: c.surface,
-              contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+              contentPadding:
+                  const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(12),
                 borderSide: BorderSide(color: c.border),
@@ -217,7 +220,8 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
               if (trimmed.isEmpty) {
                 return ErrorMessages.emailRequired;
               }
-              if (!RegExp(r'^[\w\.-]+@([\w-]+\.)+[\w-]{2,4}$').hasMatch(trimmed)) {
+              if (!RegExp(r'^[\w\.-]+@([\w-]+\.)+[\w-]{2,4}$')
+                  .hasMatch(trimmed)) {
                 return ErrorMessages.emailInvalid;
               }
               return null;
@@ -236,7 +240,8 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
               ),
               child: Row(
                 children: [
-                  const Icon(Icons.error_outline_rounded, size: 16, color: Colors.redAccent),
+                  const Icon(Icons.error_outline_rounded,
+                      size: 16, color: Colors.redAccent),
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
@@ -295,7 +300,8 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
           Center(
             child: TextButton.icon(
               onPressed: isLoading ? null : () => Navigator.pop(context),
-              icon: Icon(Icons.arrow_back_rounded, size: 16, color: c.textMuted),
+              icon:
+                  Icon(Icons.arrow_back_rounded, size: 16, color: c.textMuted),
               label: Text(
                 'Back to Login',
                 style: TextStyle(

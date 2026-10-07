@@ -103,7 +103,8 @@ class _DmConversationsScreenState extends State<DmConversationsScreen> {
                       if (unreadCount > 0) ...[
                         const SizedBox(width: 8),
                         Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 7, vertical: 2),
                           decoration: BoxDecoration(
                             color: c.accent,
                             borderRadius: BorderRadius.circular(10),
@@ -141,7 +142,8 @@ class _DmConversationsScreenState extends State<DmConversationsScreen> {
               IconButton(
                 icon: Icon(Icons.refresh_rounded, color: c.textMuted, size: 22),
                 tooltip: 'Refresh',
-                onPressed: () => _controller.fetchConversations(isRefresh: true),
+                onPressed: () =>
+                    _controller.fetchConversations(isRefresh: true),
               ),
             ],
           ),
@@ -170,7 +172,8 @@ class _DmConversationsScreenState extends State<DmConversationsScreen> {
                   color: c.dangerSoft,
                   shape: BoxShape.circle,
                 ),
-                child: Icon(Icons.error_outline_rounded, color: c.danger, size: 30),
+                child: Icon(Icons.error_outline_rounded,
+                    color: c.danger, size: 30),
               ),
               const SizedBox(height: 16),
               Text(
@@ -196,7 +199,8 @@ class _DmConversationsScreenState extends State<DmConversationsScreen> {
                 style: ElevatedButton.styleFrom(
                   backgroundColor: c.accent,
                   foregroundColor: Colors.white,
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                  shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(10)),
                 ),
               ),
             ],
@@ -221,14 +225,18 @@ class _DmConversationsScreenState extends State<DmConversationsScreen> {
                   shape: BoxShape.circle,
                 ),
                 child: Icon(
-                  isSearching ? Icons.search_off_rounded : Icons.chat_bubble_outline_rounded,
+                  isSearching
+                      ? Icons.search_off_rounded
+                      : Icons.chat_bubble_outline_rounded,
                   color: c.accent,
                   size: 32,
                 ),
               ),
               const SizedBox(height: 18),
               Text(
-                isSearching ? 'No matching people found' : 'No direct conversations yet',
+                isSearching
+                    ? 'No matching people found'
+                    : 'No direct conversations yet',
                 style: TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.w700,

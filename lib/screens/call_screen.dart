@@ -4,7 +4,7 @@ import '../theme.dart';
 import '../mock_data.dart';
 import '../models/project.dart';
 import '../widgets/avatar.dart';
-import '../utils/app_toast.dart';
+import 'package:sarachat/core/utils/app_toast.dart';
 
 class CallScreen extends StatefulWidget {
   final Project project;
@@ -20,7 +20,8 @@ class CallScreen extends StatefulWidget {
   State<CallScreen> createState() => _CallScreenState();
 }
 
-class _CallScreenState extends State<CallScreen> with SingleTickerProviderStateMixin {
+class _CallScreenState extends State<CallScreen>
+    with SingleTickerProviderStateMixin {
   late bool _isVideo;
   bool _isMuted = false;
   bool _isCameraOff = false;
@@ -138,7 +139,8 @@ class _CallScreenState extends State<CallScreen> with SingleTickerProviderStateM
                   ),
                   // Encrypted Lock badge
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                     decoration: BoxDecoration(
                       color: Colors.white.withAlpha(20),
                       borderRadius: BorderRadius.circular(12),
@@ -172,7 +174,9 @@ class _CallScreenState extends State<CallScreen> with SingleTickerProviderStateM
 
             // Main Call View Area (Voice or Video)
             Expanded(
-              child: _isVideo ? _buildVideoGrid(participants) : _buildVoiceCallView(),
+              child: _isVideo
+                  ? _buildVideoGrid(participants)
+                  : _buildVoiceCallView(),
             ),
 
             // Bottom Floating Controls
@@ -204,8 +208,8 @@ class _CallScreenState extends State<CallScreen> with SingleTickerProviderStateM
                         height: 170 + (_pulseController.value * 30),
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
-                          color: colorForName(widget.project.name)
-                              .withAlpha((40 * (1 - _pulseController.value)).toInt()),
+                          color: colorForName(widget.project.name).withAlpha(
+                              (40 * (1 - _pulseController.value)).toInt()),
                         ),
                       ),
                       // Middle pulse ring
@@ -214,8 +218,8 @@ class _CallScreenState extends State<CallScreen> with SingleTickerProviderStateM
                         height: 140 + (_pulseController.value * 15),
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
-                          color: colorForName(widget.project.name)
-                              .withAlpha((70 * (1 - _pulseController.value)).toInt()),
+                          color: colorForName(widget.project.name).withAlpha(
+                              (70 * (1 - _pulseController.value)).toInt()),
                         ),
                       ),
                       // Core Avatar
@@ -227,7 +231,8 @@ class _CallScreenState extends State<CallScreen> with SingleTickerProviderStateM
                           shape: BoxShape.circle,
                           boxShadow: [
                             BoxShadow(
-                              color: colorForName(widget.project.name).withAlpha(120),
+                              color: colorForName(widget.project.name)
+                                  .withAlpha(120),
                               blurRadius: 24,
                               offset: const Offset(0, 8),
                             ),
@@ -281,7 +286,8 @@ class _CallScreenState extends State<CallScreen> with SingleTickerProviderStateM
                   return AnimatedBuilder(
                     animation: _pulseController,
                     builder: (context, _) {
-                      final scale = 0.5 + 0.5 * (((i * 0.2) + _pulseController.value) % 1.0);
+                      final scale = 0.5 +
+                          0.5 * (((i * 0.2) + _pulseController.value) % 1.0);
                       return Container(
                         margin: const EdgeInsets.symmetric(horizontal: 3),
                         width: 4,
@@ -323,7 +329,9 @@ class _CallScreenState extends State<CallScreen> with SingleTickerProviderStateM
               color: const Color(0xFF1E293B),
               borderRadius: BorderRadius.circular(16),
               border: Border.all(
-                color: isMe ? const Color(0xFF38BDF8).withAlpha(120) : const Color(0xFF334155),
+                color: isMe
+                    ? const Color(0xFF38BDF8).withAlpha(120)
+                    : const Color(0xFF334155),
                 width: isMe ? 1.5 : 1,
               ),
             ),
@@ -376,7 +384,8 @@ class _CallScreenState extends State<CallScreen> with SingleTickerProviderStateM
                     right: 8,
                     bottom: 8,
                     child: Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 8, vertical: 4),
                       decoration: BoxDecoration(
                         color: Colors.black.withAlpha(150),
                         borderRadius: BorderRadius.circular(8),
@@ -400,9 +409,10 @@ class _CallScreenState extends State<CallScreen> with SingleTickerProviderStateM
                                 ? Icons.mic_off
                                 : Icons.mic,
                             size: 14,
-                            color: (isMe && _isMuted) || (!isMe && index % 2 == 1)
-                                ? Colors.redAccent
-                                : const Color(0xFF22C55E),
+                            color:
+                                (isMe && _isMuted) || (!isMe && index % 2 == 1)
+                                    ? Colors.redAccent
+                                    : const Color(0xFF22C55E),
                           ),
                         ],
                       ),
@@ -462,13 +472,16 @@ class _CallScreenState extends State<CallScreen> with SingleTickerProviderStateM
             activeColor: const Color(0xFFDC2626),
             onTap: () {
               setState(() => _isMuted = !_isMuted);
-              AppToast.info(_isMuted ? 'Microphone muted' : 'Microphone unmuted');
+              AppToast.info(
+                  _isMuted ? 'Microphone muted' : 'Microphone unmuted');
             },
           ),
 
           // Camera Toggle Button
           _ControlButton(
-            icon: _isCameraOff ? Icons.videocam_off_rounded : Icons.videocam_rounded,
+            icon: _isCameraOff
+                ? Icons.videocam_off_rounded
+                : Icons.videocam_rounded,
             label: _isCameraOff ? 'Start Video' : 'Stop Video',
             isActive: _isCameraOff,
             activeColor: const Color(0xFFDC2626),
@@ -477,13 +490,16 @@ class _CallScreenState extends State<CallScreen> with SingleTickerProviderStateM
                 _isCameraOff = !_isCameraOff;
                 if (!_isCameraOff) _isVideo = true;
               });
-              AppToast.info(_isCameraOff ? 'Camera turned off' : 'Camera turned on');
+              AppToast.info(
+                  _isCameraOff ? 'Camera turned off' : 'Camera turned on');
             },
           ),
 
           // Speaker Toggle Button
           _ControlButton(
-            icon: _isSpeakerOn ? Icons.volume_up_rounded : Icons.volume_off_rounded,
+            icon: _isSpeakerOn
+                ? Icons.volume_up_rounded
+                : Icons.volume_off_rounded,
             label: _isSpeakerOn ? 'Speaker' : 'Earpiece',
             isActive: _isSpeakerOn,
             onTap: () {
@@ -494,14 +510,18 @@ class _CallScreenState extends State<CallScreen> with SingleTickerProviderStateM
 
           // Switch Call Mode (Voice <-> Video)
           _ControlButton(
-            icon: _isVideo ? Icons.phone_in_talk_rounded : Icons.video_camera_front_rounded,
+            icon: _isVideo
+                ? Icons.phone_in_talk_rounded
+                : Icons.video_camera_front_rounded,
             label: _isVideo ? 'Voice' : 'Video',
             onTap: () {
               setState(() {
                 _isVideo = !_isVideo;
                 if (_isVideo) _isCameraOff = false;
               });
-              AppToast.info(_isVideo ? 'Switched to video call' : 'Switched to voice call');
+              AppToast.info(_isVideo
+                  ? 'Switched to video call'
+                  : 'Switched to voice call');
             },
           ),
 
@@ -512,7 +532,8 @@ class _CallScreenState extends State<CallScreen> with SingleTickerProviderStateM
             bgColor: const Color(0xFFEF4444),
             iconColor: Colors.white,
             onTap: () {
-              AppToast.warning('Call ended (${_formatDuration(_secondsElapsed)})');
+              AppToast.warning(
+                  'Call ended (${_formatDuration(_secondsElapsed)})');
               Navigator.pop(context);
             },
           ),

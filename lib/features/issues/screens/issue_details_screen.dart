@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../theme.dart';
-import '../../../utils/app_toast.dart';
+import 'package:sarachat/core/utils/app_toast.dart';
 import '../../../widgets/avatar.dart';
 import '../../../widgets/shimmer_loading.dart';
 import '../models/issue_model.dart';
@@ -97,7 +97,8 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
           return Container(
             decoration: BoxDecoration(
               color: c.surface,
-              borderRadius: const BorderRadius.vertical(top: Radius.circular(22)),
+              borderRadius:
+                  const BorderRadius.vertical(top: Radius.circular(22)),
             ),
             padding: const EdgeInsets.symmetric(vertical: 14),
             child: SafeArea(
@@ -114,7 +115,8 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
                     ),
                   ),
                   Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 6),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 20, vertical: 6),
                     child: Row(
                       children: [
                         Icon(Icons.flag_outlined, color: c.accent, size: 20),
@@ -139,7 +141,8 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
 
                     return ListTile(
                       dense: true,
-                      contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 2),
+                      contentPadding: const EdgeInsets.symmetric(
+                          horizontal: 20, vertical: 2),
                       leading: Container(
                         width: 12,
                         height: 12,
@@ -152,21 +155,25 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
                         label,
                         style: TextStyle(
                           fontSize: 14.5,
-                          fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
+                          fontWeight:
+                              isSelected ? FontWeight.w700 : FontWeight.w500,
                           color: isSelected ? c.textPrimary : c.textMuted,
                         ),
                       ),
                       trailing: isSelected
-                          ? Icon(Icons.check_circle_rounded, color: color, size: 20)
+                          ? Icon(Icons.check_circle_rounded,
+                              color: color, size: 20)
                           : null,
                       onTap: isUpdating
                           ? null
                           : () async {
                               setSheetState(() {});
-                              final success = await _controller.updateStatus(key);
+                              final success =
+                                  await _controller.updateStatus(key);
                               if (ctx.mounted) Navigator.pop(ctx);
                               if (success) {
-                                AppToast.success('Issue status updated to $label');
+                                AppToast.success(
+                                    'Issue status updated to $label');
                               } else {
                                 AppToast.error('Failed to update issue status');
                               }
@@ -203,7 +210,8 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
           return Container(
             decoration: BoxDecoration(
               color: c.surface,
-              borderRadius: const BorderRadius.vertical(top: Radius.circular(22)),
+              borderRadius:
+                  const BorderRadius.vertical(top: Radius.circular(22)),
             ),
             padding: const EdgeInsets.symmetric(vertical: 14),
             child: SafeArea(
@@ -220,10 +228,12 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
                     ),
                   ),
                   Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 6),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 20, vertical: 6),
                     child: Row(
                       children: [
-                        Icon(Icons.priority_high_rounded, color: c.accent, size: 20),
+                        Icon(Icons.priority_high_rounded,
+                            color: c.accent, size: 20),
                         const SizedBox(width: 8),
                         Text(
                           'Update Issue Priority',
@@ -245,7 +255,8 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
 
                     return ListTile(
                       dense: true,
-                      contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 2),
+                      contentPadding: const EdgeInsets.symmetric(
+                          horizontal: 20, vertical: 2),
                       leading: Container(
                         width: 12,
                         height: 12,
@@ -258,23 +269,28 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
                         label,
                         style: TextStyle(
                           fontSize: 14.5,
-                          fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
+                          fontWeight:
+                              isSelected ? FontWeight.w700 : FontWeight.w500,
                           color: isSelected ? c.textPrimary : c.textMuted,
                         ),
                       ),
                       trailing: isSelected
-                          ? Icon(Icons.check_circle_rounded, color: color, size: 20)
+                          ? Icon(Icons.check_circle_rounded,
+                              color: color, size: 20)
                           : null,
                       onTap: isUpdating
                           ? null
                           : () async {
                               setSheetState(() {});
-                              final success = await _controller.updatePriority(key);
+                              final success =
+                                  await _controller.updatePriority(key);
                               if (ctx.mounted) Navigator.pop(ctx);
                               if (success) {
-                                AppToast.success('Issue priority updated to $label');
+                                AppToast.success(
+                                    'Issue priority updated to $label');
                               } else {
-                                AppToast.error('Failed to update issue priority');
+                                AppToast.error(
+                                    'Failed to update issue priority');
                               }
                             },
                     );
@@ -307,7 +323,8 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
 
             return AlertDialog(
               backgroundColor: c.surface,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+              shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(16)),
               titlePadding: const EdgeInsets.fromLTRB(20, 20, 20, 8),
               contentPadding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
               actionsPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
@@ -369,8 +386,10 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
                   style: ElevatedButton.styleFrom(
                     backgroundColor: const Color(0xFFEF4444),
                     foregroundColor: Colors.white,
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-                    padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
+                    shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10)),
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 18, vertical: 10),
                   ),
                   child: isDeleting
                       ? const SizedBox(
@@ -378,10 +397,12 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
                           height: 18,
                           child: CircularProgressIndicator(
                             strokeWidth: 2,
-                            valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+                            valueColor:
+                                AlwaysStoppedAnimation<Color>(Colors.white),
                           ),
                         )
-                      : const Text('Delete', style: TextStyle(fontWeight: FontWeight.w700)),
+                      : const Text('Delete',
+                          style: TextStyle(fontWeight: FontWeight.w700)),
                 ),
               ],
             );
@@ -437,7 +458,8 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
                 borderRadius: BorderRadius.circular(16),
                 child: Container(
                   margin: const EdgeInsets.symmetric(horizontal: 4),
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                   decoration: BoxDecoration(
                     color: issue.statusColor.withAlpha(25),
                     borderRadius: BorderRadius.circular(16),
@@ -449,7 +471,8 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
                       Container(
                         width: 7,
                         height: 7,
-                        decoration: BoxDecoration(color: issue.statusColor, shape: BoxShape.circle),
+                        decoration: BoxDecoration(
+                            color: issue.statusColor, shape: BoxShape.circle),
                       ),
                       const SizedBox(width: 5),
                       Text(
@@ -461,7 +484,8 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
                         ),
                       ),
                       const SizedBox(width: 2),
-                      Icon(Icons.arrow_drop_down_rounded, size: 16, color: issue.statusColor),
+                      Icon(Icons.arrow_drop_down_rounded,
+                          size: 16, color: issue.statusColor),
                     ],
                   ),
                 ),
@@ -471,7 +495,8 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
             // More Actions Menu
             PopupMenuButton<String>(
               icon: const Icon(Icons.more_vert_rounded),
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+              shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12)),
               onSelected: (value) {
                 if (value == 'status') {
                   _showStatusBottomSheet(issue);
@@ -507,9 +532,11 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
                   value: 'delete',
                   child: Row(
                     children: [
-                      Icon(Icons.delete_outline_rounded, size: 18, color: Color(0xFFEF4444)),
+                      Icon(Icons.delete_outline_rounded,
+                          size: 18, color: Color(0xFFEF4444)),
                       SizedBox(width: 10),
-                      Text('Delete Issue', style: TextStyle(color: Color(0xFFEF4444))),
+                      Text('Delete Issue',
+                          style: TextStyle(color: Color(0xFFEF4444))),
                     ],
                   ),
                 ),
@@ -547,8 +574,10 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
       color: c.accent,
       backgroundColor: c.surface,
       child: SingleChildScrollView(
-        physics: const AlwaysScrollableScrollPhysics(parent: BouncingScrollPhysics()),
-        padding: EdgeInsets.fromLTRB(16, 12, 16, 32 + (bottomInset > 0 ? bottomInset : 16)),
+        physics: const AlwaysScrollableScrollPhysics(
+            parent: BouncingScrollPhysics()),
+        padding: EdgeInsets.fromLTRB(
+            16, 12, 16, 32 + (bottomInset > 0 ? bottomInset : 16)),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -573,7 +602,8 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
             ],
 
             // 5. Steps to Reproduce Card
-            if (issue.stepsToReproduce != null && issue.stepsToReproduce!.isNotEmpty) ...[
+            if (issue.stepsToReproduce != null &&
+                issue.stepsToReproduce!.isNotEmpty) ...[
               _buildStepsToReproduceCard(c, issue.stepsToReproduce!),
               const SizedBox(height: 12),
             ],
@@ -623,7 +653,8 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
           Row(
             children: [
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3.5),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 8, vertical: 3.5),
                 decoration: BoxDecoration(
                   color: c.border.withAlpha(120),
                   borderRadius: BorderRadius.circular(6),
@@ -647,7 +678,9 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
                       Container(
                         width: 8,
                         height: 8,
-                        decoration: BoxDecoration(color: issue.project!.color, shape: BoxShape.circle),
+                        decoration: BoxDecoration(
+                            color: issue.project!.color,
+                            shape: BoxShape.circle),
                       ),
                       const SizedBox(width: 6),
                       Flexible(
@@ -724,7 +757,8 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
                   onTap: () => _showStatusBottomSheet(issue),
                   borderRadius: BorderRadius.circular(10),
                   child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
                     decoration: BoxDecoration(
                       color: c.pageBg,
                       borderRadius: BorderRadius.circular(10),
@@ -733,14 +767,18 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('Status', style: TextStyle(fontSize: 10.5, color: c.textMuted)),
+                        Text('Status',
+                            style:
+                                TextStyle(fontSize: 10.5, color: c.textMuted)),
                         const SizedBox(height: 4),
                         Row(
                           children: [
                             Container(
                               width: 8,
                               height: 8,
-                              decoration: BoxDecoration(color: issue.statusColor, shape: BoxShape.circle),
+                              decoration: BoxDecoration(
+                                  color: issue.statusColor,
+                                  shape: BoxShape.circle),
                             ),
                             const SizedBox(width: 6),
                             Expanded(
@@ -754,7 +792,8 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
                                 overflow: TextOverflow.ellipsis,
                               ),
                             ),
-                            Icon(Icons.arrow_drop_down_rounded, size: 16, color: c.textMuted),
+                            Icon(Icons.arrow_drop_down_rounded,
+                                size: 16, color: c.textMuted),
                           ],
                         ),
                       ],
@@ -768,7 +807,8 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
                   onTap: () => _showPriorityBottomSheet(issue),
                   borderRadius: BorderRadius.circular(10),
                   child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
                     decoration: BoxDecoration(
                       color: c.pageBg,
                       borderRadius: BorderRadius.circular(10),
@@ -777,14 +817,18 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('Priority', style: TextStyle(fontSize: 10.5, color: c.textMuted)),
+                        Text('Priority',
+                            style:
+                                TextStyle(fontSize: 10.5, color: c.textMuted)),
                         const SizedBox(height: 4),
                         Row(
                           children: [
                             Container(
                               width: 8,
                               height: 8,
-                              decoration: BoxDecoration(color: issue.priorityColor, shape: BoxShape.circle),
+                              decoration: BoxDecoration(
+                                  color: issue.priorityColor,
+                                  shape: BoxShape.circle),
                             ),
                             const SizedBox(width: 6),
                             Expanded(
@@ -798,7 +842,8 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
                                 overflow: TextOverflow.ellipsis,
                               ),
                             ),
-                            Icon(Icons.arrow_drop_down_rounded, size: 16, color: c.textMuted),
+                            Icon(Icons.arrow_drop_down_rounded,
+                                size: 16, color: c.textMuted),
                           ],
                         ),
                       ],
@@ -843,15 +888,22 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
           Container(
             width: 36,
             height: 36,
-            decoration: BoxDecoration(color: c.border.withAlpha(120), shape: BoxShape.circle),
-            child: Icon(Icons.person_off_outlined, color: c.textMuted, size: 18),
+            decoration: BoxDecoration(
+                color: c.border.withAlpha(120), shape: BoxShape.circle),
+            child:
+                Icon(Icons.person_off_outlined, color: c.textMuted, size: 18),
           ),
           const SizedBox(width: 10),
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(roleLabel, style: TextStyle(fontSize: 11, color: c.textMuted)),
-              Text('Unassigned', style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600, color: c.textPrimary)),
+              Text(roleLabel,
+                  style: TextStyle(fontSize: 11, color: c.textMuted)),
+              Text('Unassigned',
+                  style: TextStyle(
+                      fontSize: 13.5,
+                      fontWeight: FontWeight.w600,
+                      color: c.textPrimary)),
             ],
           ),
         ],
@@ -874,11 +926,13 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
             children: [
               Row(
                 children: [
-                  Text(roleLabel, style: TextStyle(fontSize: 11, color: c.textMuted)),
+                  Text(roleLabel,
+                      style: TextStyle(fontSize: 11, color: c.textMuted)),
                   if (user.role != null && user.role!.isNotEmpty) ...[
                     const SizedBox(width: 6),
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 5, vertical: 1),
                       decoration: BoxDecoration(
                         color: roleColor.withAlpha(20),
                         borderRadius: BorderRadius.circular(4),
@@ -930,7 +984,8 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
         children: [
           Row(
             children: [
-              Icon(Icons.folder_special_outlined, size: 18, color: project.color),
+              Icon(Icons.folder_special_outlined,
+                  size: 18, color: project.color),
               const SizedBox(width: 8),
               Text(
                 'Linked Project',
@@ -943,7 +998,8 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
               const Spacer(),
               if (project.status != null)
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                   decoration: BoxDecoration(
                     color: project.color.withAlpha(20),
                     borderRadius: BorderRadius.circular(12),
@@ -968,7 +1024,8 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
               color: c.textPrimary,
             ),
           ),
-          if (project.description != null && project.description!.isNotEmpty) ...[
+          if (project.description != null &&
+              project.description!.isNotEmpty) ...[
             const SizedBox(height: 4),
             Text(
               project.description!,
@@ -982,8 +1039,13 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text('Project Progress', style: TextStyle(fontSize: 11.5, color: c.textMuted)),
-                Text('${project.progress}%', style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, color: project.color)),
+                Text('Project Progress',
+                    style: TextStyle(fontSize: 11.5, color: c.textMuted)),
+                Text('${project.progress}%',
+                    style: TextStyle(
+                        fontSize: 11.5,
+                        fontWeight: FontWeight.w700,
+                        color: project.color)),
               ],
             ),
             const SizedBox(height: 5),
@@ -1054,7 +1116,8 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
         children: [
           Row(
             children: [
-              const Icon(Icons.bug_report_outlined, size: 17, color: Color(0xFFEA580C)),
+              const Icon(Icons.bug_report_outlined,
+                  size: 17, color: Color(0xFFEA580C)),
               const SizedBox(width: 8),
               Text(
                 'Steps to Reproduce',
@@ -1115,11 +1178,17 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
               children: [
                 Text(
                   'Environment',
-                  style: TextStyle(fontSize: 11.5, color: c.textMuted, fontWeight: FontWeight.w600),
+                  style: TextStyle(
+                      fontSize: 11.5,
+                      color: c.textMuted,
+                      fontWeight: FontWeight.w600),
                 ),
                 Text(
                   env,
-                  style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600, color: c.textPrimary),
+                  style: TextStyle(
+                      fontSize: 13.5,
+                      fontWeight: FontWeight.w600,
+                      color: c.textPrimary),
                 ),
               ],
             ),
@@ -1141,15 +1210,21 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           if (issue.labels.isNotEmpty) ...[
-            Text('Labels', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: c.textMuted)),
+            Text('Labels',
+                style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w700,
+                    color: c.textMuted)),
             const SizedBox(height: 8),
             Wrap(
               spacing: 6,
               runSpacing: 6,
               children: issue.labels.map((l) {
-                final labelName = (l is Map) ? (l['name']?.toString() ?? '') : l.toString();
+                final labelName =
+                    (l is Map) ? (l['name']?.toString() ?? '') : l.toString();
                 return Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                   decoration: BoxDecoration(
                     color: c.accent.withAlpha(20),
                     borderRadius: BorderRadius.circular(6),
@@ -1157,7 +1232,10 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
                   ),
                   child: Text(
                     labelName,
-                    style: TextStyle(fontSize: 11.5, color: c.accent, fontWeight: FontWeight.w600),
+                    style: TextStyle(
+                        fontSize: 11.5,
+                        color: c.accent,
+                        fontWeight: FontWeight.w600),
                   ),
                 );
               }).toList(),
@@ -1165,16 +1243,26 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
           ],
           if (issue.linkedTask != null) ...[
             if (issue.labels.isNotEmpty) const SizedBox(height: 12),
-            Text('Linked Task', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: c.textMuted)),
+            Text('Linked Task',
+                style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w700,
+                    color: c.textMuted)),
             const SizedBox(height: 6),
             Row(
               children: [
-                Icon(Icons.check_circle_outline_rounded, size: 16, color: c.accent),
+                Icon(Icons.check_circle_outline_rounded,
+                    size: 16, color: c.accent),
                 const SizedBox(width: 6),
                 Expanded(
                   child: Text(
-                    issue.linkedTask is Map ? (issue.linkedTask['title']?.toString() ?? 'Task') : issue.linkedTask.toString(),
-                    style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: c.textPrimary),
+                    issue.linkedTask is Map
+                        ? (issue.linkedTask['title']?.toString() ?? 'Task')
+                        : issue.linkedTask.toString(),
+                    style: TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w600,
+                        color: c.textPrimary),
                   ),
                 ),
               ],
@@ -1244,7 +1332,8 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(icon, size: 15, color: isSelected ? c.accentStrong : c.textMuted),
+            Icon(icon,
+                size: 15, color: isSelected ? c.accentStrong : c.textMuted),
             const SizedBox(width: 6),
             Text(
               label,
@@ -1293,7 +1382,8 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
                   hintText: 'Write a comment or issue update...',
                   hintStyle: TextStyle(color: c.textMuted, fontSize: 13.5),
                   isDense: true,
-                  contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                  contentPadding:
+                      const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
                   filled: true,
                   fillColor: c.pageBg,
                   border: OutlineInputBorder(
@@ -1320,21 +1410,27 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
                       foregroundColor: Colors.white,
                       disabledBackgroundColor: c.border.withAlpha(120),
                       disabledForegroundColor: c.textMuted,
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-                      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                      shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(10)),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 14, vertical: 8),
                       elevation: 0,
                     ),
-                    onPressed: (_hasCommentText && !isSubmitting) ? _handlePostComment : null,
+                    onPressed: (_hasCommentText && !isSubmitting)
+                        ? _handlePostComment
+                        : null,
                     icon: isSubmitting
                         ? const SizedBox(
                             width: 14,
                             height: 14,
-                            child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
+                            child: CircularProgressIndicator(
+                                strokeWidth: 2, color: Colors.white),
                           )
                         : const Icon(Icons.send_rounded, size: 14),
                     label: Text(
                       isSubmitting ? 'Posting...' : 'Post Comment',
-                      style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700),
+                      style: const TextStyle(
+                          fontSize: 12.5, fontWeight: FontWeight.w700),
                     ),
                   ),
                 ],
@@ -1346,7 +1442,10 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
 
         // Comments List
         if (_controller.isLoadingComments && comments.isEmpty)
-          const Center(child: Padding(padding: EdgeInsets.all(24), child: CircularProgressIndicator()))
+          const Center(
+              child: Padding(
+                  padding: EdgeInsets.all(24),
+                  child: CircularProgressIndicator()))
         else if (comments.isEmpty)
           Container(
             padding: const EdgeInsets.symmetric(vertical: 28, horizontal: 20),
@@ -1359,13 +1458,18 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
               children: [
                 Container(
                   padding: const EdgeInsets.all(12),
-                  decoration: BoxDecoration(color: c.accent.withAlpha(20), shape: BoxShape.circle),
-                  child: Icon(Icons.chat_bubble_outline_rounded, size: 26, color: c.accent),
+                  decoration: BoxDecoration(
+                      color: c.accent.withAlpha(20), shape: BoxShape.circle),
+                  child: Icon(Icons.chat_bubble_outline_rounded,
+                      size: 26, color: c.accent),
                 ),
                 const SizedBox(height: 10),
                 Text(
                   'No comments yet',
-                  style: TextStyle(color: c.textPrimary, fontWeight: FontWeight.w700, fontSize: 14.5),
+                  style: TextStyle(
+                      color: c.textPrimary,
+                      fontWeight: FontWeight.w700,
+                      fontSize: 14.5),
                 ),
                 const SizedBox(height: 4),
                 Text(
@@ -1413,20 +1517,26 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
                                 children: [
                                   Text(
                                     comment.user?.name ?? 'User',
-                                    style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, color: c.textPrimary),
+                                    style: TextStyle(
+                                        fontSize: 13.5,
+                                        fontWeight: FontWeight.w700,
+                                        color: c.textPrimary),
                                   ),
-                                  if (comment.user?.username.isNotEmpty == true) ...[
+                                  if (comment.user?.username.isNotEmpty ==
+                                      true) ...[
                                     const SizedBox(width: 4),
                                     Text(
                                       '@${comment.user!.username}',
-                                      style: TextStyle(fontSize: 11.5, color: c.textMuted),
+                                      style: TextStyle(
+                                          fontSize: 11.5, color: c.textMuted),
                                     ),
                                   ],
                                 ],
                               ),
                               Text(
                                 comment.timeAgo,
-                                style: TextStyle(fontSize: 11, color: c.textMuted),
+                                style:
+                                    TextStyle(fontSize: 11, color: c.textMuted),
                               ),
                             ],
                           ),
@@ -1436,7 +1546,8 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
                     const SizedBox(height: 10),
                     Text(
                       comment.body,
-                      style: TextStyle(fontSize: 13.5, color: c.textPrimary, height: 1.4),
+                      style: TextStyle(
+                          fontSize: 13.5, color: c.textPrimary, height: 1.4),
                     ),
                   ],
                 ),
@@ -1455,7 +1566,9 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
     final logs = _controller.activityLogs;
 
     if (_controller.isLoadingHistory && logs.isEmpty) {
-      return const Center(child: Padding(padding: EdgeInsets.all(24), child: CircularProgressIndicator()));
+      return const Center(
+          child: Padding(
+              padding: EdgeInsets.all(24), child: CircularProgressIndicator()));
     }
 
     if (logs.isEmpty) {
@@ -1469,11 +1582,15 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
         alignment: Alignment.center,
         child: Column(
           children: [
-            Icon(Icons.history_toggle_off_rounded, size: 36, color: c.textMuted),
+            Icon(Icons.history_toggle_off_rounded,
+                size: 36, color: c.textMuted),
             const SizedBox(height: 8),
             Text(
               'No activity history logged yet',
-              style: TextStyle(color: c.textPrimary, fontWeight: FontWeight.w700, fontSize: 14.5),
+              style: TextStyle(
+                  color: c.textPrimary,
+                  fontWeight: FontWeight.w700,
+                  fontSize: 14.5),
             ),
           ],
         ),
@@ -1534,7 +1651,9 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
                               fontWeight: FontWeight.w600,
                             ),
                           ),
-                          Text(' • ', style: TextStyle(fontSize: 11, color: c.textMuted)),
+                          Text(' • ',
+                              style:
+                                  TextStyle(fontSize: 11, color: c.textMuted)),
                         ],
                         Text(
                           log.formattedTime,
@@ -1559,28 +1678,33 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
   Widget _buildSkeletonLoading(AppColors c) {
     final bottomInset = MediaQuery.of(context).padding.bottom;
     return SingleChildScrollView(
-      padding: EdgeInsets.fromLTRB(16, 16, 16, 32 + (bottomInset > 0 ? bottomInset : 16)),
+      padding: EdgeInsets.fromLTRB(
+          16, 16, 16, 32 + (bottomInset > 0 ? bottomInset : 16)),
       child: AppShimmer(
         child: Column(
           children: [
             Container(
               height: 120,
-              decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16)),
+              decoration: BoxDecoration(
+                  color: Colors.white, borderRadius: BorderRadius.circular(16)),
             ),
             const SizedBox(height: 12),
             Container(
               height: 160,
-              decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16)),
+              decoration: BoxDecoration(
+                  color: Colors.white, borderRadius: BorderRadius.circular(16)),
             ),
             const SizedBox(height: 12),
             Container(
               height: 100,
-              decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16)),
+              decoration: BoxDecoration(
+                  color: Colors.white, borderRadius: BorderRadius.circular(16)),
             ),
             const SizedBox(height: 12),
             Container(
               height: 200,
-              decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16)),
+              decoration: BoxDecoration(
+                  color: Colors.white, borderRadius: BorderRadius.circular(16)),
             ),
           ],
         ),
@@ -1599,7 +1723,10 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
             const SizedBox(height: 12),
             Text(
               'Issue Not Found',
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: c.textPrimary),
+              style: TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.w700,
+                  color: c.textPrimary),
             ),
             const SizedBox(height: 6),
             Text(
@@ -1633,7 +1760,10 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
             const SizedBox(height: 12),
             Text(
               'Unable to load issue details',
-              style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: c.textPrimary),
+              style: TextStyle(
+                  fontSize: 17,
+                  fontWeight: FontWeight.w700,
+                  color: c.textPrimary),
             ),
             const SizedBox(height: 6),
             Text(

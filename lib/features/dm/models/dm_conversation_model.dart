@@ -14,7 +14,8 @@ class DmConversationModel {
   factory DmConversationModel.fromJson(Map<String, dynamic> json) {
     return DmConversationModel(
       user: DmUser.fromJson(json['user'] as Map<String, dynamic>? ?? {}),
-      lastMessage: json['last_message'] != null && json['last_message'] is Map<String, dynamic>
+      lastMessage: json['last_message'] != null &&
+              json['last_message'] is Map<String, dynamic>
           ? DmLastMessage.fromJson(json['last_message'] as Map<String, dynamic>)
           : null,
       unreadCount: json['unread_count'] is num
@@ -77,12 +78,15 @@ class DmUser {
       if (parts.length >= 2) {
         fallbackInitials = '${parts[0][0]}${parts[1][0]}'.toUpperCase();
       } else {
-        fallbackInitials = rawName.substring(0, rawName.length >= 2 ? 2 : 1).toUpperCase();
+        fallbackInitials =
+            rawName.substring(0, rawName.length >= 2 ? 2 : 1).toUpperCase();
       }
     }
 
     return DmUser(
-      id: json['id'] is num ? (json['id'] as num).toInt() : int.tryParse(json['id']?.toString() ?? '0') ?? 0,
+      id: json['id'] is num
+          ? (json['id'] as num).toInt()
+          : int.tryParse(json['id']?.toString() ?? '0') ?? 0,
       name: rawName,
       username: json['username']?.toString() ?? '',
       initials: fallbackInitials,
@@ -142,12 +146,16 @@ class DmLastMessage {
 
   factory DmLastMessage.fromJson(Map<String, dynamic> json) {
     return DmLastMessage(
-      id: json['id'] is num ? (json['id'] as num).toInt() : int.tryParse(json['id']?.toString() ?? '0') ?? 0,
+      id: json['id'] is num
+          ? (json['id'] as num).toInt()
+          : int.tryParse(json['id']?.toString() ?? '0') ?? 0,
       body: json['body']?.toString() ?? '',
       type: json['type']?.toString().toLowerCase().trim() ?? 'text',
       time: json['time']?.toString() ?? '',
       createdAt: json['created_at']?.toString(),
-      isMine: json['is_mine'] == true || json['is_mine'] == 1 || json['is_mine']?.toString() == 'true',
+      isMine: json['is_mine'] == true ||
+          json['is_mine'] == 1 ||
+          json['is_mine']?.toString() == 'true',
     );
   }
 
@@ -165,11 +173,15 @@ class DmLastMessage {
     String base;
     switch (type) {
       case 'image':
-        base = body.isNotEmpty && !body.startsWith('http') ? '📷 $body' : '📷 Photo';
+        base = body.isNotEmpty && !body.startsWith('http')
+            ? '📷 $body'
+            : '📷 Photo';
         break;
       case 'file':
       case 'document':
-        base = body.isNotEmpty && !body.startsWith('http') ? '📎 $body' : '📎 Document';
+        base = body.isNotEmpty && !body.startsWith('http')
+            ? '📎 $body'
+            : '📎 Document';
         break;
       case 'voice':
         base = '🎤 Voice message';

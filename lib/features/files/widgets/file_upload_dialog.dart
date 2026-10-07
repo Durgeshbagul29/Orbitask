@@ -2,7 +2,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:file_picker/file_picker.dart';
 import '../../../theme.dart';
-import '../../../utils/app_toast.dart';
+import 'package:sarachat/core/utils/app_toast.dart';
 import '../../projects/models/project_model.dart';
 import '../../projects/services/project_service.dart';
 import '../controllers/files_controller.dart';
@@ -103,9 +103,12 @@ class _FileUploadDialogState extends State<FileUploadDialog> {
     }
 
     // 2. Pre-select project if available
-    final currentTarget = widget.initialProjectId ?? widget.controller.selectedProjectId;
-    if (currentTarget != null && currentTarget.toString().toLowerCase() != 'all') {
-      final exists = _projects.any((p) => p.id.toString() == currentTarget.toString());
+    final currentTarget =
+        widget.initialProjectId ?? widget.controller.selectedProjectId;
+    if (currentTarget != null &&
+        currentTarget.toString().toLowerCase() != 'all') {
+      final exists =
+          _projects.any((p) => p.id.toString() == currentTarget.toString());
       if (exists) {
         _selectedProjectId = currentTarget;
       }
@@ -132,7 +135,8 @@ class _FileUploadDialogState extends State<FileUploadDialog> {
           setState(() {
             _pickedFile = file;
             _errorMessage = null;
-            _selectedCategory = _detectCategoryFromExtension(file.extension?.toString());
+            _selectedCategory =
+                _detectCategoryFromExtension(file.extension?.toString());
           });
         } else {
           AppToast.error('Selected file is not accessible on disk.');
@@ -149,8 +153,29 @@ class _FileUploadDialogState extends State<FileUploadDialog> {
     if (ext == null || ext.isEmpty) return 'document';
     final clean = ext.toLowerCase().replaceAll('.', '');
 
-    const imageExts = ['jpg', 'jpeg', 'png', 'gif', 'webp', 'bmp', 'svg', 'heic'];
-    const docExts = ['pdf', 'doc', 'docx', 'txt', 'rtf', 'odt', 'xls', 'xlsx', 'csv', 'ppt', 'pptx'];
+    const imageExts = [
+      'jpg',
+      'jpeg',
+      'png',
+      'gif',
+      'webp',
+      'bmp',
+      'svg',
+      'heic'
+    ];
+    const docExts = [
+      'pdf',
+      'doc',
+      'docx',
+      'txt',
+      'rtf',
+      'odt',
+      'xls',
+      'xlsx',
+      'csv',
+      'ppt',
+      'pptx'
+    ];
     const audioExts = ['mp3', 'm4a', 'wav', 'aac', 'ogg', 'flac', 'wma'];
     const videoExts = ['mp4', 'mov', 'avi', 'mkv', 'webm', '3gp'];
     const archiveExts = ['zip', 'rar', '7z', 'tar', 'gz', 'bz2'];
@@ -178,8 +203,10 @@ class _FileUploadDialogState extends State<FileUploadDialog> {
     if (_isUploading) return;
 
     // Validation
-    if (_selectedProjectId == null || _selectedProjectId.toString().toLowerCase() == 'all') {
-      setState(() => _errorMessage = 'Please choose a target project for this file.');
+    if (_selectedProjectId == null ||
+        _selectedProjectId.toString().toLowerCase() == 'all') {
+      setState(() =>
+          _errorMessage = 'Please choose a target project for this file.');
       AppToast.warning('Please choose a target project');
       return;
     }
@@ -203,15 +230,18 @@ class _FileUploadDialogState extends State<FileUploadDialog> {
       );
 
       if (mounted) {
-        AppToast.success('File "${uploaded?.name ?? _pickedFile!.name}" uploaded successfully');
+        AppToast.success(
+            'File "${uploaded?.name ?? _pickedFile!.name}" uploaded successfully');
         Navigator.of(context).pop(true);
       }
     } catch (e) {
       if (mounted) {
         setState(() {
           _isUploading = false;
-          final raw = e.toString().replaceFirst(RegExp(r'^[A-Za-z]+Exception:\s*'), '');
-          _errorMessage = raw.isEmpty ? 'Failed to upload file. Please try again.' : raw;
+          final raw =
+              e.toString().replaceFirst(RegExp(r'^[A-Za-z]+Exception:\s*'), '');
+          _errorMessage =
+              raw.isEmpty ? 'Failed to upload file. Please try again.' : raw;
         });
         AppToast.error(_errorMessage!);
       }
@@ -287,7 +317,9 @@ class _FileUploadDialogState extends State<FileUploadDialog> {
                     ),
                   ),
                   IconButton(
-                    onPressed: _isUploading ? null : () => Navigator.of(context).pop(false),
+                    onPressed: _isUploading
+                        ? null
+                        : () => Navigator.of(context).pop(false),
                     icon: Icon(Icons.close_rounded, color: c.textMuted),
                     tooltip: 'Close',
                   ),
@@ -339,7 +371,8 @@ class _FileUploadDialogState extends State<FileUploadDialog> {
                   ),
                   if (_pickedFile != null)
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 6, vertical: 2),
                       decoration: BoxDecoration(
                         color: c.accent.withAlpha(15),
                         borderRadius: BorderRadius.circular(4),
@@ -370,7 +403,8 @@ class _FileUploadDialogState extends State<FileUploadDialog> {
                   ),
                   child: Row(
                     children: [
-                      const Icon(Icons.error_outline_rounded, color: Colors.redAccent, size: 18),
+                      const Icon(Icons.error_outline_rounded,
+                          color: Colors.redAccent, size: 18),
                       const SizedBox(width: 8),
                       Expanded(
                         child: Text(
@@ -436,7 +470,9 @@ class _FileUploadDialogState extends State<FileUploadDialog> {
                 children: [
                   Expanded(
                     child: OutlinedButton(
-                      onPressed: _isUploading ? null : () => Navigator.of(context).pop(false),
+                      onPressed: _isUploading
+                          ? null
+                          : () => Navigator.of(context).pop(false),
                       style: OutlinedButton.styleFrom(
                         foregroundColor: c.textPrimary,
                         side: BorderSide(color: c.border),
@@ -503,7 +539,8 @@ class _FileUploadDialogState extends State<FileUploadDialog> {
               child: CircularProgressIndicator(strokeWidth: 2, color: c.accent),
             ),
             const SizedBox(width: 12),
-            Text('Loading accessible projects...', style: TextStyle(color: c.textMuted, fontSize: 13)),
+            Text('Loading accessible projects...',
+                style: TextStyle(color: c.textMuted, fontSize: 13)),
           ],
         ),
       );
@@ -537,8 +574,10 @@ class _FileUploadDialogState extends State<FileUploadDialog> {
           isExpanded: true,
           dropdownColor: c.surface,
           borderRadius: BorderRadius.circular(12),
-          icon: Icon(Icons.arrow_drop_down_rounded, color: c.textMuted, size: 28),
-          hint: Text('Select project', style: TextStyle(color: c.textMuted, fontSize: 13.5)),
+          icon:
+              Icon(Icons.arrow_drop_down_rounded, color: c.textMuted, size: 28),
+          hint: Text('Select project',
+              style: TextStyle(color: c.textMuted, fontSize: 13.5)),
           items: _projects.map((proj) {
             return DropdownMenuItem<dynamic>(
               value: proj.id,
@@ -567,7 +606,8 @@ class _FileUploadDialogState extends State<FileUploadDialog> {
                   ),
                   if (proj.status.isNotEmpty)
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 6, vertical: 2),
                       decoration: BoxDecoration(
                         color: c.surface,
                         borderRadius: BorderRadius.circular(4),
@@ -642,14 +682,17 @@ class _FileUploadDialogState extends State<FileUploadDialog> {
                   Row(
                     children: [
                       Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1.5),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 5, vertical: 1.5),
                         decoration: BoxDecoration(
                           color: c.surface,
                           borderRadius: BorderRadius.circular(4),
                           border: Border.all(color: c.border),
                         ),
                         child: Text(
-                          ext.toUpperCase().isEmpty ? 'FILE' : ext.toUpperCase(),
+                          ext.toUpperCase().isEmpty
+                              ? 'FILE'
+                              : ext.toUpperCase(),
                           style: TextStyle(
                             fontSize: 9.5,
                             fontWeight: FontWeight.w800,
@@ -775,12 +818,14 @@ class _FileUploadDialogState extends State<FileUploadDialog> {
                 color: isSelected ? c.accent : c.border,
                 width: 1,
               ),
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+              shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(8)),
               onSelected: _isUploading
                   ? null
                   : (selected) {
                       if (selected) {
-                        setState(() => _selectedCategory = opt['key'] as String);
+                        setState(
+                            () => _selectedCategory = opt['key'] as String);
                       }
                     },
             ),

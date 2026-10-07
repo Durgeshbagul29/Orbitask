@@ -26,11 +26,23 @@ class _CalendarScreenState extends State<CalendarScreen> {
   bool _isMonthView = true;
 
   static const List<Map<String, dynamic>> _typeFilters = [
-    {'key': 'all', 'label': 'All Types', 'icon': Icons.calendar_view_day_rounded},
-    {'key': 'task', 'label': 'Tasks & Deadlines', 'icon': Icons.check_circle_outline_rounded},
+    {
+      'key': 'all',
+      'label': 'All Types',
+      'icon': Icons.calendar_view_day_rounded
+    },
+    {
+      'key': 'task',
+      'label': 'Tasks & Deadlines',
+      'icon': Icons.check_circle_outline_rounded
+    },
     {'key': 'meeting', 'label': 'Meetings', 'icon': Icons.videocam_rounded},
     {'key': 'milestone', 'label': 'Milestones', 'icon': Icons.flag_rounded},
-    {'key': 'release', 'label': 'Releases', 'icon': Icons.rocket_launch_rounded},
+    {
+      'key': 'release',
+      'label': 'Releases',
+      'icon': Icons.rocket_launch_rounded
+    },
   ];
 
   @override
@@ -72,8 +84,18 @@ class _CalendarScreenState extends State<CalendarScreen> {
 
   String _formatDateHeader(DateTime d) {
     const months = [
-      'January', 'February', 'March', 'April', 'May', 'June',
-      'July', 'August', 'September', 'October', 'November', 'December'
+      'January',
+      'February',
+      'March',
+      'April',
+      'May',
+      'June',
+      'July',
+      'August',
+      'September',
+      'October',
+      'November',
+      'December'
     ];
     final now = DateTime.now();
     final today = DateTime(now.year, now.month, now.day);
@@ -101,7 +123,8 @@ class _CalendarScreenState extends State<CalendarScreen> {
         elevation: 0,
         leading: Navigator.canPop(context)
             ? IconButton(
-                icon: Icon(Icons.arrow_back_ios_new_rounded, color: c.textPrimary, size: 18),
+                icon: Icon(Icons.arrow_back_ios_new_rounded,
+                    color: c.textPrimary, size: 18),
                 onPressed: () => Navigator.pop(context),
               )
             : null,
@@ -144,11 +167,14 @@ class _CalendarScreenState extends State<CalendarScreen> {
           // View Mode Toggle (Month vs Agenda List)
           IconButton(
             icon: Icon(
-              _isMonthView ? Icons.calendar_month_rounded : Icons.view_agenda_rounded,
+              _isMonthView
+                  ? Icons.calendar_month_rounded
+                  : Icons.view_agenda_rounded,
               size: 22,
               color: c.textPrimary,
             ),
-            tooltip: _isMonthView ? 'Switch to Agenda List' : 'Switch to Month Grid',
+            tooltip:
+                _isMonthView ? 'Switch to Agenda List' : 'Switch to Month Grid',
             onPressed: () => setState(() => _isMonthView = !_isMonthView),
           ),
 
@@ -212,7 +238,8 @@ class _CalendarScreenState extends State<CalendarScreen> {
         separatorBuilder: (_, __) => const SizedBox(width: 8),
         itemBuilder: (context, i) {
           if (i == 0) {
-            final isSelected = selectedId == null || selectedId.toString().toLowerCase() == 'all';
+            final isSelected = selectedId == null ||
+                selectedId.toString().toLowerCase() == 'all';
             return _buildFilterChip(
               c,
               label: 'All Projects',
@@ -282,7 +309,8 @@ class _CalendarScreenState extends State<CalendarScreen> {
                     item['label'] as String,
                     style: TextStyle(
                       fontSize: 11.5,
-                      fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
+                      fontWeight:
+                          isSelected ? FontWeight.w700 : FontWeight.w500,
                       color: isSelected ? c.accent : c.textPrimary,
                     ),
                   ),
@@ -356,11 +384,15 @@ class _CalendarScreenState extends State<CalendarScreen> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(Icons.error_outline_rounded, size: 52, color: Colors.redAccent.withAlpha(180)),
+              Icon(Icons.error_outline_rounded,
+                  size: 52, color: Colors.redAccent.withAlpha(180)),
               const SizedBox(height: 14),
               Text(
                 'Failed to load calendar events',
-                style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: c.textPrimary),
+                style: TextStyle(
+                    fontSize: 17,
+                    fontWeight: FontWeight.w700,
+                    color: c.textPrimary),
               ),
               const SizedBox(height: 6),
               Text(
@@ -376,7 +408,8 @@ class _CalendarScreenState extends State<CalendarScreen> {
                 style: ElevatedButton.styleFrom(
                   backgroundColor: c.accent,
                   foregroundColor: Colors.white,
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                  shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(10)),
                 ),
               ),
             ],
@@ -408,7 +441,8 @@ class _CalendarScreenState extends State<CalendarScreen> {
             if (_isMonthView) ...[
               MonthCalendarWidget(
                 controller: _controller,
-                onAddEvent: () => _openCreateDialog(date: _controller.selectedDate),
+                onAddEvent: () =>
+                    _openCreateDialog(date: _controller.selectedDate),
               ),
               const SizedBox(height: 18),
             ],
@@ -417,7 +451,9 @@ class _CalendarScreenState extends State<CalendarScreen> {
             Row(
               children: [
                 Icon(
-                  _isMonthView ? Icons.event_note_rounded : Icons.schedule_rounded,
+                  _isMonthView
+                      ? Icons.event_note_rounded
+                      : Icons.schedule_rounded,
                   size: 19,
                   color: c.accent,
                 ),
@@ -436,9 +472,11 @@ class _CalendarScreenState extends State<CalendarScreen> {
                 ),
                 if (_isMonthView) ...[
                   TextButton.icon(
-                    onPressed: () => _openCreateDialog(date: _controller.selectedDate),
+                    onPressed: () =>
+                        _openCreateDialog(date: _controller.selectedDate),
                     icon: const Icon(Icons.add, size: 16),
-                    label: const Text('Add', style: TextStyle(fontWeight: FontWeight.w700)),
+                    label: const Text('Add',
+                        style: TextStyle(fontWeight: FontWeight.w700)),
                     style: TextButton.styleFrom(
                       foregroundColor: c.accent,
                       visualDensity: VisualDensity.compact,
@@ -460,18 +498,23 @@ class _CalendarScreenState extends State<CalendarScreen> {
   Widget _buildStatsRow(AppColors c) {
     return Row(
       children: [
-        _buildStatCard(c, 'Total', '${_controller.totalEventsCount}', Icons.event_rounded, c.textPrimary),
+        _buildStatCard(c, 'Total', '${_controller.totalEventsCount}',
+            Icons.event_rounded, c.textPrimary),
         const SizedBox(width: 8),
-        _buildStatCard(c, 'Meetings', '${_controller.meetingsCount}', Icons.videocam_rounded, const Color(0xFF3B82F6)),
+        _buildStatCard(c, 'Meetings', '${_controller.meetingsCount}',
+            Icons.videocam_rounded, const Color(0xFF3B82F6)),
         const SizedBox(width: 8),
-        _buildStatCard(c, 'Tasks', '${_controller.tasksCount}', Icons.alarm_rounded, const Color(0xFFF59E0B)),
+        _buildStatCard(c, 'Tasks', '${_controller.tasksCount}',
+            Icons.alarm_rounded, const Color(0xFFF59E0B)),
         const SizedBox(width: 8),
-        _buildStatCard(c, 'Milestones', '${_controller.milestonesCount}', Icons.rocket_launch_rounded, const Color(0xFF8B5CF6)),
+        _buildStatCard(c, 'Milestones', '${_controller.milestonesCount}',
+            Icons.rocket_launch_rounded, const Color(0xFF8B5CF6)),
       ],
     );
   }
 
-  Widget _buildStatCard(AppColors c, String label, String value, IconData icon, Color color) {
+  Widget _buildStatCard(
+      AppColors c, String label, String value, IconData icon, Color color) {
     return Expanded(
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
@@ -538,7 +581,8 @@ class _CalendarScreenState extends State<CalendarScreen> {
                 color: c.accent.withAlpha(18),
                 shape: BoxShape.circle,
               ),
-              child: Icon(Icons.event_available_rounded, size: 26, color: c.accent),
+              child: Icon(Icons.event_available_rounded,
+                  size: 26, color: c.accent),
             ),
             const SizedBox(height: 12),
             Text(
@@ -559,14 +603,17 @@ class _CalendarScreenState extends State<CalendarScreen> {
             ),
             const SizedBox(height: 16),
             ElevatedButton.icon(
-              onPressed: () => _openCreateDialog(date: _controller.selectedDate),
+              onPressed: () =>
+                  _openCreateDialog(date: _controller.selectedDate),
               icon: const Icon(Icons.add_rounded, size: 18),
-              label: const Text('Add Event', style: TextStyle(fontWeight: FontWeight.w700)),
+              label: const Text('Add Event',
+                  style: TextStyle(fontWeight: FontWeight.w700)),
               style: ElevatedButton.styleFrom(
                 backgroundColor: c.accent,
                 foregroundColor: Colors.white,
                 elevation: 0,
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(10)),
               ),
             ),
           ],

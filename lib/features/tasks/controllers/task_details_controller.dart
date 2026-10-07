@@ -44,20 +44,21 @@ class TaskDetailsController extends ChangeNotifier {
   bool get isSubmittingComment => _isSubmittingComment;
   bool get isAddingSubtask => _isAddingSubtask;
   Set<String> get loadingSubtaskIds => _loadingSubtaskIds;
-  bool isSubtaskLoading(dynamic id) => _loadingSubtaskIds.contains(id.toString());
+  bool isSubtaskLoading(dynamic id) =>
+      _loadingSubtaskIds.contains(id.toString());
   String? get errorMessage => _errorMessage;
   bool get isNotFound => _isNotFound;
 
   // Comments getters
-  List<TaskCommentItem> get comments => _comments.isNotEmpty
-      ? _comments
-      : (_data?.task.comments ?? const []);
+  List<TaskCommentItem> get comments =>
+      _comments.isNotEmpty ? _comments : (_data?.task.comments ?? const []);
   bool get isLoadingComments => _isLoadingComments;
   String? get commentsError => _commentsError;
 
   /// Fetches complete task details from GET /tasks/{id} and comments from GET /tasks/{id}/comments
   Future<void> fetchTaskDetails({bool isRefresh = false}) async {
-    debugPrint('🔄 [TaskDetailsController] Fetching details for Task #$taskId (isRefresh: $isRefresh)');
+    debugPrint(
+        '🔄 [TaskDetailsController] Fetching details for Task #$taskId (isRefresh: $isRefresh)');
 
     if (!isRefresh) {
       _isLoading = true;
@@ -72,7 +73,8 @@ class TaskDetailsController extends ChangeNotifier {
       _comments = List<TaskCommentItem>.from(result.task.comments);
       _errorMessage = null;
       _isNotFound = false;
-      debugPrint('✅ [TaskDetailsController] Task details loaded successfully for "${result.task.title}"');
+      debugPrint(
+          '✅ [TaskDetailsController] Task details loaded successfully for "${result.task.title}"');
 
       // Also fetch comments from dedicated endpoint GET /tasks/{id}/comments
       await fetchComments(isRefresh: isRefresh);
@@ -81,7 +83,8 @@ class TaskDetailsController extends ChangeNotifier {
           e.statusCode == 404 ||
           e.message.toLowerCase().contains('not found')) {
         _isNotFound = true;
-        _errorMessage = 'Task details not found. This task may have been removed or does not exist.';
+        _errorMessage =
+            'Task details not found. This task may have been removed or does not exist.';
       } else {
         _errorMessage = e.message;
       }
@@ -97,7 +100,8 @@ class TaskDetailsController extends ChangeNotifier {
 
   /// Fetches all comments for the task via GET /tasks/{taskId}/comments
   Future<void> fetchComments({bool isRefresh = false}) async {
-    debugPrint('💬 [TaskDetailsController] Fetching comments for Task #$taskId (isRefresh: $isRefresh)');
+    debugPrint(
+        '💬 [TaskDetailsController] Fetching comments for Task #$taskId (isRefresh: $isRefresh)');
 
     if (!isRefresh && _comments.isEmpty) {
       _isLoadingComments = true;
@@ -114,13 +118,16 @@ class TaskDetailsController extends ChangeNotifier {
           task: _data!.task.copyWith(comments: commentsList),
         );
       }
-      debugPrint('✅ [TaskDetailsController] Fetched ${commentsList.length} comments');
+      debugPrint(
+          '✅ [TaskDetailsController] Fetched ${commentsList.length} comments');
     } on AppException catch (e) {
       _commentsError = e.message;
-      debugPrint('❌ [TaskDetailsController] Error fetching comments: ${e.message}');
+      debugPrint(
+          '❌ [TaskDetailsController] Error fetching comments: ${e.message}');
     } catch (e) {
       _commentsError = ErrorMessages.serverError;
-      debugPrint('❌ [TaskDetailsController] Unexpected error fetching comments: $e');
+      debugPrint(
+          '❌ [TaskDetailsController] Unexpected error fetching comments: $e');
     } finally {
       _isLoadingComments = false;
       notifyListeners();
@@ -148,7 +155,8 @@ class TaskDetailsController extends ChangeNotifier {
       );
 
       // Check if data returned a task object
-      if (responseMap.containsKey('data') && responseMap['data'] is Map<String, dynamic>) {
+      if (responseMap.containsKey('data') &&
+          responseMap['data'] is Map<String, dynamic>) {
         final dataMap = responseMap['data'] as Map<String, dynamic>;
         final updatedTitle = dataMap['title']?.toString() ?? title;
         final updatedPriority = dataMap['priority']?.toString() ?? priority;
@@ -190,7 +198,8 @@ class TaskDetailsController extends ChangeNotifier {
   /// Payload: { "status": "completed", "position": 1 }
   Future<bool> updateStatus(String newStatus) async {
     if (_data == null) return false;
-    debugPrint('🚀 [TaskDetailsController] Updating status for Task #$taskId to "$newStatus"');
+    debugPrint(
+        '🚀 [TaskDetailsController] Updating status for Task #$taskId to "$newStatus"');
 
     final previousStatus = _data!.task.status;
     final mappedStatus = TaskService.mapStatusToApi(newStatus);
@@ -215,7 +224,8 @@ class TaskDetailsController extends ChangeNotifier {
         status: mappedStatus,
         position: position,
       );
-      debugPrint('✅ [TaskDetailsController] Status updated successfully to "$mappedStatus"');
+      debugPrint(
+          '✅ [TaskDetailsController] Status updated successfully to "$mappedStatus"');
 
       // Refresh tasks list in TaskController
       TaskController.instance.fetchCurrentTab(isRefresh: true);
@@ -249,21 +259,25 @@ class TaskDetailsController extends ChangeNotifier {
       );
 
       // Extract new logged hours from API response if present
-      if (responseMap.containsKey('data') && responseMap['data'] is Map<String, dynamic>) {
+      if (responseMap.containsKey('data') &&
+          responseMap['data'] is Map<String, dynamic>) {
         final dataMap = responseMap['data'] as Map<String, dynamic>;
-        final newLogged = double.tryParse(dataMap['logged_hours']?.toString() ?? '');
+        final newLogged =
+            double.tryParse(dataMap['logged_hours']?.toString() ?? '');
         if (newLogged != null) {
           _data = _data!.copyWith(
             task: _data!.task.copyWith(loggedHours: newLogged),
           );
         } else {
           _data = _data!.copyWith(
-            task: _data!.task.copyWith(loggedHours: _data!.task.loggedHours + hours),
+            task: _data!.task
+                .copyWith(loggedHours: _data!.task.loggedHours + hours),
           );
         }
       } else {
         _data = _data!.copyWith(
-          task: _data!.task.copyWith(loggedHours: _data!.task.loggedHours + hours),
+          task: _data!.task
+              .copyWith(loggedHours: _data!.task.loggedHours + hours),
         );
       }
 
@@ -287,7 +301,8 @@ class TaskDetailsController extends ChangeNotifier {
 
     try {
       await _service.deleteTask(taskId);
-      debugPrint('✅ [TaskDetailsController] Task #$taskId deleted from backend');
+      debugPrint(
+          '✅ [TaskDetailsController] Task #$taskId deleted from backend');
 
       // Invalidate list in TaskController
       TaskController.instance.fetchCurrentTab(isRefresh: true);
@@ -316,7 +331,8 @@ class TaskDetailsController extends ChangeNotifier {
       _data = _data!.copyWith(
         task: _data!.task.copyWith(subtasks: updatedSubtasks),
       );
-      debugPrint('✅ [TaskDetailsController] Subtask "${newSubtask.title}" added to Task #$taskId');
+      debugPrint(
+          '✅ [TaskDetailsController] Subtask "${newSubtask.title}" added to Task #$taskId');
       TaskController.instance.fetchCurrentTab(isRefresh: true);
       _syncTaskDetailsSilently();
       return true;
@@ -337,19 +353,23 @@ class TaskDetailsController extends ChangeNotifier {
     notifyListeners();
 
     try {
-      final updatedSubtask = await _service.updateSubtask(subtaskId, title: title.trim());
+      final updatedSubtask =
+          await _service.updateSubtask(subtaskId, title: title.trim());
       final subtasks = List<TaskSubtaskItem>.from(_data!.task.subtasks);
-      final index = subtasks.indexWhere((s) => s.id.toString() == subtaskId.toString());
+      final index =
+          subtasks.indexWhere((s) => s.id.toString() == subtaskId.toString());
       if (index != -1) {
         subtasks[index] = updatedSubtask;
         _data = _data!.copyWith(
           task: _data!.task.copyWith(subtasks: subtasks),
         );
       }
-      debugPrint('✅ [TaskDetailsController] Subtask #$subtaskId title updated to "$title"');
+      debugPrint(
+          '✅ [TaskDetailsController] Subtask #$subtaskId title updated to "$title"');
       return true;
     } catch (e) {
-      debugPrint('❌ [TaskDetailsController] Failed to update subtask #$subtaskId title: $e');
+      debugPrint(
+          '❌ [TaskDetailsController] Failed to update subtask #$subtaskId title: $e');
       return false;
     } finally {
       _loadingSubtaskIds.remove(subtaskId.toString());
@@ -376,7 +396,8 @@ class TaskDetailsController extends ChangeNotifier {
       TaskController.instance.fetchCurrentTab(isRefresh: true);
       return true;
     } catch (e) {
-      debugPrint('❌ [TaskDetailsController] Failed to delete subtask #$subtaskId: $e');
+      debugPrint(
+          '❌ [TaskDetailsController] Failed to delete subtask #$subtaskId: $e');
       return false;
     } finally {
       _loadingSubtaskIds.remove(subtaskId.toString());
@@ -389,7 +410,8 @@ class TaskDetailsController extends ChangeNotifier {
     if (_data == null) return false;
 
     final subtasks = List<TaskSubtaskItem>.from(_data!.task.subtasks);
-    final index = subtasks.indexWhere((s) => s.id.toString() == subtaskId.toString());
+    final index =
+        subtasks.indexWhere((s) => s.id.toString() == subtaskId.toString());
     if (index == -1) return false;
 
     final currentSubtask = subtasks[index];
@@ -405,12 +427,14 @@ class TaskDetailsController extends ChangeNotifier {
 
     try {
       await _service.toggleSubtask(subtaskId, newIsCompleted);
-      debugPrint('✅ [TaskDetailsController] Subtask #$subtaskId toggled to $newIsCompleted');
+      debugPrint(
+          '✅ [TaskDetailsController] Subtask #$subtaskId toggled to $newIsCompleted');
       TaskController.instance.fetchCurrentTab(isRefresh: true);
       _syncTaskDetailsSilently();
       return true;
     } catch (e) {
-      debugPrint('❌ [TaskDetailsController] Failed to toggle subtask #$subtaskId: $e');
+      debugPrint(
+          '❌ [TaskDetailsController] Failed to toggle subtask #$subtaskId: $e');
       // Revert optimistic update
       subtasks[index] = currentSubtask;
       _data = _data!.copyWith(
@@ -432,7 +456,10 @@ class TaskDetailsController extends ChangeNotifier {
     }
 
     if (_isSubmittingComment) {
-      return {'success': false, 'message': 'Please wait, comment submission in progress'};
+      return {
+        'success': false,
+        'message': 'Please wait, comment submission in progress'
+      };
     }
 
     _isSubmittingComment = true;
@@ -461,16 +488,19 @@ class TaskDetailsController extends ChangeNotifier {
           action: 'commented_task',
           subjectType: 'App\\Models\\Task',
           subjectId: taskId,
-          description: 'Added a comment: "${text.length > 50 ? '${text.substring(0, 50)}...' : text}"',
+          description:
+              'Added a comment: "${text.length > 50 ? '${text.substring(0, 50)}...' : text}"',
           createdAt: newComment.createdAt ?? DateTime.now().toIso8601String(),
           user: newComment.user,
         );
 
         if (_data != null) {
-          final updatedComments = List<TaskCommentItem>.from(_data!.task.comments)
-            ..insert(0, newComment);
-          final updatedLogs = List<TaskActivityLogItem>.from(_data!.activityLogs)
-            ..insert(0, newLog);
+          final updatedComments =
+              List<TaskCommentItem>.from(_data!.task.comments)
+                ..insert(0, newComment);
+          final updatedLogs =
+              List<TaskActivityLogItem>.from(_data!.activityLogs)
+                ..insert(0, newLog);
           _data = _data!.copyWith(
             task: _data!.task.copyWith(comments: updatedComments),
             activityLogs: updatedLogs,
@@ -488,7 +518,8 @@ class TaskDetailsController extends ChangeNotifier {
         ]);
       }
 
-      final successMsg = responseMap['message']?.toString() ?? 'Comment posted successfully';
+      final successMsg =
+          responseMap['message']?.toString() ?? 'Comment posted successfully';
       debugPrint('✅ [TaskDetailsController] Comment added: $successMsg');
       return {
         'success': true,
@@ -496,10 +527,12 @@ class TaskDetailsController extends ChangeNotifier {
         'comment': newComment,
       };
     } on AppException catch (e) {
-      debugPrint('❌ [TaskDetailsController] Failed to add comment: ${e.message}');
+      debugPrint(
+          '❌ [TaskDetailsController] Failed to add comment: ${e.message}');
       return {'success': false, 'message': e.message};
     } catch (e) {
-      debugPrint('❌ [TaskDetailsController] Unexpected error adding comment: $e');
+      debugPrint(
+          '❌ [TaskDetailsController] Unexpected error adding comment: $e');
       return {'success': false, 'message': ErrorMessages.serverError};
     } finally {
       _isSubmittingComment = false;

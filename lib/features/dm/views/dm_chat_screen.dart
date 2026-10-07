@@ -1,7 +1,7 @@
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import '../../../theme.dart';
-import '../../../utils/app_toast.dart';
+import 'package:sarachat/core/utils/app_toast.dart';
 import '../../settings/views/user_details_screen.dart';
 import '../controllers/dm_chat_controller.dart';
 import '../models/dm_conversation_model.dart';
@@ -258,10 +258,12 @@ class _DmChatScreenState extends State<DmChatScreen> {
                 color: const Color(0xFF8B5CF6).withValues(alpha: 0.12),
                 borderRadius: BorderRadius.circular(8),
               ),
-              child: const Icon(Icons.poll_rounded, color: Color(0xFF8B5CF6), size: 20),
+              child: const Icon(Icons.poll_rounded,
+                  color: Color(0xFF8B5CF6), size: 20),
             ),
             const SizedBox(width: 10),
-            const Text('Send Quick Poll', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+            const Text('Send Quick Poll',
+                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
           ],
         ),
         content: SingleChildScrollView(
@@ -270,17 +272,21 @@ class _DmChatScreenState extends State<DmChatScreen> {
             children: [
               TextField(
                 controller: qCtrl,
-                decoration: const InputDecoration(labelText: 'Question / Topic', hintText: 'e.g. Lunch today?'),
+                decoration: const InputDecoration(
+                    labelText: 'Question / Topic',
+                    hintText: 'e.g. Lunch today?'),
               ),
               const SizedBox(height: 12),
               TextField(
                 controller: opt1Ctrl,
-                decoration: const InputDecoration(labelText: 'Option 1', hintText: 'e.g. Italian 🍕'),
+                decoration: const InputDecoration(
+                    labelText: 'Option 1', hintText: 'e.g. Italian 🍕'),
               ),
               const SizedBox(height: 8),
               TextField(
                 controller: opt2Ctrl,
-                decoration: const InputDecoration(labelText: 'Option 2', hintText: 'e.g. Mexican 🌮'),
+                decoration: const InputDecoration(
+                    labelText: 'Option 2', hintText: 'e.g. Mexican 🌮'),
               ),
             ],
           ),
@@ -302,7 +308,8 @@ class _DmChatScreenState extends State<DmChatScreen> {
                 AppToast.error('Please enter question and both options');
               }
             },
-            style: ElevatedButton.styleFrom(backgroundColor: c.accent, foregroundColor: Colors.white),
+            style: ElevatedButton.styleFrom(
+                backgroundColor: c.accent, foregroundColor: Colors.white),
             child: const Text('Send Poll'),
           ),
         ],
@@ -326,7 +333,8 @@ class _DmChatScreenState extends State<DmChatScreen> {
                 color: c.dangerSoft,
                 borderRadius: BorderRadius.circular(8),
               ),
-              child: Icon(Icons.delete_outline_rounded, color: c.danger, size: 20),
+              child:
+                  Icon(Icons.delete_outline_rounded, color: c.danger, size: 20),
             ),
             const SizedBox(width: 10),
             Text(
@@ -348,7 +356,9 @@ class _DmChatScreenState extends State<DmChatScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogCtx),
-            child: Text('Cancel', style: TextStyle(color: c.textMuted, fontWeight: FontWeight.w600)),
+            child: Text('Cancel',
+                style:
+                    TextStyle(color: c.textMuted, fontWeight: FontWeight.w600)),
           ),
           ElevatedButton(
             onPressed: () {
@@ -358,7 +368,8 @@ class _DmChatScreenState extends State<DmChatScreen> {
             style: ElevatedButton.styleFrom(
               backgroundColor: c.danger,
               foregroundColor: Colors.white,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+              shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(8)),
             ),
             child: const Text('Delete'),
           ),
@@ -422,7 +433,8 @@ class _DmChatScreenState extends State<DmChatScreen> {
                     onTap: _openPartnerProfile,
                     borderRadius: BorderRadius.circular(10),
                     child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 4, vertical: 2),
                       child: Row(
                         children: [
                           Stack(
@@ -436,7 +448,8 @@ class _DmChatScreenState extends State<DmChatScreen> {
                                   shape: BoxShape.circle,
                                 ),
                                 child: ClipOval(
-                                  child: partner?.avatarUrl != null && partner!.avatarUrl!.isNotEmpty
+                                  child: partner?.avatarUrl != null &&
+                                          partner!.avatarUrl!.isNotEmpty
                                       ? Image.network(
                                           partner.avatarUrl!,
                                           width: 38,
@@ -474,7 +487,8 @@ class _DmChatScreenState extends State<DmChatScreen> {
                                   decoration: BoxDecoration(
                                     color: statusColor,
                                     shape: BoxShape.circle,
-                                    border: Border.all(color: c.surface, width: 2),
+                                    border:
+                                        Border.all(color: c.surface, width: 2),
                                   ),
                                 ),
                               ),
@@ -506,14 +520,19 @@ class _DmChatScreenState extends State<DmChatScreen> {
                                         color: statusColor,
                                       ),
                                     ),
-                                    if (partner?.title != null && partner!.title!.isNotEmpty) ...[
-                                      Text(' • ', style: TextStyle(color: c.textMuted, fontSize: 10)),
+                                    if (partner?.title != null &&
+                                        partner!.title!.isNotEmpty) ...[
+                                      Text(' • ',
+                                          style: TextStyle(
+                                              color: c.textMuted,
+                                              fontSize: 10)),
                                       Flexible(
                                         child: Text(
                                           partner.title!,
                                           maxLines: 1,
                                           overflow: TextOverflow.ellipsis,
-                                          style: TextStyle(fontSize: 11, color: c.textMuted),
+                                          style: TextStyle(
+                                              fontSize: 11, color: c.textMuted),
                                         ),
                                       ),
                                     ],
@@ -546,12 +565,14 @@ class _DmChatScreenState extends State<DmChatScreen> {
               ),
               if (!_isSearching) ...[
                 IconButton(
-                  icon: Icon(Icons.info_outline_rounded, color: c.textMuted, size: 21),
+                  icon: Icon(Icons.info_outline_rounded,
+                      color: c.textMuted, size: 21),
                   tooltip: 'Profile Info',
                   onPressed: _openPartnerProfile,
                 ),
                 IconButton(
-                  icon: Icon(Icons.refresh_rounded, color: c.textMuted, size: 21),
+                  icon:
+                      Icon(Icons.refresh_rounded, color: c.textMuted, size: 21),
                   tooltip: 'Refresh chat',
                   onPressed: () => _controller.fetchHistory(isRefresh: true),
                 ),
@@ -563,7 +584,8 @@ class _DmChatScreenState extends State<DmChatScreen> {
               // In-Chat Search Query Header
               if (_isSearching && _controller.searchHistoryQuery.isNotEmpty)
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                   color: c.accentSoft.withValues(alpha: 0.5),
                   child: Row(
                     children: [
@@ -574,7 +596,10 @@ class _DmChatScreenState extends State<DmChatScreen> {
                           _controller.isSearchingHistory
                               ? 'Searching...'
                               : 'Found ${_controller.searchResults.length} matching message${_controller.searchResults.length == 1 ? '' : 's'}',
-                          style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: c.accent),
+                          style: TextStyle(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w600,
+                              color: c.accent),
                         ),
                       ),
                     ],
@@ -667,7 +692,8 @@ class _DmChatScreenState extends State<DmChatScreen> {
                 onPressed: () => _controller.fetchHistory(),
                 icon: const Icon(Icons.refresh_rounded, size: 18),
                 label: const Text('Retry'),
-                style: ElevatedButton.styleFrom(backgroundColor: c.accent, foregroundColor: Colors.white),
+                style: ElevatedButton.styleFrom(
+                    backgroundColor: c.accent, foregroundColor: Colors.white),
               ),
             ],
           ),
@@ -749,7 +775,8 @@ class _DmChatScreenState extends State<DmChatScreen> {
         children: [
           // Attachment Button (+)
           IconButton(
-            icon: Icon(Icons.add_circle_outline_rounded, color: c.accent, size: 26),
+            icon: Icon(Icons.add_circle_outline_rounded,
+                color: c.accent, size: 26),
             tooltip: 'Add attachment',
             onPressed: _showAttachmentOptions,
           ),
@@ -773,7 +800,8 @@ class _DmChatScreenState extends State<DmChatScreen> {
                 decoration: InputDecoration(
                   hintText: 'Type a message...',
                   hintStyle: TextStyle(color: c.textMuted, fontSize: 13.5),
-                  contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                  contentPadding:
+                      const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
                   border: InputBorder.none,
                   isDense: true,
                 ),

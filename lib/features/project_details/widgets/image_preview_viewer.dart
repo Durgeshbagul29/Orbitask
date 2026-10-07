@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:open_filex/open_filex.dart';
 import '../../../core/storage/auth_storage.dart';
-import '../../../utils/app_toast.dart';
+import 'package:sarachat/core/utils/app_toast.dart';
 import '../../chat/models/media_download_state.dart';
 import '../../chat/services/media_download_service.dart';
 import '../../chat/services/media_storage_service.dart';
@@ -70,7 +70,8 @@ class _ImagePreviewViewerState extends State<ImagePreviewViewer> {
     final file = widget.images[_currentIndex];
 
     final existingLocal = _cachedLocalPaths[_currentIndex];
-    if (existingLocal != null && MediaStorageService.isFileValid(existingLocal)) {
+    if (existingLocal != null &&
+        MediaStorageService.isFileValid(existingLocal)) {
       try {
         await OpenFilex.open(existingLocal);
       } catch (e) {
@@ -117,7 +118,8 @@ class _ImagePreviewViewerState extends State<ImagePreviewViewer> {
       return const Scaffold(
         backgroundColor: Colors.black,
         body: Center(
-          child: Text('No images available', style: TextStyle(color: Colors.white)),
+          child: Text('No images available',
+              style: TextStyle(color: Colors.white)),
         ),
       );
     }
@@ -153,7 +155,8 @@ class _ImagePreviewViewerState extends State<ImagePreviewViewer> {
                     minScale: 1.0,
                     maxScale: 4.0,
                     child: Center(
-                      child: (localPath != null && MediaStorageService.isFileValid(localPath))
+                      child: (localPath != null &&
+                              MediaStorageService.isFileValid(localPath))
                           ? Image.file(
                               File(localPath),
                               fit: BoxFit.contain,
@@ -216,7 +219,8 @@ class _ImagePreviewViewerState extends State<ImagePreviewViewer> {
                 child: Row(
                   children: [
                     IconButton(
-                      icon: const Icon(Icons.close_rounded, color: Colors.white, size: 26),
+                      icon: const Icon(Icons.close_rounded,
+                          color: Colors.white, size: 26),
                       onPressed: () => Navigator.of(context).pop(),
                       tooltip: 'Close',
                     ),
@@ -260,7 +264,8 @@ class _ImagePreviewViewerState extends State<ImagePreviewViewer> {
                       )
                     else
                       IconButton(
-                        icon: const Icon(Icons.download_rounded, color: Colors.white, size: 24),
+                        icon: const Icon(Icons.download_rounded,
+                            color: Colors.white, size: 24),
                         onPressed: _downloadOrOpenFile,
                         tooltip: 'Download',
                       ),

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../theme.dart';
-import '../../../utils/app_toast.dart';
+import 'package:sarachat/core/utils/app_toast.dart';
 import '../../../features/projects/controllers/project_controller.dart';
 import '../../../features/projects/models/project_member_model.dart';
 import '../../../features/projects/services/project_service.dart';
@@ -45,9 +45,21 @@ class _ReportIssueScreenState extends State<ReportIssueScreen> {
   ];
 
   static const List<Map<String, dynamic>> _statusOptions = [
-    {'key': 'open', 'label': 'Open', 'icon': Icons.radio_button_unchecked_rounded},
-    {'key': 'in_progress', 'label': 'In Progress', 'icon': Icons.timelapse_rounded},
-    {'key': 'resolved', 'label': 'Resolved', 'icon': Icons.check_circle_outline_rounded},
+    {
+      'key': 'open',
+      'label': 'Open',
+      'icon': Icons.radio_button_unchecked_rounded
+    },
+    {
+      'key': 'in_progress',
+      'label': 'In Progress',
+      'icon': Icons.timelapse_rounded
+    },
+    {
+      'key': 'resolved',
+      'label': 'Resolved',
+      'icon': Icons.check_circle_outline_rounded
+    },
     {'key': 'closed', 'label': 'Closed', 'icon': Icons.highlight_off_rounded},
   ];
 
@@ -154,7 +166,8 @@ class _ReportIssueScreenState extends State<ReportIssueScreen> {
       if (mounted) {
         setState(() => _isSubmitting = false);
         if (res['success'] == true) {
-          final msg = res['message']?.toString() ?? 'Issue reported successfully';
+          final msg =
+              res['message']?.toString() ?? 'Issue reported successfully';
           AppToast.success(msg);
           Navigator.pop(context, true);
         } else {
@@ -208,19 +221,22 @@ class _ReportIssueScreenState extends State<ReportIssueScreen> {
                 icon: Icons.workspaces_rounded,
                 child: projects.isEmpty
                     ? Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 14, vertical: 12),
                         decoration: BoxDecoration(
                           color: c.surface,
                           borderRadius: BorderRadius.circular(10),
                           border: Border.all(color: c.border),
                         ),
-                        child: Text('Loading projects...', style: TextStyle(color: c.textMuted)),
+                        child: Text('Loading projects...',
+                            style: TextStyle(color: c.textMuted)),
                       )
                     : DropdownButtonFormField<dynamic>(
                         initialValue: _selectedProjectId,
                         decoration: InputDecoration(
                           isDense: true,
-                          contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                          contentPadding: const EdgeInsets.symmetric(
+                              horizontal: 14, vertical: 12),
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(10),
                             borderSide: BorderSide(color: c.border),
@@ -265,7 +281,8 @@ class _ReportIssueScreenState extends State<ReportIssueScreen> {
                             _loadProjectMembers(val);
                           }
                         },
-                        validator: (val) => val == null ? 'Please select a project' : null,
+                        validator: (val) =>
+                            val == null ? 'Please select a project' : null,
                       ),
               ),
               const SizedBox(height: 14),
@@ -292,8 +309,10 @@ class _ReportIssueScreenState extends State<ReportIssueScreen> {
                       style: TextStyle(color: c.textPrimary, fontSize: 14),
                       decoration: InputDecoration(
                         hintText: 'e.g. Dark mode flicker on initial page load',
-                        hintStyle: TextStyle(color: c.textMuted.withAlpha(140), fontSize: 13.5),
-                        contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                        hintStyle: TextStyle(
+                            color: c.textMuted.withAlpha(140), fontSize: 13.5),
+                        contentPadding: const EdgeInsets.symmetric(
+                            horizontal: 14, vertical: 12),
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(10),
                           borderSide: BorderSide(color: c.border),
@@ -325,8 +344,10 @@ class _ReportIssueScreenState extends State<ReportIssueScreen> {
                       maxLines: 3,
                       style: TextStyle(color: c.textPrimary, fontSize: 13.5),
                       decoration: InputDecoration(
-                        hintText: 'When refreshing in dark mode, white background flashes for 100ms.',
-                        hintStyle: TextStyle(color: c.textMuted.withAlpha(140), fontSize: 13),
+                        hintText:
+                            'When refreshing in dark mode, white background flashes for 100ms.',
+                        hintStyle: TextStyle(
+                            color: c.textMuted.withAlpha(140), fontSize: 13),
                         contentPadding: const EdgeInsets.all(12),
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(10),
@@ -364,7 +385,8 @@ class _ReportIssueScreenState extends State<ReportIssueScreen> {
                           Container(
                             width: 8,
                             height: 8,
-                            decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+                            decoration: BoxDecoration(
+                                color: color, shape: BoxShape.circle),
                           ),
                           const SizedBox(width: 6),
                           Text(label),
@@ -374,7 +396,8 @@ class _ReportIssueScreenState extends State<ReportIssueScreen> {
                       selectedColor: color.withAlpha(30),
                       labelStyle: TextStyle(
                         color: isSelected ? color : c.textPrimary,
-                        fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
+                        fontWeight:
+                            isSelected ? FontWeight.w700 : FontWeight.w500,
                         fontSize: 12.5,
                       ),
                       backgroundColor: c.pageBg,
@@ -385,7 +408,8 @@ class _ReportIssueScreenState extends State<ReportIssueScreen> {
                           width: isSelected ? 1.5 : 1,
                         ),
                       ),
-                      onSelected: (_) => setState(() => _selectedPriority = key),
+                      onSelected: (_) =>
+                          setState(() => _selectedPriority = key),
                     );
                   }).toList(),
                 ),
@@ -410,7 +434,9 @@ class _ReportIssueScreenState extends State<ReportIssueScreen> {
                       label: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Icon(icon, size: 14, color: isSelected ? c.accent : c.textMuted),
+                          Icon(icon,
+                              size: 14,
+                              color: isSelected ? c.accent : c.textMuted),
                           const SizedBox(width: 6),
                           Text(label),
                         ],
@@ -419,7 +445,8 @@ class _ReportIssueScreenState extends State<ReportIssueScreen> {
                       selectedColor: c.accent.withAlpha(30),
                       labelStyle: TextStyle(
                         color: isSelected ? c.accent : c.textPrimary,
-                        fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
+                        fontWeight:
+                            isSelected ? FontWeight.w700 : FontWeight.w500,
                         fontSize: 12.5,
                       ),
                       backgroundColor: c.pageBg,
@@ -444,7 +471,8 @@ class _ReportIssueScreenState extends State<ReportIssueScreen> {
                 icon: Icons.person_outline_rounded,
                 child: _isLoadingMembers
                     ? Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 14, vertical: 12),
                         decoration: BoxDecoration(
                           color: c.surface,
                           borderRadius: BorderRadius.circular(10),
@@ -455,10 +483,13 @@ class _ReportIssueScreenState extends State<ReportIssueScreen> {
                             SizedBox(
                               width: 14,
                               height: 14,
-                              child: CircularProgressIndicator(strokeWidth: 2, color: c.accent),
+                              child: CircularProgressIndicator(
+                                  strokeWidth: 2, color: c.accent),
                             ),
                             const SizedBox(width: 10),
-                            Text('Loading members...', style: TextStyle(color: c.textMuted, fontSize: 13)),
+                            Text('Loading members...',
+                                style: TextStyle(
+                                    color: c.textMuted, fontSize: 13)),
                           ],
                         ),
                       )
@@ -466,7 +497,8 @@ class _ReportIssueScreenState extends State<ReportIssueScreen> {
                         initialValue: _selectedAssigneeId,
                         decoration: InputDecoration(
                           isDense: true,
-                          contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                          contentPadding: const EdgeInsets.symmetric(
+                              horizontal: 14, vertical: 10),
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(10),
                             borderSide: BorderSide(color: c.border),
@@ -481,11 +513,13 @@ class _ReportIssueScreenState extends State<ReportIssueScreen> {
                             value: null,
                             child: Row(
                               children: [
-                                Icon(Icons.person_off_outlined, size: 18, color: c.textMuted),
+                                Icon(Icons.person_off_outlined,
+                                    size: 18, color: c.textMuted),
                                 const SizedBox(width: 8),
                                 Text(
                                   'Unassigned',
-                                  style: TextStyle(color: c.textMuted, fontSize: 13.5),
+                                  style: TextStyle(
+                                      color: c.textMuted, fontSize: 13.5),
                                 ),
                               ],
                             ),
@@ -499,7 +533,9 @@ class _ReportIssueScreenState extends State<ReportIssueScreen> {
                                     radius: 12,
                                     backgroundColor: c.accent.withAlpha(30),
                                     child: Text(
-                                      m.name.isNotEmpty ? m.name[0].toUpperCase() : '?',
+                                      m.name.isNotEmpty
+                                          ? m.name[0].toUpperCase()
+                                          : '?',
                                       style: TextStyle(
                                         fontSize: 11,
                                         fontWeight: FontWeight.w700,
@@ -520,7 +556,8 @@ class _ReportIssueScreenState extends State<ReportIssueScreen> {
                                     const SizedBox(width: 6),
                                     Text(
                                       '(${m.role})',
-                                      style: TextStyle(color: c.textMuted, fontSize: 11),
+                                      style: TextStyle(
+                                          color: c.textMuted, fontSize: 11),
                                     ),
                                   ],
                                 ],
@@ -559,8 +596,10 @@ class _ReportIssueScreenState extends State<ReportIssueScreen> {
                       maxLines: 4,
                       style: TextStyle(color: c.textPrimary, fontSize: 13.5),
                       decoration: InputDecoration(
-                        hintText: '1. Set theme to dark.\n2. Hard refresh.\n3. Observe header background flash.',
-                        hintStyle: TextStyle(color: c.textMuted.withAlpha(140), fontSize: 12.5),
+                        hintText:
+                            '1. Set theme to dark.\n2. Hard refresh.\n3. Observe header background flash.',
+                        hintStyle: TextStyle(
+                            color: c.textMuted.withAlpha(140), fontSize: 12.5),
                         contentPadding: const EdgeInsets.all(12),
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(10),
@@ -587,8 +626,10 @@ class _ReportIssueScreenState extends State<ReportIssueScreen> {
                       style: TextStyle(color: c.textPrimary, fontSize: 13.5),
                       decoration: InputDecoration(
                         hintText: 'e.g. Chrome 124 / Windows 11',
-                        hintStyle: TextStyle(color: c.textMuted.withAlpha(140), fontSize: 13),
-                        contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                        hintStyle: TextStyle(
+                            color: c.textMuted.withAlpha(140), fontSize: 13),
+                        contentPadding: const EdgeInsets.symmetric(
+                            horizontal: 14, vertical: 12),
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(10),
                           borderSide: BorderSide(color: c.border),
@@ -620,7 +661,8 @@ class _ReportIssueScreenState extends State<ReportIssueScreen> {
               style: ElevatedButton.styleFrom(
                 backgroundColor: c.accent,
                 foregroundColor: Colors.white,
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12)),
                 elevation: 0,
               ),
               onPressed: _isSubmitting ? null : _submitIssue,

@@ -97,7 +97,8 @@ class _WikiHubScreenState extends State<WikiHubScreen> {
               ),
               const SizedBox(height: 16),
               ElevatedButton.icon(
-                style: ElevatedButton.styleFrom(backgroundColor: c.accent, foregroundColor: Colors.white),
+                style: ElevatedButton.styleFrom(
+                    backgroundColor: c.accent, foregroundColor: Colors.white),
                 icon: const Icon(Icons.refresh_rounded, size: 18),
                 label: const Text('Try Again'),
                 onPressed: () => _controller.fetchHubData(),
@@ -113,7 +114,8 @@ class _WikiHubScreenState extends State<WikiHubScreen> {
     final recent = _controller.filteredRecentPages;
 
     return ListView(
-      physics: const AlwaysScrollableScrollPhysics(parent: BouncingScrollPhysics()),
+      physics:
+          const AlwaysScrollableScrollPhysics(parent: BouncingScrollPhysics()),
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 32),
       children: [
         // Search bar
@@ -129,7 +131,8 @@ class _WikiHubScreenState extends State<WikiHubScreen> {
             decoration: InputDecoration(
               hintText: 'Search documentation & projects...',
               hintStyle: TextStyle(color: c.textMuted, fontSize: 13),
-              prefixIcon: Icon(Icons.search_rounded, color: c.textMuted, size: 20),
+              prefixIcon:
+                  Icon(Icons.search_rounded, color: c.textMuted, size: 20),
               suffixIcon: _searchController.text.isNotEmpty
                   ? IconButton(
                       icon: const Icon(Icons.clear_rounded, size: 18),
@@ -140,7 +143,8 @@ class _WikiHubScreenState extends State<WikiHubScreen> {
                     )
                   : null,
               border: InputBorder.none,
-              contentPadding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
+              contentPadding:
+                  const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
             ),
           ),
         ),
@@ -195,7 +199,8 @@ class _WikiHubScreenState extends State<WikiHubScreen> {
               ),
               const SizedBox(width: 12),
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
                 decoration: BoxDecoration(
                   color: Colors.white.withAlpha(40),
                   borderRadius: BorderRadius.circular(12),
@@ -325,7 +330,8 @@ class _WikiHubScreenState extends State<WikiHubScreen> {
   }
 
   Widget _buildPinnedCard(AppColors c, WikiPageSummary page) {
-    final coverColor = WikiColorPickerWidget.parseHex(page.coverColor, fallback: c.accent);
+    final coverColor =
+        WikiColorPickerWidget.parseHex(page.coverColor, fallback: c.accent);
 
     return InkWell(
       onTap: () {
@@ -385,7 +391,8 @@ class _WikiHubScreenState extends State<WikiHubScreen> {
   }
 
   Widget _buildProjectWikiCard(AppColors c, WikiProjectHubItem project) {
-    final projectColor = WikiColorPickerWidget.parseHex(project.color, fallback: c.accent);
+    final projectColor =
+        WikiColorPickerWidget.parseHex(project.color, fallback: c.accent);
 
     return InkWell(
       onTap: () {
@@ -550,9 +557,11 @@ class _WikiHubScreenState extends State<WikiHubScreen> {
       child: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          const ShimmerBox(width: double.infinity, height: 48, borderRadius: 12),
+          const ShimmerBox(
+              width: double.infinity, height: 48, borderRadius: 12),
           const SizedBox(height: 16),
-          const ShimmerBox(width: double.infinity, height: 100, borderRadius: 16),
+          const ShimmerBox(
+              width: double.infinity, height: 100, borderRadius: 16),
           const SizedBox(height: 24),
           ...List.generate(
             4,

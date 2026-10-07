@@ -1,5 +1,5 @@
 import 'package:flutter/foundation.dart';
-import '../../../constants/api_endpoints.dart';
+import 'package:sarachat/core/config/api_endpoints.dart';
 import '../../../core/network/api_client.dart';
 import '../models/dm_conversation_model.dart';
 import '../models/dm_message_model.dart';
@@ -29,7 +29,8 @@ class DmService {
     int limit = 40,
     dynamic beforeId,
   }) async {
-    final endpoint = ApiEndpoints.dmHistory(userId, limit: limit, beforeId: beforeId);
+    final endpoint =
+        ApiEndpoints.dmHistory(userId, limit: limit, beforeId: beforeId);
     final res = await ApiClient.get(endpoint, requiresAuth: true);
 
     final data = res['data'] is Map<String, dynamic>

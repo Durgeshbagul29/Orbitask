@@ -3,7 +3,7 @@ import '../../theme.dart';
 import '../../widgets/avatar.dart';
 import '../../widgets/pills.dart';
 import '../../widgets/shimmer_loading.dart';
-import '../../utils/app_toast.dart';
+import 'package:sarachat/core/utils/app_toast.dart';
 import 'controllers/task_details_controller.dart';
 import 'models/task_details_model.dart';
 import 'widgets/task_comments_section.dart';
@@ -65,7 +65,8 @@ class _TaskDetailsScreenState extends State<TaskDetailsScreen> {
           builder: (context, setDialogState) {
             return AlertDialog(
               backgroundColor: c.surface,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+              shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(16)),
               titlePadding: const EdgeInsets.fromLTRB(20, 20, 20, 8),
               contentPadding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
               actionsPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
@@ -77,7 +78,8 @@ class _TaskDetailsScreenState extends State<TaskDetailsScreen> {
                       color: c.accent.withAlpha(25),
                       borderRadius: BorderRadius.circular(8),
                     ),
-                    child: Icon(Icons.add_task_rounded, color: c.accent, size: 20),
+                    child:
+                        Icon(Icons.add_task_rounded, color: c.accent, size: 20),
                   ),
                   const SizedBox(width: 12),
                   Text(
@@ -140,7 +142,8 @@ class _TaskDetailsScreenState extends State<TaskDetailsScreen> {
                   style: ElevatedButton.styleFrom(
                     backgroundColor: c.accent,
                     foregroundColor: Colors.white,
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                    shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10)),
                   ),
                   child: isSubmitting
                       ? const SizedBox(
@@ -151,7 +154,8 @@ class _TaskDetailsScreenState extends State<TaskDetailsScreen> {
                             color: Colors.white,
                           ),
                         )
-                      : const Text('Add Subtask', style: TextStyle(fontWeight: FontWeight.w700)),
+                      : const Text('Add Subtask',
+                          style: TextStyle(fontWeight: FontWeight.w700)),
                 ),
               ],
             );
@@ -174,7 +178,8 @@ class _TaskDetailsScreenState extends State<TaskDetailsScreen> {
           builder: (context, setDialogState) {
             return AlertDialog(
               backgroundColor: c.surface,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+              shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(16)),
               titlePadding: const EdgeInsets.fromLTRB(20, 20, 20, 8),
               contentPadding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
               actionsPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
@@ -186,7 +191,8 @@ class _TaskDetailsScreenState extends State<TaskDetailsScreen> {
                       color: c.accent.withAlpha(25),
                       borderRadius: BorderRadius.circular(8),
                     ),
-                    child: Icon(Icons.edit_note_rounded, color: c.accent, size: 20),
+                    child: Icon(Icons.edit_note_rounded,
+                        color: c.accent, size: 20),
                   ),
                   const SizedBox(width: 12),
                   Text(
@@ -249,7 +255,8 @@ class _TaskDetailsScreenState extends State<TaskDetailsScreen> {
                   style: ElevatedButton.styleFrom(
                     backgroundColor: c.accent,
                     foregroundColor: Colors.white,
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                    shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10)),
                   ),
                   child: isSubmitting
                       ? const SizedBox(
@@ -260,7 +267,8 @@ class _TaskDetailsScreenState extends State<TaskDetailsScreen> {
                             color: Colors.white,
                           ),
                         )
-                      : const Text('Save Changes', style: TextStyle(fontWeight: FontWeight.w700)),
+                      : const Text('Save Changes',
+                          style: TextStyle(fontWeight: FontWeight.w700)),
                 ),
               ],
             );
@@ -281,7 +289,8 @@ class _TaskDetailsScreenState extends State<TaskDetailsScreen> {
           builder: (context, setDialogState) {
             return AlertDialog(
               backgroundColor: c.surface,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+              shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(16)),
               titlePadding: const EdgeInsets.fromLTRB(20, 20, 20, 8),
               contentPadding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
               actionsPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
@@ -293,7 +302,8 @@ class _TaskDetailsScreenState extends State<TaskDetailsScreen> {
                       color: const Color(0xFFEF4444).withAlpha(25),
                       borderRadius: BorderRadius.circular(8),
                     ),
-                    child: const Icon(Icons.delete_outline_rounded, color: Color(0xFFEF4444), size: 20),
+                    child: const Icon(Icons.delete_outline_rounded,
+                        color: Color(0xFFEF4444), size: 20),
                   ),
                   const SizedBox(width: 12),
                   Text(
@@ -320,7 +330,8 @@ class _TaskDetailsScreenState extends State<TaskDetailsScreen> {
                       ? null
                       : () async {
                           setDialogState(() => isDeleting = true);
-                          final success = await _controller.deleteSubtask(subtask.id);
+                          final success =
+                              await _controller.deleteSubtask(subtask.id);
                           if (!ctx.mounted) return;
                           if (success) {
                             Navigator.pop(ctx);
@@ -333,7 +344,8 @@ class _TaskDetailsScreenState extends State<TaskDetailsScreen> {
                   style: ElevatedButton.styleFrom(
                     backgroundColor: const Color(0xFFEF4444),
                     foregroundColor: Colors.white,
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                    shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10)),
                   ),
                   child: isDeleting
                       ? const SizedBox(
@@ -344,7 +356,8 @@ class _TaskDetailsScreenState extends State<TaskDetailsScreen> {
                             color: Colors.white,
                           ),
                         )
-                      : const Text('Delete', style: TextStyle(fontWeight: FontWeight.w700)),
+                      : const Text('Delete',
+                          style: TextStyle(fontWeight: FontWeight.w700)),
                 ),
               ],
             );
@@ -379,7 +392,8 @@ class _TaskDetailsScreenState extends State<TaskDetailsScreen> {
                 ),
               ),
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 6),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 20, vertical: 6),
                 child: Text(
                   'Change Task Status',
                   style: TextStyle(
@@ -444,7 +458,8 @@ class _TaskDetailsScreenState extends State<TaskDetailsScreen> {
           required String title,
           required String priority,
           double? estimatedHours,
-        }) => _controller.updateTask(
+        }) =>
+            _controller.updateTask(
           title: title,
           priority: priority,
           estimatedHours: estimatedHours,
@@ -475,7 +490,8 @@ class _TaskDetailsScreenState extends State<TaskDetailsScreen> {
           builder: (dialogContext, setDialogState) {
             return AlertDialog(
               backgroundColor: c.surface,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+              shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(18)),
               title: Row(
                 children: [
                   Container(
@@ -523,12 +539,14 @@ class _TaskDetailsScreenState extends State<TaskDetailsScreen> {
                           });
                           final success = await _controller.deleteTask();
                           if (ctx.mounted) {
-                            Navigator.pop(ctx); // Close confirmation dialog after response
+                            Navigator.pop(
+                                ctx); // Close confirmation dialog after response
                           }
                           if (success) {
                             AppToast.success('Task deleted successfully');
                             if (mounted) {
-                              Navigator.pop(context, true); // Navigate back to task list
+                              Navigator.pop(
+                                  context, true); // Navigate back to task list
                             }
                           } else {
                             AppToast.error('Failed to delete task');
@@ -537,8 +555,10 @@ class _TaskDetailsScreenState extends State<TaskDetailsScreen> {
                   style: ElevatedButton.styleFrom(
                     backgroundColor: const Color(0xFFEF4444),
                     foregroundColor: Colors.white,
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-                    padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
+                    shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10)),
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 18, vertical: 10),
                   ),
                   child: isDeleting
                       ? const SizedBox(
@@ -546,7 +566,8 @@ class _TaskDetailsScreenState extends State<TaskDetailsScreen> {
                           height: 18,
                           child: CircularProgressIndicator(
                             strokeWidth: 2,
-                            valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+                            valueColor:
+                                AlwaysStoppedAnimation<Color>(Colors.white),
                           ),
                         )
                       : const Text(
@@ -641,7 +662,8 @@ class _TaskDetailsScreenState extends State<TaskDetailsScreen> {
                   value: 'log_time',
                   child: Row(
                     children: [
-                      Icon(Icons.timer_outlined, size: 18, color: Color(0xFF3B82F6)),
+                      Icon(Icons.timer_outlined,
+                          size: 18, color: Color(0xFF3B82F6)),
                       SizedBox(width: 10),
                       Text('Log Time'),
                     ],
@@ -651,7 +673,8 @@ class _TaskDetailsScreenState extends State<TaskDetailsScreen> {
                   value: 'refresh',
                   child: Row(
                     children: [
-                      Icon(Icons.refresh_rounded, size: 18, color: c.textPrimary),
+                      Icon(Icons.refresh_rounded,
+                          size: 18, color: c.textPrimary),
                       const SizedBox(width: 10),
                       Text('Refresh', style: TextStyle(color: c.textPrimary)),
                     ],
@@ -662,7 +685,8 @@ class _TaskDetailsScreenState extends State<TaskDetailsScreen> {
                   value: 'delete',
                   child: Row(
                     children: [
-                      Icon(Icons.delete_outline_rounded, size: 18, color: Color(0xFFEF4444)),
+                      Icon(Icons.delete_outline_rounded,
+                          size: 18, color: Color(0xFFEF4444)),
                       SizedBox(width: 10),
                       Text(
                         'Delete Task',
@@ -845,9 +869,7 @@ class _TaskDetailsScreenState extends State<TaskDetailsScreen> {
                 ),
                 const SizedBox(width: 8),
               ],
-
               const Spacer(),
-
               if (isOverdue) ...[
                 Container(
                   padding:
@@ -882,7 +904,6 @@ class _TaskDetailsScreenState extends State<TaskDetailsScreen> {
                 ),
                 const SizedBox(width: 8),
               ],
-
               PriorityPill(task.priorityDisplay),
             ],
           ),
@@ -1104,16 +1125,19 @@ class _TaskDetailsScreenState extends State<TaskDetailsScreen> {
                 onTap: () => _showLogTimeDialog(task),
                 borderRadius: BorderRadius.circular(8),
                 child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
                   decoration: BoxDecoration(
                     color: const Color(0xFF3B82F6).withAlpha(25),
                     borderRadius: BorderRadius.circular(8),
-                    border: Border.all(color: const Color(0xFF3B82F6).withAlpha(80)),
+                    border: Border.all(
+                        color: const Color(0xFF3B82F6).withAlpha(80)),
                   ),
                   child: const Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Icon(Icons.add_rounded, size: 14, color: Color(0xFF3B82F6)),
+                      Icon(Icons.add_rounded,
+                          size: 14, color: Color(0xFF3B82F6)),
                       SizedBox(width: 4),
                       Text(
                         'Log Time',
@@ -1287,7 +1311,8 @@ class _TaskDetailsScreenState extends State<TaskDetailsScreen> {
                 ),
                 style: TextButton.styleFrom(
                   foregroundColor: c.accent,
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                   visualDensity: VisualDensity.compact,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(8),
@@ -1334,7 +1359,8 @@ class _TaskDetailsScreenState extends State<TaskDetailsScreen> {
               child: Center(
                 child: Column(
                   children: [
-                    Icon(Icons.checklist_rounded, size: 36, color: c.textMuted.withAlpha(120)),
+                    Icon(Icons.checklist_rounded,
+                        size: 36, color: c.textMuted.withAlpha(120)),
                     const SizedBox(height: 6),
                     Text(
                       'No subtasks created for this task.',
@@ -1354,7 +1380,8 @@ class _TaskDetailsScreenState extends State<TaskDetailsScreen> {
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(8),
                         ),
-                        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 14, vertical: 8),
                       ),
                     ),
                   ],
@@ -1372,7 +1399,9 @@ class _TaskDetailsScreenState extends State<TaskDetailsScreen> {
                 final isItemLoading = _controller.isSubtaskLoading(subtask.id);
 
                 return InkWell(
-                  onTap: isItemLoading ? null : () => _controller.toggleSubtask(subtask.id),
+                  onTap: isItemLoading
+                      ? null
+                      : () => _controller.toggleSubtask(subtask.id),
                   borderRadius: BorderRadius.circular(8),
                   child: Padding(
                     padding: const EdgeInsets.symmetric(vertical: 4),
@@ -1427,20 +1456,28 @@ class _TaskDetailsScreenState extends State<TaskDetailsScreen> {
                           ),
                         ),
                         IconButton(
-                          icon: Icon(Icons.edit_outlined, size: 18, color: c.textMuted),
+                          icon: Icon(Icons.edit_outlined,
+                              size: 18, color: c.textMuted),
                           tooltip: 'Edit Subtask',
                           splashRadius: 18,
                           padding: EdgeInsets.zero,
-                          constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
-                          onPressed: isItemLoading ? null : () => _showEditSubtaskDialog(subtask),
+                          constraints:
+                              const BoxConstraints(minWidth: 32, minHeight: 32),
+                          onPressed: isItemLoading
+                              ? null
+                              : () => _showEditSubtaskDialog(subtask),
                         ),
                         IconButton(
-                          icon: const Icon(Icons.delete_outline_rounded, size: 18, color: Color(0xFFEF4444)),
+                          icon: const Icon(Icons.delete_outline_rounded,
+                              size: 18, color: Color(0xFFEF4444)),
                           tooltip: 'Delete Subtask',
                           splashRadius: 18,
                           padding: EdgeInsets.zero,
-                          constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
-                          onPressed: isItemLoading ? null : () => _showDeleteSubtaskDialog(subtask),
+                          constraints:
+                              const BoxConstraints(minWidth: 32, minHeight: 32),
+                          onPressed: isItemLoading
+                              ? null
+                              : () => _showDeleteSubtaskDialog(subtask),
                         ),
                       ],
                     ),
@@ -1583,8 +1620,8 @@ class _TaskDetailsScreenState extends State<TaskDetailsScreen> {
                       ),
                       const SizedBox(width: 6),
                       Container(
-                        padding:
-                            const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 6, vertical: 1),
                         decoration: BoxDecoration(
                           color: c.pageBg,
                           borderRadius: BorderRadius.circular(6),
@@ -1642,7 +1679,8 @@ class _TaskDetailsScreenState extends State<TaskDetailsScreen> {
         children: [
           Row(
             children: [
-              Icon(Icons.folder_special_outlined, size: 18, color: project.color),
+              Icon(Icons.folder_special_outlined,
+                  size: 18, color: project.color),
               const SizedBox(width: 8),
               Text(
                 'Linked Project',
@@ -2101,18 +2139,17 @@ class _TaskDetailsScreenState extends State<TaskDetailsScreen> {
             (_controller.errorMessage!.toLowerCase().contains('not found') ||
                 _controller.errorMessage!.toLowerCase().contains('404')));
 
-    final iconData = isNotFound
-        ? Icons.assignment_late_outlined
-        : Icons.cloud_off_rounded;
+    final iconData =
+        isNotFound ? Icons.assignment_late_outlined : Icons.cloud_off_rounded;
     final iconColor = isNotFound ? c.accentStrong : const Color(0xFFEF4444);
-    final iconBgColor = isNotFound
-        ? c.accentSoft
-        : const Color(0xFFEF4444).withAlpha(25);
+    final iconBgColor =
+        isNotFound ? c.accentSoft : const Color(0xFFEF4444).withAlpha(25);
     final titleText =
         isNotFound ? 'Task Details Not Found' : 'Failed to Load Task Details';
     final descText = isNotFound
         ? 'The task (#${_controller.taskId}) does not exist, may have been deleted, or is no longer available.'
-        : (_controller.errorMessage ?? 'An unexpected error occurred while fetching task details.');
+        : (_controller.errorMessage ??
+            'An unexpected error occurred while fetching task details.');
 
     return Center(
       child: SingleChildScrollView(
@@ -2836,4 +2873,3 @@ class _LogTimeDialogState extends State<_LogTimeDialog> {
     );
   }
 }
-

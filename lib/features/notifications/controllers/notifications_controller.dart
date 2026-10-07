@@ -91,7 +91,8 @@ class NotificationsController extends ChangeNotifier {
 
       // Append items avoiding duplicates
       final existingIds = _notifications.map((e) => e.id).toSet();
-      final newItems = response.data.where((e) => !existingIds.contains(e.id)).toList();
+      final newItems =
+          response.data.where((e) => !existingIds.contains(e.id)).toList();
       _notifications.addAll(newItems);
 
       _currentPage = response.pagination.currentPage;
@@ -111,7 +112,8 @@ class NotificationsController extends ChangeNotifier {
 
     final index = _notifications.indexWhere((n) => n.id == notification.id);
     if (index != -1) {
-      _notifications[index] = _notifications[index].copyWith(readAt: DateTime.now());
+      _notifications[index] =
+          _notifications[index].copyWith(readAt: DateTime.now());
       if (_unreadCount > 0) {
         _unreadCount--;
       }
@@ -132,7 +134,8 @@ class NotificationsController extends ChangeNotifier {
     if (_unreadCount == 0 && _notifications.every((n) => n.isRead)) return;
 
     final now = DateTime.now();
-    _notifications = _notifications.map((n) => n.copyWith(readAt: now)).toList();
+    _notifications =
+        _notifications.map((n) => n.copyWith(readAt: now)).toList();
     _unreadCount = 0;
     notifyListeners();
 

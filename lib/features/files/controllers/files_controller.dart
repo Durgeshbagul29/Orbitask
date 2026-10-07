@@ -25,7 +25,8 @@ class FilesController extends ChangeNotifier {
   String? _errorMessage;
 
   dynamic _selectedProjectId = 'all'; // 'all' or int/String id
-  String _selectedCategory = 'all'; // 'all', 'document', 'image', 'audio', 'video', 'archive'
+  String _selectedCategory =
+      'all'; // 'all', 'document', 'image', 'audio', 'video', 'archive'
   String _searchQuery = '';
   bool _isGridView = true;
   String _sortBy = 'newest'; // 'newest', 'oldest', 'name', 'size'
@@ -82,10 +83,15 @@ class FilesController extends ChangeNotifier {
       if (_searchQuery.isNotEmpty) {
         final q = _searchQuery.toLowerCase();
         final matchesName = f.name.toLowerCase().contains(q);
-        final matchesProject = f.project?.name.toLowerCase().contains(q) ?? false;
-        final matchesUploader = f.uploader?.name.toLowerCase().contains(q) ?? false;
+        final matchesProject =
+            f.project?.name.toLowerCase().contains(q) ?? false;
+        final matchesUploader =
+            f.uploader?.name.toLowerCase().contains(q) ?? false;
         final matchesExt = f.extension.toLowerCase().contains(q);
-        if (!matchesName && !matchesProject && !matchesUploader && !matchesExt) {
+        if (!matchesName &&
+            !matchesProject &&
+            !matchesUploader &&
+            !matchesExt) {
           return false;
         }
       }
@@ -149,7 +155,8 @@ class FilesController extends ChangeNotifier {
   Future<void> fetchFiles({dynamic projectId, bool isRefresh = false}) async {
     final targetProjectId = projectId ?? _selectedProjectId;
 
-    debugPrint('⚡ [FilesController] Starting fetchFiles for project: "$targetProjectId" (isRefresh: $isRefresh)');
+    debugPrint(
+        '⚡ [FilesController] Starting fetchFiles for project: "$targetProjectId" (isRefresh: $isRefresh)');
 
     if (isRefresh) {
       _isRefreshing = true;
@@ -177,9 +184,11 @@ class FilesController extends ChangeNotifier {
       );
       _files = data;
       _errorMessage = null;
-      debugPrint('⚡ [FilesController] fetchFiles completed: ${_files.length} files in state, ${filteredFiles.length} match current filters');
+      debugPrint(
+          '⚡ [FilesController] fetchFiles completed: ${_files.length} files in state, ${filteredFiles.length} match current filters');
     } catch (e) {
-      final raw = e.toString().replaceFirst(RegExp(r'^[A-Za-z]+Exception:\s*'), '');
+      final raw =
+          e.toString().replaceFirst(RegExp(r'^[A-Za-z]+Exception:\s*'), '');
       final lower = raw.toLowerCase();
       if (lower.contains('accessibleprojectids') ||
           lower.contains('call to undefined') ||
@@ -190,9 +199,12 @@ class FilesController extends ChangeNotifier {
           lower.contains('internal server') ||
           lower.contains('illuminate\\') ||
           lower.contains('.php')) {
-        _errorMessage = 'Unable to load all files at this moment. Please select a specific project or tap retry.';
+        _errorMessage =
+            'Unable to load all files at this moment. Please select a specific project or tap retry.';
       } else {
-        _errorMessage = raw.isEmpty ? 'Something went wrong while fetching files. Please try again.' : raw;
+        _errorMessage = raw.isEmpty
+            ? 'Something went wrong while fetching files. Please try again.'
+            : raw;
       }
       debugPrint('❌ [FilesController] fetchFiles error: $e');
     } finally {
@@ -222,14 +234,16 @@ class FilesController extends ChangeNotifier {
   /// Updates live search query
   void setSearchQuery(String query) {
     _searchQuery = query.trim();
-    debugPrint('🔍 [FilesController] Search query updated: "$_searchQuery" (${filteredFiles.length} matches)');
+    debugPrint(
+        '🔍 [FilesController] Search query updated: "$_searchQuery" (${filteredFiles.length} matches)');
     notifyListeners();
   }
 
   /// Toggles Grid vs List view
   void toggleViewMode() {
     _isGridView = !_isGridView;
-    debugPrint('🔄 [FilesController] View mode toggled to: ${_isGridView ? "Grid" : "List"}');
+    debugPrint(
+        '🔄 [FilesController] View mode toggled to: ${_isGridView ? "Grid" : "List"}');
     notifyListeners();
   }
 
@@ -249,11 +263,13 @@ class FilesController extends ChangeNotifier {
 
   /// Downloads file or opens if already downloaded
   Future<bool> downloadOrOpenFile(ProjectFileModel file) async {
-    debugPrint('🚀 [FilesController] downloadOrOpenFile initiated for file #${file.id}: "${file.name}"');
+    debugPrint(
+        '🚀 [FilesController] downloadOrOpenFile initiated for file #${file.id}: "${file.name}"');
     try {
       final existingPath = await _fileService.getLocalPath(file);
       if (existingPath != null) {
-        debugPrint('📂 [FilesController] File already cached locally at: $existingPath — opening with OpenFilex');
+        debugPrint(
+            '📂 [FilesController] File already cached locally at: $existingPath — opening with OpenFilex');
         final result = await OpenFilex.open(
           existingPath,
           type: file.mimeType.isNotEmpty ? file.mimeType : null,
@@ -261,10 +277,12 @@ class FilesController extends ChangeNotifier {
         return result.type == ResultType.done;
       }
 
-      debugPrint('⬇️ [FilesController] File not found in local cache — downloading from server...');
+      debugPrint(
+          '⬇️ [FilesController] File not found in local cache — downloading from server...');
       final downloadedPath = await _fileService.downloadFile(file);
       if (downloadedPath != null) {
-        debugPrint('📂 [FilesController] File downloaded to: $downloadedPath — opening with OpenFilex');
+        debugPrint(
+            '📂 [FilesController] File downloaded to: $downloadedPath — opening with OpenFilex');
         final result = await OpenFilex.open(
           downloadedPath,
           type: file.mimeType.isNotEmpty ? file.mimeType : null,
@@ -305,7 +323,8 @@ class FilesController extends ChangeNotifier {
 
       // Prepend to current file list
       _files.insert(0, newFile);
-      debugPrint('✅ [FilesController] File uploaded successfully: [#${newFile.id}] "${newFile.name}"');
+      debugPrint(
+          '✅ [FilesController] File uploaded successfully: [#${newFile.id}] "${newFile.name}"');
       notifyListeners();
       return newFile;
     } catch (e) {
@@ -326,7 +345,8 @@ class FilesController extends ChangeNotifier {
       final success = await _fileService.deleteFile(fileId);
       if (success) {
         _files.removeWhere((f) => f.id.toString() == fileId.toString());
-        debugPrint('✅ [FilesController] File #$fileId deleted and removed from state');
+        debugPrint(
+            '✅ [FilesController] File #$fileId deleted and removed from state');
         notifyListeners();
       }
       return success;

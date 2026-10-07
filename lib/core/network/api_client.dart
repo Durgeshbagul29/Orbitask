@@ -5,7 +5,7 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/io_client.dart';
-import '../../constants/api_endpoints.dart';
+import 'package:sarachat/core/config/api_endpoints.dart';
 import '../error/api_error_handler.dart';
 import '../storage/auth_storage.dart';
 import '../storage/session_manager.dart';
@@ -43,7 +43,8 @@ class ApiClient {
 
   /// Checks if an error is transient (timeout, aborted connection, broken socket)
   static bool _isTransientNetworkError(dynamic error) {
-    if (error is async.TimeoutException || error is SocketException) return true;
+    if (error is async.TimeoutException || error is SocketException)
+      return true;
     final errStr = error.toString().toLowerCase();
     return errStr.contains('timeoutexception') ||
         errStr.contains('future not completed') ||
@@ -78,7 +79,8 @@ class ApiClient {
         }
 
         if (attempts <= maxRetries && isTransient) {
-          debugPrint('🔄 [API RETRY] Attempt $attempts failed with ($e) on [$method] $url. Retrying with fresh socket in 600ms...');
+          debugPrint(
+              '🔄 [API RETRY] Attempt $attempts failed with ($e) on [$method] $url. Retrying with fresh socket in 600ms...');
           await Future.delayed(const Duration(milliseconds: 600));
           continue;
         }
@@ -156,16 +158,16 @@ class ApiClient {
       requiresAuth: requiresAuth,
     );
 
-    final encodedBody = body is String
-        ? body
-        : (body != null ? jsonEncode(body) : null);
+    final encodedBody =
+        body is String ? body : (body != null ? jsonEncode(body) : null);
 
     _logRequest('POST', url, headers: finalHeaders, body: body);
 
     final response = await _executeWithRetry(
       method: 'POST',
       url: url,
-      action: (client) => client.post(uri, headers: finalHeaders, body: encodedBody),
+      action: (client) =>
+          client.post(uri, headers: finalHeaders, body: encodedBody),
       timeout: timeout ?? timeoutDuration,
       maxRetries: maxRetries,
     );
@@ -203,9 +205,7 @@ class ApiClient {
         final multipartFile = await http.MultipartFile.fromPath(
           entry.key,
           entry.value,
-          contentType: mimeType != null
-              ? _parseMimeType(mimeType)
-              : null,
+          contentType: mimeType != null ? _parseMimeType(mimeType) : null,
         );
         request.files.add(multipartFile);
       } catch (e) {
@@ -214,7 +214,8 @@ class ApiClient {
       }
     }
 
-    debugPrint('🌐 [API MULTIPART] [POST] $url fields=$fields files=${files.keys.toList()}');
+    debugPrint(
+        '🌐 [API MULTIPART] [POST] $url fields=$fields files=${files.keys.toList()}');
 
     try {
       final client = _client;
@@ -250,16 +251,16 @@ class ApiClient {
       requiresAuth: requiresAuth,
     );
 
-    final encodedBody = body is String
-        ? body
-        : (body != null ? jsonEncode(body) : null);
+    final encodedBody =
+        body is String ? body : (body != null ? jsonEncode(body) : null);
 
     _logRequest('PUT', url, headers: finalHeaders, body: body);
 
     final response = await _executeWithRetry(
       method: 'PUT',
       url: url,
-      action: (client) => client.put(uri, headers: finalHeaders, body: encodedBody),
+      action: (client) =>
+          client.put(uri, headers: finalHeaders, body: encodedBody),
       timeout: timeout ?? timeoutDuration,
       maxRetries: maxRetries,
     );
@@ -283,16 +284,16 @@ class ApiClient {
       requiresAuth: requiresAuth,
     );
 
-    final encodedBody = body is String
-        ? body
-        : (body != null ? jsonEncode(body) : null);
+    final encodedBody =
+        body is String ? body : (body != null ? jsonEncode(body) : null);
 
     _logRequest('DELETE', url, headers: finalHeaders, body: body);
 
     final response = await _executeWithRetry(
       method: 'DELETE',
       url: url,
-      action: (client) => client.delete(uri, headers: finalHeaders, body: encodedBody),
+      action: (client) =>
+          client.delete(uri, headers: finalHeaders, body: encodedBody),
       timeout: timeout ?? timeoutDuration,
       maxRetries: maxRetries,
     );

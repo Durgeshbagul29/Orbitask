@@ -40,9 +40,8 @@ class AttachmentDialog extends StatelessWidget {
       pageBuilder: (ctx, anim1, anim2) {
         final mediaQuery = MediaQuery.of(ctx);
         // Sits right on top of the bottom composer bar (approx 68px) + insets
-        final bottomOffset = mediaQuery.viewInsets.bottom +
-            mediaQuery.padding.bottom +
-            68.0;
+        final bottomOffset =
+            mediaQuery.viewInsets.bottom + mediaQuery.padding.bottom + 68.0;
 
         return Align(
           alignment: Alignment.bottomCenter,
@@ -99,9 +98,7 @@ class AttachmentDialog extends StatelessWidget {
         color: c.isDark ? const Color(0xFF1F2C34) : Colors.white,
         borderRadius: BorderRadius.circular(20),
         border: Border.all(
-          color: c.isDark
-              ? const Color(0xFF2A3942)
-              : const Color(0xFFE2E8F0),
+          color: c.isDark ? const Color(0xFF2A3942) : const Color(0xFFE2E8F0),
           width: 1,
         ),
         boxShadow: [

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../theme.dart';
-import '../../../utils/app_toast.dart';
+import 'package:sarachat/core/utils/app_toast.dart';
 import '../../projects/models/project_model.dart';
 import '../controllers/calendar_controller.dart';
 import '../models/calendar_event_model.dart';
@@ -61,7 +61,11 @@ class _CreateEditEventDialogState extends State<CreateEditEventDialog> {
 
   static const List<Map<String, dynamic>> _typeOptions = [
     {'key': 'meeting', 'label': 'Meeting', 'icon': Icons.videocam_rounded},
-    {'key': 'task', 'label': 'Task', 'icon': Icons.check_circle_outline_rounded},
+    {
+      'key': 'task',
+      'label': 'Task',
+      'icon': Icons.check_circle_outline_rounded
+    },
     {'key': 'release', 'label': 'Release', 'icon': Icons.rocket_launch_rounded},
     {'key': 'milestone', 'label': 'Milestone', 'icon': Icons.flag_rounded},
     {'key': 'other', 'label': 'Other', 'icon': Icons.event_rounded},
@@ -97,7 +101,8 @@ class _CreateEditEventDialogState extends State<CreateEditEventDialog> {
 
       // Pre-select project if active filter is not 'all'
       final activeProjId = widget.controller.selectedProjectId;
-      if (activeProjId != null && activeProjId.toString().toLowerCase() != 'all') {
+      if (activeProjId != null &&
+          activeProjId.toString().toLowerCase() != 'all') {
         _selectedProjectId = activeProjId;
       } else if (widget.controller.projects.isNotEmpty) {
         _selectedProjectId = widget.controller.projects.first.id;
@@ -130,8 +135,18 @@ class _CreateEditEventDialogState extends State<CreateEditEventDialog> {
 
   String _formatDate(DateTime d) {
     const months = [
-      'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-      'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
+      'Jan',
+      'Feb',
+      'Mar',
+      'Apr',
+      'May',
+      'Jun',
+      'Jul',
+      'Aug',
+      'Sep',
+      'Oct',
+      'Nov',
+      'Dec'
     ];
     return '${months[d.month - 1]} ${d.day}, ${d.year}';
   }
@@ -194,7 +209,8 @@ class _CreateEditEventDialogState extends State<CreateEditEventDialog> {
   Future<void> _handleSubmit() async {
     if (!_formKey.currentState!.validate()) return;
 
-    if (_selectedProjectId == null || _selectedProjectId.toString().toLowerCase() == 'all') {
+    if (_selectedProjectId == null ||
+        _selectedProjectId.toString().toLowerCase() == 'all') {
       setState(() => _errorMessage = 'Please select a project for this event.');
       AppToast.warning('Please select a project');
       return;
@@ -243,8 +259,10 @@ class _CreateEditEventDialogState extends State<CreateEditEventDialog> {
       if (mounted) {
         setState(() {
           _isSaving = false;
-          final raw = e.toString().replaceFirst(RegExp(r'^[A-Za-z]+Exception:\s*'), '');
-          _errorMessage = raw.isEmpty ? 'Failed to save event. Please check inputs.' : raw;
+          final raw =
+              e.toString().replaceFirst(RegExp(r'^[A-Za-z]+Exception:\s*'), '');
+          _errorMessage =
+              raw.isEmpty ? 'Failed to save event. Please check inputs.' : raw;
         });
         AppToast.error(_errorMessage!);
       }
@@ -296,7 +314,9 @@ class _CreateEditEventDialogState extends State<CreateEditEventDialog> {
                         borderRadius: BorderRadius.circular(12),
                       ),
                       child: Icon(
-                        isEdit ? Icons.edit_calendar_rounded : Icons.add_circle_outline_rounded,
+                        isEdit
+                            ? Icons.edit_calendar_rounded
+                            : Icons.add_circle_outline_rounded,
                         color: c.accent,
                         size: 24,
                       ),
@@ -307,7 +327,9 @@ class _CreateEditEventDialogState extends State<CreateEditEventDialog> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            isEdit ? 'Edit Calendar Event' : 'Create Calendar Event',
+                            isEdit
+                                ? 'Edit Calendar Event'
+                                : 'Create Calendar Event',
                             style: TextStyle(
                               fontSize: 18,
                               fontWeight: FontWeight.w700,
@@ -316,14 +338,18 @@ class _CreateEditEventDialogState extends State<CreateEditEventDialog> {
                           ),
                           const SizedBox(height: 2),
                           Text(
-                            isEdit ? 'Update event schedule and details' : 'Schedule a meeting, milestone, or task deadline',
+                            isEdit
+                                ? 'Update event schedule and details'
+                                : 'Schedule a meeting, milestone, or task deadline',
                             style: TextStyle(fontSize: 12, color: c.textMuted),
                           ),
                         ],
                       ),
                     ),
                     IconButton(
-                      onPressed: _isSaving ? null : () => Navigator.of(context).pop(false),
+                      onPressed: _isSaving
+                          ? null
+                          : () => Navigator.of(context).pop(false),
                       icon: Icon(Icons.close_rounded, color: c.textMuted),
                     ),
                   ],
@@ -335,7 +361,10 @@ class _CreateEditEventDialogState extends State<CreateEditEventDialog> {
                 // 1. Title Field
                 Text(
                   'Event Title *',
-                  style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: c.textPrimary),
+                  style: TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w600,
+                      color: c.textPrimary),
                 ),
                 const SizedBox(height: 8),
                 TextFormField(
@@ -347,7 +376,8 @@ class _CreateEditEventDialogState extends State<CreateEditEventDialog> {
                     hintStyle: TextStyle(color: c.textMuted, fontSize: 13.5),
                     filled: true,
                     fillColor: c.pageBg,
-                    contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                    contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 14, vertical: 12),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
                       borderSide: BorderSide(color: c.border),
@@ -374,7 +404,10 @@ class _CreateEditEventDialogState extends State<CreateEditEventDialog> {
                 // 2. Project Selection
                 Text(
                   'Project *',
-                  style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: c.textPrimary),
+                  style: TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w600,
+                      color: c.textPrimary),
                 ),
                 const SizedBox(height: 8),
                 _buildProjectDropdown(c, projects),
@@ -391,14 +424,18 @@ class _CreateEditEventDialogState extends State<CreateEditEventDialog> {
                         children: [
                           Text(
                             'Date *',
-                            style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: c.textPrimary),
+                            style: TextStyle(
+                                fontSize: 13,
+                                fontWeight: FontWeight.w600,
+                                color: c.textPrimary),
                           ),
                           const SizedBox(height: 8),
                           InkWell(
                             onTap: _isSaving ? null : _pickDate,
                             borderRadius: BorderRadius.circular(12),
                             child: Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 12, vertical: 12),
                               decoration: BoxDecoration(
                                 color: c.pageBg,
                                 borderRadius: BorderRadius.circular(12),
@@ -406,7 +443,8 @@ class _CreateEditEventDialogState extends State<CreateEditEventDialog> {
                               ),
                               child: Row(
                                 children: [
-                                  Icon(Icons.calendar_today_rounded, size: 17, color: c.accent),
+                                  Icon(Icons.calendar_today_rounded,
+                                      size: 17, color: c.accent),
                                   const SizedBox(width: 8),
                                   Expanded(
                                     child: Text(
@@ -434,14 +472,18 @@ class _CreateEditEventDialogState extends State<CreateEditEventDialog> {
                         children: [
                           Text(
                             'Time (Optional)',
-                            style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: c.textPrimary),
+                            style: TextStyle(
+                                fontSize: 13,
+                                fontWeight: FontWeight.w600,
+                                color: c.textPrimary),
                           ),
                           const SizedBox(height: 8),
                           InkWell(
                             onTap: _isSaving ? null : _pickTime,
                             borderRadius: BorderRadius.circular(12),
                             child: Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 12, vertical: 12),
                               decoration: BoxDecoration(
                                 color: c.pageBg,
                                 borderRadius: BorderRadius.circular(12),
@@ -449,22 +491,31 @@ class _CreateEditEventDialogState extends State<CreateEditEventDialog> {
                               ),
                               child: Row(
                                 children: [
-                                  Icon(Icons.access_time_rounded, size: 17, color: c.textMuted),
+                                  Icon(Icons.access_time_rounded,
+                                      size: 17, color: c.textMuted),
                                   const SizedBox(width: 8),
                                   Expanded(
                                     child: Text(
-                                      _selectedTime != null ? _formatTime(_selectedTime!) : 'No time set',
+                                      _selectedTime != null
+                                          ? _formatTime(_selectedTime!)
+                                          : 'No time set',
                                       style: TextStyle(
                                         fontSize: 13,
-                                        fontWeight: _selectedTime != null ? FontWeight.w600 : FontWeight.w400,
-                                        color: _selectedTime != null ? c.textPrimary : c.textMuted,
+                                        fontWeight: _selectedTime != null
+                                            ? FontWeight.w600
+                                            : FontWeight.w400,
+                                        color: _selectedTime != null
+                                            ? c.textPrimary
+                                            : c.textMuted,
                                       ),
                                     ),
                                   ),
                                   if (_selectedTime != null)
                                     InkWell(
-                                      onTap: () => setState(() => _selectedTime = null),
-                                      child: Icon(Icons.close_rounded, size: 16, color: c.textMuted),
+                                      onTap: () =>
+                                          setState(() => _selectedTime = null),
+                                      child: Icon(Icons.close_rounded,
+                                          size: 16, color: c.textMuted),
                                     ),
                                 ],
                               ),
@@ -481,7 +532,10 @@ class _CreateEditEventDialogState extends State<CreateEditEventDialog> {
                 // 4. Event Type Selector
                 Text(
                   'Event Type',
-                  style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: c.textPrimary),
+                  style: TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w600,
+                      color: c.textPrimary),
                 ),
                 const SizedBox(height: 8),
                 _buildTypeChips(c),
@@ -491,7 +545,10 @@ class _CreateEditEventDialogState extends State<CreateEditEventDialog> {
                 // 5. Priority Selector
                 Text(
                   'Priority',
-                  style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: c.textPrimary),
+                  style: TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w600,
+                      color: c.textPrimary),
                 ),
                 const SizedBox(height: 8),
                 _buildPriorityChips(c),
@@ -501,7 +558,10 @@ class _CreateEditEventDialogState extends State<CreateEditEventDialog> {
                 // 6. Description / Notes Field
                 Text(
                   'Notes / Description',
-                  style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: c.textPrimary),
+                  style: TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w600,
+                      color: c.textPrimary),
                 ),
                 const SizedBox(height: 8),
                 TextFormField(
@@ -510,7 +570,8 @@ class _CreateEditEventDialogState extends State<CreateEditEventDialog> {
                   maxLines: 3,
                   style: TextStyle(color: c.textPrimary, fontSize: 13.5),
                   decoration: InputDecoration(
-                    hintText: 'Add agenda, meeting link, or additional details...',
+                    hintText:
+                        'Add agenda, meeting link, or additional details...',
                     hintStyle: TextStyle(color: c.textMuted, fontSize: 13),
                     filled: true,
                     fillColor: c.pageBg,
@@ -542,7 +603,8 @@ class _CreateEditEventDialogState extends State<CreateEditEventDialog> {
                     ),
                     child: Row(
                       children: [
-                        const Icon(Icons.error_outline_rounded, color: Colors.redAccent, size: 18),
+                        const Icon(Icons.error_outline_rounded,
+                            color: Colors.redAccent, size: 18),
                         const SizedBox(width: 8),
                         Expanded(
                           child: Text(
@@ -566,7 +628,9 @@ class _CreateEditEventDialogState extends State<CreateEditEventDialog> {
                   children: [
                     Expanded(
                       child: OutlinedButton(
-                        onPressed: _isSaving ? null : () => Navigator.of(context).pop(false),
+                        onPressed: _isSaving
+                            ? null
+                            : () => Navigator.of(context).pop(false),
                         style: OutlinedButton.styleFrom(
                           foregroundColor: c.textPrimary,
                           side: BorderSide(color: c.border),
@@ -575,7 +639,8 @@ class _CreateEditEventDialogState extends State<CreateEditEventDialog> {
                             borderRadius: BorderRadius.circular(12),
                           ),
                         ),
-                        child: const Text('Cancel', style: TextStyle(fontWeight: FontWeight.w600)),
+                        child: const Text('Cancel',
+                            style: TextStyle(fontWeight: FontWeight.w600)),
                       ),
                     ),
                     const SizedBox(width: 12),
@@ -587,9 +652,14 @@ class _CreateEditEventDialogState extends State<CreateEditEventDialog> {
                             ? const SizedBox(
                                 width: 18,
                                 height: 18,
-                                child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
+                                child: CircularProgressIndicator(
+                                    strokeWidth: 2, color: Colors.white),
                               )
-                            : Icon(isEdit ? Icons.check_rounded : Icons.add_rounded, size: 20),
+                            : Icon(
+                                isEdit
+                                    ? Icons.check_rounded
+                                    : Icons.add_rounded,
+                                size: 20),
                         label: Text(
                           _isSaving
                               ? (isEdit ? 'Updating...' : 'Creating...')
@@ -626,7 +696,8 @@ class _CreateEditEventDialogState extends State<CreateEditEventDialog> {
           borderRadius: BorderRadius.circular(12),
           border: Border.all(color: c.border),
         ),
-        child: Text('Loading projects...', style: TextStyle(color: c.textMuted, fontSize: 13)),
+        child: Text('Loading projects...',
+            style: TextStyle(color: c.textMuted, fontSize: 13)),
       );
     }
 
@@ -643,8 +714,10 @@ class _CreateEditEventDialogState extends State<CreateEditEventDialog> {
           isExpanded: true,
           dropdownColor: c.surface,
           borderRadius: BorderRadius.circular(12),
-          icon: Icon(Icons.arrow_drop_down_rounded, color: c.textMuted, size: 28),
-          hint: Text('Select Project', style: TextStyle(color: c.textMuted, fontSize: 13.5)),
+          icon:
+              Icon(Icons.arrow_drop_down_rounded, color: c.textMuted, size: 28),
+          hint: Text('Select Project',
+              style: TextStyle(color: c.textMuted, fontSize: 13.5)),
           items: projects.map((p) {
             return DropdownMenuItem<dynamic>(
               value: p.id,
@@ -722,7 +795,8 @@ class _CreateEditEventDialogState extends State<CreateEditEventDialog> {
                 color: isSelected ? c.accent : c.border,
                 width: 1,
               ),
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+              shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(8)),
               onSelected: _isSaving
                   ? null
                   : (selected) {
@@ -776,12 +850,14 @@ class _CreateEditEventDialogState extends State<CreateEditEventDialog> {
                 color: isSelected ? chipColor : c.border,
                 width: 1,
               ),
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+              shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(8)),
               onSelected: _isSaving
                   ? null
                   : (selected) {
                       if (selected) {
-                        setState(() => _selectedPriority = opt['key'] as String);
+                        setState(
+                            () => _selectedPriority = opt['key'] as String);
                       }
                     },
             ),

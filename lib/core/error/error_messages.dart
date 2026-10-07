@@ -12,8 +12,7 @@ class ErrorMessages {
   static const String notFound = 'Requested resource not found.';
   static const String conflict =
       'A conflict occurred with existing data. Please check your inputs.';
-  static const String validation =
-      'Please check the information you entered.';
+  static const String validation = 'Please check the information you entered.';
   static const String tooManyRequests =
       'Too many login attempts. Please try again in a few moments.';
   static const String serverError =
@@ -24,8 +23,7 @@ class ErrorMessages {
       'Unable to connect to the server. Please check your internet connection.';
   static const String timeout =
       'The request timed out. Please check your connection and try again.';
-  static const String unknown =
-      'Something went wrong. Please try again.';
+  static const String unknown = 'Something went wrong. Please try again.';
   static const String sessionExpired =
       'Your session has expired. Please sign in again.';
 
@@ -33,5 +31,6 @@ class ErrorMessages {
   static const String emailRequired = 'Email is required.';
   static const String emailInvalid = 'Please enter a valid email address.';
   static const String passwordRequired = 'Password is required.';
-  static const String passwordTooShort = 'Password must be at least 6 characters.';
+  static const String passwordTooShort =
+      'Password must be at least 6 characters.';
 }

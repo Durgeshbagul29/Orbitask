@@ -70,11 +70,17 @@ class _AdminConsoleScreenState extends State<AdminConsoleScreen>
               children: [
                 const Text(
                   'Admin Console',
-                  style: TextStyle(fontFamily: 'Sora', fontSize: 18, fontWeight: FontWeight.w700),
+                  style: TextStyle(
+                      fontFamily: 'Sora',
+                      fontSize: 18,
+                      fontWeight: FontWeight.w700),
                 ),
                 Text(
                   'Workspace Access & Policy Control',
-                  style: TextStyle(fontSize: 11, color: c.textMuted, fontWeight: FontWeight.w500),
+                  style: TextStyle(
+                      fontSize: 11,
+                      color: c.textMuted,
+                      fontWeight: FontWeight.w500),
                 ),
               ],
             ),
@@ -86,8 +92,10 @@ class _AdminConsoleScreenState extends State<AdminConsoleScreen>
               indicatorWeight: 3,
               labelColor: c.accentStrong,
               unselectedLabelColor: c.textMuted,
-              labelStyle: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13),
-              unselectedLabelStyle: const TextStyle(fontWeight: FontWeight.w500, fontSize: 13),
+              labelStyle:
+                  const TextStyle(fontWeight: FontWeight.w700, fontSize: 13),
+              unselectedLabelStyle:
+                  const TextStyle(fontWeight: FontWeight.w500, fontSize: 13),
               tabs: [
                 Tab(
                   child: Row(

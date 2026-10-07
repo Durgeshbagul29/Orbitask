@@ -32,7 +32,8 @@ class WikiRevisionsSheet extends StatelessWidget {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
         title: const Text(
           'Restore Revision?',
-          style: TextStyle(fontFamily: 'Sora', fontWeight: FontWeight.w700, fontSize: 16),
+          style: TextStyle(
+              fontFamily: 'Sora', fontWeight: FontWeight.w700, fontSize: 16),
         ),
         content: Text(
           'Are you sure you want to restore document to Revision #${rev.id} created on ${_formatDate(rev.createdAt)}? The current document contents will be updated.',
@@ -47,7 +48,8 @@ class WikiRevisionsSheet extends StatelessWidget {
             style: ElevatedButton.styleFrom(
               backgroundColor: c.accent,
               foregroundColor: Colors.white,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+              shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(10)),
             ),
             onPressed: () {
               Navigator.pop(ctx);
@@ -103,7 +105,8 @@ class WikiRevisionsSheet extends StatelessWidget {
                       color: c.accentSoft,
                       borderRadius: BorderRadius.circular(10),
                     ),
-                    child: Icon(Icons.history_rounded, color: c.accent, size: 20),
+                    child:
+                        Icon(Icons.history_rounded, color: c.accent, size: 20),
                   ),
                   const SizedBox(width: 12),
                   const Expanded(
@@ -194,7 +197,8 @@ class WikiRevisionsSheet extends StatelessWidget {
                   }
 
                   return ListView.separated(
-                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 16, vertical: 12),
                     itemCount: revisions.length,
                     separatorBuilder: (_, __) => const SizedBox(height: 10),
                     itemBuilder: (context, index) {
@@ -208,7 +212,9 @@ class WikiRevisionsSheet extends StatelessWidget {
                           color: c.surface,
                           borderRadius: BorderRadius.circular(14),
                           border: Border.all(
-                            color: isLatest ? c.accent.withAlpha(80) : c.border.withAlpha(40),
+                            color: isLatest
+                                ? c.accent.withAlpha(80)
+                                : c.border.withAlpha(40),
                           ),
                         ),
                         child: Row(
@@ -216,9 +222,12 @@ class WikiRevisionsSheet extends StatelessWidget {
                           children: [
                             // Revision badge
                             Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 8, vertical: 4),
                               decoration: BoxDecoration(
-                                color: isLatest ? c.accent : c.textMuted.withAlpha(40),
+                                color: isLatest
+                                    ? c.accent
+                                    : c.textMuted.withAlpha(40),
                                 borderRadius: BorderRadius.circular(8),
                               ),
                               child: Text(
@@ -226,7 +235,8 @@ class WikiRevisionsSheet extends StatelessWidget {
                                 style: TextStyle(
                                   fontSize: 11,
                                   fontWeight: FontWeight.w700,
-                                  color: isLatest ? Colors.white : c.textPrimary,
+                                  color:
+                                      isLatest ? Colors.white : c.textPrimary,
                                 ),
                               ),
                             ),
@@ -254,7 +264,8 @@ class WikiRevisionsSheet extends StatelessWidget {
                                               horizontal: 6, vertical: 1.5),
                                           decoration: BoxDecoration(
                                             color: c.accentSoft,
-                                            borderRadius: BorderRadius.circular(4),
+                                            borderRadius:
+                                                BorderRadius.circular(4),
                                           ),
                                           child: Text(
                                             'Current',
@@ -271,7 +282,8 @@ class WikiRevisionsSheet extends StatelessWidget {
                                   const SizedBox(height: 2),
                                   Text(
                                     _formatDate(rev.createdAt),
-                                    style: TextStyle(fontSize: 11, color: c.textMuted),
+                                    style: TextStyle(
+                                        fontSize: 11, color: c.textMuted),
                                   ),
                                   if (rev.summary != null &&
                                       rev.summary!.trim().isNotEmpty) ...[
@@ -302,10 +314,13 @@ class WikiRevisionsSheet extends StatelessWidget {
                               TextButton.icon(
                                 style: TextButton.styleFrom(
                                   foregroundColor: c.accent,
-                                  padding: const EdgeInsets.symmetric(horizontal: 10),
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 10),
                                 ),
-                                icon: const Icon(Icons.restore_rounded, size: 16),
-                                label: const Text('Restore', style: TextStyle(fontSize: 12)),
+                                icon:
+                                    const Icon(Icons.restore_rounded, size: 16),
+                                label: const Text('Restore',
+                                    style: TextStyle(fontSize: 12)),
                                 onPressed: () => _confirmRestore(context, rev),
                               ),
                           ],

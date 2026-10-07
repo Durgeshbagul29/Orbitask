@@ -21,7 +21,8 @@ class FullScreenImageViewer extends StatelessWidget {
         backgroundColor: Colors.black.withValues(alpha: 0.7),
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_ios_new_rounded, color: Colors.white, size: 20),
+          icon: const Icon(Icons.arrow_back_ios_new_rounded,
+              color: Colors.white, size: 20),
           onPressed: () => Navigator.pop(context),
         ),
         title: Column(
@@ -29,7 +30,10 @@ class FullScreenImageViewer extends StatelessWidget {
           children: [
             Text(
               title ?? 'Photo',
-              style: const TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.bold),
+              style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 16,
+                  fontWeight: FontWeight.bold),
             ),
             if (subtitle != null)
               Text(
@@ -49,7 +53,8 @@ class FullScreenImageViewer extends StatelessWidget {
             loadingBuilder: (context, child, progress) {
               if (progress == null) return child;
               final percent = progress.expectedTotalBytes != null
-                  ? progress.cumulativeBytesLoaded / progress.expectedTotalBytes!
+                  ? progress.cumulativeBytesLoaded /
+                      progress.expectedTotalBytes!
                   : null;
               return Center(
                 child: CircularProgressIndicator(
@@ -62,7 +67,8 @@ class FullScreenImageViewer extends StatelessWidget {
             errorBuilder: (_, __, ___) => const Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Icon(Icons.broken_image_rounded, size: 64, color: Colors.white54),
+                Icon(Icons.broken_image_rounded,
+                    size: 64, color: Colors.white54),
                 SizedBox(height: 12),
                 Text(
                   'Failed to load image',

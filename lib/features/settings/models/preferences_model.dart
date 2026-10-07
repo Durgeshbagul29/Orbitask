@@ -130,10 +130,12 @@ class PreferencesModel {
     return PreferencesModel(
       theme: box.read<String>('pref_theme') ?? 'system',
       notificationsEmail: box.read<bool>('pref_notifications_email') ?? true,
-      notificationsBrowser: box.read<bool>('pref_notifications_browser') ?? true,
+      notificationsBrowser:
+          box.read<bool>('pref_notifications_browser') ?? true,
       taskNotifications: box.read<bool>('pref_task_notifications') ?? true,
       soundNotifications: box.read<bool>('pref_sound_notifications') ?? true,
-      desktopNotifications: box.read<bool>('pref_desktop_notifications') ?? true,
+      desktopNotifications:
+          box.read<bool>('pref_desktop_notifications') ?? true,
       weeklySummary: box.read<bool>('pref_weekly_summary') ?? false,
       taskViewMode: box.read<String>('pref_task_view_mode') ?? 'kanban',
       compactSidebar: box.read<bool>('pref_compact_sidebar') ?? false,

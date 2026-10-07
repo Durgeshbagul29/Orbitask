@@ -4,7 +4,7 @@ import '../mock_data.dart';
 import '../models/project.dart';
 import '../models/user.dart';
 import '../widgets/avatar.dart';
-import '../utils/app_toast.dart';
+import 'package:sarachat/core/utils/app_toast.dart';
 
 class CreateProjectScreen extends StatefulWidget {
   const CreateProjectScreen({super.key});
@@ -27,7 +27,12 @@ class _CreateProjectScreenState extends State<CreateProjectScreen> {
   final Set<String> _selectedMemberIds = {};
   String _memberSearchQuery = '';
 
-  final List<String> _statuses = ['Active', 'In Progress', 'Planning', 'On Hold'];
+  final List<String> _statuses = [
+    'Active',
+    'In Progress',
+    'Planning',
+    'On Hold'
+  ];
 
   @override
   void initState() {
@@ -90,7 +95,8 @@ class _CreateProjectScreenState extends State<CreateProjectScreen> {
     setState(() {
       if (_selectedMemberIds.length == _data.users.length) {
         _selectedMemberIds.clear();
-        if (_data.users.isNotEmpty) _selectedMemberIds.add(_data.users.first.id);
+        if (_data.users.isNotEmpty)
+          _selectedMemberIds.add(_data.users.first.id);
       } else {
         _selectedMemberIds.addAll(_data.users.map((u) => u.id));
       }
@@ -148,7 +154,8 @@ class _CreateProjectScreenState extends State<CreateProjectScreen> {
   Widget build(BuildContext context) {
     final c = context.colors;
     final projName = _nameController.text.trim();
-    final badgeColor = colorForName(projName.isNotEmpty ? projName : 'New Project');
+    final badgeColor =
+        colorForName(projName.isNotEmpty ? projName : 'New Project');
 
     final filteredUsers = _data.users.where((u) {
       if (_memberSearchQuery.isEmpty) return true;
@@ -249,8 +256,10 @@ class _CreateProjectScreenState extends State<CreateProjectScreen> {
                   style: TextStyle(color: c.textPrimary, fontSize: 15),
                   decoration: InputDecoration(
                     hintText: 'e.g. Mobile App Redesign, Billing Engine',
-                    prefixIcon: Icon(Icons.folder_outlined, color: c.accent, size: 20),
-                    contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
+                    prefixIcon:
+                        Icon(Icons.folder_outlined, color: c.accent, size: 20),
+                    contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 14, vertical: 14),
                   ),
                   onChanged: (_) => setState(() {}),
                   validator: (val) {
@@ -280,7 +289,8 @@ class _CreateProjectScreenState extends State<CreateProjectScreen> {
                   maxLines: 3,
                   style: TextStyle(color: c.textPrimary, fontSize: 14),
                   decoration: const InputDecoration(
-                    hintText: 'Describe the key deliverables and scope of this group project...',
+                    hintText:
+                        'Describe the key deliverables and scope of this group project...',
                     contentPadding: EdgeInsets.all(14),
                   ),
                 ),
@@ -308,7 +318,8 @@ class _CreateProjectScreenState extends State<CreateProjectScreen> {
                       selectedColor: color.withAlpha(40),
                       labelStyle: TextStyle(
                         color: selected ? color : c.textPrimary,
-                        fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+                        fontWeight:
+                            selected ? FontWeight.w700 : FontWeight.w500,
                         fontSize: 13,
                       ),
                       backgroundColor: c.surface,
@@ -339,7 +350,8 @@ class _CreateProjectScreenState extends State<CreateProjectScreen> {
                       ),
                     ),
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 10, vertical: 4),
                       decoration: BoxDecoration(
                         color: c.accent.withAlpha(25),
                         borderRadius: BorderRadius.circular(12),
@@ -477,7 +489,8 @@ class _CreateProjectScreenState extends State<CreateProjectScreen> {
                   decoration: InputDecoration(
                     hintText: 'Search members by name or role...',
                     hintStyle: TextStyle(color: c.textMuted, fontSize: 13.5),
-                    prefixIcon: Icon(Icons.search_rounded, color: c.textMuted, size: 20),
+                    prefixIcon: Icon(Icons.search_rounded,
+                        color: c.textMuted, size: 20),
                     suffixIcon: _memberSearchQuery.isNotEmpty
                         ? IconButton(
                             icon: const Icon(Icons.clear, size: 18),
@@ -489,7 +502,8 @@ class _CreateProjectScreenState extends State<CreateProjectScreen> {
                         : null,
                     filled: true,
                     fillColor: c.surface,
-                    contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                    contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 12, vertical: 10),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
                       borderSide: BorderSide(color: c.border),
@@ -499,7 +513,8 @@ class _CreateProjectScreenState extends State<CreateProjectScreen> {
                       borderSide: BorderSide(color: c.border),
                     ),
                   ),
-                  onChanged: (val) => setState(() => _memberSearchQuery = val.trim()),
+                  onChanged: (val) =>
+                      setState(() => _memberSearchQuery = val.trim()),
                 ),
                 const SizedBox(height: 12),
 

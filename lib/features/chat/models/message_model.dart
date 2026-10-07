@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../../constants/api_endpoints.dart';
+import 'package:sarachat/core/config/api_endpoints.dart';
 import '../../../core/storage/session_manager.dart';
 
 /// Message Sender User Model
@@ -25,12 +25,16 @@ class MessageUser {
       return const MessageUser(id: 0, name: 'Team Member');
     }
     return MessageUser(
-      id: json['id'] is int ? json['id'] : int.tryParse(json['id']?.toString() ?? '0') ?? 0,
+      id: json['id'] is int
+          ? json['id']
+          : int.tryParse(json['id']?.toString() ?? '0') ?? 0,
       name: json['name']?.toString() ?? 'Team Member',
       email: json['email']?.toString() ?? '',
       role: json['role']?.toString() ?? 'member',
       avatarUrl: json['avatar_url']?.toString(),
-      colorHex: json['avatar_color']?.toString() ?? json['color']?.toString() ?? '#209D77',
+      colorHex: json['avatar_color']?.toString() ??
+          json['color']?.toString() ??
+          '#209D77',
     );
   }
 
@@ -51,7 +55,9 @@ class MessageUser {
     if (parts.length >= 2 && parts[0].isNotEmpty && parts[1].isNotEmpty) {
       return '${parts[0][0]}${parts[1][0]}'.toUpperCase();
     }
-    return name.isNotEmpty ? name.substring(0, name.length >= 2 ? 2 : 1).toUpperCase() : 'U';
+    return name.isNotEmpty
+        ? name.substring(0, name.length >= 2 ? 2 : 1).toUpperCase()
+        : 'U';
   }
 }
 
@@ -99,7 +105,8 @@ class MessageAttachment {
         : int.tryParse(json['file_size']?.toString() ?? '');
 
     String formatSize(int? bytes) {
-      if (bytes == null || bytes <= 0) return json['formatted_size']?.toString() ?? '';
+      if (bytes == null || bytes <= 0)
+        return json['formatted_size']?.toString() ?? '';
       if (bytes < 1024) return '$bytes B';
       if (bytes < 1024 * 1024) return '${(bytes / 1024).toStringAsFixed(1)} KB';
       return '${(bytes / (1024 * 1024)).toStringAsFixed(1)} MB';
@@ -120,14 +127,16 @@ class MessageAttachment {
     final resolvedUrl = resolveUrl(rawUrl);
 
     // Derive file name
-    String resolvedName = json['name']?.toString() ?? json['file_name']?.toString() ?? '';
+    String resolvedName =
+        json['name']?.toString() ?? json['file_name']?.toString() ?? '';
     if (resolvedName.isEmpty && resolvedUrl.isNotEmpty) {
       resolvedName = resolvedUrl.split('?').first.split('/').last;
     }
     if (resolvedName.isEmpty) resolvedName = 'File';
 
     // Derive MIME type
-    String resolvedMime = json['mime_type']?.toString() ?? json['type']?.toString() ?? '';
+    String resolvedMime =
+        json['mime_type']?.toString() ?? json['type']?.toString() ?? '';
     if (resolvedMime.isEmpty && resolvedName.contains('.')) {
       final ext = resolvedName.split('.').last.toLowerCase();
       if (ext == 'png') {
@@ -140,7 +149,11 @@ class MessageAttachment {
         resolvedMime = 'image/webp';
       } else if (ext == 'pdf') {
         resolvedMime = 'application/pdf';
-      } else if (ext == 'm4a' || ext == 'mp3' || ext == 'wav' || ext == 'ogg' || ext == 'opus') {
+      } else if (ext == 'm4a' ||
+          ext == 'mp3' ||
+          ext == 'wav' ||
+          ext == 'ogg' ||
+          ext == 'opus') {
         resolvedMime = 'audio/$ext';
       } else if (ext == 'webm') {
         resolvedMime = 'audio/webm';
@@ -148,7 +161,9 @@ class MessageAttachment {
     }
 
     return MessageAttachment(
-      id: json['id'] is int ? json['id'] : int.tryParse(json['id']?.toString() ?? ''),
+      id: json['id'] is int
+          ? json['id']
+          : int.tryParse(json['id']?.toString() ?? ''),
       name: resolvedName,
       fileName: json['file_name']?.toString() ?? resolvedName,
       fileSize: rawSize,
@@ -159,7 +174,8 @@ class MessageAttachment {
   }
 
   /// Creates a MessageAttachment directly from a string URL
-  factory MessageAttachment.fromUrl(String rawUrl, {String? type, String? name}) {
+  factory MessageAttachment.fromUrl(String rawUrl,
+      {String? type, String? name}) {
     final resolvedUrl = resolveUrl(rawUrl);
     final derivedName = name ??
         (resolvedUrl.isNotEmpty
@@ -356,10 +372,15 @@ class MessageReplyTo {
   });
 
   factory MessageReplyTo.fromJson(Map<String, dynamic>? json) {
-    if (json == null) return const MessageReplyTo(id: 0, userName: '', body: '');
+    if (json == null)
+      return const MessageReplyTo(id: 0, userName: '', body: '');
     return MessageReplyTo(
-      id: json['id'] is int ? json['id'] : int.tryParse(json['id']?.toString() ?? '0') ?? 0,
-      userName: json['user_name']?.toString() ?? json['user']?['name']?.toString() ?? 'Team Member',
+      id: json['id'] is int
+          ? json['id']
+          : int.tryParse(json['id']?.toString() ?? '0') ?? 0,
+      userName: json['user_name']?.toString() ??
+          json['user']?['name']?.toString() ??
+          'Team Member',
       body: json['body']?.toString() ?? json['text']?.toString() ?? '',
     );
   }
@@ -466,7 +487,8 @@ class ProjectMessage {
   factory ProjectMessage.fromJson(Map<String, dynamic> json) {
     final rawUser = json['user'] is Map<String, dynamic> ? json['user'] : null;
     final rawPoll = json['poll'] is Map<String, dynamic> ? json['poll'] : null;
-    final rawReply = json['reply_to'] is Map<String, dynamic> ? json['reply_to'] : null;
+    final rawReply =
+        json['reply_to'] is Map<String, dynamic> ? json['reply_to'] : null;
     final rawMetadata = json['metadata'] is Map<String, dynamic>
         ? json['metadata'] as Map<String, dynamic>
         : null;
@@ -479,25 +501,43 @@ class ProjectMessage {
     // 5. json['metadata']
     MessageAttachment? resolvedAttachment;
     if (json['attachment'] is Map<String, dynamic>) {
-      resolvedAttachment = MessageAttachment.fromJson(json['attachment'] as Map<String, dynamic>);
-    } else if (json['attachment'] is String && (json['attachment'] as String).trim().isNotEmpty) {
-      resolvedAttachment = MessageAttachment.fromUrl(json['attachment'] as String, type: json['type']?.toString());
+      resolvedAttachment = MessageAttachment.fromJson(
+          json['attachment'] as Map<String, dynamic>);
+    } else if (json['attachment'] is String &&
+        (json['attachment'] as String).trim().isNotEmpty) {
+      resolvedAttachment = MessageAttachment.fromUrl(
+          json['attachment'] as String,
+          type: json['type']?.toString());
     } else if (json['file'] is Map<String, dynamic>) {
-      resolvedAttachment = MessageAttachment.fromJson(json['file'] as Map<String, dynamic>);
-    } else if (json['file'] is String && (json['file'] as String).trim().isNotEmpty) {
-      resolvedAttachment = MessageAttachment.fromUrl(json['file'] as String, type: json['type']?.toString());
+      resolvedAttachment =
+          MessageAttachment.fromJson(json['file'] as Map<String, dynamic>);
+    } else if (json['file'] is String &&
+        (json['file'] as String).trim().isNotEmpty) {
+      resolvedAttachment = MessageAttachment.fromUrl(json['file'] as String,
+          type: json['type']?.toString());
     } else if (json['media'] is Map<String, dynamic>) {
-      resolvedAttachment = MessageAttachment.fromJson(json['media'] as Map<String, dynamic>);
-    } else if (json['media'] is String && (json['media'] as String).trim().isNotEmpty) {
-      resolvedAttachment = MessageAttachment.fromUrl(json['media'] as String, type: json['type']?.toString());
-    } else if (json['file_url'] != null || json['attachment_url'] != null || json['file_path'] != null) {
+      resolvedAttachment =
+          MessageAttachment.fromJson(json['media'] as Map<String, dynamic>);
+    } else if (json['media'] is String &&
+        (json['media'] as String).trim().isNotEmpty) {
+      resolvedAttachment = MessageAttachment.fromUrl(json['media'] as String,
+          type: json['type']?.toString());
+    } else if (json['file_url'] != null ||
+        json['attachment_url'] != null ||
+        json['file_path'] != null) {
       resolvedAttachment = MessageAttachment.fromJson(json);
     } else if (rawMetadata != null) {
       if (rawMetadata['attachment'] is Map<String, dynamic>) {
-        resolvedAttachment = MessageAttachment.fromJson(rawMetadata['attachment'] as Map<String, dynamic>);
-      } else if (rawMetadata['attachment'] is String && (rawMetadata['attachment'] as String).trim().isNotEmpty) {
-        resolvedAttachment = MessageAttachment.fromUrl(rawMetadata['attachment'] as String, type: json['type']?.toString());
-      } else if (rawMetadata['file_url'] != null || rawMetadata['url'] != null || rawMetadata['path'] != null) {
+        resolvedAttachment = MessageAttachment.fromJson(
+            rawMetadata['attachment'] as Map<String, dynamic>);
+      } else if (rawMetadata['attachment'] is String &&
+          (rawMetadata['attachment'] as String).trim().isNotEmpty) {
+        resolvedAttachment = MessageAttachment.fromUrl(
+            rawMetadata['attachment'] as String,
+            type: json['type']?.toString());
+      } else if (rawMetadata['file_url'] != null ||
+          rawMetadata['url'] != null ||
+          rawMetadata['path'] != null) {
         resolvedAttachment = MessageAttachment.fromJson(rawMetadata);
       }
     }
@@ -506,7 +546,8 @@ class ProjectMessage {
     List<MessageReaction> reactionsList = [];
     if (rawReactions is List) {
       final currentUserId = SessionManager.instance.currentUser?.id;
-      final hasCount = rawReactions.any((r) => r is Map && r.containsKey('count'));
+      final hasCount =
+          rawReactions.any((r) => r is Map && r.containsKey('count'));
       if (hasCount) {
         reactionsList = rawReactions
             .whereType<Map<String, dynamic>>()
@@ -517,11 +558,14 @@ class ProjectMessage {
         final Map<String, bool> byMe = {};
         for (final r in rawReactions) {
           if (r is Map) {
-            final emoji = r['emoji']?.toString() ?? r['reaction']?.toString() ?? '';
+            final emoji =
+                r['emoji']?.toString() ?? r['reaction']?.toString() ?? '';
             if (emoji.isEmpty) continue;
             counts[emoji] = (counts[emoji] ?? 0) + 1;
             final uId = r['user_id'] ?? r['userId'];
-            if (currentUserId != null && uId != null && uId.toString() == currentUserId.toString()) {
+            if (currentUserId != null &&
+                uId != null &&
+                uId.toString() == currentUserId.toString()) {
               byMe[emoji] = true;
             } else if (r['reacted_by_me'] == true || r['is_reacted'] == true) {
               byMe[emoji] = true;
@@ -550,9 +594,12 @@ class ProjectMessage {
     // Resolve accurate message type
     String resolvedType = json['type']?.toString().toLowerCase() ?? '';
     if (resolvedType.isEmpty || resolvedType == 'text') {
-      if (rawPoll != null || (rawMetadata != null && rawMetadata.containsKey('question'))) {
+      if (rawPoll != null ||
+          (rawMetadata != null && rawMetadata.containsKey('question'))) {
         resolvedType = 'poll';
-      } else if (resolvedAttachment != null && resolvedAttachment.url != null && resolvedAttachment.url!.isNotEmpty) {
+      } else if (resolvedAttachment != null &&
+          resolvedAttachment.url != null &&
+          resolvedAttachment.url!.isNotEmpty) {
         if (resolvedAttachment.isImage) {
           resolvedType = 'image';
         } else if (resolvedAttachment.isVoice) {
@@ -572,7 +619,8 @@ class ProjectMessage {
     }
 
     // Synthesise MessagePoll from metadata when dedicated poll key is absent
-    MessagePoll? resolvedPoll = rawPoll != null ? MessagePoll.fromJson(rawPoll) : null;
+    MessagePoll? resolvedPoll =
+        rawPoll != null ? MessagePoll.fromJson(rawPoll) : null;
     if (resolvedPoll == null && resolvedType == 'poll' && rawMetadata != null) {
       resolvedPoll = _buildPollFromMetadata(rawMetadata);
     }
@@ -601,10 +649,13 @@ class ProjectMessage {
     final bool resolvedIsEdited = json['is_edited'] == true ||
         (rawEditedAt != null && rawEditedAt.isNotEmpty);
 
-    final msgId = json['id'] is int ? json['id'] as int : int.tryParse(json['id']?.toString() ?? '0') ?? 0;
+    final msgId = json['id'] is int
+        ? json['id'] as int
+        : int.tryParse(json['id']?.toString() ?? '0') ?? 0;
 
     if (resolvedAttachment != null && resolvedAttachment.url != null) {
-      debugPrint('[MessageModel] Message $msgId parsed with type "$resolvedType" and URL: ${resolvedAttachment.url}');
+      debugPrint(
+          '[MessageModel] Message $msgId parsed with type "$resolvedType" and URL: ${resolvedAttachment.url}');
     }
 
     return ProjectMessage(
@@ -619,7 +670,8 @@ class ProjectMessage {
       body: json['body']?.toString() ?? json['text']?.toString() ?? '',
       isPinned: json['is_pinned'] == true || json['pinned'] == true,
       isEdited: resolvedIsEdited,
-      createdAt: json['created_at']?.toString() ?? DateTime.now().toIso8601String(),
+      createdAt:
+          json['created_at']?.toString() ?? DateTime.now().toIso8601String(),
       editedAt: rawEditedAt,
       updatedAt: rawUpdatedAt,
       deletedAt: rawDeletedAt,
@@ -648,7 +700,9 @@ class ProjectMessage {
           final votes = o['votes'];
           final voteCount = votes is List
               ? votes.length
-              : (votes is int ? votes : int.tryParse(votes?.toString() ?? '0') ?? 0);
+              : (votes is int
+                  ? votes
+                  : int.tryParse(votes?.toString() ?? '0') ?? 0);
           options.add(MessagePollOption(
             id: i,
             title: o['text']?.toString() ?? o['option']?.toString() ?? '',
@@ -702,8 +756,18 @@ class ProjectMessage {
       if (msgDate == yesterday) return 'Yesterday';
 
       final months = [
-        'January', 'February', 'March', 'April', 'May', 'June',
-        'July', 'August', 'September', 'October', 'November', 'December'
+        'January',
+        'February',
+        'March',
+        'April',
+        'May',
+        'June',
+        'July',
+        'August',
+        'September',
+        'October',
+        'November',
+        'December'
       ];
       if (dt.year == now.year) {
         return '${months[dt.month - 1]} ${dt.day}';

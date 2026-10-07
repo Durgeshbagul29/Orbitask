@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import '../theme.dart';
 import '../mock_data.dart';
-import '../utils/app_toast.dart';
+import 'package:sarachat/core/utils/app_toast.dart';
 
 /// Modal bottom sheet displaying recent notifications
 class NotificationsSheet extends StatelessWidget {
@@ -64,7 +64,8 @@ class NotificationsSheet extends StatelessWidget {
               ),
               title: Text(
                 n['title']!,
-                style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13),
+                style:
+                    const TextStyle(fontWeight: FontWeight.w600, fontSize: 13),
               ),
               subtitle: Text(
                 n['body']!,

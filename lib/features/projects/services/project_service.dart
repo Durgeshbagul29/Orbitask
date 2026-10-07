@@ -1,4 +1,4 @@
-import '../../../constants/api_endpoints.dart';
+import 'package:sarachat/core/config/api_endpoints.dart';
 import '../../../core/network/api_client.dart';
 import '../models/project_model.dart';
 import '../models/project_member_model.dart';
@@ -25,7 +25,8 @@ class ProjectService {
   }
 
   /// Fetches available members for this project: GET /projects/{projectId}/available-members
-  Future<List<ProjectMemberModel>> getAvailableMembers(dynamic projectId) async {
+  Future<List<ProjectMemberModel>> getAvailableMembers(
+      dynamic projectId) async {
     final endpoint = ApiEndpoints.availableMembersToAdd(projectId);
     final responseMap = await ApiClient.get(endpoint, requiresAuth: true);
     final response = ProjectMembersResponse.fromJson(responseMap);
@@ -80,7 +81,8 @@ class ProjectService {
   }
 
   /// Removes a user from the project: DELETE /projects/{projectId}/members/{userId}
-  Future<String> removeMemberFromProject(dynamic projectId, dynamic userId) async {
+  Future<String> removeMemberFromProject(
+      dynamic projectId, dynamic userId) async {
     final endpoint = ApiEndpoints.removeProjectMember(projectId, userId);
     final responseMap = await ApiClient.delete(endpoint, requiresAuth: true);
     return responseMap['message']?.toString() ?? 'User removed from project';

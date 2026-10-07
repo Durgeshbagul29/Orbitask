@@ -38,9 +38,8 @@ class TaskDetailsUser {
       return const TaskDetailsUser(id: 0, name: 'Unknown User');
     }
 
-    final rawName = json['name']?.toString() ??
-        json['username']?.toString() ??
-        'User';
+    final rawName =
+        json['name']?.toString() ?? json['username']?.toString() ?? 'User';
 
     String inits = json['initials']?.toString() ?? '';
     if (inits.isEmpty && rawName.isNotEmpty) {
@@ -187,8 +186,18 @@ class TaskDetailsProject {
     try {
       final dt = DateTime.parse(deadline!.trim());
       const months = [
-        'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-        'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
+        'Jan',
+        'Feb',
+        'Mar',
+        'Apr',
+        'May',
+        'Jun',
+        'Jul',
+        'Aug',
+        'Sep',
+        'Oct',
+        'Nov',
+        'Dec'
       ];
       return '${months[dt.month - 1]} ${dt.day}, ${dt.year}';
     } catch (_) {
@@ -322,8 +331,18 @@ class TaskCommentItem {
       if (diff.inDays < 7) return '${diff.inDays}d ago';
 
       const months = [
-        'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-        'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
+        'Jan',
+        'Feb',
+        'Mar',
+        'Apr',
+        'May',
+        'Jun',
+        'Jul',
+        'Aug',
+        'Sep',
+        'Oct',
+        'Nov',
+        'Dec'
       ];
       final hour = dt.hour % 12 == 0 ? 12 : dt.hour % 12;
       final amPm = dt.hour >= 12 ? 'PM' : 'AM';
@@ -339,8 +358,18 @@ class TaskCommentItem {
     try {
       final dt = DateTime.parse(createdAt!.trim()).toLocal();
       const months = [
-        'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-        'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
+        'Jan',
+        'Feb',
+        'Mar',
+        'Apr',
+        'May',
+        'Jun',
+        'Jul',
+        'Aug',
+        'Sep',
+        'Oct',
+        'Nov',
+        'Dec'
       ];
       final hour = dt.hour % 12 == 0 ? 12 : dt.hour % 12;
       final amPm = dt.hour >= 12 ? 'PM' : 'AM';
@@ -464,8 +493,18 @@ class TaskActivityLogItem {
       if (diff.inDays < 7) return '${diff.inDays}d ago';
 
       const months = [
-        'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-        'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
+        'Jan',
+        'Feb',
+        'Mar',
+        'Apr',
+        'May',
+        'Jun',
+        'Jul',
+        'Aug',
+        'Sep',
+        'Oct',
+        'Nov',
+        'Dec'
       ];
       final hour = dt.hour % 12 == 0 ? 12 : dt.hour % 12;
       final amPm = dt.hour >= 12 ? 'PM' : 'AM';
@@ -769,8 +808,18 @@ class TaskDetailsItem {
     try {
       final dt = DateTime.parse(deadline!.trim());
       const months = [
-        'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-        'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
+        'Jan',
+        'Feb',
+        'Mar',
+        'Apr',
+        'May',
+        'Jun',
+        'Jul',
+        'Aug',
+        'Sep',
+        'Oct',
+        'Nov',
+        'Dec'
       ];
       return '${months[dt.month - 1]} ${dt.day}, ${dt.year}';
     } catch (_) {
@@ -783,8 +832,18 @@ class TaskDetailsItem {
     try {
       final dt = DateTime.parse(createdAt!.trim());
       const months = [
-        'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-        'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
+        'Jan',
+        'Feb',
+        'Mar',
+        'Apr',
+        'May',
+        'Jun',
+        'Jul',
+        'Aug',
+        'Sep',
+        'Oct',
+        'Nov',
+        'Dec'
       ];
       return '${months[dt.month - 1]} ${dt.day}, ${dt.year}';
     } catch (_) {

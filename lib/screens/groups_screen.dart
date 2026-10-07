@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import '../theme.dart';
-import '../app_state.dart';
+import 'package:sarachat/app/app_state.dart';
 import '../widgets/pills.dart';
 import '../widgets/app_bar_actions.dart';
 import '../widgets/shimmer_loading.dart';
@@ -9,7 +9,7 @@ import '../features/projects/controllers/project_controller.dart';
 import '../features/projects/models/project_model.dart';
 import '../core/storage/session_manager.dart';
 import '../core/error/api_error_handler.dart';
-import '../utils/app_toast.dart';
+import 'package:sarachat/core/utils/app_toast.dart';
 import '../models/project.dart';
 import 'chat_screen.dart';
 import 'create_project_screen.dart';
@@ -142,7 +142,8 @@ class _GroupsScreenState extends State<GroupsScreen> {
               ),
               actions: [
                 TextButton(
-                  onPressed: isProcessing ? null : () => Navigator.pop(dialogCtx),
+                  onPressed:
+                      isProcessing ? null : () => Navigator.pop(dialogCtx),
                   child: Text(
                     'Cancel',
                     style: TextStyle(
@@ -157,12 +158,14 @@ class _GroupsScreenState extends State<GroupsScreen> {
                       : () async {
                           setDialogState(() => isProcessing = true);
                           try {
-                            final message = await _controller.deleteProject(project.id);
+                            final message =
+                                await _controller.deleteProject(project.id);
                             if (dialogCtx.mounted) {
                               Navigator.pop(dialogCtx);
                             }
                             AppToast.success(message);
-                            unawaited(_controller.fetchProjects(isRefresh: true));
+                            unawaited(
+                                _controller.fetchProjects(isRefresh: true));
                           } catch (e) {
                             setDialogState(() => isProcessing = false);
                             final errorMsg = ApiErrorHandler.handle(e).message;
@@ -176,7 +179,8 @@ class _GroupsScreenState extends State<GroupsScreen> {
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(10),
                     ),
-                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 16, vertical: 10),
                   ),
                   child: isProcessing
                       ? const SizedBox(
@@ -216,7 +220,8 @@ class _GroupsScreenState extends State<GroupsScreen> {
 
     final c = context.colors;
     int selectedProgress = project.progress;
-    final textController = TextEditingController(text: selectedProgress.toString());
+    final textController =
+        TextEditingController(text: selectedProgress.toString());
     String? validationError;
     bool isSubmitting = false;
 
@@ -254,7 +259,8 @@ class _GroupsScreenState extends State<GroupsScreen> {
               ),
               decoration: BoxDecoration(
                 color: c.surface,
-                borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
+                borderRadius:
+                    const BorderRadius.vertical(top: Radius.circular(24)),
               ),
               child: SingleChildScrollView(
                 child: Column(
@@ -280,7 +286,8 @@ class _GroupsScreenState extends State<GroupsScreen> {
                             color: c.accentSoft,
                             borderRadius: BorderRadius.circular(10),
                           ),
-                          child: Icon(Icons.tune_rounded, color: c.accentStrong, size: 22),
+                          child: Icon(Icons.tune_rounded,
+                              color: c.accentStrong, size: 22),
                         ),
                         const SizedBox(width: 12),
                         Expanded(
@@ -309,14 +316,17 @@ class _GroupsScreenState extends State<GroupsScreen> {
                         ),
                         IconButton(
                           icon: Icon(Icons.close, color: c.textMuted, size: 20),
-                          onPressed: isSubmitting ? null : () => Navigator.pop(sheetContext),
+                          onPressed: isSubmitting
+                              ? null
+                              : () => Navigator.pop(sheetContext),
                         ),
                       ],
                     ),
                     const SizedBox(height: 20),
                     Container(
                       width: double.infinity,
-                      padding: const EdgeInsets.symmetric(vertical: 18, horizontal: 16),
+                      padding: const EdgeInsets.symmetric(
+                          vertical: 18, horizontal: 16),
                       decoration: BoxDecoration(
                         color: c.pageBg,
                         borderRadius: BorderRadius.circular(16),
@@ -372,7 +382,8 @@ class _GroupsScreenState extends State<GroupsScreen> {
                         thumbColor: progressColor,
                         overlayColor: progressColor.withAlpha(51),
                         trackHeight: 6,
-                        thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 10),
+                        thumbShape:
+                            const RoundSliderThumbShape(enabledThumbRadius: 10),
                       ),
                       child: Slider(
                         value: selectedProgress.toDouble(),
@@ -392,10 +403,13 @@ class _GroupsScreenState extends State<GroupsScreen> {
                         children: [0, 25, 50, 75, 100].map((preset) {
                           final isSelected = selectedProgress == preset;
                           return InkWell(
-                            onTap: isSubmitting ? null : () => updateProgressValue(preset),
+                            onTap: isSubmitting
+                                ? null
+                                : () => updateProgressValue(preset),
                             borderRadius: BorderRadius.circular(8),
                             child: Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 10, vertical: 6),
                               decoration: BoxDecoration(
                                 color: isSelected ? progressColor : c.pageBg,
                                 borderRadius: BorderRadius.circular(8),
@@ -408,7 +422,8 @@ class _GroupsScreenState extends State<GroupsScreen> {
                                 style: TextStyle(
                                   fontSize: 12,
                                   fontWeight: FontWeight.w700,
-                                  color: isSelected ? Colors.white : c.textMuted,
+                                  color:
+                                      isSelected ? Colors.white : c.textMuted,
                                 ),
                               ),
                             ),
@@ -425,7 +440,8 @@ class _GroupsScreenState extends State<GroupsScreen> {
                         hintText: 'Enter 0 - 100',
                         suffixText: '%',
                         errorText: validationError,
-                        contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                        contentPadding: const EdgeInsets.symmetric(
+                            horizontal: 14, vertical: 12),
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(10),
                           borderSide: BorderSide(color: c.border),
@@ -435,7 +451,8 @@ class _GroupsScreenState extends State<GroupsScreen> {
                         final parsed = int.tryParse(val.trim());
                         if (parsed == null || parsed < 0 || parsed > 100) {
                           setSheetState(() {
-                            validationError = 'Please enter an integer between 0 and 100';
+                            validationError =
+                                'Please enter an integer between 0 and 100';
                           });
                         } else {
                           setSheetState(() {
@@ -450,7 +467,9 @@ class _GroupsScreenState extends State<GroupsScreen> {
                       children: [
                         Expanded(
                           child: OutlinedButton(
-                            onPressed: isSubmitting ? null : () => Navigator.pop(sheetContext),
+                            onPressed: isSubmitting
+                                ? null
+                                : () => Navigator.pop(sheetContext),
                             child: const Text('Cancel'),
                           ),
                         ),
@@ -461,10 +480,14 @@ class _GroupsScreenState extends State<GroupsScreen> {
                             onPressed: isSubmitting
                                 ? null
                                 : () async {
-                                    final entered = int.tryParse(textController.text.trim());
-                                    if (entered == null || entered < 0 || entered > 100) {
+                                    final entered = int.tryParse(
+                                        textController.text.trim());
+                                    if (entered == null ||
+                                        entered < 0 ||
+                                        entered > 100) {
                                       setSheetState(() {
-                                        validationError = 'Progress must be an integer between 0 and 100';
+                                        validationError =
+                                            'Progress must be an integer between 0 and 100';
                                       });
                                       return;
                                     }
@@ -475,7 +498,8 @@ class _GroupsScreenState extends State<GroupsScreen> {
                                     });
 
                                     try {
-                                      final res = await _controller.updateProjectProgress(
+                                      final res = await _controller
+                                          .updateProjectProgress(
                                         project.id,
                                         entered,
                                       );
@@ -484,11 +508,14 @@ class _GroupsScreenState extends State<GroupsScreen> {
                                         Navigator.pop(sheetContext);
                                       }
 
-                                      final successMsg = res['message']?.toString() ?? 'Project progress updated';
+                                      final successMsg =
+                                          res['message']?.toString() ??
+                                              'Project progress updated';
                                       AppToast.success(successMsg);
                                     } catch (e) {
                                       setSheetState(() => isSubmitting = false);
-                                      final errorMsg = ApiErrorHandler.handle(e).message;
+                                      final errorMsg =
+                                          ApiErrorHandler.handle(e).message;
                                       AppToast.error(errorMsg);
                                     }
                                   },
@@ -506,10 +533,13 @@ class _GroupsScreenState extends State<GroupsScreen> {
                                     height: 20,
                                     child: CircularProgressIndicator(
                                       strokeWidth: 2,
-                                      valueColor: AlwaysStoppedAnimation(Colors.white),
+                                      valueColor:
+                                          AlwaysStoppedAnimation(Colors.white),
                                     ),
                                   )
-                                : const Text('Save Progress', style: TextStyle(fontWeight: FontWeight.bold)),
+                                : const Text('Save Progress',
+                                    style:
+                                        TextStyle(fontWeight: FontWeight.bold)),
                           ),
                         ),
                       ],
@@ -591,19 +621,22 @@ class _GroupsScreenState extends State<GroupsScreen> {
                   ),
                 ),
                 Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 6),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 20, vertical: 6),
                   child: Row(
                     children: [
                       Container(
                         width: 10,
                         height: 10,
-                        decoration: BoxDecoration(color: project.color, shape: BoxShape.circle),
+                        decoration: BoxDecoration(
+                            color: project.color, shape: BoxShape.circle),
                       ),
                       const SizedBox(width: 8),
                       Expanded(
                         child: Text(
                           project.name,
-                          style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16),
+                          style: const TextStyle(
+                              fontWeight: FontWeight.w700, fontSize: 16),
                           overflow: TextOverflow.ellipsis,
                         ),
                       ),
@@ -612,7 +645,8 @@ class _GroupsScreenState extends State<GroupsScreen> {
                 ),
                 const Divider(),
                 ListTile(
-                  leading: Icon(Icons.chat_bubble_outline_rounded, color: c.accent),
+                  leading:
+                      Icon(Icons.chat_bubble_outline_rounded, color: c.accent),
                   title: const Text('Open Chat'),
                   onTap: () {
                     Navigator.pop(ctx);
@@ -620,7 +654,8 @@ class _GroupsScreenState extends State<GroupsScreen> {
                   },
                 ),
                 ListTile(
-                  leading: Icon(Icons.info_outline_rounded, color: c.textPrimary),
+                  leading:
+                      Icon(Icons.info_outline_rounded, color: c.textPrimary),
                   title: const Text('Project Details'),
                   onTap: () {
                     Navigator.pop(ctx);
@@ -646,8 +681,11 @@ class _GroupsScreenState extends State<GroupsScreen> {
                 ),
                 if (isAdmin)
                   ListTile(
-                    leading: const Icon(Icons.delete_forever_rounded, color: Colors.red),
-                    title: const Text('Delete Project', style: TextStyle(color: Colors.red, fontWeight: FontWeight.w600)),
+                    leading: const Icon(Icons.delete_forever_rounded,
+                        color: Colors.red),
+                    title: const Text('Delete Project',
+                        style: TextStyle(
+                            color: Colors.red, fontWeight: FontWeight.w600)),
                     onTap: () {
                       Navigator.pop(ctx);
                       _confirmAndDeleteProject(project);
@@ -665,7 +703,11 @@ class _GroupsScreenState extends State<GroupsScreen> {
     {'value': '', 'label': 'All', 'color': Color(0xFF9CA3AF)},
     {'value': 'planning', 'label': 'Planning', 'color': Color(0xFF6B7280)},
     {'value': 'active', 'label': 'Active', 'color': Color(0xFF10B981)},
-    {'value': 'in_progress', 'label': 'In Progress', 'color': Color(0xFF3B82F6)},
+    {
+      'value': 'in_progress',
+      'label': 'In Progress',
+      'color': Color(0xFF3B82F6)
+    },
     {'value': 'testing', 'label': 'Testing', 'color': Color(0xFF8B5CF6)},
     {'value': 'delayed', 'label': 'Delayed', 'color': Color(0xFFEF4444)},
     {'value': 'on_hold', 'label': 'On Hold', 'color': Color(0xFFF59E0B)},
@@ -682,14 +724,17 @@ class _GroupsScreenState extends State<GroupsScreen> {
 
   Widget _buildStatusFilterMenu(AppColors c) {
     final currentStatus = _controller.selectedStatus;
-    final bool isFilterActive = currentStatus.isNotEmpty && currentStatus != 'all';
+    final bool isFilterActive =
+        currentStatus.isNotEmpty && currentStatus != 'all';
 
     return PopupMenuButton<String>(
       icon: Stack(
         alignment: Alignment.center,
         children: [
           Icon(
-            isFilterActive ? Icons.filter_alt_rounded : Icons.filter_list_rounded,
+            isFilterActive
+                ? Icons.filter_alt_rounded
+                : Icons.filter_list_rounded,
             color: isFilterActive ? c.accent : null,
             size: 22,
           ),
@@ -719,7 +764,8 @@ class _GroupsScreenState extends State<GroupsScreen> {
       onSelected: (String status) {
         _controller.setStatusFilter(status);
         final label = _getStatusLabel(status);
-        AppToast.info(status.isEmpty ? 'Showing all projects' : 'Filter: $label');
+        AppToast.info(
+            status.isEmpty ? 'Showing all projects' : 'Filter: $label');
       },
       itemBuilder: (context) {
         return [
@@ -741,7 +787,8 @@ class _GroupsScreenState extends State<GroupsScreen> {
             final val = opt['value'] as String;
             final label = opt['label'] as String;
             final color = opt['color'] as Color;
-            final isSelected = currentStatus == val || (currentStatus.isEmpty && val.isEmpty);
+            final isSelected =
+                currentStatus == val || (currentStatus.isEmpty && val.isEmpty);
 
             return PopupMenuItem<String>(
               value: val,
@@ -762,7 +809,8 @@ class _GroupsScreenState extends State<GroupsScreen> {
                       label,
                       style: TextStyle(
                         fontSize: 13.5,
-                        fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
+                        fontWeight:
+                            isSelected ? FontWeight.w700 : FontWeight.w500,
                         color: isSelected ? c.accent : c.textPrimary,
                       ),
                     ),
@@ -855,13 +903,16 @@ class _GroupsScreenState extends State<GroupsScreen> {
         onRefresh: () => _controller.fetchProjects(isRefresh: true),
         child: Column(
           children: [
-            if (_controller.selectedStatus.isNotEmpty && _controller.selectedStatus != 'all')
+            if (_controller.selectedStatus.isNotEmpty &&
+                _controller.selectedStatus != 'all')
               Container(
                 width: double.infinity,
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                 decoration: BoxDecoration(
                   color: c.accent.withAlpha(18),
-                  border: Border(bottom: BorderSide(color: c.border.withAlpha(60))),
+                  border:
+                      Border(bottom: BorderSide(color: c.border.withAlpha(60))),
                 ),
                 child: Row(
                   children: [
@@ -880,7 +931,8 @@ class _GroupsScreenState extends State<GroupsScreen> {
                       onTap: () => _controller.setStatusFilter(''),
                       borderRadius: BorderRadius.circular(12),
                       child: Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 6, vertical: 2),
                         child: Row(
                           children: [
                             Text(
@@ -892,7 +944,8 @@ class _GroupsScreenState extends State<GroupsScreen> {
                               ),
                             ),
                             const SizedBox(width: 3),
-                            Icon(Icons.close_rounded, size: 14, color: c.textMuted),
+                            Icon(Icons.close_rounded,
+                                size: 14, color: c.textMuted),
                           ],
                         ),
                       ),
@@ -923,7 +976,8 @@ class _GroupsScreenState extends State<GroupsScreen> {
     }
 
     return ListView.separated(
-      physics: const AlwaysScrollableScrollPhysics(parent: BouncingScrollPhysics()),
+      physics:
+          const AlwaysScrollableScrollPhysics(parent: BouncingScrollPhysics()),
       itemCount: projects.length,
       separatorBuilder: (_, __) => Divider(
         height: 1,
@@ -1007,9 +1061,8 @@ class _GroupsScreenState extends State<GroupsScreen> {
                         style: TextStyle(
                           color: hasUnread ? c.textPrimary : c.textMuted,
                           fontSize: 13.5,
-                          fontWeight: hasUnread
-                              ? FontWeight.w600
-                              : FontWeight.w400,
+                          fontWeight:
+                              hasUnread ? FontWeight.w600 : FontWeight.w400,
                         ),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
@@ -1029,9 +1082,8 @@ class _GroupsScreenState extends State<GroupsScreen> {
                       style: TextStyle(
                         color: hasUnread ? c.accent : c.textMuted,
                         fontSize: 12,
-                        fontWeight: hasUnread
-                            ? FontWeight.w700
-                            : FontWeight.w400,
+                        fontWeight:
+                            hasUnread ? FontWeight.w700 : FontWeight.w400,
                       ),
                     ),
                     const SizedBox(height: 5),
@@ -1103,7 +1155,8 @@ class _GroupsScreenState extends State<GroupsScreen> {
                         Expanded(
                           child: ClipRRect(
                             borderRadius: BorderRadius.all(Radius.circular(2)),
-                            child: ShimmerBox(width: double.infinity, height: 4),
+                            child:
+                                ShimmerBox(width: double.infinity, height: 4),
                           ),
                         ),
                         SizedBox(width: 12),
@@ -1154,7 +1207,9 @@ class _GroupsScreenState extends State<GroupsScreen> {
               textAlign: TextAlign.center,
               style: TextStyle(color: c.textMuted, fontSize: 14),
             ),
-            if (status.isNotEmpty && status != 'all' && _controller.searchQuery.isEmpty) ...[
+            if (status.isNotEmpty &&
+                status != 'all' &&
+                _controller.searchQuery.isEmpty) ...[
               const SizedBox(height: 16),
               OutlinedButton.icon(
                 onPressed: () => _controller.setStatusFilter(''),

@@ -117,9 +117,7 @@ class PollMessageWidget extends StatelessWidget {
               totalVotes: totalVotes,
               isClosed: isClosed,
               isMe: isMe,
-              onTap: (isClosed || onVote == null)
-                  ? null
-                  : () => onVote!(idx),
+              onTap: (isClosed || onVote == null) ? null : () => onVote!(idx),
               colors: c,
             );
           }),

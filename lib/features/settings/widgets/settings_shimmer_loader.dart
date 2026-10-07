@@ -40,11 +40,26 @@ class UserDetailsShimmerLoader extends StatelessWidget {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Container(width: 140, height: 18, decoration: BoxDecoration(color: c.pageBg, borderRadius: BorderRadius.circular(4))),
+                            Container(
+                                width: 140,
+                                height: 18,
+                                decoration: BoxDecoration(
+                                    color: c.pageBg,
+                                    borderRadius: BorderRadius.circular(4))),
                             const SizedBox(height: 8),
-                            Container(width: 90, height: 14, decoration: BoxDecoration(color: c.pageBg, borderRadius: BorderRadius.circular(4))),
+                            Container(
+                                width: 90,
+                                height: 14,
+                                decoration: BoxDecoration(
+                                    color: c.pageBg,
+                                    borderRadius: BorderRadius.circular(4))),
                             const SizedBox(height: 8),
-                            Container(width: 120, height: 14, decoration: BoxDecoration(color: c.pageBg, borderRadius: BorderRadius.circular(4))),
+                            Container(
+                                width: 120,
+                                height: 14,
+                                decoration: BoxDecoration(
+                                    color: c.pageBg,
+                                    borderRadius: BorderRadius.circular(4))),
                           ],
                         ),
                       ),
@@ -55,9 +70,19 @@ class UserDetailsShimmerLoader extends StatelessWidget {
                   const SizedBox(height: 14),
                   Row(
                     children: [
-                      Expanded(child: Container(height: 36, decoration: BoxDecoration(color: c.pageBg, borderRadius: BorderRadius.circular(8)))),
+                      Expanded(
+                          child: Container(
+                              height: 36,
+                              decoration: BoxDecoration(
+                                  color: c.pageBg,
+                                  borderRadius: BorderRadius.circular(8)))),
                       const SizedBox(width: 12),
-                      Expanded(child: Container(height: 36, decoration: BoxDecoration(color: c.pageBg, borderRadius: BorderRadius.circular(8)))),
+                      Expanded(
+                          child: Container(
+                              height: 36,
+                              decoration: BoxDecoration(
+                                  color: c.pageBg,
+                                  borderRadius: BorderRadius.circular(8)))),
                     ],
                   ),
                 ],
@@ -76,25 +101,54 @@ class UserDetailsShimmerLoader extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Container(width: 110, height: 16, decoration: BoxDecoration(color: c.pageBg, borderRadius: BorderRadius.circular(4))),
+                  Container(
+                      width: 110,
+                      height: 16,
+                      decoration: BoxDecoration(
+                          color: c.pageBg,
+                          borderRadius: BorderRadius.circular(4))),
                   const SizedBox(height: 14),
                   Row(
                     children: [
-                      Expanded(child: Container(height: 52, decoration: BoxDecoration(color: c.pageBg, borderRadius: BorderRadius.circular(10)))),
+                      Expanded(
+                          child: Container(
+                              height: 52,
+                              decoration: BoxDecoration(
+                                  color: c.pageBg,
+                                  borderRadius: BorderRadius.circular(10)))),
                       const SizedBox(width: 8),
-                      Expanded(child: Container(height: 52, decoration: BoxDecoration(color: c.pageBg, borderRadius: BorderRadius.circular(10)))),
+                      Expanded(
+                          child: Container(
+                              height: 52,
+                              decoration: BoxDecoration(
+                                  color: c.pageBg,
+                                  borderRadius: BorderRadius.circular(10)))),
                     ],
                   ),
                   const SizedBox(height: 8),
                   Row(
                     children: [
-                      Expanded(child: Container(height: 52, decoration: BoxDecoration(color: c.pageBg, borderRadius: BorderRadius.circular(10)))),
+                      Expanded(
+                          child: Container(
+                              height: 52,
+                              decoration: BoxDecoration(
+                                  color: c.pageBg,
+                                  borderRadius: BorderRadius.circular(10)))),
                       const SizedBox(width: 8),
-                      Expanded(child: Container(height: 52, decoration: BoxDecoration(color: c.pageBg, borderRadius: BorderRadius.circular(10)))),
+                      Expanded(
+                          child: Container(
+                              height: 52,
+                              decoration: BoxDecoration(
+                                  color: c.pageBg,
+                                  borderRadius: BorderRadius.circular(10)))),
                     ],
                   ),
                   const SizedBox(height: 12),
-                  Container(height: 48, decoration: BoxDecoration(color: c.pageBg, borderRadius: BorderRadius.circular(10))),
+                  Container(
+                      height: 48,
+                      decoration: BoxDecoration(
+                          color: c.pageBg,
+                          borderRadius: BorderRadius.circular(10))),
                 ],
               ),
             ),
@@ -111,11 +165,24 @@ class UserDetailsShimmerLoader extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Container(width: 100, height: 16, decoration: BoxDecoration(color: c.pageBg, borderRadius: BorderRadius.circular(4))),
+                  Container(
+                      width: 100,
+                      height: 16,
+                      decoration: BoxDecoration(
+                          color: c.pageBg,
+                          borderRadius: BorderRadius.circular(4))),
                   const SizedBox(height: 12),
-                  Container(height: 48, decoration: BoxDecoration(color: c.pageBg, borderRadius: BorderRadius.circular(10))),
+                  Container(
+                      height: 48,
+                      decoration: BoxDecoration(
+                          color: c.pageBg,
+                          borderRadius: BorderRadius.circular(10))),
                   const SizedBox(height: 8),
-                  Container(height: 48, decoration: BoxDecoration(color: c.pageBg, borderRadius: BorderRadius.circular(10))),
+                  Container(
+                      height: 48,
+                      decoration: BoxDecoration(
+                          color: c.pageBg,
+                          borderRadius: BorderRadius.circular(10))),
                 ],
               ),
             ),

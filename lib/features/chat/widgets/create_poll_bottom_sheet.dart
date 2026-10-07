@@ -344,9 +344,8 @@ class _CreatePollBottomSheetState extends State<CreatePollBottomSheet>
                 // Cancel
                 Expanded(
                   child: OutlinedButton(
-                    onPressed: _isSending
-                        ? null
-                        : () => Navigator.of(context).pop(),
+                    onPressed:
+                        _isSending ? null : () => Navigator.of(context).pop(),
                     style: OutlinedButton.styleFrom(
                       padding: const EdgeInsets.symmetric(vertical: 13),
                       side: BorderSide(color: c.border),

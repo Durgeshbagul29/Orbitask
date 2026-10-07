@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import '../../../app_state.dart';
+import 'package:sarachat/app/app_state.dart';
 import '../../../core/storage/session_manager.dart';
 import '../../../theme.dart';
 import '../../auth/services/auth_service.dart';
 import '../../../screens/auth/login_screen.dart';
-import '../../../utils/app_toast.dart';
+import 'package:sarachat/core/utils/app_toast.dart';
 import '../controllers/settings_controller.dart';
 import '../widgets/avatar_section.dart';
 import '../widgets/password_section.dart';
@@ -20,7 +20,8 @@ class SettingsScreen extends StatefulWidget {
   State<SettingsScreen> createState() => _SettingsScreenState();
 }
 
-class _SettingsScreenState extends State<SettingsScreen> with SingleTickerProviderStateMixin {
+class _SettingsScreenState extends State<SettingsScreen>
+    with SingleTickerProviderStateMixin {
   late final SettingsController _controller;
   int _selectedTabIndex = 0;
 
@@ -90,7 +91,9 @@ class _SettingsScreenState extends State<SettingsScreen> with SingleTickerProvid
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogCtx),
-            child: Text('Cancel', style: TextStyle(color: c.textMuted, fontWeight: FontWeight.w600)),
+            child: Text('Cancel',
+                style:
+                    TextStyle(color: c.textMuted, fontWeight: FontWeight.w600)),
           ),
           ElevatedButton(
             onPressed: () async {
@@ -108,9 +111,11 @@ class _SettingsScreenState extends State<SettingsScreen> with SingleTickerProvid
               foregroundColor: Colors.white,
               elevation: 0,
               padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+              shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(10)),
             ),
-            child: const Text('Sign Out', style: TextStyle(fontWeight: FontWeight.w600)),
+            child: const Text('Sign Out',
+                style: TextStyle(fontWeight: FontWeight.w600)),
           ),
         ],
       ),
@@ -180,7 +185,8 @@ class _SettingsScreenState extends State<SettingsScreen> with SingleTickerProvid
                 Padding(
                   padding: const EdgeInsets.only(right: 8),
                   child: IconButton(
-                    icon: Icon(Icons.sync_rounded, color: c.textMuted, size: 20),
+                    icon:
+                        Icon(Icons.sync_rounded, color: c.textMuted, size: 20),
                     tooltip: 'Sync with server',
                     onPressed: () {
                       AppStateScope.of(context).syncWithSession();
@@ -319,7 +325,8 @@ class _SettingsScreenState extends State<SettingsScreen> with SingleTickerProvid
                   left: 16,
                   bottom: 8,
                   child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                     decoration: BoxDecoration(
                       color: Colors.black.withValues(alpha: 0.25),
                       borderRadius: BorderRadius.circular(6),
@@ -384,11 +391,13 @@ class _SettingsScreenState extends State<SettingsScreen> with SingleTickerProvid
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2.5),
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 8, vertical: 2.5),
                             decoration: BoxDecoration(
                               color: c.accentSoft,
                               borderRadius: BorderRadius.circular(6),
-                              border: Border.all(color: c.accent.withValues(alpha: 0.25)),
+                              border: Border.all(
+                                  color: c.accent.withValues(alpha: 0.25)),
                             ),
                             child: Text(
                               role.toUpperCase(),
@@ -419,7 +428,8 @@ class _SettingsScreenState extends State<SettingsScreen> with SingleTickerProvid
                       Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Icon(Icons.mail_outline_rounded, size: 13, color: c.textMuted),
+                          Icon(Icons.mail_outline_rounded,
+                              size: 13, color: c.textMuted),
                           const SizedBox(width: 5),
                           Text(
                             email,
@@ -490,7 +500,8 @@ class _SettingsScreenState extends State<SettingsScreen> with SingleTickerProvid
                       tab.title,
                       style: TextStyle(
                         fontSize: 12.5,
-                        fontWeight: isSelected ? FontWeight.w700 : FontWeight.w600,
+                        fontWeight:
+                            isSelected ? FontWeight.w700 : FontWeight.w600,
                         color: isSelected ? Colors.white : c.textMuted,
                         fontFamily: 'Sora',
                       ),
@@ -547,7 +558,8 @@ class _SettingsScreenState extends State<SettingsScreen> with SingleTickerProvid
             border: Border.all(color: c.border.withValues(alpha: 0.7)),
           ),
           child: ListTile(
-            contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 2),
+            contentPadding:
+                const EdgeInsets.symmetric(horizontal: 16, vertical: 2),
             leading: Container(
               width: 36,
               height: 36,
@@ -570,7 +582,8 @@ class _SettingsScreenState extends State<SettingsScreen> with SingleTickerProvid
               'Safely end active session on this device',
               style: TextStyle(color: c.textMuted, fontSize: 11.5),
             ),
-            trailing: Icon(Icons.chevron_right_rounded, color: c.danger.withValues(alpha: 0.6), size: 20),
+            trailing: Icon(Icons.chevron_right_rounded,
+                color: c.danger.withValues(alpha: 0.6), size: 20),
             onTap: () => _confirmSignOut(context),
           ),
         ),

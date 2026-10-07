@@ -40,7 +40,8 @@ class _PasswordSectionState extends State<PasswordSection> {
     if (minLen) score++;
     if (numOrSym) score++;
     if (password.length >= 12) score++;
-    if (RegExp(r'[A-Z]').hasMatch(password) && RegExp(r'[a-z]').hasMatch(password)) score++;
+    if (RegExp(r'[A-Z]').hasMatch(password) &&
+        RegExp(r'[a-z]').hasMatch(password)) score++;
 
     if (mounted) {
       setState(() {
@@ -110,7 +111,8 @@ class _PasswordSectionState extends State<PasswordSection> {
                   color: c.accent,
                   borderRadius: BorderRadius.circular(10),
                 ),
-                child: const Icon(Icons.shield_rounded, color: Colors.white, size: 20),
+                child: const Icon(Icons.shield_rounded,
+                    color: Colors.white, size: 20),
               ),
               const SizedBox(width: 12),
               Expanded(
@@ -207,7 +209,9 @@ class _PasswordSectionState extends State<PasswordSection> {
                         height: 4,
                         margin: const EdgeInsets.symmetric(horizontal: 2),
                         decoration: BoxDecoration(
-                          color: isActive ? _getStrengthColor() : c.border.withValues(alpha: 0.6),
+                          color: isActive
+                              ? _getStrengthColor()
+                              : c.border.withValues(alpha: 0.6),
                           borderRadius: BorderRadius.circular(2),
                         ),
                       ),
@@ -319,7 +323,8 @@ class _PasswordSectionState extends State<PasswordSection> {
     );
   }
 
-  Widget _buildFieldLabel(AppColors c, String label, {bool isRequired = false}) {
+  Widget _buildFieldLabel(AppColors c, String label,
+      {bool isRequired = false}) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 6, left: 2),
       child: Row(
@@ -382,7 +387,8 @@ class _PasswordSectionState extends State<PasswordSection> {
             ),
             decoration: InputDecoration(
               isDense: true,
-              contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+              contentPadding:
+                  const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
               border: InputBorder.none,
               focusedBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(12),
@@ -408,7 +414,9 @@ class _PasswordSectionState extends State<PasswordSection> {
               ),
               suffixIcon: IconButton(
                 icon: Icon(
-                  isObscured ? Icons.visibility_off_rounded : Icons.visibility_rounded,
+                  isObscured
+                      ? Icons.visibility_off_rounded
+                      : Icons.visibility_rounded,
                   color: c.textMuted,
                   size: 18,
                 ),
@@ -423,7 +431,8 @@ class _PasswordSectionState extends State<PasswordSection> {
             padding: const EdgeInsets.only(left: 4),
             child: Text(
               errorText,
-              style: TextStyle(color: c.danger, fontSize: 11.5, fontWeight: FontWeight.w500),
+              style: TextStyle(
+                  color: c.danger, fontSize: 11.5, fontWeight: FontWeight.w500),
             ),
           ),
         ],
@@ -439,9 +448,13 @@ class _PasswordSectionState extends State<PasswordSection> {
     return Row(
       children: [
         Icon(
-          isMet ? Icons.check_circle_rounded : Icons.radio_button_unchecked_rounded,
+          isMet
+              ? Icons.check_circle_rounded
+              : Icons.radio_button_unchecked_rounded,
           size: 14,
-          color: isMet ? const Color(0xFF10B981) : c.textMuted.withValues(alpha: 0.6),
+          color: isMet
+              ? const Color(0xFF10B981)
+              : c.textMuted.withValues(alpha: 0.6),
         ),
         const SizedBox(width: 8),
         Expanded(

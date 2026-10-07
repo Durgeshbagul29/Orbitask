@@ -6,7 +6,8 @@ enum _ToastType { success, error, info, warning }
 class AppToast {
   AppToast._();
 
-  static final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
+  static final GlobalKey<NavigatorState> navigatorKey =
+      GlobalKey<NavigatorState>();
   static OverlayEntry? _currentEntry;
   static Timer? _dismissTimer;
 
@@ -127,7 +128,8 @@ class _ToastWidgetState extends State<_ToastWidget>
             child: GestureDetector(
               onTap: widget.onDismiss,
               child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                 decoration: BoxDecoration(
                   color: bg,
                   borderRadius: BorderRadius.circular(12),

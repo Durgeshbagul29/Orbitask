@@ -1,5 +1,5 @@
 import 'package:flutter/foundation.dart';
-import '../../../constants/api_endpoints.dart';
+import 'package:sarachat/core/config/api_endpoints.dart';
 import '../../../core/network/api_client.dart';
 import '../models/project_file_model.dart';
 import '../../chat/services/media_download_service.dart';
@@ -30,7 +30,8 @@ class FileService {
     debugPrint('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
     debugPrint('📁 [FileService] GET FILES API REQUEST');
     debugPrint('🌐 Method & URL: GET $endpoint');
-    debugPrint('🏷️ Project Filter: ${hasProject ? "Project ID: $projectId" : "All Projects"}');
+    debugPrint(
+        '🏷️ Project Filter: ${hasProject ? "Project ID: $projectId" : "All Projects"}');
     debugPrint('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
 
     try {
@@ -39,11 +40,13 @@ class FileService {
 
       debugPrint('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
       debugPrint('✅ [FileService] GET FILES API SUCCESS');
-      debugPrint('📥 Status: ${responseMap['success']} | Message: "${responseMap['message']}"');
+      debugPrint(
+          '📥 Status: ${responseMap['success']} | Message: "${responseMap['message']}"');
       debugPrint('📊 Total Files Retrieved: ${response.data.length}');
       for (int i = 0; i < response.data.length && i < 5; i++) {
         final f = response.data[i];
-        debugPrint('   • [#${f.id}] "${f.name}" (${f.formattedSize}, ${f.category}, project: ${f.project?.name ?? f.projectId})');
+        debugPrint(
+            '   • [#${f.id}] "${f.name}" (${f.formattedSize}, ${f.category}, project: ${f.project?.name ?? f.projectId})');
       }
       if (response.data.length > 5) {
         debugPrint('   • ... and ${response.data.length - 5} more files');
@@ -57,11 +60,15 @@ class FileService {
       debugPrint('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
 
       // If "All Projects" failed (backend missing accessibleProjectIds method) and we have project IDs:
-      if (!hasProject && fallbackProjectIds != null && fallbackProjectIds.isNotEmpty) {
+      if (!hasProject &&
+          fallbackProjectIds != null &&
+          fallbackProjectIds.isNotEmpty) {
         try {
-          debugPrint('🔄 [FileService] Gracefully falling back to aggregating files across ${fallbackProjectIds.length} accessible projects in parallel...');
+          debugPrint(
+              '🔄 [FileService] Gracefully falling back to aggregating files across ${fallbackProjectIds.length} accessible projects in parallel...');
           final results = await Future.wait(
-            fallbackProjectIds.map((pid) => getFiles(projectId: pid).catchError((_) => <ProjectFileModel>[])),
+            fallbackProjectIds.map((pid) => getFiles(projectId: pid)
+                .catchError((_) => <ProjectFileModel>[])),
           );
           final seen = <int>{};
           final merged = <ProjectFileModel>[];
@@ -72,10 +79,12 @@ class FileService {
               }
             }
           }
-          debugPrint('✅ [FileService] Aggregation successful: ${merged.length} files aggregated across projects');
+          debugPrint(
+              '✅ [FileService] Aggregation successful: ${merged.length} files aggregated across projects');
           return merged;
         } catch (fallbackError) {
-          debugPrint('⚠️ [FileService] Fallback aggregation failed: $fallbackError');
+          debugPrint(
+              '⚠️ [FileService] Fallback aggregation failed: $fallbackError');
         }
       }
 
@@ -101,13 +110,15 @@ class FileService {
 
       debugPrint('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
       debugPrint('✅ [FileService] GET FILE DETAILS API SUCCESS');
-      debugPrint('📥 Status: ${responseMap['success']} | Message: "${responseMap['message']}"');
+      debugPrint(
+          '📥 Status: ${responseMap['success']} | Message: "${responseMap['message']}"');
       debugPrint('📄 File Details:');
       debugPrint('   • ID: ${file.id}');
       debugPrint('   • Name: "${file.name}"');
       debugPrint('   • Category: ${file.category} | MIME: ${file.mimeType}');
       debugPrint('   • Size: ${file.formattedSize} (${file.size} bytes)');
-      debugPrint('   • Flags: is_image=${file.isImage}, is_pdf=${file.isPdf}, is_text=${file.isText}');
+      debugPrint(
+          '   • Flags: is_image=${file.isImage}, is_pdf=${file.isPdf}, is_text=${file.isText}');
       debugPrint('   • Uploaded By: ${file.uploader?.name ?? "N/A"}');
       debugPrint('   • Download URL: ${file.downloadUrl}');
       debugPrint('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
@@ -131,13 +142,15 @@ class FileService {
       throw Exception('No valid download URL available for this file.');
     }
 
-    final downloadUrl = file.downloadUrl.isNotEmpty ? file.downloadUrl : targetUrl;
+    final downloadUrl =
+        file.downloadUrl.isNotEmpty ? file.downloadUrl : targetUrl;
     final mediaType = _mapCategoryToMediaType(file);
 
     debugPrint('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
     debugPrint('⬇️ [FileService] DOWNLOAD FILE API REQUEST');
     debugPrint('🌐 Download URL: $downloadUrl');
-    debugPrint('📦 Target File: [#${file.id}] "${file.name}" (${file.formattedSize})');
+    debugPrint(
+        '📦 Target File: [#${file.id}] "${file.name}" (${file.formattedSize})');
     debugPrint('📂 Storage Category: $mediaType');
     debugPrint('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
 
@@ -229,7 +242,8 @@ class FileService {
 
       debugPrint('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
       debugPrint('✅ [FileService] UPLOAD FILE API SUCCESS');
-      debugPrint('📥 Status: ${responseMap['success']} | Message: "${responseMap['message']}"');
+      debugPrint(
+          '📥 Status: ${responseMap['success']} | Message: "${responseMap['message']}"');
       debugPrint('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
 
       final rawData = responseMap['data'];
@@ -238,7 +252,8 @@ class FileService {
       } else if (rawData is Map<String, dynamic>) {
         return ProjectFileModel.fromJson(rawData);
       } else {
-        throw const FormatException('Invalid server response format for uploaded file.');
+        throw const FormatException(
+            'Invalid server response format for uploaded file.');
       }
     } catch (e) {
       debugPrint('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
@@ -264,7 +279,8 @@ class FileService {
 
       debugPrint('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
       debugPrint('✅ [FileService] DELETE FILE API SUCCESS');
-      debugPrint('📥 Status: ${responseMap['success']} | Message: "${responseMap['message']}"');
+      debugPrint(
+          '📥 Status: ${responseMap['success']} | Message: "${responseMap['message']}"');
       debugPrint('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
 
       return responseMap['success'] == true;

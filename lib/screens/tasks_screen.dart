@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 import '../theme.dart';
-import '../app_state.dart';
+import 'package:sarachat/app/app_state.dart';
 import '../widgets/avatar.dart';
 import '../widgets/pills.dart';
 import '../widgets/shimmer_loading.dart';
-import '../utils/app_toast.dart';
+import 'package:sarachat/core/utils/app_toast.dart';
 import '../features/tasks/controllers/task_controller.dart';
 import '../features/tasks/models/task_model.dart';
 import '../features/tasks/widgets/task_filter_sheet.dart';
 import '../features/tasks/task_details_screen.dart';
 import '../features/projects/controllers/project_controller.dart';
-import '../main.dart';
+import 'package:sarachat/app/app.dart';
 import '../core/error/app_exception.dart';
 import 'create_task_screen.dart';
 import 'calendar_screen.dart';
@@ -242,8 +242,8 @@ class _TasksScreenState extends State<TasksScreen> with RouteAware {
                       final isSelected =
                           s.toLowerCase() == task.statusDisplay.toLowerCase();
                       return ListTile(
-                        contentPadding:
-                            const EdgeInsets.symmetric(horizontal: 20, vertical: 2),
+                        contentPadding: const EdgeInsets.symmetric(
+                            horizontal: 20, vertical: 2),
                         leading: StatusPill(s),
                         title: Text(
                           s,
@@ -293,7 +293,9 @@ class _TasksScreenState extends State<TasksScreen> with RouteAware {
       builder: (ctx) {
         return StatefulBuilder(
           builder: (context, setSheetState) {
-            final isEnabled = (selectedStatus != null || selectedPriority != null) && !isUpdating;
+            final isEnabled =
+                (selectedStatus != null || selectedPriority != null) &&
+                    !isUpdating;
 
             return PopScope(
               canPop: !isUpdating,
@@ -304,7 +306,8 @@ class _TasksScreenState extends State<TasksScreen> with RouteAware {
                 padding: const EdgeInsets.fromLTRB(20, 14, 20, 24),
                 decoration: BoxDecoration(
                   color: c.surface,
-                  borderRadius: const BorderRadius.vertical(top: Radius.circular(22)),
+                  borderRadius:
+                      const BorderRadius.vertical(top: Radius.circular(22)),
                 ),
                 child: SafeArea(
                   child: SingleChildScrollView(
@@ -331,7 +334,10 @@ class _TasksScreenState extends State<TasksScreen> with RouteAware {
                                 color: c.accent.withAlpha(25),
                                 borderRadius: BorderRadius.circular(8),
                               ),
-                              child: Icon(Icons.drive_file_rename_outline_rounded, color: c.accent, size: 20),
+                              child: Icon(
+                                  Icons.drive_file_rename_outline_rounded,
+                                  color: c.accent,
+                                  size: 20),
                             ),
                             const SizedBox(width: 12),
                             Expanded(
@@ -348,14 +354,16 @@ class _TasksScreenState extends State<TasksScreen> with RouteAware {
                                   ),
                                   Text(
                                     'Select status and/or priority to apply',
-                                    style: TextStyle(color: c.textMuted, fontSize: 13),
+                                    style: TextStyle(
+                                        color: c.textMuted, fontSize: 13),
                                   ),
                                 ],
                               ),
                             ),
                             IconButton(
                               icon: const Icon(Icons.close_rounded, size: 20),
-                              onPressed: isUpdating ? null : () => Navigator.pop(ctx),
+                              onPressed:
+                                  isUpdating ? null : () => Navigator.pop(ctx),
                             ),
                           ],
                         ),
@@ -390,13 +398,15 @@ class _TasksScreenState extends State<TasksScreen> with RouteAware {
                               selectedColor: sColor.withAlpha(45),
                               labelStyle: TextStyle(
                                 color: isSel ? sColor : c.textPrimary,
-                                fontWeight: isSel ? FontWeight.w700 : FontWeight.w500,
+                                fontWeight:
+                                    isSel ? FontWeight.w700 : FontWeight.w500,
                                 fontSize: 13,
                               ),
                               backgroundColor: c.pageBg,
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(16),
-                                side: BorderSide(color: isSel ? sColor : c.border),
+                                side: BorderSide(
+                                    color: isSel ? sColor : c.border),
                               ),
                               onSelected: isUpdating
                                   ? null
@@ -437,13 +447,15 @@ class _TasksScreenState extends State<TasksScreen> with RouteAware {
                               selectedColor: pColor.withAlpha(45),
                               labelStyle: TextStyle(
                                 color: isSel ? pColor : c.textPrimary,
-                                fontWeight: isSel ? FontWeight.w700 : FontWeight.w500,
+                                fontWeight:
+                                    isSel ? FontWeight.w700 : FontWeight.w500,
                                 fontSize: 13,
                               ),
                               backgroundColor: c.pageBg,
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(16),
-                                side: BorderSide(color: isSel ? pColor : c.border),
+                                side: BorderSide(
+                                    color: isSel ? pColor : c.border),
                               ),
                               onSelected: isUpdating
                                   ? null
@@ -465,10 +477,13 @@ class _TasksScreenState extends State<TasksScreen> with RouteAware {
                                     setSheetState(() {
                                       isUpdating = true;
                                     });
-                                    debugPrint('🔘 [TasksScreen] User tapped Apply Changes in Bulk Update Sheet');
-                                    debugPrint('   - Status: $selectedStatus, Priority: $selectedPriority');
+                                    debugPrint(
+                                        '🔘 [TasksScreen] User tapped Apply Changes in Bulk Update Sheet');
+                                    debugPrint(
+                                        '   - Status: $selectedStatus, Priority: $selectedPriority');
                                     try {
-                                      final res = await _controller.bulkUpdateTasks(
+                                      final res =
+                                          await _controller.bulkUpdateTasks(
                                         ids: selectedIds,
                                         status: selectedStatus,
                                         priority: selectedPriority,
@@ -476,29 +491,40 @@ class _TasksScreenState extends State<TasksScreen> with RouteAware {
                                       if (ctx.mounted) {
                                         Navigator.pop(ctx);
                                       }
-                                      final updatedCount = (res['data'] is Map) ? res['data']['updated_count'] : null;
+                                      final updatedCount = (res['data'] is Map)
+                                          ? res['data']['updated_count']
+                                          : null;
                                       final msg = res['message']?.toString() ??
-                                          (updatedCount != null ? 'Bulk updated $updatedCount tasks' : 'Bulk updated tasks successfully');
-                                      debugPrint('🎉 [TasksScreen] Bulk Update Toast: "$msg"');
+                                          (updatedCount != null
+                                              ? 'Bulk updated $updatedCount tasks'
+                                              : 'Bulk updated tasks successfully');
+                                      debugPrint(
+                                          '🎉 [TasksScreen] Bulk Update Toast: "$msg"');
                                       AppToast.success(msg);
                                     } catch (e) {
-                                      debugPrint('⚠️ [TasksScreen] Bulk Update caught error: $e');
+                                      debugPrint(
+                                          '⚠️ [TasksScreen] Bulk Update caught error: $e');
                                       if (ctx.mounted) {
                                         Navigator.pop(ctx);
                                       }
                                       final is404 = e is AppException &&
                                           (e.statusCode == 404 ||
-                                              e.message.toLowerCase().contains('not found'));
+                                              e.message
+                                                  .toLowerCase()
+                                                  .contains('not found'));
                                       final errorMsg = is404
                                           ? 'Some tasks were already removed. Task list refreshed.'
-                                          : (e is AppException ? e.message : 'Failed to bulk update tasks');
+                                          : (e is AppException
+                                              ? e.message
+                                              : 'Failed to bulk update tasks');
                                       AppToast.error(errorMsg);
                                     }
                                   },
                             style: ElevatedButton.styleFrom(
                               backgroundColor: c.accent,
                               foregroundColor: Colors.white,
-                              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                              shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(10)),
                             ),
                             child: isUpdating
                                 ? const SizedBox(
@@ -511,7 +537,9 @@ class _TasksScreenState extends State<TasksScreen> with RouteAware {
                                   )
                                 : const Text(
                                     'Apply Changes',
-                                    style: TextStyle(fontWeight: FontWeight.w700, fontSize: 15),
+                                    style: TextStyle(
+                                        fontWeight: FontWeight.w700,
+                                        fontSize: 15),
                                   ),
                           ),
                         ),
@@ -530,7 +558,8 @@ class _TasksScreenState extends State<TasksScreen> with RouteAware {
   void _showBulkDeleteDialog() {
     final c = context.colors;
     final selectedIds = _controller.selectedTaskIds.toList();
-    final count = selectedIds.isNotEmpty ? selectedIds.length : _controller.selectedCount;
+    final count =
+        selectedIds.isNotEmpty ? selectedIds.length : _controller.selectedCount;
     bool isDeleting = false;
 
     showDialog(
@@ -543,7 +572,8 @@ class _TasksScreenState extends State<TasksScreen> with RouteAware {
               canPop: !isDeleting,
               child: AlertDialog(
                 backgroundColor: c.surface,
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(16)),
                 titlePadding: const EdgeInsets.fromLTRB(20, 20, 20, 8),
                 contentPadding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
                 actionsPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
@@ -555,7 +585,8 @@ class _TasksScreenState extends State<TasksScreen> with RouteAware {
                         color: const Color(0xFFEF4444).withAlpha(25),
                         borderRadius: BorderRadius.circular(8),
                       ),
-                      child: const Icon(Icons.delete_outline_rounded, color: Color(0xFFEF4444), size: 20),
+                      child: const Icon(Icons.delete_outline_rounded,
+                          color: Color(0xFFEF4444), size: 20),
                     ),
                     const SizedBox(width: 12),
                     Expanded(
@@ -586,7 +617,8 @@ class _TasksScreenState extends State<TasksScreen> with RouteAware {
                             setDialogState(() {
                               isDeleting = true;
                             });
-                            debugPrint('🔘 [TasksScreen] User confirmed Bulk Delete for $count tasks (IDs: $selectedIds)');
+                            debugPrint(
+                                '🔘 [TasksScreen] User confirmed Bulk Delete for $count tasks (IDs: $selectedIds)');
                             try {
                               final res = await _controller.bulkDeleteTasks(
                                 ids: selectedIds,
@@ -594,30 +626,42 @@ class _TasksScreenState extends State<TasksScreen> with RouteAware {
                               if (ctx.mounted) {
                                 Navigator.pop(ctx);
                               }
-                              final deletedCount = (res['data'] is Map) ? res['data']['deleted_count'] : null;
+                              final deletedCount = (res['data'] is Map)
+                                  ? res['data']['deleted_count']
+                                  : null;
                               final msg = res['message']?.toString() ??
-                                  (deletedCount != null ? 'Bulk deleted $deletedCount tasks' : 'Bulk deleted tasks successfully');
-                              debugPrint('🎉 [TasksScreen] Bulk Delete Toast: "$msg"');
+                                  (deletedCount != null
+                                      ? 'Bulk deleted $deletedCount tasks'
+                                      : 'Bulk deleted tasks successfully');
+                              debugPrint(
+                                  '🎉 [TasksScreen] Bulk Delete Toast: "$msg"');
                               AppToast.success(msg);
                             } catch (e) {
-                              debugPrint('⚠️ [TasksScreen] Bulk Delete caught error: $e');
+                              debugPrint(
+                                  '⚠️ [TasksScreen] Bulk Delete caught error: $e');
                               if (ctx.mounted) {
                                 Navigator.pop(ctx);
                               }
                               final is404 = e is AppException &&
                                   (e.statusCode == 404 ||
-                                      e.message.toLowerCase().contains('not found'));
+                                      e.message
+                                          .toLowerCase()
+                                          .contains('not found'));
                               final errorMsg = is404
                                   ? 'Selected tasks were already removed. Task list refreshed.'
-                                  : (e is AppException ? e.message : 'Failed to bulk delete tasks');
+                                  : (e is AppException
+                                      ? e.message
+                                      : 'Failed to bulk delete tasks');
                               AppToast.error(errorMsg);
                             }
                           },
                     style: ElevatedButton.styleFrom(
                       backgroundColor: const Color(0xFFEF4444),
                       foregroundColor: Colors.white,
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-                      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
+                      shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(10)),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 18, vertical: 10),
                     ),
                     child: isDeleting
                         ? const SizedBox(
@@ -625,10 +669,12 @@ class _TasksScreenState extends State<TasksScreen> with RouteAware {
                             height: 18,
                             child: CircularProgressIndicator(
                               strokeWidth: 2,
-                              valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+                              valueColor:
+                                  AlwaysStoppedAnimation<Color>(Colors.white),
                             ),
                           )
-                        : const Text('Delete', style: TextStyle(fontWeight: FontWeight.w700)),
+                        : const Text('Delete',
+                            style: TextStyle(fontWeight: FontWeight.w700)),
                   ),
                 ],
               ),
@@ -658,340 +704,367 @@ class _TasksScreenState extends State<TasksScreen> with RouteAware {
       },
       child: Scaffold(
         backgroundColor: c.pageBg,
-      appBar: AppBar(
-        toolbarHeight: _controller.isSelectionMode ? 54 : null,
-        leadingWidth: _isSearching ? 42 : null,
-        titleSpacing: (_isSearching || _controller.isSelectionMode) ? 0 : NavigationToolbar.kMiddleSpacing,
-        leading: _controller.isSelectionMode
-            ? IconButton(
-                icon: const Icon(Icons.close_rounded, size: 22),
-                tooltip: 'Exit Selection',
-                onPressed: () => _controller.exitSelectionMode(),
-              )
-            : (_isSearching
-                ? IconButton(
-                    icon: const Icon(Icons.arrow_back_ios_new_rounded, size: 18),
-                    tooltip: 'Back',
-                    splashRadius: 20,
-                    padding: EdgeInsets.zero,
-                    constraints: const BoxConstraints(minWidth: 40, minHeight: 40),
-                    onPressed: _stopSearch,
-                  )
-                : null),
-        title: _controller.isSelectionMode
-            ? Text(
-                '${_controller.selectedCount} selected',
-                style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 18),
-              )
-            : (_isSearching
-                ? Container(
-                    height: 40,
-                    margin: const EdgeInsets.only(left: 4, right: 8),
-                    decoration: BoxDecoration(
-                      color: Colors.transparent,
-                      borderRadius: BorderRadius.circular(10),
-                      border: Border.all(
-                        color: c.border,
-                        width: 1,
-                      ),
-                    ),
-                    child: TextField(
-                      controller: _searchController,
-                      focusNode: _searchFocusNode,
-                      textAlignVertical: TextAlignVertical.center,
-                      style: TextStyle(
-                        color: c.textPrimary,
-                        fontSize: 14.5,
-                        fontWeight: FontWeight.w500,
-                      ),
-                      decoration: InputDecoration(
-                        isDense: true,
-                        contentPadding: const EdgeInsets.symmetric(horizontal: 10, vertical: 0),
-                        hintText: 'Search tasks or projects...',
-                        hintStyle: TextStyle(
-                          color: c.textMuted.withAlpha(170),
-                          fontSize: 13.5,
-                          fontWeight: FontWeight.w400,
-                        ),
-                        border: InputBorder.none,
-                        focusedBorder: InputBorder.none,
-                        enabledBorder: InputBorder.none,
-                        prefixIcon: Icon(Icons.search_rounded, size: 19, color: c.textMuted),
-                        prefixIconConstraints: const BoxConstraints(minWidth: 36, minHeight: 36),
-                        suffixIcon: _searchController.text.isNotEmpty
-                            ? GestureDetector(
-                                onTap: () {
-                                  _searchController.clear();
-                                  _controller.clearSearch();
-                                  setState(() {});
-                                },
-                                child: Padding(
-                                  padding: const EdgeInsets.all(9.0),
-                                  child: Icon(
-                                    Icons.close_rounded,
-                                    size: 16,
-                                    color: c.textMuted,
-                                  ),
-                                ),
-                              )
-                            : null,
-                        suffixIconConstraints: const BoxConstraints(minWidth: 34, minHeight: 34),
-                      ),
-                      onChanged: (val) {
-                        _controller.setSearchQuery(val);
-                        setState(() {});
-                      },
-                    ),
-                  )
-                : const Text(
-                    'Tasks',
-                    style: TextStyle(fontWeight: FontWeight.w700, fontSize: 20),
-                  )),
-        actions: [
-          if (_controller.isSelectionMode) ...[
-            // Select All / Deselect All
-            IconButton(
-              icon: Icon(
-                _controller.tasks.isNotEmpty &&
-                        _controller.tasks.every((t) => _controller.isTaskSelected(t.id))
-                    ? Icons.deselect_rounded
-                    : Icons.select_all_rounded,
-                size: 22,
-              ),
-              tooltip: _controller.tasks.isNotEmpty &&
-                      _controller.tasks.every((t) => _controller.isTaskSelected(t.id))
-                  ? 'Deselect All'
-                  : 'Select All',
-              onPressed: () => _controller.toggleSelectAll(),
-            ),
-
-            // Bulk Update Action
-            IconButton(
-              icon: const Icon(Icons.drive_file_rename_outline_rounded, size: 22),
-              tooltip: 'Bulk Update',
-              onPressed: _controller.selectedCount == 0 || _controller.isBulkActionLoading
-                  ? null
-                  : _showBulkUpdateSheet,
-            ),
-
-            // Bulk Delete Action
-            IconButton(
-              icon: const Icon(Icons.delete_outline_rounded, size: 22, color: Color(0xFFEF4444)),
-              tooltip: 'Bulk Delete',
-              onPressed: _controller.selectedCount == 0 || _controller.isBulkActionLoading
-                  ? null
-                  : _showBulkDeleteDialog,
-            ),
-          ] else if (!_isSearching) ...[
-            // Search Icon
-            IconButton(
-              icon: const Icon(Icons.search_rounded),
-              tooltip: 'Search Tasks',
-              onPressed: _startSearch,
-            ),
-
-            // Multi-Select Icon
-            IconButton(
-              icon: const Icon(Icons.checklist_rounded),
-              tooltip: 'Select Tasks',
-              onPressed: () => _controller.enterSelectionMode(),
-            ),
-
-            // Calendar Icon
-            IconButton(
-              icon: const Icon(Icons.calendar_month_rounded),
-              tooltip: 'Calendar & Deadlines',
-              onPressed: () {
-                _stopSearch();
-                _controller.exitSelectionMode();
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (_) => const CalendarScreen(),
-                  ),
-                );
-              },
-            ),
-
-            // Filter Icon (always accessible so user can filter while searching)
-            Stack(
-              alignment: Alignment.center,
-              children: [
-                IconButton(
-                  icon: const Icon(Icons.tune_rounded),
-                  tooltip: 'Filter Tasks',
-                  onPressed: _openFilterBottomSheet,
-                ),
-                if (_controller.hasActiveFilters)
-                  Positioned(
-                    top: 10,
-                    right: 10,
-                    child: Container(
-                      width: 9,
-                      height: 9,
-                      decoration: BoxDecoration(
-                        color: c.accent,
-                        shape: BoxShape.circle,
-                        border: Border.all(color: c.surface, width: 1.5),
-                      ),
-                    ),
-                  ),
-              ],
-            ),
-          ] else ...[
-            // Filter Icon while searching
-            Stack(
-              alignment: Alignment.center,
-              children: [
-                IconButton(
-                  icon: const Icon(Icons.tune_rounded),
-                  tooltip: 'Filter Tasks',
-                  onPressed: _openFilterBottomSheet,
-                ),
-                if (_controller.hasActiveFilters)
-                  Positioned(
-                    top: 10,
-                    right: 10,
-                    child: Container(
-                      width: 9,
-                      height: 9,
-                      decoration: BoxDecoration(
-                        color: c.accent,
-                        shape: BoxShape.circle,
-                        border: Border.all(color: c.surface, width: 1.5),
-                      ),
-                    ),
-                  ),
-              ],
-            ),
-          ],
-          const SizedBox(width: 6),
-        ],
-      ),
-      floatingActionButton: _controller.isSelectionMode
-          ? null
-          : (canCreateTask
-              ? FloatingActionButton.extended(
-                  heroTag: 'tasks_fab',
-                  onPressed: _openCreateTaskScreen,
-                  backgroundColor: c.accent,
-                  foregroundColor: Colors.white,
-                  elevation: 2,
-                  icon: const Icon(Icons.add, size: 20),
-                  label: const Text(
-                    'New Task',
-                    style: TextStyle(fontWeight: FontWeight.w700, fontSize: 14),
-                  ),
+        appBar: AppBar(
+          toolbarHeight: _controller.isSelectionMode ? 54 : null,
+          leadingWidth: _isSearching ? 42 : null,
+          titleSpacing: (_isSearching || _controller.isSelectionMode)
+              ? 0
+              : NavigationToolbar.kMiddleSpacing,
+          leading: _controller.isSelectionMode
+              ? IconButton(
+                  icon: const Icon(Icons.close_rounded, size: 22),
+                  tooltip: 'Exit Selection',
+                  onPressed: () => _controller.exitSelectionMode(),
                 )
-              : null),
-      bottomNavigationBar: _controller.isSelectionMode
-          ? Container(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-              decoration: BoxDecoration(
-                color: c.surface,
-                border: Border(top: BorderSide(color: c.border)),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withAlpha(10),
-                    blurRadius: 8,
-                    offset: const Offset(0, -2),
+              : (_isSearching
+                  ? IconButton(
+                      icon: const Icon(Icons.arrow_back_ios_new_rounded,
+                          size: 18),
+                      tooltip: 'Back',
+                      splashRadius: 20,
+                      padding: EdgeInsets.zero,
+                      constraints:
+                          const BoxConstraints(minWidth: 40, minHeight: 40),
+                      onPressed: _stopSearch,
+                    )
+                  : null),
+          title: _controller.isSelectionMode
+              ? Text(
+                  '${_controller.selectedCount} selected',
+                  style: const TextStyle(
+                      fontWeight: FontWeight.w700, fontSize: 18),
+                )
+              : (_isSearching
+                  ? Container(
+                      height: 40,
+                      margin: const EdgeInsets.only(left: 4, right: 8),
+                      decoration: BoxDecoration(
+                        color: Colors.transparent,
+                        borderRadius: BorderRadius.circular(10),
+                        border: Border.all(
+                          color: c.border,
+                          width: 1,
+                        ),
+                      ),
+                      child: TextField(
+                        controller: _searchController,
+                        focusNode: _searchFocusNode,
+                        textAlignVertical: TextAlignVertical.center,
+                        style: TextStyle(
+                          color: c.textPrimary,
+                          fontSize: 14.5,
+                          fontWeight: FontWeight.w500,
+                        ),
+                        decoration: InputDecoration(
+                          isDense: true,
+                          contentPadding: const EdgeInsets.symmetric(
+                              horizontal: 10, vertical: 0),
+                          hintText: 'Search tasks or projects...',
+                          hintStyle: TextStyle(
+                            color: c.textMuted.withAlpha(170),
+                            fontSize: 13.5,
+                            fontWeight: FontWeight.w400,
+                          ),
+                          border: InputBorder.none,
+                          focusedBorder: InputBorder.none,
+                          enabledBorder: InputBorder.none,
+                          prefixIcon: Icon(Icons.search_rounded,
+                              size: 19, color: c.textMuted),
+                          prefixIconConstraints:
+                              const BoxConstraints(minWidth: 36, minHeight: 36),
+                          suffixIcon: _searchController.text.isNotEmpty
+                              ? GestureDetector(
+                                  onTap: () {
+                                    _searchController.clear();
+                                    _controller.clearSearch();
+                                    setState(() {});
+                                  },
+                                  child: Padding(
+                                    padding: const EdgeInsets.all(9.0),
+                                    child: Icon(
+                                      Icons.close_rounded,
+                                      size: 16,
+                                      color: c.textMuted,
+                                    ),
+                                  ),
+                                )
+                              : null,
+                          suffixIconConstraints:
+                              const BoxConstraints(minWidth: 34, minHeight: 34),
+                        ),
+                        onChanged: (val) {
+                          _controller.setSearchQuery(val);
+                          setState(() {});
+                        },
+                      ),
+                    )
+                  : const Text(
+                      'Tasks',
+                      style:
+                          TextStyle(fontWeight: FontWeight.w700, fontSize: 20),
+                    )),
+          actions: [
+            if (_controller.isSelectionMode) ...[
+              // Select All / Deselect All
+              IconButton(
+                icon: Icon(
+                  _controller.tasks.isNotEmpty &&
+                          _controller.tasks
+                              .every((t) => _controller.isTaskSelected(t.id))
+                      ? Icons.deselect_rounded
+                      : Icons.select_all_rounded,
+                  size: 22,
+                ),
+                tooltip: _controller.tasks.isNotEmpty &&
+                        _controller.tasks
+                            .every((t) => _controller.isTaskSelected(t.id))
+                    ? 'Deselect All'
+                    : 'Select All',
+                onPressed: () => _controller.toggleSelectAll(),
+              ),
+
+              // Bulk Update Action
+              IconButton(
+                icon: const Icon(Icons.drive_file_rename_outline_rounded,
+                    size: 22),
+                tooltip: 'Bulk Update',
+                onPressed: _controller.selectedCount == 0 ||
+                        _controller.isBulkActionLoading
+                    ? null
+                    : _showBulkUpdateSheet,
+              ),
+
+              // Bulk Delete Action
+              IconButton(
+                icon: const Icon(Icons.delete_outline_rounded,
+                    size: 22, color: Color(0xFFEF4444)),
+                tooltip: 'Bulk Delete',
+                onPressed: _controller.selectedCount == 0 ||
+                        _controller.isBulkActionLoading
+                    ? null
+                    : _showBulkDeleteDialog,
+              ),
+            ] else if (!_isSearching) ...[
+              // Search Icon
+              IconButton(
+                icon: const Icon(Icons.search_rounded),
+                tooltip: 'Search Tasks',
+                onPressed: _startSearch,
+              ),
+
+              // Multi-Select Icon
+              IconButton(
+                icon: const Icon(Icons.checklist_rounded),
+                tooltip: 'Select Tasks',
+                onPressed: () => _controller.enterSelectionMode(),
+              ),
+
+              // Calendar Icon
+              IconButton(
+                icon: const Icon(Icons.calendar_month_rounded),
+                tooltip: 'Calendar & Deadlines',
+                onPressed: () {
+                  _stopSearch();
+                  _controller.exitSelectionMode();
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => const CalendarScreen(),
+                    ),
+                  );
+                },
+              ),
+
+              // Filter Icon (always accessible so user can filter while searching)
+              Stack(
+                alignment: Alignment.center,
+                children: [
+                  IconButton(
+                    icon: const Icon(Icons.tune_rounded),
+                    tooltip: 'Filter Tasks',
+                    onPressed: _openFilterBottomSheet,
                   ),
+                  if (_controller.hasActiveFilters)
+                    Positioned(
+                      top: 10,
+                      right: 10,
+                      child: Container(
+                        width: 9,
+                        height: 9,
+                        decoration: BoxDecoration(
+                          color: c.accent,
+                          shape: BoxShape.circle,
+                          border: Border.all(color: c.surface, width: 1.5),
+                        ),
+                      ),
+                    ),
                 ],
               ),
-              child: SafeArea(
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: OutlinedButton.icon(
-                        onPressed: _controller.selectedCount == 0 || _controller.isBulkActionLoading
-                            ? null
-                            : _showBulkUpdateSheet,
-                        icon: const Icon(Icons.drive_file_rename_outline_rounded, size: 18),
-                        label: const Text('Bulk Update', style: TextStyle(fontWeight: FontWeight.w700)),
-                        style: OutlinedButton.styleFrom(
-                          padding: const EdgeInsets.symmetric(vertical: 12),
-                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+            ] else ...[
+              // Filter Icon while searching
+              Stack(
+                alignment: Alignment.center,
+                children: [
+                  IconButton(
+                    icon: const Icon(Icons.tune_rounded),
+                    tooltip: 'Filter Tasks',
+                    onPressed: _openFilterBottomSheet,
+                  ),
+                  if (_controller.hasActiveFilters)
+                    Positioned(
+                      top: 10,
+                      right: 10,
+                      child: Container(
+                        width: 9,
+                        height: 9,
+                        decoration: BoxDecoration(
+                          color: c.accent,
+                          shape: BoxShape.circle,
+                          border: Border.all(color: c.surface, width: 1.5),
                         ),
                       ),
                     ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: ElevatedButton.icon(
-                        onPressed: _controller.selectedCount == 0 || _controller.isBulkActionLoading
-                            ? null
-                            : _showBulkDeleteDialog,
-                        icon: const Icon(Icons.delete_outline_rounded, size: 18),
-                        label: const Text('Bulk Delete', style: TextStyle(fontWeight: FontWeight.w700)),
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: const Color(0xFFEF4444),
-                          foregroundColor: Colors.white,
-                          padding: const EdgeInsets.symmetric(vertical: 12),
-                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-                        ),
-                      ),
+                ],
+              ),
+            ],
+            const SizedBox(width: 6),
+          ],
+        ),
+        floatingActionButton: _controller.isSelectionMode
+            ? null
+            : (canCreateTask
+                ? FloatingActionButton.extended(
+                    heroTag: 'tasks_fab',
+                    onPressed: _openCreateTaskScreen,
+                    backgroundColor: c.accent,
+                    foregroundColor: Colors.white,
+                    elevation: 2,
+                    icon: const Icon(Icons.add, size: 20),
+                    label: const Text(
+                      'New Task',
+                      style:
+                          TextStyle(fontWeight: FontWeight.w700, fontSize: 14),
+                    ),
+                  )
+                : null),
+        bottomNavigationBar: _controller.isSelectionMode
+            ? Container(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                decoration: BoxDecoration(
+                  color: c.surface,
+                  border: Border(top: BorderSide(color: c.border)),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withAlpha(10),
+                      blurRadius: 8,
+                      offset: const Offset(0, -2),
                     ),
                   ],
                 ),
+                child: SafeArea(
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: OutlinedButton.icon(
+                          onPressed: _controller.selectedCount == 0 ||
+                                  _controller.isBulkActionLoading
+                              ? null
+                              : _showBulkUpdateSheet,
+                          icon: const Icon(
+                              Icons.drive_file_rename_outline_rounded,
+                              size: 18),
+                          label: const Text('Bulk Update',
+                              style: TextStyle(fontWeight: FontWeight.w700)),
+                          style: OutlinedButton.styleFrom(
+                            padding: const EdgeInsets.symmetric(vertical: 12),
+                            shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(10)),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: ElevatedButton.icon(
+                          onPressed: _controller.selectedCount == 0 ||
+                                  _controller.isBulkActionLoading
+                              ? null
+                              : _showBulkDeleteDialog,
+                          icon: const Icon(Icons.delete_outline_rounded,
+                              size: 18),
+                          label: const Text('Bulk Delete',
+                              style: TextStyle(fontWeight: FontWeight.w700)),
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: const Color(0xFFEF4444),
+                            foregroundColor: Colors.white,
+                            padding: const EdgeInsets.symmetric(vertical: 12),
+                            shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(10)),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              )
+            : null,
+        body: Column(
+          children: [
+            // Segmented Tabs: All Tasks / My Tasks
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 10, 16, 8),
+              child: _SegmentedTabs(
+                labels: const ['All Tasks', 'My Tasks'],
+                index: _controller.tabIndex,
+                onChanged: (i) {
+                  _pageController.animateToPage(
+                    i,
+                    duration: const Duration(milliseconds: 280),
+                    curve: Curves.easeInOut,
+                  );
+                },
               ),
-            )
-          : null,
-      body: Column(
-        children: [
-          // Segmented Tabs: All Tasks / My Tasks
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 10, 16, 8),
-            child: _SegmentedTabs(
-              labels: const ['All Tasks', 'My Tasks'],
-              index: _controller.tabIndex,
-              onChanged: (i) {
-                _pageController.animateToPage(
-                  i,
-                  duration: const Duration(milliseconds: 280),
-                  curve: Curves.easeInOut,
-                );
-              },
             ),
-          ),
 
-          // Active Filter Chips & Clear Filters Banner (Shown only when filters are active)
-          if (_controller.hasActiveFilters) _buildActiveFiltersBanner(c),
+            // Active Filter Chips & Clear Filters Banner (Shown only when filters are active)
+            if (_controller.hasActiveFilters) _buildActiveFiltersBanner(c),
 
-          const SizedBox(height: 4),
+            const SizedBox(height: 4),
 
-          // Swipeable PageView for All Tasks & My Tasks with Shimmer and Pull-to-Refresh
-          Expanded(
-            child: PageView(
-              controller: _pageController,
-              onPageChanged: (i) {
-                _controller.setTabIndex(i);
-              },
-              children: [
-                // Page 0: All Project Tasks
-                _buildTabContent(
-                  c: c,
-                  tasks: _controller.filteredAllTasks,
-                  isLoading: _controller.isAllTasksLoading,
-                  error: _controller.allTasksError,
-                  onRefresh: () => _controller.fetchAllTasks(isRefresh: true),
-                  emptySubtitle: 'There are no project tasks created yet.',
-                ),
+            // Swipeable PageView for All Tasks & My Tasks with Shimmer and Pull-to-Refresh
+            Expanded(
+              child: PageView(
+                controller: _pageController,
+                onPageChanged: (i) {
+                  _controller.setTabIndex(i);
+                },
+                children: [
+                  // Page 0: All Project Tasks
+                  _buildTabContent(
+                    c: c,
+                    tasks: _controller.filteredAllTasks,
+                    isLoading: _controller.isAllTasksLoading,
+                    error: _controller.allTasksError,
+                    onRefresh: () => _controller.fetchAllTasks(isRefresh: true),
+                    emptySubtitle: 'There are no project tasks created yet.',
+                  ),
 
-                // Page 1: My Assigned Tasks
-                _buildTabContent(
-                  c: c,
-                  tasks: _controller.filteredMyTasks,
-                  isLoading: _controller.isMyTasksLoading,
-                  error: _controller.myTasksError,
-                  onRefresh: () => _controller.fetchMyTasks(isRefresh: true),
-                  emptySubtitle:
-                      'You do not have any tasks assigned to you right now.',
-                ),
-              ],
+                  // Page 1: My Assigned Tasks
+                  _buildTabContent(
+                    c: c,
+                    tasks: _controller.filteredMyTasks,
+                    isLoading: _controller.isMyTasksLoading,
+                    error: _controller.myTasksError,
+                    onRefresh: () => _controller.fetchMyTasks(isRefresh: true),
+                    emptySubtitle:
+                        'You do not have any tasks assigned to you right now.',
+                  ),
+                ],
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
-    ),
     );
   }
 
@@ -999,14 +1072,15 @@ class _TasksScreenState extends State<TasksScreen> with RouteAware {
   Widget _buildActiveFiltersBanner(AppColors c) {
     String? projectName;
     if (_controller.selectedProjectId != null) {
-      final matches = ProjectController.instance.projects
-          .where((p) => p.id.toString() == _controller.selectedProjectId.toString());
-      projectName = matches.isNotEmpty ? matches.first.name : 'Project #${_controller.selectedProjectId}';
+      final matches = ProjectController.instance.projects.where(
+          (p) => p.id.toString() == _controller.selectedProjectId.toString());
+      projectName = matches.isNotEmpty
+          ? matches.first.name
+          : 'Project #${_controller.selectedProjectId}';
     }
 
-    final activeStatus = _controller.selectedStatus != 'All'
-        ? _controller.selectedStatus
-        : null;
+    final activeStatus =
+        _controller.selectedStatus != 'All' ? _controller.selectedStatus : null;
     final activePriority = _controller.selectedPriority != 'All'
         ? _controller.selectedPriority
         : null;
@@ -1191,7 +1265,9 @@ class _TasksScreenState extends State<TasksScreen> with RouteAware {
           border: Border.all(
             color: isSelected
                 ? c.accent
-                : (isOverdue ? const Color(0xFFEF4444).withAlpha(120) : c.border),
+                : (isOverdue
+                    ? const Color(0xFFEF4444).withAlpha(120)
+                    : c.border),
             width: isSelected || isOverdue ? 1.5 : 1.0,
           ),
           boxShadow: [
@@ -1214,7 +1290,8 @@ class _TasksScreenState extends State<TasksScreen> with RouteAware {
                   child: Checkbox(
                     value: isSelected,
                     activeColor: c.accent,
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
+                    shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(4)),
                     onChanged: (_) => _controller.toggleTaskSelection(task.id),
                   ),
                 ),
@@ -1224,235 +1301,238 @@ class _TasksScreenState extends State<TasksScreen> with RouteAware {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-            // Top Row: Project Badge & Priority Pill & Overdue Indicator
-            Row(
-              children: [
-                // Project badge with dot
-                Container(
-                  width: 8,
-                  height: 8,
-                  decoration: BoxDecoration(
-                    color: task.projectColor,
-                    shape: BoxShape.circle,
-                  ),
-                ),
-                const SizedBox(width: 6),
-                Expanded(
-                  child: Text(
-                    task.projectName,
-                    style: TextStyle(
-                      fontSize: 12.5,
-                      color: c.textMuted,
-                      fontWeight: FontWeight.w600,
-                    ),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                ),
-                const SizedBox(width: 8),
+                  // Top Row: Project Badge & Priority Pill & Overdue Indicator
+                  Row(
+                    children: [
+                      // Project badge with dot
+                      Container(
+                        width: 8,
+                        height: 8,
+                        decoration: BoxDecoration(
+                          color: task.projectColor,
+                          shape: BoxShape.circle,
+                        ),
+                      ),
+                      const SizedBox(width: 6),
+                      Expanded(
+                        child: Text(
+                          task.projectName,
+                          style: TextStyle(
+                            fontSize: 12.5,
+                            color: c.textMuted,
+                            fontWeight: FontWeight.w600,
+                          ),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                      const SizedBox(width: 8),
 
-                // Overdue warning pill
-                if (isOverdue) ...[
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 7,
-                      vertical: 3,
+                      // Overdue warning pill
+                      if (isOverdue) ...[
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 7,
+                            vertical: 3,
+                          ),
+                          decoration: BoxDecoration(
+                            color: const Color(0xFFEF4444).withAlpha(25),
+                            borderRadius: BorderRadius.circular(6),
+                            border: Border.all(
+                              color: const Color(0xFFEF4444).withAlpha(90),
+                            ),
+                          ),
+                          child: const Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(
+                                Icons.warning_amber_rounded,
+                                size: 11,
+                                color: Color(0xFFEF4444),
+                              ),
+                              SizedBox(width: 3),
+                              Text(
+                                'OVERDUE',
+                                style: TextStyle(
+                                  fontSize: 10,
+                                  fontWeight: FontWeight.w800,
+                                  color: Color(0xFFEF4444),
+                                  letterSpacing: 0.3,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                      ],
+
+                      // Priority Pill
+                      PriorityPill(task.priorityDisplay),
+                    ],
+                  ),
+
+                  const SizedBox(height: 8),
+
+                  // Task Title
+                  Text(
+                    task.title,
+                    style: TextStyle(
+                      color: c.textPrimary,
+                      fontWeight: FontWeight.w700,
+                      fontSize: 15,
+                      height: 1.25,
                     ),
-                    decoration: BoxDecoration(
-                      color: const Color(0xFFEF4444).withAlpha(25),
-                      borderRadius: BorderRadius.circular(6),
-                      border: Border.all(
-                        color: const Color(0xFFEF4444).withAlpha(90),
+                  ),
+
+                  // Description snippet if available
+                  if (task.description != null &&
+                      task.description!.trim().isNotEmpty) ...[
+                    const SizedBox(height: 5),
+                    Text(
+                      task.description!.trim(),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 12.5,
+                        color: c.textMuted,
+                        height: 1.3,
                       ),
                     ),
-                    child: const Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(
-                          Icons.warning_amber_rounded,
-                          size: 11,
-                          color: Color(0xFFEF4444),
-                        ),
-                        SizedBox(width: 3),
-                        Text(
-                          'OVERDUE',
-                          style: TextStyle(
-                            fontSize: 10,
-                            fontWeight: FontWeight.w800,
-                            color: Color(0xFFEF4444),
-                            letterSpacing: 0.3,
+                  ],
+
+                  const SizedBox(height: 10),
+
+                  // Progress Bar line if active or completed
+                  if (task.progress > 0 || task.isCompleted) ...[
+                    ProgressBarLine(task.progress),
+                    const SizedBox(height: 10),
+                  ],
+
+                  // Bottom Meta Row: Assignee, Deadline & Status
+                  Row(
+                    children: [
+                      // Assignee representation
+                      if (task.assignees.length > 1)
+                        SizedBox(
+                          width: 44,
+                          height: 24,
+                          child: Stack(
+                            children: [
+                              UserAvatar(
+                                name: task.assignees[0].name,
+                                initials: task.assignees[0].initials,
+                                avatarUrl: task.assignees[0].avatarUrl,
+                                avatarColor: task.assignees[0].avatarColor,
+                                size: 24,
+                              ),
+                              Positioned(
+                                left: 14,
+                                child: Container(
+                                  width: 24,
+                                  height: 24,
+                                  decoration: BoxDecoration(
+                                    color: c.accentSoft,
+                                    shape: BoxShape.circle,
+                                    border: Border.all(
+                                      color: c.surface,
+                                      width: 1.5,
+                                    ),
+                                  ),
+                                  alignment: Alignment.center,
+                                  child: Text(
+                                    '+${task.assignees.length - 1}',
+                                    style: TextStyle(
+                                      fontSize: 10,
+                                      fontWeight: FontWeight.w700,
+                                      color: c.accentStrong,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ],
                           ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                ],
-
-                // Priority Pill
-                PriorityPill(task.priorityDisplay),
-              ],
-            ),
-
-            const SizedBox(height: 8),
-
-            // Task Title
-            Text(
-              task.title,
-              style: TextStyle(
-                color: c.textPrimary,
-                fontWeight: FontWeight.w700,
-                fontSize: 15,
-                height: 1.25,
-              ),
-            ),
-
-            // Description snippet if available
-            if (task.description != null &&
-                task.description!.trim().isNotEmpty) ...[
-              const SizedBox(height: 5),
-              Text(
-                task.description!.trim(),
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  fontSize: 12.5,
-                  color: c.textMuted,
-                  height: 1.3,
-                ),
-              ),
-            ],
-
-            const SizedBox(height: 10),
-
-            // Progress Bar line if active or completed
-            if (task.progress > 0 || task.isCompleted) ...[
-              ProgressBarLine(task.progress),
-              const SizedBox(height: 10),
-            ],
-
-            // Bottom Meta Row: Assignee, Deadline & Status
-            Row(
-              children: [
-                // Assignee representation
-                if (task.assignees.length > 1)
-                  SizedBox(
-                    width: 44,
-                    height: 24,
-                    child: Stack(
-                      children: [
+                        )
+                      else if (task.assignee != null)
                         UserAvatar(
-                          name: task.assignees[0].name,
-                          initials: task.assignees[0].initials,
-                          avatarUrl: task.assignees[0].avatarUrl,
-                          avatarColor: task.assignees[0].avatarColor,
+                          name: task.assignee!.name,
+                          initials: task.assignee!.initials,
+                          avatarUrl: task.assignee!.avatarUrl,
+                          avatarColor: task.assignee!.avatarColor,
                           size: 24,
-                        ),
-                        Positioned(
-                          left: 14,
-                          child: Container(
-                            width: 24,
-                            height: 24,
-                            decoration: BoxDecoration(
-                              color: c.accentSoft,
-                              shape: BoxShape.circle,
-                              border: Border.all(
-                                color: c.surface,
-                                width: 1.5,
-                              ),
-                            ),
-                            alignment: Alignment.center,
-                            child: Text(
-                              '+${task.assignees.length - 1}',
-                              style: TextStyle(
-                                fontSize: 10,
-                                fontWeight: FontWeight.w700,
-                                color: c.accentStrong,
-                              ),
-                            ),
+                        )
+                      else
+                        Container(
+                          width: 24,
+                          height: 24,
+                          decoration: BoxDecoration(
+                            color: c.border,
+                            shape: BoxShape.circle,
+                          ),
+                          child: Icon(
+                            Icons.person_outline_rounded,
+                            size: 14,
+                            color: c.textMuted,
                           ),
                         ),
-                      ],
-                    ),
-                  )
-                else if (task.assignee != null)
-                  UserAvatar(
-                    name: task.assignee!.name,
-                    initials: task.assignee!.initials,
-                    avatarUrl: task.assignee!.avatarUrl,
-                    avatarColor: task.assignee!.avatarColor,
-                    size: 24,
-                  )
-                else
-                  Container(
-                    width: 24,
-                    height: 24,
-                    decoration: BoxDecoration(
-                      color: c.border,
-                      shape: BoxShape.circle,
-                    ),
-                    child: Icon(
-                      Icons.person_outline_rounded,
-                      size: 14,
-                      color: c.textMuted,
-                    ),
+
+                      const SizedBox(width: 8),
+
+                      // Assignee Name
+                      Expanded(
+                        child: Text(
+                          task.assignees.length > 1
+                              ? '${task.assignees[0].name} +${task.assignees.length - 1}'
+                              : (task.assignee?.name ?? 'Unassigned'),
+                          style: TextStyle(
+                            fontSize: 12.5,
+                            color: c.textPrimary,
+                            fontWeight: FontWeight.w600,
+                          ),
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+
+                      const SizedBox(width: 6),
+
+                      // Deadline Indicator (Highlighted if Overdue)
+                      Icon(
+                        isOverdue
+                            ? Icons.alarm_rounded
+                            : Icons.calendar_today_outlined,
+                        size: 13,
+                        color:
+                            isOverdue ? const Color(0xFFEF4444) : c.textFaint,
+                      ),
+                      const SizedBox(width: 4),
+                      Text(
+                        task.formattedDeadline,
+                        style: TextStyle(
+                          fontSize: 11.5,
+                          color:
+                              isOverdue ? const Color(0xFFEF4444) : c.textFaint,
+                          fontWeight:
+                              isOverdue ? FontWeight.w700 : FontWeight.w500,
+                        ),
+                      ),
+
+                      const SizedBox(width: 10),
+
+                      // Status Pill (tap to update status)
+                      InkWell(
+                        onTap: () => _showStatusUpdateSheet(task),
+                        borderRadius: BorderRadius.circular(12),
+                        child: StatusPill(task.statusDisplay),
+                      ),
+                    ],
                   ),
-
-                const SizedBox(width: 8),
-
-                // Assignee Name
-                Expanded(
-                  child: Text(
-                    task.assignees.length > 1
-                        ? '${task.assignees[0].name} +${task.assignees.length - 1}'
-                        : (task.assignee?.name ?? 'Unassigned'),
-                    style: TextStyle(
-                      fontSize: 12.5,
-                      color: c.textPrimary,
-                      fontWeight: FontWeight.w600,
-                    ),
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                ),
-
-                const SizedBox(width: 6),
-
-                // Deadline Indicator (Highlighted if Overdue)
-                Icon(
-                  isOverdue
-                      ? Icons.alarm_rounded
-                      : Icons.calendar_today_outlined,
-                  size: 13,
-                  color: isOverdue ? const Color(0xFFEF4444) : c.textFaint,
-                ),
-                const SizedBox(width: 4),
-                Text(
-                  task.formattedDeadline,
-                  style: TextStyle(
-                    fontSize: 11.5,
-                    color: isOverdue ? const Color(0xFFEF4444) : c.textFaint,
-                    fontWeight: isOverdue ? FontWeight.w700 : FontWeight.w500,
-                  ),
-                ),
-
-                const SizedBox(width: 10),
-
-                // Status Pill (tap to update status)
-                InkWell(
-                  onTap: () => _showStatusUpdateSheet(task),
-                  borderRadius: BorderRadius.circular(12),
-                  child: StatusPill(task.statusDisplay),
-                ),
-              ],
+                ],
+              ),
             ),
           ],
         ),
       ),
-    ],
-  ),
-),
-);
-}
+    );
+  }
 
   /// Shimmer skeleton loading list
   Widget _buildShimmerList() {
@@ -1664,7 +1744,8 @@ class _TasksScreenState extends State<TasksScreen> with RouteAware {
               style: ElevatedButton.styleFrom(
                 backgroundColor: c.accent,
                 foregroundColor: Colors.white,
-                padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(10),
                 ),

@@ -17,10 +17,12 @@ class PermissionAssignmentWidget extends StatefulWidget {
   });
 
   @override
-  State<PermissionAssignmentWidget> createState() => _PermissionAssignmentWidgetState();
+  State<PermissionAssignmentWidget> createState() =>
+      _PermissionAssignmentWidgetState();
 }
 
-class _PermissionAssignmentWidgetState extends State<PermissionAssignmentWidget> {
+class _PermissionAssignmentWidgetState
+    extends State<PermissionAssignmentWidget> {
   final AdminStore _store = AdminStore.instance;
   final TextEditingController _searchCtrl = TextEditingController();
   String _searchQuery = '';
@@ -66,7 +68,10 @@ class _PermissionAssignmentWidgetState extends State<PermissionAssignmentWidget>
 
   void _toggleModule(String module, bool selectAllInModule) {
     final updated = Set<String>.from(widget.selectedPermissions);
-    final modulePerms = _store.permissions.where((p) => p.module == module).map((p) => p.id).toList();
+    final modulePerms = _store.permissions
+        .where((p) => p.module == module)
+        .map((p) => p.id)
+        .toList();
 
     if (selectAllInModule) {
       updated.addAll(modulePerms);
@@ -127,7 +132,10 @@ class _PermissionAssignmentWidgetState extends State<PermissionAssignmentWidget>
                 const SizedBox(width: 8),
                 const Text(
                   'Assign Permissions',
-                  style: TextStyle(fontFamily: 'Sora', fontSize: 15, fontWeight: FontWeight.w700),
+                  style: TextStyle(
+                      fontFamily: 'Sora',
+                      fontSize: 15,
+                      fontWeight: FontWeight.w700),
                 ),
               ],
             ),
@@ -136,7 +144,9 @@ class _PermissionAssignmentWidgetState extends State<PermissionAssignmentWidget>
               decoration: BoxDecoration(
                 color: selectedCount > 0 ? c.accentSoft : c.pageBg,
                 borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: selectedCount > 0 ? c.accent.withAlpha(80) : c.border),
+                border: Border.all(
+                    color:
+                        selectedCount > 0 ? c.accent.withAlpha(80) : c.border),
               ),
               child: Text(
                 '$selectedCount / $totalPermCount Assigned',
@@ -162,16 +172,20 @@ class _PermissionAssignmentWidgetState extends State<PermissionAssignmentWidget>
           child: Row(
             children: [
               ActionChip(
-                avatar: Icon(Icons.admin_panel_settings_rounded, size: 16, color: c.secondary),
-                label: const Text('Admin Preset', style: TextStyle(fontSize: 12)),
+                avatar: Icon(Icons.admin_panel_settings_rounded,
+                    size: 16, color: c.secondary),
+                label:
+                    const Text('Admin Preset', style: TextStyle(fontSize: 12)),
                 onPressed: () => _applyPreset(UserRole.admin),
                 backgroundColor: c.pageBg,
                 side: BorderSide(color: c.border),
               ),
               const SizedBox(width: 8),
               ActionChip(
-                avatar: Icon(Icons.supervisor_account_rounded, size: 16, color: c.info),
-                label: const Text('Manager Preset', style: TextStyle(fontSize: 12)),
+                avatar: Icon(Icons.supervisor_account_rounded,
+                    size: 16, color: c.info),
+                label: const Text('Manager Preset',
+                    style: TextStyle(fontSize: 12)),
                 onPressed: () => _applyPreset(UserRole.manager),
                 backgroundColor: c.pageBg,
                 side: BorderSide(color: c.border),
@@ -179,14 +193,16 @@ class _PermissionAssignmentWidgetState extends State<PermissionAssignmentWidget>
               const SizedBox(width: 8),
               ActionChip(
                 avatar: Icon(Icons.person_rounded, size: 16, color: c.accent),
-                label: const Text('Staff Preset', style: TextStyle(fontSize: 12)),
+                label:
+                    const Text('Staff Preset', style: TextStyle(fontSize: 12)),
                 onPressed: () => _applyPreset(UserRole.employee),
                 backgroundColor: c.pageBg,
                 side: BorderSide(color: c.border),
               ),
               const SizedBox(width: 8),
               ActionChip(
-                avatar: Icon(Icons.done_all_rounded, size: 16, color: c.textPrimary),
+                avatar: Icon(Icons.done_all_rounded,
+                    size: 16, color: c.textPrimary),
                 label: const Text('Select All', style: TextStyle(fontSize: 12)),
                 onPressed: _selectAll,
                 backgroundColor: c.pageBg,
@@ -194,7 +210,8 @@ class _PermissionAssignmentWidgetState extends State<PermissionAssignmentWidget>
               ),
               const SizedBox(width: 8),
               ActionChip(
-                avatar: Icon(Icons.clear_all_rounded, size: 16, color: c.danger),
+                avatar:
+                    Icon(Icons.clear_all_rounded, size: 16, color: c.danger),
                 label: const Text('Clear All', style: TextStyle(fontSize: 12)),
                 onPressed: _clearAll,
                 backgroundColor: c.pageBg,
@@ -224,7 +241,8 @@ class _PermissionAssignmentWidgetState extends State<PermissionAssignmentWidget>
                     },
                   )
                 : null,
-            contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+            contentPadding:
+                const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
             isDense: true,
           ),
           onChanged: (val) => setState(() => _searchQuery = val.trim()),
@@ -236,7 +254,8 @@ class _PermissionAssignmentWidgetState extends State<PermissionAssignmentWidget>
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 24),
             child: Center(
-              child: Text('No matching permissions found', style: TextStyle(fontSize: 13, color: c.textMuted)),
+              child: Text('No matching permissions found',
+                  style: TextStyle(fontSize: 13, color: c.textMuted)),
             ),
           )
         else
@@ -244,14 +263,19 @@ class _PermissionAssignmentWidgetState extends State<PermissionAssignmentWidget>
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
             itemCount: grouped.keys.length,
-            separatorBuilder: (_, __) => const Divider(height: 20, thickness: 0.8),
+            separatorBuilder: (_, __) =>
+                const Divider(height: 20, thickness: 0.8),
             itemBuilder: (context, i) {
               final module = grouped.keys.elementAt(i);
               final modulePerms = grouped[module]!;
-              final isExpanded = _expandedModules.contains(module) || _searchQuery.isNotEmpty;
+              final isExpanded =
+                  _expandedModules.contains(module) || _searchQuery.isNotEmpty;
 
-              final moduleSelectedCount = modulePerms.where((p) => widget.selectedPermissions.contains(p.id)).length;
-              final allInModuleSelected = moduleSelectedCount == modulePerms.length;
+              final moduleSelectedCount = modulePerms
+                  .where((p) => widget.selectedPermissions.contains(p.id))
+                  .length;
+              final allInModuleSelected =
+                  moduleSelectedCount == modulePerms.length;
 
               return Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -273,7 +297,9 @@ class _PermissionAssignmentWidgetState extends State<PermissionAssignmentWidget>
                       child: Row(
                         children: [
                           Icon(
-                            isExpanded ? Icons.keyboard_arrow_down_rounded : Icons.keyboard_arrow_right_rounded,
+                            isExpanded
+                                ? Icons.keyboard_arrow_down_rounded
+                                : Icons.keyboard_arrow_right_rounded,
                             color: c.textPrimary,
                             size: 22,
                           ),
@@ -281,7 +307,8 @@ class _PermissionAssignmentWidgetState extends State<PermissionAssignmentWidget>
                           Expanded(
                             child: Text(
                               module,
-                              style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14),
+                              style: const TextStyle(
+                                  fontWeight: FontWeight.w700, fontSize: 14),
                             ),
                           ),
                           Text(
@@ -289,17 +316,22 @@ class _PermissionAssignmentWidgetState extends State<PermissionAssignmentWidget>
                             style: TextStyle(
                               fontSize: 12,
                               fontWeight: FontWeight.w600,
-                              color: moduleSelectedCount > 0 ? c.accentStrong : c.textMuted,
+                              color: moduleSelectedCount > 0
+                                  ? c.accentStrong
+                                  : c.textMuted,
                             ),
                           ),
                           const SizedBox(width: 8),
                           Checkbox(
                             value: allInModuleSelected,
-                            tristate: moduleSelectedCount > 0 && !allInModuleSelected,
+                            tristate:
+                                moduleSelectedCount > 0 && !allInModuleSelected,
                             activeColor: c.accent,
-                            materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                            materialTapTargetSize:
+                                MaterialTapTargetSize.shrinkWrap,
                             visualDensity: VisualDensity.compact,
-                            onChanged: (val) => _toggleModule(module, val == true),
+                            onChanged: (val) =>
+                                _toggleModule(module, val == true),
                           ),
                         ],
                       ),
@@ -314,12 +346,14 @@ class _PermissionAssignmentWidgetState extends State<PermissionAssignmentWidget>
                       itemCount: modulePerms.length,
                       itemBuilder: (context, idx) {
                         final perm = modulePerms[idx];
-                        final isChecked = widget.selectedPermissions.contains(perm.id);
+                        final isChecked =
+                            widget.selectedPermissions.contains(perm.id);
                         final actionColor = _getActionColor(perm.action, c);
 
                         return CheckboxListTile(
                           dense: true,
-                          contentPadding: const EdgeInsets.only(left: 12, right: 0),
+                          contentPadding:
+                              const EdgeInsets.only(left: 12, right: 0),
                           controlAffinity: ListTileControlAffinity.leading,
                           activeColor: c.accent,
                           value: isChecked,
@@ -330,17 +364,21 @@ class _PermissionAssignmentWidgetState extends State<PermissionAssignmentWidget>
                                 child: Text(
                                   perm.name,
                                   style: TextStyle(
-                                    fontWeight: isChecked ? FontWeight.w700 : FontWeight.w500,
+                                    fontWeight: isChecked
+                                        ? FontWeight.w700
+                                        : FontWeight.w500,
                                     fontSize: 13,
                                   ),
                                 ),
                               ),
                               Container(
-                                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 6, vertical: 2),
                                 decoration: BoxDecoration(
                                   color: actionColor.withAlpha(25),
                                   borderRadius: BorderRadius.circular(6),
-                                  border: Border.all(color: actionColor.withAlpha(60)),
+                                  border: Border.all(
+                                      color: actionColor.withAlpha(60)),
                                 ),
                                 child: Text(
                                   perm.action.toUpperCase(),
@@ -359,12 +397,16 @@ class _PermissionAssignmentWidgetState extends State<PermissionAssignmentWidget>
                             children: [
                               Text(
                                 perm.code,
-                                style: TextStyle(fontSize: 10, fontFamily: 'monospace', color: c.textFaint),
+                                style: TextStyle(
+                                    fontSize: 10,
+                                    fontFamily: 'monospace',
+                                    color: c.textFaint),
                               ),
                               const SizedBox(height: 2),
                               Text(
                                 perm.description,
-                                style: TextStyle(fontSize: 11, color: c.textMuted),
+                                style:
+                                    TextStyle(fontSize: 11, color: c.textMuted),
                               ),
                             ],
                           ),

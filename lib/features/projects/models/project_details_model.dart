@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../../constants/api_endpoints.dart';
+import 'package:sarachat/core/config/api_endpoints.dart';
 import '../../../theme.dart';
 import 'project_member_model.dart';
 import 'project_model.dart';
@@ -111,7 +111,8 @@ class ProjectTaskDetailModel {
   final int projectId;
   final String title;
   final String? description;
-  final String status; // 'todo', 'in_progress', 'review', 'testing', 'blocked', 'completed'
+  final String
+      status; // 'todo', 'in_progress', 'review', 'testing', 'blocked', 'completed'
   final String priority; // 'low', 'medium', 'high', 'urgent'
   final int? assignedTo;
   final int? createdBy;
@@ -250,8 +251,18 @@ class ProjectTaskDetailModel {
     try {
       final dt = DateTime.parse(deadline!);
       final months = [
-        'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-        'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
+        'Jan',
+        'Feb',
+        'Mar',
+        'Apr',
+        'May',
+        'Jun',
+        'Jul',
+        'Aug',
+        'Sep',
+        'Oct',
+        'Nov',
+        'Dec'
       ];
       return '${months[dt.month - 1]} ${dt.day}, ${dt.year}';
     } catch (_) {
@@ -478,7 +489,15 @@ class ProjectFileDetailModel {
     final n = name.toLowerCase().trim();
     final p = path.toLowerCase().trim();
     for (final ext in const [
-      '.jpg', '.jpeg', '.png', '.webp', '.gif', '.bmp', '.heic', '.heif', '.svg'
+      '.jpg',
+      '.jpeg',
+      '.png',
+      '.webp',
+      '.gif',
+      '.bmp',
+      '.heic',
+      '.heif',
+      '.svg'
     ]) {
       if (n.endsWith(ext) || p.endsWith(ext)) return true;
     }
@@ -493,7 +512,16 @@ class ProjectFileDetailModel {
     final n = name.toLowerCase().trim();
     final p = path.toLowerCase().trim();
     for (final ext in const [
-      '.m4a', '.mp3', '.wav', '.aac', '.ogg', '.opus', '.oga', '.flac', '.wma', '.amr'
+      '.m4a',
+      '.mp3',
+      '.wav',
+      '.aac',
+      '.ogg',
+      '.opus',
+      '.oga',
+      '.flac',
+      '.wma',
+      '.amr'
     ]) {
       if (n.endsWith(ext) || p.endsWith(ext)) return true;
     }
@@ -529,7 +557,8 @@ class ProjectFileDetailModel {
       final now = DateTime.now();
       final diff = now.difference(dt);
       if (diff.inDays == 0 && dt.day == now.day) {
-        final hour = dt.hour > 12 ? dt.hour - 12 : (dt.hour == 0 ? 12 : dt.hour);
+        final hour =
+            dt.hour > 12 ? dt.hour - 12 : (dt.hour == 0 ? 12 : dt.hour);
         final minute = dt.minute.toString().padLeft(2, '0');
         final ampm = dt.hour >= 12 ? 'PM' : 'AM';
         return 'Today, $hour:$minute $ampm';
@@ -538,8 +567,18 @@ class ProjectFileDetailModel {
         return 'Yesterday';
       }
       const months = [
-        'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-        'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
+        'Jan',
+        'Feb',
+        'Mar',
+        'Apr',
+        'May',
+        'Jun',
+        'Jul',
+        'Aug',
+        'Sep',
+        'Oct',
+        'Nov',
+        'Dec'
       ];
       return '${dt.day} ${months[dt.month - 1]} ${dt.year}';
     } catch (_) {
@@ -556,19 +595,29 @@ class ProjectFileDetailModel {
     if (lowerName.endsWith('.docx') || lowerName.endsWith('.doc')) {
       return Icons.description_rounded;
     }
-    if (lowerName.endsWith('.xlsx') || lowerName.endsWith('.xls') || lowerName.endsWith('.csv')) {
+    if (lowerName.endsWith('.xlsx') ||
+        lowerName.endsWith('.xls') ||
+        lowerName.endsWith('.csv')) {
       return Icons.table_chart_rounded;
     }
     if (lowerName.endsWith('.pptx') || lowerName.endsWith('.ppt')) {
       return Icons.slideshow_rounded;
     }
-    if (lowerName.endsWith('.zip') || lowerName.endsWith('.rar') || lowerName.endsWith('.7z') || lowerName.endsWith('.tar')) {
+    if (lowerName.endsWith('.zip') ||
+        lowerName.endsWith('.rar') ||
+        lowerName.endsWith('.7z') ||
+        lowerName.endsWith('.tar')) {
       return Icons.folder_zip_rounded;
     }
-    if (lowerName.endsWith('.txt') || lowerName.endsWith('.rtf') || lowerName.endsWith('.md')) {
+    if (lowerName.endsWith('.txt') ||
+        lowerName.endsWith('.rtf') ||
+        lowerName.endsWith('.md')) {
       return Icons.article_rounded;
     }
-    if (category.toLowerCase() == 'video' || lowerName.endsWith('.mp4') || lowerName.endsWith('.webm') || lowerName.endsWith('.mov')) {
+    if (category.toLowerCase() == 'video' ||
+        lowerName.endsWith('.mp4') ||
+        lowerName.endsWith('.webm') ||
+        lowerName.endsWith('.mov')) {
       return Icons.videocam_rounded;
     }
     return Icons.insert_drive_file_rounded;
@@ -583,19 +632,29 @@ class ProjectFileDetailModel {
     if (lowerName.endsWith('.docx') || lowerName.endsWith('.doc')) {
       return const Color(0xFF2563EB);
     }
-    if (lowerName.endsWith('.xlsx') || lowerName.endsWith('.xls') || lowerName.endsWith('.csv')) {
+    if (lowerName.endsWith('.xlsx') ||
+        lowerName.endsWith('.xls') ||
+        lowerName.endsWith('.csv')) {
       return const Color(0xFF059669);
     }
     if (lowerName.endsWith('.pptx') || lowerName.endsWith('.ppt')) {
       return const Color(0xFFEA580C);
     }
-    if (lowerName.endsWith('.zip') || lowerName.endsWith('.rar') || lowerName.endsWith('.7z') || lowerName.endsWith('.tar')) {
+    if (lowerName.endsWith('.zip') ||
+        lowerName.endsWith('.rar') ||
+        lowerName.endsWith('.7z') ||
+        lowerName.endsWith('.tar')) {
       return const Color(0xFFD97706);
     }
-    if (lowerName.endsWith('.txt') || lowerName.endsWith('.rtf') || lowerName.endsWith('.md')) {
+    if (lowerName.endsWith('.txt') ||
+        lowerName.endsWith('.rtf') ||
+        lowerName.endsWith('.md')) {
       return const Color(0xFF64748B);
     }
-    if (category.toLowerCase() == 'video' || lowerName.endsWith('.mp4') || lowerName.endsWith('.webm') || lowerName.endsWith('.mov')) {
+    if (category.toLowerCase() == 'video' ||
+        lowerName.endsWith('.mp4') ||
+        lowerName.endsWith('.webm') ||
+        lowerName.endsWith('.mov')) {
       return const Color(0xFFEC4899);
     }
     return const Color(0xFF6366F1);
@@ -730,7 +789,8 @@ class ProjectActivityLogModel {
   IconData get actionIcon {
     if (action.contains('task')) return Icons.check_circle_outline_rounded;
     if (action.contains('issue')) return Icons.bug_report_outlined;
-    if (action.contains('message') || action.contains('pinned')) return Icons.chat_bubble_outline_rounded;
+    if (action.contains('message') || action.contains('pinned'))
+      return Icons.chat_bubble_outline_rounded;
     if (action.contains('progress')) return Icons.trending_up_rounded;
     if (action.contains('file')) return Icons.attach_file_rounded;
     return Icons.history_rounded;
@@ -813,7 +873,8 @@ class ProjectMetricsModel {
   String get formattedFileBytes {
     if (totalFileBytes <= 0) return '0 B';
     if (totalFileBytes < 1024) return '$totalFileBytes B';
-    if (totalFileBytes < 1024 * 1024) return '${(totalFileBytes / 1024).toStringAsFixed(1)} KB';
+    if (totalFileBytes < 1024 * 1024)
+      return '${(totalFileBytes / 1024).toStringAsFixed(1)} KB';
     return '${(totalFileBytes / (1024 * 1024)).toStringAsFixed(1)} MB';
   }
 }
@@ -899,8 +960,18 @@ class ProjectMilestoneModel {
     try {
       final dt = DateTime.parse(date);
       final months = [
-        'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-        'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
+        'Jan',
+        'Feb',
+        'Mar',
+        'Apr',
+        'May',
+        'Jun',
+        'Jul',
+        'Aug',
+        'Sep',
+        'Oct',
+        'Nov',
+        'Dec'
       ];
       return '${months[dt.month - 1]} ${dt.day}, ${dt.year}';
     } catch (_) {
@@ -950,7 +1021,8 @@ class ProjectDetailModel {
   });
 
   factory ProjectDetailModel.fromJson(Map<String, dynamic> json) {
-    final rawId = json['id'] ?? json['project_id'] ?? json['projectId'] ?? json['_id'];
+    final rawId =
+        json['id'] ?? json['project_id'] ?? json['projectId'] ?? json['_id'];
     int parsedId = 0;
     if (rawId is int) {
       parsedId = rawId;
@@ -1066,8 +1138,18 @@ class ProjectDetailModel {
     try {
       final dt = DateTime.parse(deadline!);
       final months = [
-        'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-        'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
+        'Jan',
+        'Feb',
+        'Mar',
+        'Apr',
+        'May',
+        'Jun',
+        'Jul',
+        'Aug',
+        'Sep',
+        'Oct',
+        'Nov',
+        'Dec'
       ];
       return '${months[dt.month - 1]} ${dt.day}, ${dt.year}';
     } catch (_) {
@@ -1080,8 +1162,18 @@ class ProjectDetailModel {
     try {
       final dt = DateTime.parse(createdAt!);
       final months = [
-        'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-        'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
+        'Jan',
+        'Feb',
+        'Mar',
+        'Apr',
+        'May',
+        'Jun',
+        'Jul',
+        'Aug',
+        'Sep',
+        'Oct',
+        'Nov',
+        'Dec'
       ];
       return '${months[dt.month - 1]} ${dt.day}, ${dt.year}';
     } catch (_) {
@@ -1226,7 +1318,8 @@ class ProjectDetailsResponse {
   factory ProjectDetailsResponse.fromJson(Map<String, dynamic> json) {
     ProjectDetailsData? parsedData;
     if (json['data'] is Map<String, dynamic>) {
-      parsedData = ProjectDetailsData.fromJson(json['data'] as Map<String, dynamic>);
+      parsedData =
+          ProjectDetailsData.fromJson(json['data'] as Map<String, dynamic>);
     } else if (json['project'] is Map<String, dynamic>) {
       parsedData = ProjectDetailsData.fromJson(json);
     }

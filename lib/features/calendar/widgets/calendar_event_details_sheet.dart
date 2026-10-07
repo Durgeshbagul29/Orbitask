@@ -28,7 +28,8 @@ class CalendarEventDetailsSheet extends StatelessWidget {
       isScrollControlled: true,
       useSafeArea: true,
       backgroundColor: Colors.transparent,
-      builder: (_) => CalendarEventDetailsSheet(event: event, controller: controller),
+      builder: (_) =>
+          CalendarEventDetailsSheet(event: event, controller: controller),
     );
   }
 
@@ -67,7 +68,8 @@ class CalendarEventDetailsSheet extends StatelessWidget {
               Row(
                 children: [
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                     decoration: BoxDecoration(
                       color: event.typeColor.withAlpha(22),
                       borderRadius: BorderRadius.circular(8),
@@ -93,7 +95,8 @@ class CalendarEventDetailsSheet extends StatelessWidget {
 
                   // Priority Chip
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                     decoration: BoxDecoration(
                       color: event.priorityColor.withAlpha(20),
                       borderRadius: BorderRadius.circular(8),
@@ -125,7 +128,8 @@ class CalendarEventDetailsSheet extends StatelessWidget {
                   if (event.isTask && event.status != null) ...[
                     const SizedBox(width: 8),
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 4),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 7, vertical: 4),
                       decoration: BoxDecoration(
                         color: c.pageBg,
                         borderRadius: BorderRadius.circular(8),
@@ -133,7 +137,10 @@ class CalendarEventDetailsSheet extends StatelessWidget {
                       ),
                       child: Text(
                         event.status!.replaceAll('_', ' ').toUpperCase(),
-                        style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: c.textMuted),
+                        style: TextStyle(
+                            fontSize: 10,
+                            fontWeight: FontWeight.w700,
+                            color: c.textMuted),
                       ),
                     ),
                   ],
@@ -178,7 +185,8 @@ class CalendarEventDetailsSheet extends StatelessWidget {
                         color: c.accent.withAlpha(20),
                         borderRadius: BorderRadius.circular(10),
                       ),
-                      child: Icon(Icons.calendar_today_rounded, size: 20, color: c.accent),
+                      child: Icon(Icons.calendar_today_rounded,
+                          size: 20, color: c.accent),
                     ),
                     const SizedBox(width: 12),
                     Expanded(
@@ -195,7 +203,9 @@ class CalendarEventDetailsSheet extends StatelessWidget {
                           ),
                           const SizedBox(height: 2),
                           Text(
-                            event.formattedTime.isNotEmpty ? event.formattedTime : 'All day event',
+                            event.formattedTime.isNotEmpty
+                                ? event.formattedTime
+                                : 'All day event',
                             style: TextStyle(
                               fontSize: 12,
                               color: c.textMuted,
@@ -214,7 +224,10 @@ class CalendarEventDetailsSheet extends StatelessWidget {
                 const SizedBox(height: 16),
                 Text(
                   'Description & Notes',
-                  style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: c.textMuted),
+                  style: TextStyle(
+                      fontSize: 12.5,
+                      fontWeight: FontWeight.w700,
+                      color: c.textMuted),
                 ),
                 const SizedBox(height: 6),
                 Container(
@@ -227,7 +240,8 @@ class CalendarEventDetailsSheet extends StatelessWidget {
                   ),
                   child: Text(
                     event.notes!,
-                    style: TextStyle(fontSize: 13.5, color: c.textPrimary, height: 1.4),
+                    style: TextStyle(
+                        fontSize: 13.5, color: c.textPrimary, height: 1.4),
                   ),
                 ),
               ],
@@ -237,7 +251,10 @@ class CalendarEventDetailsSheet extends StatelessWidget {
                 const SizedBox(height: 16),
                 Text(
                   'Associated Project',
-                  style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: c.textMuted),
+                  style: TextStyle(
+                      fontSize: 12.5,
+                      fontWeight: FontWeight.w700,
+                      color: c.textMuted),
                 ),
                 const SizedBox(height: 6),
                 Container(
@@ -278,7 +295,10 @@ class CalendarEventDetailsSheet extends StatelessWidget {
                 const SizedBox(height: 16),
                 Text(
                   'Assigned To',
-                  style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: c.textMuted),
+                  style: TextStyle(
+                      fontSize: 12.5,
+                      fontWeight: FontWeight.w700,
+                      color: c.textMuted),
                 ),
                 const SizedBox(height: 6),
                 Container(
@@ -297,7 +317,8 @@ class CalendarEventDetailsSheet extends StatelessWidget {
                                 event.assignee!.avatarUrl!.isNotEmpty
                             ? NetworkImage(event.assignee!.avatarUrl!)
                             : null,
-                        child: (event.assignee!.avatarUrl == null || event.assignee!.avatarUrl!.isEmpty)
+                        child: (event.assignee!.avatarUrl == null ||
+                                event.assignee!.avatarUrl!.isEmpty)
                             ? Text(
                                 event.assignee!.initials ?? 'U',
                                 style: const TextStyle(
@@ -324,7 +345,8 @@ class CalendarEventDetailsSheet extends StatelessWidget {
                             if (event.assignee!.username != null)
                               Text(
                                 '@${event.assignee!.username}',
-                                style: TextStyle(fontSize: 11.5, color: c.textMuted),
+                                style: TextStyle(
+                                    fontSize: 11.5, color: c.textMuted),
                               ),
                           ],
                         ),
@@ -342,11 +364,13 @@ class CalendarEventDetailsSheet extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: const Color(0xFFF59E0B).withAlpha(18),
                     borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: const Color(0xFFF59E0B).withAlpha(60)),
+                    border: Border.all(
+                        color: const Color(0xFFF59E0B).withAlpha(60)),
                   ),
                   child: Row(
                     children: [
-                      const Icon(Icons.info_outline_rounded, color: Color(0xFFF59E0B), size: 20),
+                      const Icon(Icons.info_outline_rounded,
+                          color: Color(0xFFF59E0B), size: 20),
                       const SizedBox(width: 10),
                       Expanded(
                         child: Text(
@@ -369,17 +393,20 @@ class CalendarEventDetailsSheet extends StatelessWidget {
                     Navigator.push(
                       context,
                       MaterialPageRoute(
-                        builder: (_) => TaskDetailsScreen(taskId: event.taskId!),
+                        builder: (_) =>
+                            TaskDetailsScreen(taskId: event.taskId!),
                       ),
                     );
                   },
                   icon: const Icon(Icons.launch_rounded, size: 18),
-                  label: Text('Open Task #${event.taskId}', style: const TextStyle(fontWeight: FontWeight.w700)),
+                  label: Text('Open Task #${event.taskId}',
+                      style: const TextStyle(fontWeight: FontWeight.w700)),
                   style: ElevatedButton.styleFrom(
                     backgroundColor: c.accent,
                     foregroundColor: Colors.white,
                     padding: const EdgeInsets.symmetric(vertical: 14),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                    shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12)),
                   ),
                 ),
               ] else if (!event.isTask) ...[
@@ -395,12 +422,18 @@ class CalendarEventDetailsSheet extends StatelessWidget {
                             controller: controller,
                           );
                         },
-                        icon: const Icon(Icons.delete_outline_rounded, size: 18, color: Colors.redAccent),
-                        label: const Text('Delete', style: TextStyle(color: Colors.redAccent, fontWeight: FontWeight.w600)),
+                        icon: const Icon(Icons.delete_outline_rounded,
+                            size: 18, color: Colors.redAccent),
+                        label: const Text('Delete',
+                            style: TextStyle(
+                                color: Colors.redAccent,
+                                fontWeight: FontWeight.w600)),
                         style: OutlinedButton.styleFrom(
-                          side: BorderSide(color: Colors.redAccent.withAlpha(120)),
+                          side: BorderSide(
+                              color: Colors.redAccent.withAlpha(120)),
                           padding: const EdgeInsets.symmetric(vertical: 14),
-                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                          shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(12)),
                         ),
                       ),
                     ),
@@ -417,12 +450,14 @@ class CalendarEventDetailsSheet extends StatelessWidget {
                           );
                         },
                         icon: const Icon(Icons.edit_outlined, size: 18),
-                        label: const Text('Edit Event', style: TextStyle(fontWeight: FontWeight.w700)),
+                        label: const Text('Edit Event',
+                            style: TextStyle(fontWeight: FontWeight.w700)),
                         style: ElevatedButton.styleFrom(
                           backgroundColor: c.accent,
                           foregroundColor: Colors.white,
                           padding: const EdgeInsets.symmetric(vertical: 14),
-                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                          shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(12)),
                         ),
                       ),
                     ),

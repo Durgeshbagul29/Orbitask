@@ -1,15 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:get_storage/get_storage.dart';
-import 'models/user.dart';
-import 'mock_data.dart';
-import 'core/storage/session_manager.dart';
-import 'features/auth/models/user_model.dart';
+import 'package:sarachat/models/user.dart';
+import 'package:sarachat/mock_data.dart';
+import 'package:sarachat/core/storage/session_manager.dart';
+import 'package:sarachat/features/auth/models/user_model.dart';
 
 /// App-wide state holder driving role, theme, layout, and authenticated user profile
 class AppState extends ChangeNotifier {
   UserRole _activeRole;
 
-  AppState([UserRole initialRole = UserRole.admin]) : _activeRole = initialRole {
+  AppState([UserRole initialRole = UserRole.admin])
+      : _activeRole = initialRole {
     SessionManager.instance.addListener(_onSessionUpdate);
   }
 
@@ -110,8 +111,7 @@ class AppStateScope extends InheritedNotifier<AppState> {
   });
 
   static AppState of(BuildContext context) {
-    final scope =
-        context.dependOnInheritedWidgetOfExactType<AppStateScope>();
+    final scope = context.dependOnInheritedWidgetOfExactType<AppStateScope>();
     assert(scope != null, 'No AppStateScope found in context');
     return scope!.notifier!;
   }

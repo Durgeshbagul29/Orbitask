@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../constants/app_constants.dart';
+import 'package:sarachat/core/constants/app_constants.dart';
 
 /// Central color tokens and ThemeExtension for ProjectChat.
 class AppColors extends ThemeExtension<AppColors> {
@@ -21,6 +21,8 @@ class AppColors extends ThemeExtension<AppColors> {
   final Color textMuted;
   final Color textFaint;
   final Color border;
+  final Color chatBubbleSend;
+  final Color chatBubbleSendText;
   final bool isDark;
 
   const AppColors({
@@ -42,13 +44,17 @@ class AppColors extends ThemeExtension<AppColors> {
     required this.textMuted,
     required this.textFaint,
     required this.border,
+    Color? chatBubbleSend,
+    Color? chatBubbleSendText,
     this.isDark = false,
-  });
+  })  : chatBubbleSend = chatBubbleSend ?? accentSoft,
+        chatBubbleSendText = chatBubbleSendText ??
+            (isDark ? const Color(0xFFFFFFFF) : accentStrong);
 
   // Semantic getters for modern theme consumption
   Color get primary => accent;
   Color get primaryDark => accentStrong;
-  Color get primaryLight => accentSoft;
+  Color get primaryLight => chatBubbleSend;
   Color get card => surface;
   Color get textSecondary => textMuted;
   Color get disabled => textFaint;
@@ -57,6 +63,12 @@ class AppColors extends ThemeExtension<AppColors> {
   Color get error => danger;
   Color get errorSoft => dangerSoft;
   Color get background => pageBg;
+
+  // Dedicated Chat Bubble Tokens for Sent / Outgoing Messages
+  Color get sendBubble => chatBubbleSend;
+  Color get sendBubbleText => chatBubbleSendText;
+  Color get chatBubbleMe => chatBubbleSend;
+  Color get chatBubbleMeText => chatBubbleSendText;
 
   // Active theme based on AppConstants.themeChoice
   static AppColors get light => ThemeColors.get(
@@ -95,6 +107,8 @@ class AppColors extends ThemeExtension<AppColors> {
     Color? textMuted,
     Color? textFaint,
     Color? border,
+    Color? chatBubbleSend,
+    Color? chatBubbleSendText,
     bool? isDark,
   }) =>
       AppColors(
@@ -116,6 +130,8 @@ class AppColors extends ThemeExtension<AppColors> {
         textMuted: textMuted ?? this.textMuted,
         textFaint: textFaint ?? this.textFaint,
         border: border ?? this.border,
+        chatBubbleSend: chatBubbleSend ?? this.chatBubbleSend,
+        chatBubbleSendText: chatBubbleSendText ?? this.chatBubbleSendText,
         isDark: isDark ?? this.isDark,
       );
 
@@ -125,13 +141,18 @@ class AppColors extends ThemeExtension<AppColors> {
     return AppColors(
       railBg: Color.lerp(railBg, other.railBg, t) ?? railBg,
       railHover: Color.lerp(railHover, other.railHover, t) ?? railHover,
-      railTextInactive: Color.lerp(railTextInactive, other.railTextInactive, t) ?? railTextInactive,
-      railTextActive: Color.lerp(railTextActive, other.railTextActive, t) ?? railTextActive,
+      railTextInactive:
+          Color.lerp(railTextInactive, other.railTextInactive, t) ??
+              railTextInactive,
+      railTextActive:
+          Color.lerp(railTextActive, other.railTextActive, t) ?? railTextActive,
       accent: Color.lerp(accent, other.accent, t) ?? accent,
-      accentStrong: Color.lerp(accentStrong, other.accentStrong, t) ?? accentStrong,
+      accentStrong:
+          Color.lerp(accentStrong, other.accentStrong, t) ?? accentStrong,
       accentSoft: Color.lerp(accentSoft, other.accentSoft, t) ?? accentSoft,
       secondary: Color.lerp(secondary, other.secondary, t) ?? secondary,
-      secondarySoft: Color.lerp(secondarySoft, other.secondarySoft, t) ?? secondarySoft,
+      secondarySoft:
+          Color.lerp(secondarySoft, other.secondarySoft, t) ?? secondarySoft,
       danger: Color.lerp(danger, other.danger, t) ?? danger,
       dangerSoft: Color.lerp(dangerSoft, other.dangerSoft, t) ?? dangerSoft,
       info: Color.lerp(info, other.info, t) ?? info,
@@ -141,6 +162,11 @@ class AppColors extends ThemeExtension<AppColors> {
       textMuted: Color.lerp(textMuted, other.textMuted, t) ?? textMuted,
       textFaint: Color.lerp(textFaint, other.textFaint, t) ?? textFaint,
       border: Color.lerp(border, other.border, t) ?? border,
+      chatBubbleSend:
+          Color.lerp(chatBubbleSend, other.chatBubbleSend, t) ?? chatBubbleSend,
+      chatBubbleSendText:
+          Color.lerp(chatBubbleSendText, other.chatBubbleSendText, t) ??
+              chatBubbleSendText,
       isDark: t < 0.5 ? isDark : other.isDark,
     );
   }
@@ -172,6 +198,8 @@ class ThemeColors {
     textMuted: Color(0xFF6C6683),
     textFaint: Color(0xFF9C97B3),
     border: Color(0xFFE6E3F0),
+    chatBubbleSend: Color(0xFFE3F5EE),
+    chatBubbleSendText: Color(0xFF064E3B),
     isDark: false,
   );
 
@@ -194,6 +222,8 @@ class ThemeColors {
     textMuted: Color(0xFFA59EB8),
     textFaint: Color(0xFF706A83),
     border: Color(0xFF2E2741),
+    chatBubbleSend: Color(0xFF065F46),
+    chatBubbleSendText: Color(0xFFFFFFFF),
     isDark: true,
   );
 
@@ -222,6 +252,8 @@ class ThemeColors {
     textMuted: Color(0xFF6C6384),
     textFaint: Color(0xFF9E95B3),
     border: Color(0xFFECE7F6),
+    chatBubbleSend: Color(0xFFEDE9FE),
+    chatBubbleSendText: Color(0xFF3B0764),
     isDark: false,
   );
 
@@ -246,6 +278,8 @@ class ThemeColors {
     textMuted: Color(0xFFA79EBE),
     textFaint: Color(0xFF716888),
     border: Color(0xFF2B213F),
+    chatBubbleSend: Color(0xFF2E1065),
+    chatBubbleSendText: Color(0xFFF5F3FF),
     isDark: true,
   );
 

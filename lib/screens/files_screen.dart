@@ -30,7 +30,11 @@ class _FilesScreenState extends State<FilesScreen> {
 
   static const List<Map<String, dynamic>> _categories = [
     {'key': 'all', 'label': 'All Files', 'icon': Icons.folder_rounded},
-    {'key': 'document', 'label': 'Documents', 'icon': Icons.description_rounded},
+    {
+      'key': 'document',
+      'label': 'Documents',
+      'icon': Icons.description_rounded
+    },
     {'key': 'image', 'label': 'Images', 'icon': Icons.image_rounded},
     {'key': 'audio', 'label': 'Audio', 'icon': Icons.graphic_eq_rounded},
     {'key': 'video', 'label': 'Videos', 'icon': Icons.videocam_rounded},
@@ -273,10 +277,14 @@ class _FilesScreenState extends State<FilesScreen> {
           ),
           onSelected: (val) => _controller.setSortBy(val),
           itemBuilder: (ctx) => [
-            _buildSortMenuItem(ctx, c, 'newest', 'Newest First', Icons.access_time_rounded),
-            _buildSortMenuItem(ctx, c, 'oldest', 'Oldest First', Icons.history_rounded),
-            _buildSortMenuItem(ctx, c, 'name', 'Name (A-Z)', Icons.sort_by_alpha_rounded),
-            _buildSortMenuItem(ctx, c, 'size', 'Size (Largest)', Icons.data_usage_rounded),
+            _buildSortMenuItem(
+                ctx, c, 'newest', 'Newest First', Icons.access_time_rounded),
+            _buildSortMenuItem(
+                ctx, c, 'oldest', 'Oldest First', Icons.history_rounded),
+            _buildSortMenuItem(
+                ctx, c, 'name', 'Name (A-Z)', Icons.sort_by_alpha_rounded),
+            _buildSortMenuItem(
+                ctx, c, 'size', 'Size (Largest)', Icons.data_usage_rounded),
           ],
         ),
         const SizedBox(width: 4),
@@ -312,8 +320,7 @@ class _FilesScreenState extends State<FilesScreen> {
               ),
             ),
           ),
-          if (isSelected)
-            Icon(Icons.check_rounded, size: 18, color: c.accent),
+          if (isSelected) Icon(Icons.check_rounded, size: 18, color: c.accent),
         ],
       ),
     );
@@ -431,7 +438,8 @@ class _FilesScreenState extends State<FilesScreen> {
                         '($count)',
                         style: TextStyle(
                           fontSize: 10.5,
-                          fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
+                          fontWeight:
+                              isSelected ? FontWeight.w700 : FontWeight.w500,
                           color: isSelected ? c.accent : c.textMuted,
                         ),
                       ),
@@ -569,7 +577,9 @@ class _FilesScreenState extends State<FilesScreen> {
               message: _searchController.text.isNotEmpty
                   ? 'No files matched "${_searchController.text}". Try another query or clear filters.'
                   : 'No files have been uploaded yet for this project.',
-              actionLabel: _searchController.text.isNotEmpty ? 'Clear Search' : 'Upload File',
+              actionLabel: _searchController.text.isNotEmpty
+                  ? 'Clear Search'
+                  : 'Upload File',
               onAction: _searchController.text.isNotEmpty
                   ? _stopSearch
                   : _openUploadDialog,

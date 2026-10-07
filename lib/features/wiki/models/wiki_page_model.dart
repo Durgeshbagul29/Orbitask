@@ -67,9 +67,8 @@ class WikiTreeNode {
   });
 
   factory WikiTreeNode.fromJson(Map<String, dynamic> json) {
-    final rawChildren = json['children_recursive'] as List? ??
-        json['children'] as List? ??
-        [];
+    final rawChildren =
+        json['children_recursive'] as List? ?? json['children'] as List? ?? [];
 
     WikiPageAuthor? parsedUpdater;
     if (json['updater'] is Map<String, dynamic>) {

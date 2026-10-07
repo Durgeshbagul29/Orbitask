@@ -1,5 +1,5 @@
 import 'package:flutter/foundation.dart';
-import '../../../constants/api_endpoints.dart';
+import 'package:sarachat/core/config/api_endpoints.dart';
 import '../../../core/network/api_client.dart';
 import '../models/calendar_event_model.dart';
 
@@ -9,7 +9,8 @@ class CalendarService {
 
   /// Fetches upcoming events, optionally filtered by projectId:
   /// GET {{baseUrl}}/calendar?project_id={{projectId}}
-  Future<List<CalendarEventModel>> getUpcomingEvents({dynamic projectId}) async {
+  Future<List<CalendarEventModel>> getUpcomingEvents(
+      {dynamic projectId}) async {
     final hasProject = projectId != null &&
         projectId.toString().isNotEmpty &&
         projectId.toString().toLowerCase() != 'all';
@@ -21,7 +22,8 @@ class CalendarService {
     debugPrint('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
     debugPrint('📅 [CalendarService] GET UPCOMING EVENTS API REQUEST');
     debugPrint('🌐 Method & URL: GET $endpoint');
-    debugPrint('🏷️ Project Filter: ${hasProject ? "Project ID: $projectId" : "All Projects"}');
+    debugPrint(
+        '🏷️ Project Filter: ${hasProject ? "Project ID: $projectId" : "All Projects"}');
     debugPrint('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
 
     try {
@@ -33,7 +35,8 @@ class CalendarService {
       debugPrint('📊 Total Events: ${response.data.length}');
       for (int i = 0; i < response.data.length && i < 3; i++) {
         final e = response.data[i];
-        debugPrint('   • [#${e.id}] "${e.title}" (${e.type}, ${e.formattedDate}, is_task: ${e.isTask})');
+        debugPrint(
+            '   • [#${e.id}] "${e.title}" (${e.type}, ${e.formattedDate}, is_task: ${e.isTask})');
       }
       debugPrint('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
 
@@ -114,14 +117,17 @@ class CalendarService {
     debugPrint('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
 
     try {
-      final responseMap = await ApiClient.post(endpoint, body: payload, requiresAuth: true);
+      final responseMap =
+          await ApiClient.post(endpoint, body: payload, requiresAuth: true);
       final dataMap = responseMap['data'] as Map<String, dynamic>;
       final event = CalendarEventModel.fromJson(dataMap);
 
       debugPrint('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
       debugPrint('✅ [CalendarService] CREATE EVENT SUCCESS');
-      debugPrint('📥 Status: ${responseMap['success']} | Message: "${responseMap['message']}"');
-      debugPrint('🎉 Created Event [#${event.id}]: "${event.title}" on ${event.eventDate}');
+      debugPrint(
+          '📥 Status: ${responseMap['success']} | Message: "${responseMap['message']}"');
+      debugPrint(
+          '🎉 Created Event [#${event.id}]: "${event.title}" on ${event.eventDate}');
       debugPrint('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
 
       return event;
@@ -164,13 +170,15 @@ class CalendarService {
     debugPrint('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
 
     try {
-      final responseMap = await ApiClient.put(endpoint, body: payload, requiresAuth: true);
+      final responseMap =
+          await ApiClient.put(endpoint, body: payload, requiresAuth: true);
       final dataMap = responseMap['data'] as Map<String, dynamic>;
       final event = CalendarEventModel.fromJson(dataMap);
 
       debugPrint('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
       debugPrint('✅ [CalendarService] UPDATE EVENT SUCCESS');
-      debugPrint('📥 Status: ${responseMap['success']} | Message: "${responseMap['message']}"');
+      debugPrint(
+          '📥 Status: ${responseMap['success']} | Message: "${responseMap['message']}"');
       debugPrint('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
 
       return event;
@@ -198,7 +206,8 @@ class CalendarService {
 
       debugPrint('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
       debugPrint('✅ [CalendarService] DELETE EVENT SUCCESS');
-      debugPrint('📥 Status: ${responseMap['success']} | Message: "${responseMap['message']}"');
+      debugPrint(
+          '📥 Status: ${responseMap['success']} | Message: "${responseMap['message']}"');
       debugPrint('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
 
       return responseMap['success'] == true;

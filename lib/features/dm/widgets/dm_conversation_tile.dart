@@ -143,17 +143,21 @@ class DmConversationTile extends StatelessWidget {
                                 overflow: TextOverflow.ellipsis,
                                 style: TextStyle(
                                   fontSize: 15,
-                                  fontWeight: hasUnread ? FontWeight.w800 : FontWeight.w700,
+                                  fontWeight: hasUnread
+                                      ? FontWeight.w800
+                                      : FontWeight.w700,
                                   fontFamily: 'Sora',
                                   color: c.textPrimary,
                                   letterSpacing: -0.2,
                                 ),
                               ),
                             ),
-                            if (user.role.isNotEmpty && user.role != 'employee') ...[
+                            if (user.role.isNotEmpty &&
+                                user.role != 'employee') ...[
                               const SizedBox(width: 6),
                               Container(
-                                padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1.5),
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 5, vertical: 1.5),
                                 decoration: BoxDecoration(
                                   color: c.accentSoft,
                                   borderRadius: BorderRadius.circular(4),
@@ -178,7 +182,8 @@ class DmConversationTile extends StatelessWidget {
                           lastMsg.time,
                           style: TextStyle(
                             fontSize: 11.5,
-                            fontWeight: hasUnread ? FontWeight.w700 : FontWeight.w500,
+                            fontWeight:
+                                hasUnread ? FontWeight.w700 : FontWeight.w500,
                             color: hasUnread ? c.accent : c.textMuted,
                           ),
                         ),
@@ -204,29 +209,39 @@ class DmConversationTile extends StatelessWidget {
                     children: [
                       Expanded(
                         child: Text(
-                          lastMsg != null ? lastMsg.formattedPreview : 'Start a conversation',
+                          lastMsg != null
+                              ? lastMsg.formattedPreview
+                              : 'Start a conversation',
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
                             fontSize: 13,
-                            fontStyle: lastMsg == null ? FontStyle.italic : FontStyle.normal,
-                            fontWeight: hasUnread ? FontWeight.w600 : FontWeight.normal,
+                            fontStyle: lastMsg == null
+                                ? FontStyle.italic
+                                : FontStyle.normal,
+                            fontWeight:
+                                hasUnread ? FontWeight.w600 : FontWeight.normal,
                             color: hasUnread
                                 ? c.textPrimary
-                                : (lastMsg == null ? c.textMuted.withValues(alpha: 0.8) : c.textMuted),
+                                : (lastMsg == null
+                                    ? c.textMuted.withValues(alpha: 0.8)
+                                    : c.textMuted),
                           ),
                         ),
                       ),
                       if (hasUnread) ...[
                         const SizedBox(width: 8),
                         Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 7, vertical: 2),
                           decoration: BoxDecoration(
                             color: c.accent,
                             borderRadius: BorderRadius.circular(10),
                           ),
                           child: Text(
-                            conversation.unreadCount > 99 ? '99+' : '${conversation.unreadCount}',
+                            conversation.unreadCount > 99
+                                ? '99+'
+                                : '${conversation.unreadCount}',
                             style: const TextStyle(
                               color: Colors.white,
                               fontSize: 11,

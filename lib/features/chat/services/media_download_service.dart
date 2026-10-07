@@ -3,7 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:open_filex/open_filex.dart';
-import '../../../constants/api_endpoints.dart';
+import 'package:sarachat/core/config/api_endpoints.dart';
 import '../../../core/storage/auth_storage.dart';
 import '../models/media_download_state.dart';
 import 'media_storage_service.dart';
@@ -34,7 +34,8 @@ class DownloadResult {
 /// - Safe authenticated streaming (never logs Bearer tokens)
 class MediaDownloadService {
   // Singleton instance
-  static final MediaDownloadService _instance = MediaDownloadService._internal();
+  static final MediaDownloadService _instance =
+      MediaDownloadService._internal();
   factory MediaDownloadService() => _instance;
   MediaDownloadService._internal();
 
@@ -235,14 +236,16 @@ class MediaDownloadService {
       url: url,
     );
     if (existing != null) {
-      debugPrint('[MediaDownload] Local file already verified for message $messageId');
+      debugPrint(
+          '[MediaDownload] Local file already verified for message $messageId');
       if (openAfter) await openFile(existing, mimeType: mimeType);
       return existing;
     }
 
     // 3. Prevent duplicate concurrent downloads for the same message
     if (_activeDownloads.containsKey(messageId)) {
-      debugPrint('[MediaDownload] Download already in progress for message $messageId — attaching to existing task');
+      debugPrint(
+          '[MediaDownload] Download already in progress for message $messageId — attaching to existing task');
       return await _activeDownloads[messageId];
     }
 
@@ -296,7 +299,8 @@ class MediaDownloadService {
       return null;
     }
 
-    debugPrint('[MediaDownload] Media URL resolved successfully for message $messageId');
+    debugPrint(
+        '[MediaDownload] Media URL resolved successfully for message $messageId');
 
     // Set initial downloading state
     notifier.value = MediaDownloadState(
@@ -395,11 +399,13 @@ class MediaDownloadService {
       // ─── Step 6: Verify Download Completed Successfully ───────────────────
       if (!tempFile.existsSync() || tempFile.lengthSync() <= 0) {
         _cleanFile(tempPath);
-        _emitError(messageId, 'Download verification failed: 0 bytes received.');
+        _emitError(
+            messageId, 'Download verification failed: 0 bytes received.');
         return null;
       }
 
-      debugPrint('[MediaDownload] Download completed for message $messageId (${tempFile.lengthSync()} bytes)');
+      debugPrint(
+          '[MediaDownload] Download completed for message $messageId (${tempFile.lengthSync()} bytes)');
 
       // ─── Step 7: Atomic Move/Rename to Final Path ──────────────────────────
       final finalFile = File(finalPath);

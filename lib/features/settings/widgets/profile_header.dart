@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../../../theme.dart';
-import '../../../utils/app_toast.dart';
+import 'package:sarachat/core/utils/app_toast.dart';
 import '../../dm/views/dm_chat_screen.dart';
 import '../models/user_details_model.dart';
 
@@ -112,7 +112,8 @@ class ProfileHeader extends StatelessWidget {
                         if (user.isSelf) ...[
                           const SizedBox(width: 6),
                           Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 6, vertical: 2),
                             decoration: BoxDecoration(
                               color: c.accentSoft,
                               borderRadius: BorderRadius.circular(6),
@@ -219,12 +220,15 @@ class ProfileHeader extends StatelessWidget {
                   );
                 },
                 icon: const Icon(Icons.chat_bubble_outline_rounded, size: 16),
-                label: const Text('Send Direct Message', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13)),
+                label: const Text('Send Direct Message',
+                    style:
+                        TextStyle(fontWeight: FontWeight.w700, fontSize: 13)),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: c.accent,
                   foregroundColor: Colors.white,
                   elevation: 0,
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                  shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(10)),
                 ),
               ),
             ),

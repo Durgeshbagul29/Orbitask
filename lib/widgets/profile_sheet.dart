@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import '../theme.dart';
-import '../app_state.dart';
+import 'package:sarachat/app/app_state.dart';
 import '../models/user.dart';
 import '../widgets/avatar.dart';
-import '../utils/app_toast.dart';
+import 'package:sarachat/core/utils/app_toast.dart';
 import '../screens/settings_screen.dart';
 import '../features/dm/views/dm_conversations_screen.dart';
 import '../screens/admin/admin_console_screen.dart';
@@ -79,7 +79,8 @@ class ProfileSheet extends StatelessWidget {
                     backgroundColor: c.danger.withAlpha(25),
                     child: Icon(Icons.delete_outline_rounded, color: c.danger),
                   ),
-                  title: Text('Remove photo', style: TextStyle(color: c.danger)),
+                  title:
+                      Text('Remove photo', style: TextStyle(color: c.danger)),
                   onTap: () {
                     Navigator.pop(ctx);
                     AppToast.info('Profile photo removed');
@@ -172,7 +173,8 @@ class ProfileSheet extends StatelessWidget {
                   Navigator.pop(context);
                   Navigator.push(
                     context,
-                    MaterialPageRoute(builder: (_) => const DmConversationsScreen()),
+                    MaterialPageRoute(
+                        builder: (_) => const DmConversationsScreen()),
                   );
                 },
               ),
@@ -216,12 +218,14 @@ class ProfileSheet extends StatelessWidget {
                     'Manage users and workspace permissions',
                     style: TextStyle(fontSize: 11),
                   ),
-                  trailing: const Icon(Icons.arrow_forward_ios_rounded, size: 14),
+                  trailing:
+                      const Icon(Icons.arrow_forward_ios_rounded, size: 14),
                   onTap: () {
                     Navigator.pop(context);
                     Navigator.push(
                       context,
-                      MaterialPageRoute(builder: (_) => const AdminConsoleScreen()),
+                      MaterialPageRoute(
+                          builder: (_) => const AdminConsoleScreen()),
                     );
                   },
                 ),
@@ -229,7 +233,8 @@ class ProfileSheet extends StatelessWidget {
                 leading: Icon(Icons.logout_rounded, color: c.danger),
                 title: Text(
                   'Sign out',
-                  style: TextStyle(color: c.danger, fontWeight: FontWeight.w600),
+                  style:
+                      TextStyle(color: c.danger, fontWeight: FontWeight.w600),
                 ),
                 onTap: () async {
                   Navigator.of(context).pop();

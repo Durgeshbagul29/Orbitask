@@ -35,7 +35,20 @@ class NotificationCard extends StatelessWidget {
     } else if (difference.inDays < 7) {
       return '${difference.inDays} days ago';
     } else {
-      const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      const months = [
+        'Jan',
+        'Feb',
+        'Mar',
+        'Apr',
+        'May',
+        'Jun',
+        'Jul',
+        'Aug',
+        'Sep',
+        'Oct',
+        'Nov',
+        'Dec'
+      ];
       final monthName = months[date.month - 1];
       return '$monthName ${date.day}';
     }
@@ -70,7 +83,10 @@ class NotificationCard extends StatelessWidget {
           // Extract sender name from title if available (e.g. "New DM from Arjun Mehta")
           String name = 'Direct Message';
           if (notification.title.toLowerCase().contains('from ')) {
-            name = notification.title.split(RegExp('from ', caseSensitive: false)).last.trim();
+            name = notification.title
+                .split(RegExp('from ', caseSensitive: false))
+                .last
+                .trim();
           }
 
           final initials = name.isNotEmpty ? name[0].toUpperCase() : 'U';
@@ -134,9 +150,7 @@ class NotificationCard extends StatelessWidget {
         duration: const Duration(milliseconds: 200),
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
         decoration: BoxDecoration(
-          color: isUnread
-              ? c.accentSoft.withValues(alpha: 0.3)
-              : c.surface,
+          color: isUnread ? c.accentSoft.withValues(alpha: 0.3) : c.surface,
           borderRadius: BorderRadius.circular(14),
           border: Border.all(
             color: isUnread
@@ -167,7 +181,8 @@ class NotificationCard extends StatelessWidget {
                           style: TextStyle(
                             fontFamily: 'Sora',
                             fontSize: 13.5,
-                            fontWeight: isUnread ? FontWeight.w700 : FontWeight.w600,
+                            fontWeight:
+                                isUnread ? FontWeight.w700 : FontWeight.w600,
                             color: c.textPrimary,
                             height: 1.3,
                           ),
@@ -211,7 +226,8 @@ class NotificationCard extends StatelessWidget {
                     children: [
                       if (project != null && project.name.isNotEmpty) ...[
                         Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 7, vertical: 2),
                           decoration: BoxDecoration(
                             color: projectColor.withValues(alpha: 0.12),
                             borderRadius: BorderRadius.circular(5),
@@ -229,7 +245,8 @@ class NotificationCard extends StatelessWidget {
                               ),
                               const SizedBox(width: 5),
                               ConstrainedBox(
-                                constraints: const BoxConstraints(maxWidth: 130),
+                                constraints:
+                                    const BoxConstraints(maxWidth: 130),
                                 child: Text(
                                   project.name,
                                   maxLines: 1,
@@ -246,7 +263,6 @@ class NotificationCard extends StatelessWidget {
                         ),
                         const SizedBox(width: 8),
                       ],
-
                       Text(
                         _formatRelativeTime(notification.createdAt),
                         style: TextStyle(

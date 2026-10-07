@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../../../theme.dart';
 import '../../../core/storage/session_manager.dart';
-import '../../../utils/app_toast.dart';
+import 'package:sarachat/core/utils/app_toast.dart';
 import '../models/message_model.dart';
 
 /// WhatsApp-style contextual action menu shown on message long-press.
@@ -75,30 +75,53 @@ class _MessageContextMenuState extends State<MessageContextMenu> {
 
   // Extended WhatsApp / SaaS popular emoji set
   static const List<String> _moreEmojis = [
-    '🔥', '🎉', '👏', '🚀', '💯', '🤔',
-    '👀', '✨', '🤝', '💪', '😍', '🤩',
-    '✅', '⚡', '💡', '📌', '😎', '🙌',
+    '🔥',
+    '🎉',
+    '👏',
+    '🚀',
+    '💯',
+    '🤔',
+    '👀',
+    '✨',
+    '🤝',
+    '💪',
+    '😍',
+    '🤩',
+    '✅',
+    '⚡',
+    '💡',
+    '📌',
+    '😎',
+    '🙌',
   ];
 
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    final currentUserId = SessionManager.instance.userId ?? SessionManager.instance.currentUser?.id;
+    final currentUserId = SessionManager.instance.userId ??
+        SessionManager.instance.currentUser?.id;
     final currentRole = SessionManager.instance.role.toLowerCase().trim();
 
     // Check permissions
     final bool isOwner = currentUserId != null &&
-        (widget.message.userId == currentUserId || widget.message.user.id == currentUserId);
-    final bool isAdminOrManager = currentRole == 'admin' || currentRole == 'manager';
+        (widget.message.userId == currentUserId ||
+            widget.message.user.id == currentUserId);
+    final bool isAdminOrManager =
+        currentRole == 'admin' || currentRole == 'manager';
 
     // "Convert to Task" is strictly available only for our own messages AND only for admin/manager roles
-    final bool canConvertToTask =
-        isOwner && isAdminOrManager && !widget.message.isDeleted && widget.onConvertToTask != null;
+    final bool canConvertToTask = isOwner &&
+        isAdminOrManager &&
+        !widget.message.isDeleted &&
+        widget.onConvertToTask != null;
 
-    final bool isTextMsg = widget.message.type == 'text' || widget.message.type.isEmpty;
+    final bool isTextMsg =
+        widget.message.type == 'text' || widget.message.type.isEmpty;
     final bool canEdit = isOwner && isTextMsg && !widget.message.isDeleted;
-    final bool canDelete = (isOwner || isAdminOrManager) && !widget.message.isDeleted;
-    final bool canCopy = !widget.message.isDeleted && widget.message.body.isNotEmpty;
+    final bool canDelete =
+        (isOwner || isAdminOrManager) && !widget.message.isDeleted;
+    final bool canCopy =
+        !widget.message.isDeleted && widget.message.body.isNotEmpty;
 
     // Set of emojis the current user has already reacted with
     final userActiveEmojis = widget.message.reactions
@@ -162,13 +185,18 @@ class _MessageContextMenuState extends State<MessageContextMenu> {
                       child: Container(
                         padding: const EdgeInsets.all(6),
                         decoration: BoxDecoration(
-                          color: _isMoreEmojisOpen ? c.accentSoft : Colors.transparent,
+                          color: _isMoreEmojisOpen
+                              ? c.accentSoft
+                              : Colors.transparent,
                           shape: BoxShape.circle,
                         ),
                         child: Icon(
-                          _isMoreEmojisOpen ? Icons.close_rounded : Icons.add_rounded,
+                          _isMoreEmojisOpen
+                              ? Icons.close_rounded
+                              : Icons.add_rounded,
                           size: 20,
-                          color: _isMoreEmojisOpen ? c.accentStrong : c.textMuted,
+                          color:
+                              _isMoreEmojisOpen ? c.accentStrong : c.textMuted,
                         ),
                       ),
                     ),
@@ -181,7 +209,8 @@ class _MessageContextMenuState extends State<MessageContextMenu> {
                 const SizedBox(height: 10),
                 AnimatedContainer(
                   duration: const Duration(milliseconds: 200),
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
                   decoration: BoxDecoration(
                     color: c.pageBg,
                     borderRadius: BorderRadius.circular(16),
@@ -265,12 +294,17 @@ class _MessageContextMenuState extends State<MessageContextMenu> {
                 icon: widget.message.isPinned
                     ? Icons.push_pin_outlined
                     : Icons.push_pin_rounded,
-                iconColor: widget.message.isPinned ? c.textMuted : const Color(0xFF8B5CF6),
-                title: widget.message.isPinned ? 'Unpin Message' : 'Pin Message',
+                iconColor: widget.message.isPinned
+                    ? c.textMuted
+                    : const Color(0xFF8B5CF6),
+                title:
+                    widget.message.isPinned ? 'Unpin Message' : 'Pin Message',
                 onTap: () {
                   Navigator.pop(context);
                   widget.onTogglePin();
-                  AppToast.info(widget.message.isPinned ? 'Message unpinned' : 'Message pinned');
+                  AppToast.info(widget.message.isPinned
+                      ? 'Message unpinned'
+                      : 'Message pinned');
                 },
               ),
             ],
@@ -308,9 +342,8 @@ class _MessageContextMenuState extends State<MessageContextMenu> {
         decoration: BoxDecoration(
           color: isSelected ? c.accentSoft : Colors.transparent,
           shape: BoxShape.circle,
-          border: isSelected
-              ? Border.all(color: c.accentStrong, width: 1.5)
-              : null,
+          border:
+              isSelected ? Border.all(color: c.accentStrong, width: 1.5) : null,
         ),
         child: Text(
           emoji,

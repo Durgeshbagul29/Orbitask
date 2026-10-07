@@ -1,5 +1,5 @@
 import 'package:flutter/foundation.dart';
-import '../../../constants/api_endpoints.dart';
+import 'package:sarachat/core/config/api_endpoints.dart';
 import '../../../core/network/api_client.dart';
 import '../../../core/error/app_exception.dart';
 import '../models/task_model.dart';
@@ -11,7 +11,9 @@ class TaskService {
 
   /// Converts human-readable status labels to API query values
   static String mapStatusToApi(String? status) {
-    if (status == null || status.trim().isEmpty || status.toLowerCase() == 'all') {
+    if (status == null ||
+        status.trim().isEmpty ||
+        status.toLowerCase() == 'all') {
       return '';
     }
     switch (status.toLowerCase()) {
@@ -36,7 +38,9 @@ class TaskService {
 
   /// Converts human-readable priority labels to API query values
   static String mapPriorityToApi(String? priority) {
-    if (priority == null || priority.trim().isEmpty || priority.toLowerCase() == 'all') {
+    if (priority == null ||
+        priority.trim().isEmpty ||
+        priority.toLowerCase() == 'all') {
       return '';
     }
     return priority.toLowerCase();
@@ -61,13 +65,15 @@ class TaskService {
       includeEmptyFilterParams: true,
     );
 
-    debugPrint('📋 [TaskService] GET Tasks -> projectId: $projectId, status: "$status" ($apiStatus), priority: "$priority" ($apiPriority)');
+    debugPrint(
+        '📋 [TaskService] GET Tasks -> projectId: $projectId, status: "$status" ($apiStatus), priority: "$priority" ($apiPriority)');
     debugPrint('📋 [TaskService] Endpoint: $endpoint');
 
     try {
       final responseMap = await ApiClient.get(endpoint, requiresAuth: true);
       final response = TaskListResponse.fromJson(responseMap);
-      debugPrint('📋 [TaskService] Successfully parsed ${response.data.length} tasks from API');
+      debugPrint(
+          '📋 [TaskService] Successfully parsed ${response.data.length} tasks from API');
       return response.data;
     } catch (e) {
       debugPrint('❌ [TaskService] Failed to fetch tasks from $endpoint: $e');
@@ -91,16 +97,19 @@ class TaskService {
       page: page,
     );
 
-    debugPrint('📋 [TaskService] GET My Assigned Tasks -> status: "$status" ($apiStatus), priority: "$priority" ($apiPriority)');
+    debugPrint(
+        '📋 [TaskService] GET My Assigned Tasks -> status: "$status" ($apiStatus), priority: "$priority" ($apiPriority)');
     debugPrint('📋 [TaskService] Endpoint: $endpoint');
 
     try {
       final responseMap = await ApiClient.get(endpoint, requiresAuth: true);
       final response = TaskListResponse.fromJson(responseMap);
-      debugPrint('📋 [TaskService] Successfully parsed ${response.data.length} assigned tasks from API');
+      debugPrint(
+          '📋 [TaskService] Successfully parsed ${response.data.length} assigned tasks from API');
       return response.data;
     } catch (e) {
-      debugPrint('❌ [TaskService] Failed to fetch my assigned tasks from $endpoint: $e');
+      debugPrint(
+          '❌ [TaskService] Failed to fetch my assigned tasks from $endpoint: $e');
       rethrow;
     }
   }
@@ -138,20 +147,26 @@ class TaskService {
     final apiPriority = mapPriorityToApi(priority);
 
     final body = <String, dynamic>{
-      'project_id': projectId is int ? projectId : int.tryParse(projectId.toString()) ?? projectId,
+      'project_id': projectId is int
+          ? projectId
+          : int.tryParse(projectId.toString()) ?? projectId,
       'title': title.trim(),
       if (description != null && description.trim().isNotEmpty)
         'description': description.trim(),
       'status': apiStatus.isNotEmpty ? apiStatus : 'todo',
       'priority': apiPriority.isNotEmpty ? apiPriority : 'medium',
       if (assignedTo != null && assignedTo.toString().isNotEmpty)
-        'assigned_to': assignedTo is int ? assignedTo : int.tryParse(assignedTo.toString()) ?? assignedTo,
+        'assigned_to': assignedTo is int
+            ? assignedTo
+            : int.tryParse(assignedTo.toString()) ?? assignedTo,
       if (deadline != null && deadline.trim().isNotEmpty)
         'deadline': deadline.trim(),
-      if (estimatedHours != null)
-        'estimated_hours': estimatedHours,
+      if (estimatedHours != null) 'estimated_hours': estimatedHours,
       if (subtasks != null && subtasks.isNotEmpty)
-        'subtasks': subtasks.where((s) => s.trim().isNotEmpty).map((s) => s.trim()).toList(),
+        'subtasks': subtasks
+            .where((s) => s.trim().isNotEmpty)
+            .map((s) => s.trim())
+            .toList(),
     };
 
     debugPrint('📝 [TaskService] POST Create Task -> $body');
@@ -163,7 +178,8 @@ class TaskService {
         body: body,
         requiresAuth: true,
       );
-      debugPrint('✅ [TaskService] Task created successfully: ${responseMap['message']}');
+      debugPrint(
+          '✅ [TaskService] Task created successfully: ${responseMap['message']}');
       return responseMap;
     } catch (e) {
       debugPrint('❌ [TaskService] Failed to create task: $e');
@@ -183,7 +199,8 @@ class TaskService {
     final apiPriority = mapPriorityToApi(priority);
     final body = <String, dynamic>{
       'title': title.trim(),
-      'priority': apiPriority.isNotEmpty ? apiPriority : priority.toLowerCase().trim(),
+      'priority':
+          apiPriority.isNotEmpty ? apiPriority : priority.toLowerCase().trim(),
       if (estimatedHours != null) 'estimated_hours': estimatedHours,
     };
 
@@ -227,7 +244,8 @@ class TaskService {
         body: body,
         requiresAuth: true,
       );
-      debugPrint('✅ [TaskService] Task #$taskId status updated successfully to "$apiStatus"');
+      debugPrint(
+          '✅ [TaskService] Task #$taskId status updated successfully to "$apiStatus"');
       return responseMap;
     } catch (e) {
       debugPrint('❌ [TaskService] Failed to update task #$taskId status: $e');
@@ -292,7 +310,8 @@ class TaskService {
     final apiStatus = mapStatusToApi(status);
     final apiPriority = mapPriorityToApi(priority);
 
-    final parsedIds = ids.map((id) => int.tryParse(id.toString()) ?? id).toList();
+    final parsedIds =
+        ids.map((id) => int.tryParse(id.toString()) ?? id).toList();
 
     final body = <String, dynamic>{
       'ids': parsedIds,
@@ -323,15 +342,19 @@ class TaskService {
       debugPrint('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
       return responseMap;
     } on AppException catch (e) {
-      if (e is NotFoundException || e.statusCode == 404 || e.statusCode == 405) {
+      if (e is NotFoundException ||
+          e.statusCode == 404 ||
+          e.statusCode == 405) {
         try {
-          debugPrint('🔄 [TaskService] POST returned ${e.statusCode}, attempting PUT fallback on $endpoint');
+          debugPrint(
+              '🔄 [TaskService] POST returned ${e.statusCode}, attempting PUT fallback on $endpoint');
           final putResp = await ApiClient.put(
             endpoint,
             body: body,
             requiresAuth: true,
           );
-          debugPrint('✅ [TaskService] PUT fallback for bulk update succeeded: $putResp');
+          debugPrint(
+              '✅ [TaskService] PUT fallback for bulk update succeeded: $putResp');
           return putResp;
         } catch (putError) {
           debugPrint('⚠️ [TaskService] PUT fallback also failed: $putError');
@@ -357,7 +380,8 @@ class TaskService {
     required List<dynamic> ids,
   }) async {
     final endpoint = ApiEndpoints.bulkDeleteTasks;
-    final parsedIds = ids.map((id) => int.tryParse(id.toString()) ?? id).toList();
+    final parsedIds =
+        ids.map((id) => int.tryParse(id.toString()) ?? id).toList();
 
     final body = <String, dynamic>{
       'ids': parsedIds,
@@ -384,18 +408,23 @@ class TaskService {
       debugPrint('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
       return responseMap;
     } on AppException catch (e) {
-      if (e is NotFoundException || e.statusCode == 404 || e.statusCode == 405) {
+      if (e is NotFoundException ||
+          e.statusCode == 404 ||
+          e.statusCode == 405) {
         try {
-          debugPrint('🔄 [TaskService] POST returned ${e.statusCode}, attempting DELETE fallback on $endpoint');
+          debugPrint(
+              '🔄 [TaskService] POST returned ${e.statusCode}, attempting DELETE fallback on $endpoint');
           final delResp = await ApiClient.delete(
             endpoint,
             body: body,
             requiresAuth: true,
           );
-          debugPrint('✅ [TaskService] DELETE fallback for bulk delete succeeded: $delResp');
+          debugPrint(
+              '✅ [TaskService] DELETE fallback for bulk delete succeeded: $delResp');
           return delResp;
         } catch (postError) {
-          debugPrint('⚠️ [TaskService] DELETE fallback also failed: $postError');
+          debugPrint(
+              '⚠️ [TaskService] DELETE fallback also failed: $postError');
         }
       }
       debugPrint('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
@@ -422,10 +451,12 @@ class TaskService {
     try {
       final responseMap = await ApiClient.get(endpoint, requiresAuth: true);
       final detailsData = TaskDetailsData.fromJson(responseMap);
-      debugPrint('✅ [TaskService] Parsed details for task "${detailsData.task.title}" with ${detailsData.task.subtasks.length} subtasks and ${detailsData.task.comments.length} comments');
+      debugPrint(
+          '✅ [TaskService] Parsed details for task "${detailsData.task.title}" with ${detailsData.task.subtasks.length} subtasks and ${detailsData.task.comments.length} comments');
       return detailsData;
     } catch (e) {
-      debugPrint('❌ [TaskService] Failed to fetch task details for #$taskId from $endpoint: $e');
+      debugPrint(
+          '❌ [TaskService] Failed to fetch task details for #$taskId from $endpoint: $e');
       rethrow;
     }
   }
@@ -443,11 +474,10 @@ class TaskService {
         body: {'body': body},
         requiresAuth: true,
       );
-      
-      final dynamic commentData = responseMap.containsKey('data')
-          ? responseMap['data']
-          : responseMap;
-          
+
+      final dynamic commentData =
+          responseMap.containsKey('data') ? responseMap['data'] : responseMap;
+
       debugPrint('✅ [TaskService] Comment added successfully to Task #$taskId');
       return TaskCommentItem.fromJson(
         commentData is Map<String, dynamic> ? commentData : responseMap,
@@ -473,9 +503,8 @@ class TaskService {
         body: body,
         requiresAuth: true,
       );
-      final dynamic subtaskData = responseMap.containsKey('data')
-          ? responseMap['data']
-          : responseMap;
+      final dynamic subtaskData =
+          responseMap.containsKey('data') ? responseMap['data'] : responseMap;
 
       debugPrint('✅ [TaskService] Subtask added successfully to Task #$taskId');
       return TaskSubtaskItem.fromJson(
@@ -509,9 +538,8 @@ class TaskService {
         body: body,
         requiresAuth: true,
       );
-      final dynamic subtaskData = responseMap.containsKey('data')
-          ? responseMap['data']
-          : responseMap;
+      final dynamic subtaskData =
+          responseMap.containsKey('data') ? responseMap['data'] : responseMap;
 
       debugPrint('✅ [TaskService] Subtask #$subtaskId updated successfully');
       return TaskSubtaskItem.fromJson(
@@ -567,10 +595,12 @@ class TaskService {
           }
         }
       }
-      debugPrint('✅ [TaskService] Loaded ${comments.length} comments for Task #$taskId');
+      debugPrint(
+          '✅ [TaskService] Loaded ${comments.length} comments for Task #$taskId');
       return comments;
     } catch (e) {
-      debugPrint('❌ [TaskService] Failed to fetch comments for Task #$taskId: $e');
+      debugPrint(
+          '❌ [TaskService] Failed to fetch comments for Task #$taskId: $e');
       rethrow;
     }
   }
@@ -593,7 +623,8 @@ class TaskService {
         body: payload,
         requiresAuth: true,
       );
-      debugPrint('✅ [TaskService] Comment posted successfully: ${responseMap['message']}');
+      debugPrint(
+          '✅ [TaskService] Comment posted successfully: ${responseMap['message']}');
       return responseMap;
     } catch (e) {
       debugPrint('❌ [TaskService] Failed to post comment on Task #$taskId: $e');

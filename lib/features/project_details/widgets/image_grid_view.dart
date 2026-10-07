@@ -69,7 +69,8 @@ class _ImageGridViewState extends State<ImageGridView> {
       return MediaEmptyState(
         icon: Icons.photo_library_outlined,
         title: 'No images shared yet',
-        subtitle: 'Images, photos, and screenshots shared in this project will appear here.',
+        subtitle:
+            'Images, photos, and screenshots shared in this project will appear here.',
         onAction: widget.onRefresh,
         actionLabel: widget.onRefresh != null ? 'Refresh' : null,
       );
@@ -140,22 +141,23 @@ class _ImageGridViewState extends State<ImageGridView> {
         borderRadius: BorderRadius.circular(10),
         child: Container(
           color: c.pageBg,
-          child: (localPath != null && MediaStorageService.isFileValid(localPath))
-              ? Image.file(
-                  File(localPath),
-                  fit: BoxFit.cover,
-                  errorBuilder: (_, __, ___) => _buildErrorThumbnail(c),
-                )
-              : Image.network(
-                  file.resolvedUrl,
-                  headers: headers,
-                  fit: BoxFit.cover,
-                  loadingBuilder: (context, child, loadingProgress) {
-                    if (loadingProgress == null) return child;
-                    return _buildShimmerThumbnail(c);
-                  },
-                  errorBuilder: (_, __, ___) => _buildErrorThumbnail(c),
-                ),
+          child:
+              (localPath != null && MediaStorageService.isFileValid(localPath))
+                  ? Image.file(
+                      File(localPath),
+                      fit: BoxFit.cover,
+                      errorBuilder: (_, __, ___) => _buildErrorThumbnail(c),
+                    )
+                  : Image.network(
+                      file.resolvedUrl,
+                      headers: headers,
+                      fit: BoxFit.cover,
+                      loadingBuilder: (context, child, loadingProgress) {
+                        if (loadingProgress == null) return child;
+                        return _buildShimmerThumbnail(c);
+                      },
+                      errorBuilder: (_, __, ___) => _buildErrorThumbnail(c),
+                    ),
         ),
       ),
     );
