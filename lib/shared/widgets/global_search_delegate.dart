@@ -35,10 +35,8 @@ class GlobalSearchDelegate extends SearchDelegate<void> {
         data.projects.where((p) => p.name.toLowerCase().contains(q)).toList();
     final tasks =
         data.tasks.where((t) => t.title.toLowerCase().contains(q)).toList();
-    final files =
-        data.files.where((f) => f.name.toLowerCase().contains(q)).toList();
 
-    if (projects.isEmpty && tasks.isEmpty && files.isEmpty) {
+    if (projects.isEmpty && tasks.isEmpty) {
       return const Center(child: Text('No results found'));
     }
 
@@ -51,10 +49,6 @@ class GlobalSearchDelegate extends SearchDelegate<void> {
         if (tasks.isNotEmpty) ...[
           const SearchHeader('Tasks'),
           ...tasks.map((t) => ListTile(title: Text(t.title))),
-        ],
-        if (files.isNotEmpty) ...[
-          const SearchHeader('Files'),
-          ...files.map((f) => ListTile(title: Text(f.name))),
         ],
         const SearchHeader('Documentation'),
         ListTile(
