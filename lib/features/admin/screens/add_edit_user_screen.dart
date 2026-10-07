@@ -102,7 +102,7 @@ class _AddEditUserScreenState extends State<AddEditUserScreen> {
         isActive: _isActive,
         permissions: _selectedPermissions,
       );
-      _store.updateUser(updated);
+      await _store.updateUser(updated);
       AppToast.success('User "$name" updated successfully');
     } else {
       final newUser = AdminUser(
@@ -119,7 +119,7 @@ class _AddEditUserScreenState extends State<AddEditUserScreen> {
         createdAt: DateTime.now(),
         lastActive: 'Just registered',
       );
-      _store.addUser(newUser);
+      await _store.addUser(newUser);
       AppToast.success('User "$name" created successfully');
     }
 

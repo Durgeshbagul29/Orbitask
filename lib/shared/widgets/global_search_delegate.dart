@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:sarachat/core/theme/app_theme.dart';
-import 'package:sarachat/dev/mock_data.dart';
 import 'package:sarachat/features/wiki/screens/wiki_hub_screen.dart';
 import 'package:sarachat/features/tasks/controllers/task_controller.dart';
+import 'package:sarachat/features/projects/controllers/project_controller.dart';
 
 /// Search delegate for searching projects, tasks, and files across the workspace
 class GlobalSearchDelegate extends SearchDelegate<void> {
@@ -26,14 +26,14 @@ class GlobalSearchDelegate extends SearchDelegate<void> {
   Widget buildSuggestions(BuildContext context) => _buildBody(context);
 
   Widget _buildBody(BuildContext context) {
-    final data = MockData.instance;
     if (query.isEmpty) {
       return const Center(
           child: Text('Search projects, tasks, files, and messages'));
     }
     final q = query.toLowerCase();
-    final projects =
-        data.projects.where((p) => p.name.toLowerCase().contains(q)).toList();
+    final projects = ProjectController.instance.projects
+        .where((p) => p.name.toLowerCase().contains(q))
+        .toList();
     final tasks = TaskController.instance.allTasks
         .where((t) => t.title.toLowerCase().contains(q))
         .toList();

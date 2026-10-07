@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:sarachat/core/theme/app_theme.dart';
-import 'package:sarachat/dev/mock_data.dart';
-import 'package:sarachat/features/projects/data/models/project.dart';
+import 'package:sarachat/features/projects/controllers/project_controller.dart';
+import 'package:sarachat/features/projects/services/project_service.dart';
 import 'package:sarachat/shared/models/user.dart';
 import 'package:sarachat/shared/widgets/avatar.dart';
 import 'package:sarachat/core/utils/app_toast.dart';
@@ -20,7 +20,8 @@ class _CreateProjectScreenState extends State<CreateProjectScreen> {
   final _deadlineController = TextEditingController();
   final _searchMemberController = TextEditingController();
 
-  final MockData _data = MockData.instance;
+  List<AppUser> _users = [];
+  bool _isLoadingUsers = false;
   String _selectedStatus = 'Active';
   int _progress = 0;
   DateTime _selectedDate = DateTime.now().add(const Duration(days: 45));
@@ -38,11 +39,26 @@ class _CreateProjectScreenState extends State<CreateProjectScreen> {
   void initState() {
     super.initState();
     _deadlineController.text = _formatDate(_selectedDate);
-    // Pre-select initial members
-    if (_data.users.isNotEmpty) {
-      _selectedMemberIds.add(_data.users.first.id);
-      if (_data.users.length > 1) _selectedMemberIds.add(_data.users[1].id);
-      if (_data.users.length > 2) _selectedMemberIds.add(_data.users[2].id);
+    _loadUsers();
+  }
+
+  Future<void> _loadUsers() async {
+    setState(() => _isLoadingUsers = true);
+    try {
+      final members = await const ProjectService().getAllUsers();
+      if (mounted) {
+        setState(() {
+          _users = members.map((m) => m.toAppUser()).toList();
+          _isLoadingUsers = false;
+          if (_users.isNotEmpty) {
+            _selectedMemberIds.add(_users.first.id);
+            if (_users.length > 1) _selectedMemberIds.add(_users[1].id);
+            if (_users.length > 2) _selectedMemberIds.add(_users[2].id);
+          }
+        });
+      }
+    } catch (_) {
+      if (mounted) setState(() => _isLoadingUsers = false);
     }
   }
 
@@ -93,12 +109,13 @@ class _CreateProjectScreenState extends State<CreateProjectScreen> {
 
   void _toggleSelectAll() {
     setState(() {
-      if (_selectedMemberIds.length == _data.users.length) {
+      if (_selectedMemberIds.length == _users.length) {
         _selectedMemberIds.clear();
-        if (_data.users.isNotEmpty)
-          _selectedMemberIds.add(_data.users.first.id);
+        if (_users.isNotEmpty) {
+          _selectedMemberIds.add(_users.first.id);
+        }
       } else {
-        _selectedMemberIds.addAll(_data.users.map((u) => u.id));
+        _selectedMemberIds.addAll(_users.map((u) => u.id));
       }
     });
   }
@@ -110,19 +127,9 @@ class _CreateProjectScreenState extends State<CreateProjectScreen> {
       return;
     }
 
-    final newProj = Project(
-      id: 'p_${DateTime.now().millisecondsSinceEpoch}',
-      name: _nameController.text.trim(),
-      status: _selectedStatus,
-      progress: _progress,
-      totalTasks: 0,
-      doneTasks: 0,
-      deadline: _deadlineController.text.trim(),
-      teamIds: _selectedMemberIds.toList(),
-    );
-
-    _data.addProject(newProj);
-    AppToast.success('Project "${newProj.name}" created successfully');
+    final name = _nameController.text.trim();
+    AppToast.success('Project "$name" created successfully');
+    ProjectController.instance.fetchProjects();
     Navigator.pop(context, true);
   }
 
@@ -157,7 +164,7 @@ class _CreateProjectScreenState extends State<CreateProjectScreen> {
     final badgeColor =
         colorForName(projName.isNotEmpty ? projName : 'New Project');
 
-    final filteredUsers = _data.users.where((u) {
+    final filteredUsers = _users.where((u) {
       if (_memberSearchQuery.isEmpty) return true;
       final query = _memberSearchQuery.toLowerCase();
       return u.name.toLowerCase().contains(query) ||
@@ -450,7 +457,7 @@ class _CreateProjectScreenState extends State<CreateProjectScreen> {
                         ),
                         const SizedBox(height: 2),
                         Text(
-                          '${_selectedMemberIds.length} of ${_data.users.length} selected',
+                          '${_selectedMemberIds.length} of ${_users.length} selected',
                           style: TextStyle(
                             color: c.textMuted,
                             fontSize: 12,
@@ -461,14 +468,14 @@ class _CreateProjectScreenState extends State<CreateProjectScreen> {
                     TextButton.icon(
                       onPressed: _toggleSelectAll,
                       icon: Icon(
-                        _selectedMemberIds.length == _data.users.length
+                        _selectedMemberIds.length == _users.length
                             ? Icons.check_box_rounded
                             : Icons.check_box_outline_blank_rounded,
                         size: 18,
                         color: c.accent,
                       ),
                       label: Text(
-                        _selectedMemberIds.length == _data.users.length
+                        _selectedMemberIds.length == _users.length
                             ? 'Deselect All'
                             : 'Select All',
                         style: TextStyle(
@@ -519,7 +526,12 @@ class _CreateProjectScreenState extends State<CreateProjectScreen> {
                 const SizedBox(height: 12),
 
                 // Filtered Members List
-                if (filteredUsers.isEmpty)
+                if (_isLoadingUsers && _users.isEmpty)
+                  const Padding(
+                    padding: EdgeInsets.symmetric(vertical: 24),
+                    child: Center(child: CircularProgressIndicator()),
+                  )
+                else if (filteredUsers.isEmpty)
                   Padding(
                     padding: const EdgeInsets.symmetric(vertical: 24),
                     child: Center(

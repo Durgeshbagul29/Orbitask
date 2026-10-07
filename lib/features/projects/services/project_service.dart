@@ -35,29 +35,29 @@ class ProjectService {
 
   /// Fetches available/all team users from the backend for member selection
   Future<List<ProjectMemberModel>> getAllUsers({dynamic projectId}) async {
-    // 1. Try available members for this project if provided
+    // 1. Try admin users endpoint with paginate=1 first as specified
+    try {
+      final endpoint = ApiEndpoints.adminUsers(paginate: true);
+      final responseMap = await ApiClient.get(endpoint, requiresAuth: true);
+      final response = ProjectMembersResponse.fromJson(responseMap);
+      if (response.data.isNotEmpty) return response.data;
+    } catch (_) {}
+
+    // 2. Try mentionable users endpoint
+    try {
+      final endpoint = ApiEndpoints.mentionableUsers(projectId: projectId);
+      final responseMap = await ApiClient.get(endpoint, requiresAuth: true);
+      final response = ProjectMembersResponse.fromJson(responseMap);
+      if (response.data.isNotEmpty) return response.data;
+    } catch (_) {}
+
+    // 3. Try available members for this project if provided
     if (projectId != null) {
       try {
         final members = await getAvailableMembers(projectId);
         if (members.isNotEmpty) return members;
       } catch (_) {}
     }
-
-    // 2. Try mentionable users endpoint (available to all roles)
-    try {
-      final endpoint = ApiEndpoints.mentionableUsers();
-      final responseMap = await ApiClient.get(endpoint, requiresAuth: true);
-      final response = ProjectMembersResponse.fromJson(responseMap);
-      if (response.data.isNotEmpty) return response.data;
-    } catch (_) {}
-
-    // 3. Try admin users endpoint as fallback
-    try {
-      final endpoint = ApiEndpoints.adminUsers(paginate: false);
-      final responseMap = await ApiClient.get(endpoint, requiresAuth: true);
-      final response = ProjectMembersResponse.fromJson(responseMap);
-      if (response.data.isNotEmpty) return response.data;
-    } catch (_) {}
 
     return [];
   }

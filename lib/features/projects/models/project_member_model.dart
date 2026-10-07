@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:sarachat/core/theme/app_theme.dart';
+import 'package:sarachat/shared/models/user.dart';
 
 /// Pivot relationship between Project and User
 class ProjectMemberPivot {
@@ -62,6 +63,7 @@ class ProjectMemberModel {
   final String? updatedAt;
   final String? rawInitials;
   final ProjectMemberPivot? pivot;
+  final int projectsCount;
 
   const ProjectMemberModel({
     required this.id,
@@ -82,6 +84,7 @@ class ProjectMemberModel {
     this.updatedAt,
     this.rawInitials,
     this.pivot,
+    this.projectsCount = 0,
   });
 
   factory ProjectMemberModel.fromJson(Map<String, dynamic> json) {
@@ -110,6 +113,9 @@ class ProjectMemberModel {
       pivot: json['pivot'] is Map<String, dynamic>
           ? ProjectMemberPivot.fromJson(json['pivot'] as Map<String, dynamic>)
           : null,
+      projectsCount: json['projects_count'] is int
+          ? json['projects_count'] as int
+          : int.tryParse(json['projects_count']?.toString() ?? '0') ?? 0,
     );
   }
 
@@ -190,6 +196,21 @@ class ProjectMemberModel {
     if (isAdmin) return 1;
     if (isManager) return 2;
     return 3;
+  }
+
+  /// Converts this project member model to a domain AppUser
+  AppUser toAppUser() {
+    UserRole userRole = UserRole.employee;
+    if (role.toLowerCase() == 'admin') userRole = UserRole.admin;
+    if (role.toLowerCase() == 'manager') userRole = UserRole.manager;
+    return AppUser(
+      id: id.toString(),
+      name: name,
+      role: userRole,
+      title: title.isNotEmpty ? title : 'Team Member',
+      email: email,
+      phone: phone ?? '',
+    );
   }
 }
 

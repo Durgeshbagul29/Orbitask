@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:sarachat/core/theme/app_theme.dart';
-import 'package:sarachat/dev/mock_data.dart';
 import 'package:sarachat/shared/models/user.dart';
-import 'package:sarachat/features/projects/data/models/project.dart';
+import 'package:sarachat/features/projects/models/project_model.dart';
 import 'package:sarachat/shared/widgets/avatar.dart';
 import 'package:sarachat/core/utils/app_toast.dart';
-import 'package:sarachat/features/call/screens/call_screen.dart';
 import 'package:sarachat/features/settings/screens/user_details_screen.dart';
 import 'package:sarachat/features/tasks/controllers/task_controller.dart';
 import 'package:sarachat/features/issues/controllers/issue_controller.dart';
+import 'package:sarachat/features/projects/services/project_service.dart';
+import 'package:sarachat/features/projects/controllers/project_controller.dart';
 
 class TeamScreen extends StatefulWidget {
   const TeamScreen({super.key});
@@ -19,15 +19,17 @@ class TeamScreen extends StatefulWidget {
 }
 
 class _TeamScreenState extends State<TeamScreen> {
-  final MockData _data = MockData.instance;
   final TextEditingController _searchController = TextEditingController();
 
+  List<AppUser> _users = [];
+  bool _isLoading = false;
   UserRole? _selectedRoleFilter;
   String _searchQuery = '';
 
   @override
   void initState() {
     super.initState();
+    _fetchTeamMembers();
     if (TaskController.instance.allTasks.isEmpty &&
         !TaskController.instance.isAllTasksLoading) {
       TaskController.instance.fetchAllTasks();
@@ -35,6 +37,24 @@ class _TeamScreenState extends State<TeamScreen> {
     if (IssueController.instance.issues.isEmpty &&
         !IssueController.instance.isLoading) {
       IssueController.instance.fetchIssues();
+    }
+    if (ProjectController.instance.projects.isEmpty) {
+      ProjectController.instance.fetchProjects();
+    }
+  }
+
+  Future<void> _fetchTeamMembers() async {
+    setState(() => _isLoading = true);
+    try {
+      final members = await const ProjectService().getAllUsers();
+      if (mounted) {
+        setState(() {
+          _users = members.map((m) => m.toAppUser()).toList();
+          _isLoading = false;
+        });
+      }
+    } catch (_) {
+      if (mounted) setState(() => _isLoading = false);
     }
   }
 
@@ -45,7 +65,7 @@ class _TeamScreenState extends State<TeamScreen> {
   }
 
   List<AppUser> get _filteredUsers {
-    return _data.users.where((user) {
+    return _users.where((user) {
       // Role filter
       if (_selectedRoleFilter != null && user.role != _selectedRoleFilter) {
         return false;
@@ -70,8 +90,8 @@ class _TeamScreenState extends State<TeamScreen> {
     }).toList();
   }
 
-  List<Project> _getUserProjects(String userId) {
-    return _data.projects.where((p) => p.teamIds.contains(userId)).toList();
+  List<ProjectModel> _getUserProjects(String userId) {
+    return ProjectController.instance.projects;
   }
 
   void _showMemberDetails(AppUser user) {
@@ -307,7 +327,7 @@ class _TeamScreenState extends State<TeamScreen> {
                                     ),
                                   ),
                                   Text(
-                                    '${p.doneTasks}/${p.totalTasks} tasks completed · ${p.progress}%',
+                                    '${p.progress}% completed · ${p.tasksCount} tasks',
                                     style: TextStyle(
                                         fontSize: 11.5, color: c.textMuted),
                                   ),
@@ -353,19 +373,7 @@ class _TeamScreenState extends State<TeamScreen> {
                       child: OutlinedButton.icon(
                         onPressed: () {
                           Navigator.pop(ctx);
-                          if (projects.isNotEmpty) {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (_) => CallScreen(
-                                  project: projects.first,
-                                  isVideo: false,
-                                ),
-                              ),
-                            );
-                          } else {
-                            AppToast.info('Calling ${user.name}...');
-                          }
+                          AppToast.info('Calling ${user.name}...');
                         },
                         icon: const Icon(Icons.call_rounded, size: 18),
                         label: const Text('Call'),
@@ -435,7 +443,7 @@ class _TeamScreenState extends State<TeamScreen> {
               ),
             ),
             Text(
-              '${_data.users.length} colleagues across all departments',
+              '${_users.length} colleagues across all departments',
               style: TextStyle(fontSize: 11.5, color: c.textMuted),
             ),
           ],
@@ -489,7 +497,7 @@ class _TeamScreenState extends State<TeamScreen> {
                     child: Row(
                       children: [
                         _FilterChip(
-                          label: 'All (${_data.users.length})',
+                          label: 'All (${_users.length})',
                           isSelected: _selectedRoleFilter == null,
                           onTap: () =>
                               setState(() => _selectedRoleFilter = null),
@@ -497,7 +505,7 @@ class _TeamScreenState extends State<TeamScreen> {
                         const SizedBox(width: 8),
                         _FilterChip(
                           label:
-                              '👑 Admin (${_data.users.where((u) => u.role == UserRole.admin).length})',
+                              'Admin (${_users.where((u) => u.role == UserRole.admin).length})',
                           isSelected: _selectedRoleFilter == UserRole.admin,
                           onTap: () => setState(
                               () => _selectedRoleFilter = UserRole.admin),
@@ -505,7 +513,7 @@ class _TeamScreenState extends State<TeamScreen> {
                         const SizedBox(width: 8),
                         _FilterChip(
                           label:
-                              '👨‍💼 Manager (${_data.users.where((u) => u.role == UserRole.manager).length})',
+                              'Manager (${_users.where((u) => u.role == UserRole.manager).length})',
                           isSelected: _selectedRoleFilter == UserRole.manager,
                           onTap: () => setState(
                               () => _selectedRoleFilter = UserRole.manager),
@@ -513,7 +521,7 @@ class _TeamScreenState extends State<TeamScreen> {
                         const SizedBox(width: 8),
                         _FilterChip(
                           label:
-                              '👨‍💻 Employee (${_data.users.where((u) => u.role == UserRole.employee).length})',
+                              'Employee (${_users.where((u) => u.role == UserRole.employee).length})',
                           isSelected: _selectedRoleFilter == UserRole.employee,
                           onTap: () => setState(
                               () => _selectedRoleFilter = UserRole.employee),
@@ -528,150 +536,158 @@ class _TeamScreenState extends State<TeamScreen> {
 
             // Members List
             Expanded(
-              child: users.isEmpty
-                  ? Center(
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Icon(Icons.person_search_rounded,
-                              size: 54, color: c.textMuted),
-                          const SizedBox(height: 12),
-                          const Text(
-                            'No team members found',
-                            style: TextStyle(
-                              fontFamily: 'Sora',
-                              fontSize: 16,
-                              fontWeight: FontWeight.w600,
-                            ),
+              child: _isLoading && _users.isEmpty
+                  ? const Center(child: CircularProgressIndicator())
+                  : users.isEmpty
+                      ? Center(
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Icon(Icons.person_search_rounded,
+                                  size: 54, color: c.textMuted),
+                              const SizedBox(height: 12),
+                              const Text(
+                                'No team members found',
+                                style: TextStyle(
+                                  fontFamily: 'Sora',
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                              const SizedBox(height: 4),
+                              Text(
+                                'Try adjusting your search query or role filter.',
+                                style:
+                                    TextStyle(fontSize: 13, color: c.textMuted),
+                              ),
+                            ],
                           ),
-                          const SizedBox(height: 4),
-                          Text(
-                            'Try adjusting your search query or role filter.',
-                            style: TextStyle(fontSize: 13, color: c.textMuted),
-                          ),
-                        ],
-                      ),
-                    )
-                  : ListView.separated(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 16, vertical: 14),
-                      itemCount: users.length,
-                      separatorBuilder: (_, __) => const SizedBox(height: 10),
-                      itemBuilder: (ctx, index) {
-                        final user = users[index];
-                        final userProjects = _getUserProjects(user.id);
+                        )
+                      : ListView.separated(
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 16, vertical: 14),
+                          itemCount: users.length,
+                          separatorBuilder: (_, __) =>
+                              const SizedBox(height: 10),
+                          itemBuilder: (ctx, index) {
+                            final user = users[index];
+                            final userProjects = _getUserProjects(user.id);
 
-                        return Container(
-                          decoration: BoxDecoration(
-                            color: c.surface,
-                            borderRadius: BorderRadius.circular(16),
-                            border: Border.all(color: c.border),
-                          ),
-                          child: InkWell(
-                            borderRadius: BorderRadius.circular(16),
-                            onTap: () => _showMemberDetails(user),
-                            child: Padding(
-                              padding: const EdgeInsets.all(14),
-                              child: Row(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Stack(
+                            return Container(
+                              decoration: BoxDecoration(
+                                color: c.surface,
+                                borderRadius: BorderRadius.circular(16),
+                                border: Border.all(color: c.border),
+                              ),
+                              child: InkWell(
+                                borderRadius: BorderRadius.circular(16),
+                                onTap: () => _showMemberDetails(user),
+                                child: Padding(
+                                  padding: const EdgeInsets.all(14),
+                                  child: Row(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     children: [
-                                      UserAvatar(user: user, size: 48),
-                                      Positioned(
-                                        right: 0,
-                                        bottom: 0,
-                                        child: Container(
-                                          width: 12,
-                                          height: 12,
-                                          decoration: BoxDecoration(
-                                            color: const Color(0xFF10B981),
-                                            shape: BoxShape.circle,
-                                            border: Border.all(
-                                                color: c.surface, width: 2),
+                                      Stack(
+                                        children: [
+                                          UserAvatar(user: user, size: 48),
+                                          Positioned(
+                                            right: 0,
+                                            bottom: 0,
+                                            child: Container(
+                                              width: 12,
+                                              height: 12,
+                                              decoration: BoxDecoration(
+                                                color: const Color(0xFF10B981),
+                                                shape: BoxShape.circle,
+                                                border: Border.all(
+                                                    color: c.surface, width: 2),
+                                              ),
+                                            ),
                                           ),
+                                        ],
+                                      ),
+                                      const SizedBox(width: 12),
+                                      Expanded(
+                                        child: Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: [
+                                            Row(
+                                              children: [
+                                                Expanded(
+                                                  child: Text(
+                                                    user.name,
+                                                    style: const TextStyle(
+                                                      fontFamily: 'Sora',
+                                                      fontWeight:
+                                                          FontWeight.w700,
+                                                      fontSize: 14.5,
+                                                    ),
+                                                    maxLines: 1,
+                                                    overflow:
+                                                        TextOverflow.ellipsis,
+                                                  ),
+                                                ),
+                                                const SizedBox(width: 6),
+                                                _RoleBadge(role: user.role),
+                                              ],
+                                            ),
+                                            const SizedBox(height: 3),
+                                            Text(
+                                              user.title,
+                                              style: TextStyle(
+                                                fontSize: 12.5,
+                                                color: c.textMuted,
+                                                fontWeight: FontWeight.w500,
+                                              ),
+                                              maxLines: 1,
+                                              overflow: TextOverflow.ellipsis,
+                                            ),
+                                            const SizedBox(height: 8),
+                                            Row(
+                                              children: [
+                                                Icon(Icons.workspaces_outlined,
+                                                    size: 13, color: c.accent),
+                                                const SizedBox(width: 4),
+                                                Text(
+                                                  '${userProjects.length} ${userProjects.length == 1 ? "project" : "projects"}',
+                                                  style: TextStyle(
+                                                    fontSize: 11.5,
+                                                    color: c.textMuted,
+                                                    fontWeight: FontWeight.w500,
+                                                  ),
+                                                ),
+                                                const SizedBox(width: 8),
+                                                Text('•',
+                                                    style: TextStyle(
+                                                        color: c.border,
+                                                        fontSize: 10)),
+                                                const SizedBox(width: 8),
+                                                Expanded(
+                                                  child: Text(
+                                                    user.email,
+                                                    style: TextStyle(
+                                                      fontSize: 11.5,
+                                                      color: c.textFaint,
+                                                    ),
+                                                    maxLines: 1,
+                                                    overflow:
+                                                        TextOverflow.ellipsis,
+                                                  ),
+                                                ),
+                                              ],
+                                            ),
+                                          ],
                                         ),
                                       ),
                                     ],
                                   ),
-                                  const SizedBox(width: 12),
-                                  Expanded(
-                                    child: Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: [
-                                        Row(
-                                          children: [
-                                            Expanded(
-                                              child: Text(
-                                                user.name,
-                                                style: const TextStyle(
-                                                  fontFamily: 'Sora',
-                                                  fontWeight: FontWeight.w700,
-                                                  fontSize: 14.5,
-                                                ),
-                                                maxLines: 1,
-                                                overflow: TextOverflow.ellipsis,
-                                              ),
-                                            ),
-                                            const SizedBox(width: 6),
-                                            _RoleBadge(role: user.role),
-                                          ],
-                                        ),
-                                        const SizedBox(height: 3),
-                                        Text(
-                                          user.title,
-                                          style: TextStyle(
-                                            fontSize: 12.5,
-                                            color: c.textMuted,
-                                            fontWeight: FontWeight.w500,
-                                          ),
-                                          maxLines: 1,
-                                          overflow: TextOverflow.ellipsis,
-                                        ),
-                                        const SizedBox(height: 8),
-                                        Row(
-                                          children: [
-                                            Icon(Icons.workspaces_outlined,
-                                                size: 13, color: c.accent),
-                                            const SizedBox(width: 4),
-                                            Text(
-                                              '${userProjects.length} ${userProjects.length == 1 ? "project" : "projects"}',
-                                              style: TextStyle(
-                                                fontSize: 11.5,
-                                                color: c.textMuted,
-                                                fontWeight: FontWeight.w500,
-                                              ),
-                                            ),
-                                            const SizedBox(width: 8),
-                                            Text('•',
-                                                style: TextStyle(
-                                                    color: c.border,
-                                                    fontSize: 10)),
-                                            const SizedBox(width: 8),
-                                            Expanded(
-                                              child: Text(
-                                                user.email,
-                                                style: TextStyle(
-                                                  fontSize: 11.5,
-                                                  color: c.textFaint,
-                                                ),
-                                                maxLines: 1,
-                                                overflow: TextOverflow.ellipsis,
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                ],
+                                ),
                               ),
-                            ),
-                          ),
-                        );
-                      },
-                    ),
+                            );
+                          },
+                        ),
             ),
           ],
         ),

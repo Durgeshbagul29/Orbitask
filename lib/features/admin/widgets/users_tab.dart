@@ -368,47 +368,59 @@ class _UsersTabState extends State<UsersTab> {
 
             // User List
             Expanded(
-              child: filtered.isEmpty
-                  ? Center(
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Icon(Icons.person_search_rounded,
-                              size: 54, color: c.textFaint),
-                          const SizedBox(height: 12),
-                          Text(
-                            'No users found',
-                            style: TextStyle(
-                                fontFamily: 'Sora',
-                                fontSize: 16,
-                                fontWeight: FontWeight.w700,
-                                color: c.textPrimary),
-                          ),
-                          const SizedBox(height: 4),
-                          Text(
-                            _searchQuery.isNotEmpty
-                                ? 'Try adjusting your search query or filters.'
-                                : 'No users match current criteria.',
-                            style: TextStyle(fontSize: 13, color: c.textMuted),
-                          ),
-                          const SizedBox(height: 16),
-                          ElevatedButton.icon(
-                            onPressed: _openAddUser,
-                            icon:
-                                const Icon(Icons.person_add_rounded, size: 18),
-                            label: const Text('Add New User'),
-                          ),
-                        ],
-                      ),
-                    )
-                  : ListView.separated(
-                      padding: const EdgeInsets.fromLTRB(16, 12, 16, 80),
-                      itemCount: filtered.length,
-                      separatorBuilder: (_, __) => const SizedBox(height: 10),
-                      itemBuilder: (context, index) {
-                        final user = filtered[index];
-                        return _buildUserCard(user, c);
-                      },
+              child: _store.isLoading && _store.users.isEmpty
+                  ? const Center(child: CircularProgressIndicator())
+                  : RefreshIndicator(
+                      onRefresh: () => _store.fetchUsers(),
+                      child: filtered.isEmpty
+                          ? Center(
+                              child: SingleChildScrollView(
+                                physics: const AlwaysScrollableScrollPhysics(),
+                                child: Column(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    Icon(Icons.person_search_rounded,
+                                        size: 54, color: c.textFaint),
+                                    const SizedBox(height: 12),
+                                    Text(
+                                      'No users found',
+                                      style: TextStyle(
+                                          fontFamily: 'Sora',
+                                          fontSize: 16,
+                                          fontWeight: FontWeight.w700,
+                                          color: c.textPrimary),
+                                    ),
+                                    const SizedBox(height: 4),
+                                    Text(
+                                      _searchQuery.isNotEmpty
+                                          ? 'Try adjusting your search query or filters.'
+                                          : 'No users match current criteria.',
+                                      style: TextStyle(
+                                          fontSize: 13, color: c.textMuted),
+                                    ),
+                                    const SizedBox(height: 16),
+                                    ElevatedButton.icon(
+                                      onPressed: _openAddUser,
+                                      icon: const Icon(Icons.person_add_rounded,
+                                          size: 18),
+                                      label: const Text('Add New User'),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            )
+                          : ListView.separated(
+                              physics: const AlwaysScrollableScrollPhysics(),
+                              padding:
+                                  const EdgeInsets.fromLTRB(16, 12, 16, 80),
+                              itemCount: filtered.length,
+                              separatorBuilder: (_, __) =>
+                                  const SizedBox(height: 10),
+                              itemBuilder: (context, index) {
+                                final user = filtered[index];
+                                return _buildUserCard(user, c);
+                              },
+                            ),
                     ),
             ),
           ],

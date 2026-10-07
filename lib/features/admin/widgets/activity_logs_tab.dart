@@ -310,186 +310,215 @@ class _ActivityLogsTabState extends State<ActivityLogsTab> {
 
             // Logs List
             Expanded(
-              child: filtered.isEmpty
-                  ? Center(
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Icon(Icons.history_rounded,
-                              size: 54, color: c.textFaint),
-                          const SizedBox(height: 12),
-                          Text('No activity logs found',
-                              style: TextStyle(
-                                  fontFamily: 'Sora',
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.w700,
-                                  color: c.textPrimary)),
-                          const SizedBox(height: 4),
-                          Text('No actions match current filters.',
-                              style:
-                                  TextStyle(fontSize: 13, color: c.textMuted)),
-                        ],
-                      ),
-                    )
-                  : ListView.separated(
-                      padding: const EdgeInsets.fromLTRB(16, 12, 16, 80),
-                      itemCount: filtered.length,
-                      separatorBuilder: (_, __) => const SizedBox(height: 10),
-                      itemBuilder: (context, index) {
-                        final log = filtered[index];
-                        final statusColor = _getStatusColor(log.status, c);
-                        final statusIcon = _getStatusIcon(log.status);
-
-                        return InkWell(
-                          onTap: () => _showLogDetailDialog(log),
-                          borderRadius: BorderRadius.circular(16),
-                          child: Container(
-                            padding: const EdgeInsets.all(14),
-                            decoration: BoxDecoration(
-                              color: c.surface,
-                              borderRadius: BorderRadius.circular(16),
-                              border: Border.all(color: c.border),
-                              boxShadow: [
-                                BoxShadow(
-                                  color: Colors.black.withAlpha(6),
-                                  blurRadius: 8,
-                                  offset: const Offset(0, 2),
-                                ),
-                              ],
-                            ),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                // Top Row: User Avatar, Name, Module, and Status Badge
-                                Row(
+              child: _store.isLoading && _store.activityLogs.isEmpty
+                  ? const Center(child: CircularProgressIndicator())
+                  : RefreshIndicator(
+                      onRefresh: () => _store.fetchActivityLogs(),
+                      child: filtered.isEmpty
+                          ? Center(
+                              child: SingleChildScrollView(
+                                physics: const AlwaysScrollableScrollPhysics(),
+                                child: Column(
+                                  mainAxisAlignment: MainAxisAlignment.center,
                                   children: [
-                                    CircleAvatar(
-                                      radius: 14,
-                                      backgroundColor:
-                                          colorForName(log.userName),
-                                      child: Text(
-                                        log.userName.isNotEmpty
-                                            ? log.userName[0]
-                                            : 'U',
-                                        style: const TextStyle(
-                                            color: Colors.white,
-                                            fontSize: 11,
-                                            fontWeight: FontWeight.w700),
-                                      ),
-                                    ),
-                                    const SizedBox(width: 8),
-                                    Expanded(
-                                      child: Row(
-                                        children: [
-                                          Flexible(
-                                            child: Text(
-                                              log.userName,
-                                              style: const TextStyle(
-                                                  fontWeight: FontWeight.w700,
-                                                  fontSize: 13),
-                                              overflow: TextOverflow.ellipsis,
-                                            ),
-                                          ),
-                                          const SizedBox(width: 6),
-                                          Text(
-                                            log.userRole.emoji,
-                                            style:
-                                                const TextStyle(fontSize: 12),
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-
-                                    // Status Badge
-                                    Container(
-                                      padding: const EdgeInsets.symmetric(
-                                          horizontal: 7, vertical: 3),
-                                      decoration: BoxDecoration(
-                                        color: statusColor.withAlpha(25),
-                                        borderRadius: BorderRadius.circular(8),
-                                        border: Border.all(
-                                            color: statusColor.withAlpha(70)),
-                                      ),
-                                      child: Row(
-                                        mainAxisSize: MainAxisSize.min,
-                                        children: [
-                                          Icon(statusIcon,
-                                              size: 12, color: statusColor),
-                                          const SizedBox(width: 4),
-                                          Text(
-                                            log.status.name.toUpperCase(),
-                                            style: TextStyle(
-                                              fontSize: 9,
-                                              fontWeight: FontWeight.w800,
-                                              color: statusColor,
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                                const SizedBox(height: 8),
-
-                                // Action Performed
-                                Text(
-                                  log.action,
-                                  style: TextStyle(
-                                    fontSize: 13,
-                                    fontWeight: FontWeight.w600,
-                                    color: c.textPrimary,
-                                    height: 1.3,
-                                  ),
-                                ),
-                                if (log.details.isNotEmpty) ...[
-                                  const SizedBox(height: 4),
-                                  Text(
-                                    log.details,
-                                    style: TextStyle(
-                                        fontSize: 11,
-                                        color: c.textMuted,
-                                        height: 1.3),
-                                    maxLines: 2,
-                                    overflow: TextOverflow.ellipsis,
-                                  ),
-                                ],
-                                const SizedBox(height: 10),
-
-                                // Footer: Module Tag + Timestamp + IP
-                                Row(
-                                  children: [
-                                    Container(
-                                      padding: const EdgeInsets.symmetric(
-                                          horizontal: 7, vertical: 2),
-                                      decoration: BoxDecoration(
-                                        color: c.pageBg,
-                                        borderRadius: BorderRadius.circular(6),
-                                        border: Border.all(color: c.border),
-                                      ),
-                                      child: Text(
-                                        '📁 ${log.module}',
+                                    Icon(Icons.history_rounded,
+                                        size: 54, color: c.textFaint),
+                                    const SizedBox(height: 12),
+                                    Text('No activity logs found',
                                         style: TextStyle(
-                                            fontSize: 10,
-                                            fontWeight: FontWeight.w600,
-                                            color: c.textMuted),
-                                      ),
-                                    ),
-                                    const Spacer(),
-                                    Icon(Icons.access_time_rounded,
-                                        size: 12, color: c.textFaint),
-                                    const SizedBox(width: 4),
-                                    Text(
-                                      log.timeFormatted,
-                                      style: TextStyle(
-                                          fontSize: 11, color: c.textMuted),
-                                    ),
+                                            fontFamily: 'Sora',
+                                            fontSize: 16,
+                                            fontWeight: FontWeight.w700,
+                                            color: c.textPrimary)),
+                                    const SizedBox(height: 4),
+                                    Text('No actions match current filters.',
+                                        style: TextStyle(
+                                            fontSize: 13, color: c.textMuted)),
                                   ],
                                 ),
-                              ],
+                              ),
+                            )
+                          : ListView.separated(
+                              physics: const AlwaysScrollableScrollPhysics(),
+                              padding:
+                                  const EdgeInsets.fromLTRB(16, 12, 16, 80),
+                              itemCount: filtered.length,
+                              separatorBuilder: (_, __) =>
+                                  const SizedBox(height: 10),
+                              itemBuilder: (context, index) {
+                                final log = filtered[index];
+                                final statusColor =
+                                    _getStatusColor(log.status, c);
+                                final statusIcon = _getStatusIcon(log.status);
+
+                                return InkWell(
+                                  onTap: () => _showLogDetailDialog(log),
+                                  borderRadius: BorderRadius.circular(16),
+                                  child: Container(
+                                    padding: const EdgeInsets.all(14),
+                                    decoration: BoxDecoration(
+                                      color: c.surface,
+                                      borderRadius: BorderRadius.circular(16),
+                                      border: Border.all(color: c.border),
+                                      boxShadow: [
+                                        BoxShadow(
+                                          color: Colors.black.withAlpha(6),
+                                          blurRadius: 8,
+                                          offset: const Offset(0, 2),
+                                        ),
+                                      ],
+                                    ),
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        // Top Row: User Avatar, Name, Module, and Status Badge
+                                        Row(
+                                          children: [
+                                            CircleAvatar(
+                                              radius: 14,
+                                              backgroundColor:
+                                                  colorForName(log.userName),
+                                              child: Text(
+                                                log.userName.isNotEmpty
+                                                    ? log.userName[0]
+                                                    : 'U',
+                                                style: const TextStyle(
+                                                    color: Colors.white,
+                                                    fontSize: 11,
+                                                    fontWeight:
+                                                        FontWeight.w700),
+                                              ),
+                                            ),
+                                            const SizedBox(width: 8),
+                                            Expanded(
+                                              child: Row(
+                                                children: [
+                                                  Flexible(
+                                                    child: Text(
+                                                      log.userName,
+                                                      style: const TextStyle(
+                                                          fontWeight:
+                                                              FontWeight.w700,
+                                                          fontSize: 13),
+                                                      overflow:
+                                                          TextOverflow.ellipsis,
+                                                    ),
+                                                  ),
+                                                  const SizedBox(width: 6),
+                                                  Text(
+                                                    log.userRole.emoji,
+                                                    style: const TextStyle(
+                                                        fontSize: 12),
+                                                  ),
+                                                ],
+                                              ),
+                                            ),
+
+                                            // Status Badge
+                                            Container(
+                                              padding:
+                                                  const EdgeInsets.symmetric(
+                                                      horizontal: 7,
+                                                      vertical: 3),
+                                              decoration: BoxDecoration(
+                                                color:
+                                                    statusColor.withAlpha(25),
+                                                borderRadius:
+                                                    BorderRadius.circular(8),
+                                                border: Border.all(
+                                                    color: statusColor
+                                                        .withAlpha(70)),
+                                              ),
+                                              child: Row(
+                                                mainAxisSize: MainAxisSize.min,
+                                                children: [
+                                                  Icon(statusIcon,
+                                                      size: 12,
+                                                      color: statusColor),
+                                                  const SizedBox(width: 4),
+                                                  Text(
+                                                    log.status.name
+                                                        .toUpperCase(),
+                                                    style: TextStyle(
+                                                      fontSize: 9,
+                                                      fontWeight:
+                                                          FontWeight.w800,
+                                                      color: statusColor,
+                                                    ),
+                                                  ),
+                                                ],
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                        const SizedBox(height: 8),
+
+                                        // Action Performed
+                                        Text(
+                                          log.action,
+                                          style: TextStyle(
+                                            fontSize: 13,
+                                            fontWeight: FontWeight.w600,
+                                            color: c.textPrimary,
+                                            height: 1.3,
+                                          ),
+                                        ),
+                                        if (log.details.isNotEmpty) ...[
+                                          const SizedBox(height: 4),
+                                          Text(
+                                            log.details,
+                                            style: TextStyle(
+                                                fontSize: 11,
+                                                color: c.textMuted,
+                                                height: 1.3),
+                                            maxLines: 2,
+                                            overflow: TextOverflow.ellipsis,
+                                          ),
+                                        ],
+                                        const SizedBox(height: 10),
+
+                                        // Footer: Module Tag + Timestamp + IP
+                                        Row(
+                                          children: [
+                                            Container(
+                                              padding:
+                                                  const EdgeInsets.symmetric(
+                                                      horizontal: 7,
+                                                      vertical: 2),
+                                              decoration: BoxDecoration(
+                                                color: c.pageBg,
+                                                borderRadius:
+                                                    BorderRadius.circular(6),
+                                                border:
+                                                    Border.all(color: c.border),
+                                              ),
+                                              child: Text(
+                                                '📁 ${log.module}',
+                                                style: TextStyle(
+                                                    fontSize: 10,
+                                                    fontWeight: FontWeight.w600,
+                                                    color: c.textMuted),
+                                              ),
+                                            ),
+                                            const Spacer(),
+                                            Icon(Icons.access_time_rounded,
+                                                size: 12, color: c.textFaint),
+                                            const SizedBox(width: 4),
+                                            Text(
+                                              log.timeFormatted,
+                                              style: TextStyle(
+                                                  fontSize: 11,
+                                                  color: c.textMuted),
+                                            ),
+                                          ],
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                );
+                              },
                             ),
-                          ),
-                        );
-                      },
                     ),
             ),
           ],

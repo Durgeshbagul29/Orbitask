@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:sarachat/shared/models/user.dart';
-import 'package:sarachat/dev/mock_data.dart';
 import 'package:sarachat/core/storage/session_manager.dart';
 import 'package:sarachat/features/auth/models/user_model.dart';
 
@@ -42,7 +41,14 @@ class AppState extends ChangeNotifier {
     if (user != null) {
       return user.toAppUser();
     }
-    return MockData.instance.userById(MockData.instance.currentUserId);
+    return const AppUser(
+      id: '0',
+      name: 'User',
+      role: UserRole.employee,
+      title: '',
+      email: '',
+      phone: '',
+    );
   }
 
   bool get isAdmin => _activeRole == UserRole.admin;
