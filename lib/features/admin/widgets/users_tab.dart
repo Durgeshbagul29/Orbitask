@@ -71,7 +71,7 @@ class _UsersTabState extends State<UsersTab> {
           ],
         ),
         content: Text(
-          'Are you sure you want to delete "${user.name}" (${user.email})? This will revoke all assigned permissions.',
+          'Are you sure you want to delete "${user.name}" (${user.email})? This action cannot be undone.',
           style: const TextStyle(fontSize: 13, height: 1.4),
         ),
         actions: [
@@ -89,145 +89,6 @@ class _UsersTabState extends State<UsersTab> {
             child: const Text('Delete User'),
           ),
         ],
-      ),
-    );
-  }
-
-  void _showPermissionsSummarySheet(AdminUser user) {
-    final c = context.colors;
-    final allPerms = _store.permissions;
-    final userPerms =
-        allPerms.where((p) => user.permissions.contains(p.id)).toList();
-
-    showModalBottomSheet(
-      context: context,
-      isScrollControlled: true,
-      useSafeArea: true,
-      backgroundColor: Colors.transparent,
-      builder: (ctx) => Container(
-        padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
-        decoration: BoxDecoration(
-          color: c.surface,
-          borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
-        ),
-        child: SafeArea(
-          top: false,
-          child: SingleChildScrollView(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Center(
-                    child: Container(
-                        width: 40,
-                        height: 4,
-                        decoration: BoxDecoration(
-                            color: c.border,
-                            borderRadius: BorderRadius.circular(999)))),
-                const SizedBox(height: 16),
-                Row(
-                  children: [
-                    CircleAvatar(
-                      backgroundColor: colorForName(user.name),
-                      child: Text(user.initials,
-                          style: const TextStyle(
-                              color: Colors.white,
-                              fontWeight: FontWeight.w700)),
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(user.name,
-                              style: const TextStyle(
-                                  fontFamily: 'Sora',
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.w700)),
-                          Text(
-                              '${user.role.label} · ${user.title}',
-                              style:
-                                  TextStyle(fontSize: 12, color: c.textMuted)),
-                        ],
-                      ),
-                    ),
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 10, vertical: 4),
-                      decoration: BoxDecoration(
-                        color: c.accentSoft,
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                      child: Text('${userPerms.length} Active Rights',
-                          style: TextStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.w700,
-                              color: c.accentStrong)),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 16),
-                const Divider(height: 1),
-                const SizedBox(height: 12),
-                const Text('Assigned Permissions',
-                    style:
-                        TextStyle(fontWeight: FontWeight.w700, fontSize: 14)),
-                const SizedBox(height: 8),
-                if (userPerms.isEmpty)
-                  Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 16),
-                    child: Center(
-                      child: Text('No custom permissions assigned',
-                          style: TextStyle(fontSize: 13, color: c.textMuted)),
-                    ),
-                  )
-                else
-                  ...userPerms.map((p) => Container(
-                        margin: const EdgeInsets.only(bottom: 8),
-                        padding: const EdgeInsets.all(10),
-                        decoration: BoxDecoration(
-                          color: c.pageBg,
-                          borderRadius: BorderRadius.circular(10),
-                          border: Border.all(color: c.border),
-                        ),
-                        child: Row(
-                          children: [
-                            Icon(Icons.check_circle_rounded,
-                                size: 16, color: c.accent),
-                            const SizedBox(width: 10),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(p.name,
-                                      style: const TextStyle(
-                                          fontWeight: FontWeight.w600,
-                                          fontSize: 13)),
-                                  Text('${p.module} · ${p.code}',
-                                      style: TextStyle(
-                                          fontSize: 11, color: c.textMuted)),
-                                ],
-                              ),
-                            ),
-                          ],
-                        ),
-                      )),
-                const SizedBox(height: 16),
-                SizedBox(
-                  width: double.infinity,
-                  child: ElevatedButton.icon(
-                    onPressed: () {
-                      Navigator.pop(ctx);
-                      _openEditUser(user);
-                    },
-                    icon: const Icon(Icons.edit_outlined, size: 18),
-                    label: const Text('Edit User Permissions'),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
       ),
     );
   }
@@ -442,8 +303,6 @@ class _UsersTabState extends State<UsersTab> {
         break;
     }
 
-    final permCount = user.permissions.length;
-
     return Container(
       decoration: BoxDecoration(
         color: c.surface,
@@ -653,87 +512,70 @@ class _UsersTabState extends State<UsersTab> {
 
           const Divider(height: 1, thickness: 1),
 
-          // Bottom Metadata & Permissions Summary
-          InkWell(
-            onTap: () => _showPermissionsSummarySheet(user),
-            borderRadius:
-                const BorderRadius.vertical(bottom: Radius.circular(16)),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-              child: Row(
-                children: [
-                  // Projects badge
-                  Container(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                    decoration: BoxDecoration(
-                      color: c.pageBg,
-                      borderRadius: BorderRadius.circular(8),
-                      border: Border.all(color: c.border),
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(Icons.folder_outlined,
-                            size: 11, color: c.textMuted),
-                        const SizedBox(width: 4),
-                        Text(
-                          '${user.projectsCount} ${user.projectsCount == 1 ? "Project" : "Projects"}',
-                          style: TextStyle(
-                              fontSize: 10,
-                              fontWeight: FontWeight.w600,
-                              color: c.textMuted),
-                        ),
-                      ],
-                    ),
+          // Bottom Metadata Summary
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+            child: Row(
+              children: [
+                // Projects badge
+                Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                  decoration: BoxDecoration(
+                    color: c.pageBg,
+                    borderRadius: BorderRadius.circular(8),
+                    border: Border.all(color: c.border),
                   ),
-                  const SizedBox(width: 8),
-
-                  // Status badge
-                  Container(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                    decoration: BoxDecoration(
-                      color: user.isActive ? c.accentSoft : c.pageBg,
-                      borderRadius: BorderRadius.circular(8),
-                      border: Border.all(
-                          color: user.isActive
-                              ? c.accent.withAlpha(60)
-                              : c.border),
-                    ),
-                    child: Text(
-                      user.isActive ? 'Active' : 'Inactive',
-                      style: TextStyle(
-                        fontSize: 10,
-                        fontWeight: FontWeight.w700,
-                        color: user.isActive ? c.accentStrong : c.textFaint,
-                      ),
-                    ),
-                  ),
-
-                  const Spacer(),
-
-                  // Permissions Summary Link
-                  Row(
+                  child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Icon(Icons.shield_outlined,
-                          size: 13, color: c.accentStrong),
+                      Icon(Icons.folder_outlined,
+                          size: 11, color: c.textMuted),
                       const SizedBox(width: 4),
                       Text(
-                        '$permCount Permissions',
+                        '${user.projectsCount} ${user.projectsCount == 1 ? "Project" : "Projects"}',
                         style: TextStyle(
-                            fontSize: 11,
-                            fontWeight: FontWeight.w700,
-                            color: c.accentStrong),
+                            fontSize: 10,
+                            fontWeight: FontWeight.w600,
+                            color: c.textMuted),
                       ),
-                      const SizedBox(width: 2),
-                      Icon(Icons.chevron_right_rounded,
-                          size: 14, color: c.accentStrong),
                     ],
                   ),
-                ],
-              ),
+                ),
+                const SizedBox(width: 8),
+
+                // Status badge
+                Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                  decoration: BoxDecoration(
+                    color: user.isActive ? c.accentSoft : c.pageBg,
+                    borderRadius: BorderRadius.circular(8),
+                    border: Border.all(
+                        color: user.isActive
+                            ? c.accent.withAlpha(60)
+                            : c.border),
+                  ),
+                  child: Text(
+                    user.isActive ? 'Active' : 'Inactive',
+                    style: TextStyle(
+                      fontSize: 10,
+                      fontWeight: FontWeight.w700,
+                      color: user.isActive ? c.accentStrong : c.textFaint,
+                    ),
+                  ),
+                ),
+
+                const Spacer(),
+
+                Text(
+                  user.lastActive,
+                  style: TextStyle(
+                    fontSize: 11,
+                    color: c.textMuted,
+                  ),
+                ),
+              ],
             ),
           ),
         ],

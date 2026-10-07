@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:sarachat/core/theme/app_theme.dart';
 import 'package:sarachat/features/admin/data/services/admin_store.dart';
 import 'package:sarachat/features/admin/widgets/users_tab.dart';
-import 'package:sarachat/features/admin/widgets/permissions_tab.dart';
 import 'package:sarachat/features/admin/widgets/activity_logs_tab.dart';
 import 'package:sarachat/features/admin/screens/add_edit_user_screen.dart';
 
@@ -21,7 +20,7 @@ class _AdminConsoleScreenState extends State<AdminConsoleScreen>
   @override
   void initState() {
     super.initState();
-    _tabController = TabController(length: 3, vsync: this);
+    _tabController = TabController(length: 2, vsync: this);
     _tabController.addListener(() {
       if (mounted) setState(() {});
     });
@@ -50,7 +49,6 @@ class _AdminConsoleScreenState extends State<AdminConsoleScreen>
       animation: _store,
       builder: (context, _) {
         final totalUsers = _store.users.length;
-        final totalPerms = _store.permissions.length;
         final totalLogs = _store.activityLogs.length;
 
         return Scaffold(
@@ -111,16 +109,6 @@ class _AdminConsoleScreenState extends State<AdminConsoleScreen>
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      const Icon(Icons.security_rounded, size: 16),
-                      const SizedBox(width: 6),
-                      Text('Permissions ($totalPerms)'),
-                    ],
-                  ),
-                ),
-                Tab(
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
                       const Icon(Icons.history_rounded, size: 16),
                       const SizedBox(width: 6),
                       Text('Activity Logs ($totalLogs)'),
@@ -145,7 +133,6 @@ class _AdminConsoleScreenState extends State<AdminConsoleScreen>
             controller: _tabController,
             children: const [
               UsersTab(),
-              PermissionsTab(),
               ActivityLogsTab(),
             ],
           ),

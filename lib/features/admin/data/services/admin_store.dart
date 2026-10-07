@@ -12,14 +12,12 @@ class AdminStore extends ChangeNotifier {
   final AdminService _service = const AdminService();
 
   final List<AdminUser> _users = [];
-  final List<AdminPermission> _permissions = [];
   final List<AdminActivityLog> _activityLogs = [];
   AdminAnalytics _analytics = const AdminAnalytics();
   bool _isLoading = false;
 
   bool get isLoading => _isLoading;
   List<AdminUser> get users => List.unmodifiable(_users);
-  List<AdminPermission> get permissions => List.unmodifiable(_permissions);
   List<AdminActivityLog> get activityLogs => List.unmodifiable(_activityLogs);
   AdminAnalytics get analytics => _analytics;
 
@@ -27,7 +25,6 @@ class AdminStore extends ChangeNotifier {
     'Dashboard',
     'Users',
     'Roles',
-    'Permissions',
     'Projects & Tasks',
     'Files & Storage',
     'Reports & Analytics',
@@ -132,8 +129,7 @@ class AdminStore extends ChangeNotifier {
       action: 'Created new user "${user.name}" (${user.role.label})',
       module: 'Users',
       status: ActivityStatus.success,
-      details:
-          'Registered ${user.email} (${user.title}) with ${user.permissions.length} permissions.',
+      details: 'Registered ${user.email} (${user.title}).',
     );
     notifyListeners();
   }
@@ -160,11 +156,11 @@ class AdminStore extends ChangeNotifier {
       }
 
       _logAction(
-        action: 'Updated profile & permissions for "${updatedUser.name}"',
+        action: 'Updated profile for "${updatedUser.name}"',
         module: 'Users',
         status: ActivityStatus.info,
         details:
-            'Role: ${updatedUser.role.label} | Title: ${updatedUser.title} | Permissions: ${updatedUser.permissions.length}.',
+            'Role: ${updatedUser.role.label} | Title: ${updatedUser.title}.',
       );
       notifyListeners();
     }
@@ -211,55 +207,6 @@ class AdminStore extends ChangeNotifier {
     notifyListeners();
   }
 
-  // Permission Actions
-  void addPermission(AdminPermission permission) {
-    _permissions.insert(0, permission);
-    _logAction(
-      action:
-          'Created new permission "${permission.name}" (${permission.code})',
-      module: 'Permissions',
-      status: ActivityStatus.success,
-      details:
-          'Module: ${permission.module} | Action: ${permission.action} | Description: ${permission.description}',
-    );
-    notifyListeners();
-  }
-
-  void updatePermission(AdminPermission updated) {
-    final idx = _permissions.indexWhere((p) => p.id == updated.id);
-    if (idx != -1) {
-      _permissions[idx] = updated;
-      _logAction(
-        action: 'Modified permission "${updated.name}"',
-        module: 'Permissions',
-        status: ActivityStatus.info,
-        details: 'Code: ${updated.code} | Module: ${updated.module}',
-      );
-      notifyListeners();
-    }
-  }
-
-  void deletePermission(String permissionId) {
-    final p = _permissions.firstWhere((item) => item.id == permissionId,
-        orElse: () => _permissions.first);
-    _permissions.removeWhere((item) => item.id == permissionId);
-    // Also remove from all users
-    for (int i = 0; i < _users.length; i++) {
-      if (_users[i].permissions.contains(permissionId)) {
-        final newSet = Set<String>.from(_users[i].permissions)
-          ..remove(permissionId);
-        _users[i] = _users[i].copyWith(permissions: newSet);
-      }
-    }
-    _logAction(
-      action: 'Deleted permission "${p.name}" (${p.code})',
-      module: 'Permissions',
-      status: ActivityStatus.warning,
-      details: 'Revoked permission globally from all assigned user profiles.',
-    );
-    notifyListeners();
-  }
-
   void _logAction({
     required String action,
     required String module,
@@ -282,24 +229,5 @@ class AdminStore extends ChangeNotifier {
         ipAddress: '127.0.0.1',
       ),
     );
-  }
-
-  Set<String> getPresetPermissions(UserRole role) {
-    switch (role) {
-      case UserRole.admin:
-        return _permissions.map((p) => p.id).toSet();
-      case UserRole.manager:
-        return _permissions
-            .where((p) =>
-                p.defaultRoles.contains(UserRole.manager) ||
-                p.defaultRoles.contains(UserRole.employee))
-            .map((p) => p.id)
-            .toSet();
-      case UserRole.employee:
-        return _permissions
-            .where((p) => p.defaultRoles.contains(UserRole.employee))
-            .map((p) => p.id)
-            .toSet();
-    }
   }
 }

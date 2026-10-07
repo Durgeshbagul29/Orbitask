@@ -10,7 +10,6 @@ class AdminUser {
   final UserRole role;
   final String title;
   final bool isActive;
-  final Set<String> permissions;
   final DateTime createdAt;
   final String lastActive;
   final int projectsCount;
@@ -26,7 +25,6 @@ class AdminUser {
     required this.role,
     required this.title,
     this.isActive = true,
-    this.permissions = const {},
     required this.createdAt,
     this.lastActive = 'Just now',
     this.projectsCount = 0,
@@ -55,7 +53,6 @@ class AdminUser {
       role: userRole,
       title: json['title']?.toString() ?? 'Team Member',
       isActive: json['status']?.toString().toLowerCase() != 'inactive',
-      permissions: const {},
       createdAt: DateTime.tryParse(json['created_at']?.toString() ?? '') ??
           DateTime.now(),
       lastActive:
@@ -97,7 +94,6 @@ class AdminUser {
     UserRole? role,
     String? title,
     bool? isActive,
-    Set<String>? permissions,
     DateTime? createdAt,
     String? lastActive,
     int? projectsCount,
@@ -113,57 +109,11 @@ class AdminUser {
       role: role ?? this.role,
       title: title ?? this.title,
       isActive: isActive ?? this.isActive,
-      permissions: permissions ?? this.permissions,
       createdAt: createdAt ?? this.createdAt,
       lastActive: lastActive ?? this.lastActive,
       projectsCount: projectsCount ?? this.projectsCount,
       avatarColor: avatarColor ?? this.avatarColor,
       rawInitials: rawInitials ?? this.rawInitials,
-    );
-  }
-}
-
-/// Admin Permission model
-class AdminPermission {
-  final String id;
-  final String name;
-  final String code;
-  final String module;
-  final String action;
-  final String description;
-  final bool isSystem;
-  final List<UserRole> defaultRoles;
-
-  const AdminPermission({
-    required this.id,
-    required this.name,
-    required this.code,
-    required this.module,
-    required this.action,
-    required this.description,
-    this.isSystem = false,
-    this.defaultRoles = const [UserRole.admin],
-  });
-
-  AdminPermission copyWith({
-    String? id,
-    String? name,
-    String? code,
-    String? module,
-    String? action,
-    String? description,
-    bool? isSystem,
-    List<UserRole>? defaultRoles,
-  }) {
-    return AdminPermission(
-      id: id ?? this.id,
-      name: name ?? this.name,
-      code: code ?? this.code,
-      module: module ?? this.module,
-      action: action ?? this.action,
-      description: description ?? this.description,
-      isSystem: isSystem ?? this.isSystem,
-      defaultRoles: defaultRoles ?? this.defaultRoles,
     );
   }
 }

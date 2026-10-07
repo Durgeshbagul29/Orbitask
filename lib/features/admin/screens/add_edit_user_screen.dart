@@ -4,7 +4,6 @@ import 'package:sarachat/shared/models/user.dart';
 import 'package:sarachat/features/admin/data/models/admin_models.dart';
 import 'package:sarachat/features/admin/data/services/admin_store.dart';
 import 'package:sarachat/core/utils/app_toast.dart';
-import 'package:sarachat/features/admin/widgets/permission_assignment_widget.dart';
 
 class AddEditUserScreen extends StatefulWidget {
   final AdminUser? user; // if null => Add User, if not null => Edit User
@@ -26,7 +25,6 @@ class _AddEditUserScreenState extends State<AddEditUserScreen> {
 
   late UserRole _selectedRole;
   late bool _isActive;
-  late Set<String> _selectedPermissions;
 
   bool _isSaving = false;
 
@@ -43,12 +41,6 @@ class _AddEditUserScreenState extends State<AddEditUserScreen> {
 
     _selectedRole = u?.role ?? UserRole.employee;
     _isActive = u?.isActive ?? true;
-
-    if (u != null) {
-      _selectedPermissions = Set<String>.from(u.permissions);
-    } else {
-      _selectedPermissions = _store.getPresetPermissions(_selectedRole);
-    }
   }
 
   @override
@@ -63,9 +55,6 @@ class _AddEditUserScreenState extends State<AddEditUserScreen> {
   void _onRoleChanged(UserRole newRole) {
     setState(() {
       _selectedRole = newRole;
-      if (!_isEditing) {
-        _selectedPermissions = _store.getPresetPermissions(newRole);
-      }
     });
   }
 
@@ -94,7 +83,6 @@ class _AddEditUserScreenState extends State<AddEditUserScreen> {
         title: title,
         role: _selectedRole,
         isActive: _isActive,
-        permissions: _selectedPermissions,
       );
       await _store.updateUser(updated);
       AppToast.success('User "$name" updated successfully');
@@ -107,7 +95,6 @@ class _AddEditUserScreenState extends State<AddEditUserScreen> {
         title: title,
         role: _selectedRole,
         isActive: _isActive,
-        permissions: _selectedPermissions,
         createdAt: DateTime.now(),
         lastActive: 'Just registered',
       );
@@ -319,17 +306,6 @@ class _AddEditUserScreenState extends State<AddEditUserScreen> {
                 ),
 
                 // Section Divider
-                const Divider(height: 36, thickness: 1),
-
-                // 3. Permissions Assignment Section
-                PermissionAssignmentWidget(
-                  initialRole: _selectedRole,
-                  selectedPermissions: _selectedPermissions,
-                  onChanged: (updated) {
-                    setState(() => _selectedPermissions = updated);
-                  },
-                ),
-
                 const Divider(height: 36, thickness: 1),
 
                 // Bottom Save Action Button
