@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../../theme.dart';
+import 'package:sarachat/core/theme/app_theme.dart';
 import '../controllers/user_details_controller.dart';
 import '../widgets/activity_section.dart';
 import '../widgets/profile_header.dart';

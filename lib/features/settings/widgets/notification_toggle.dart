@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../../theme.dart';
+import 'package:sarachat/core/theme/app_theme.dart';
 
 /// Clean toggle tile for application preferences with optional custom icon color
 class NotificationToggleTile extends StatelessWidget {

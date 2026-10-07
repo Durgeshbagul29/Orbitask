@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:sarachat/shared/widgets/shimmer_loading.dart';
-import '../../../theme.dart';
+import 'package:sarachat/core/theme/app_theme.dart';
 
 class FileShimmerLoader extends StatelessWidget {
   final bool isGrid;

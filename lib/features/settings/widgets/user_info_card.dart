@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../../theme.dart';
+import 'package:sarachat/core/theme/app_theme.dart';
 
 /// Elevated card container for wrapping settings and profile sections
 class UserInfoCard extends StatelessWidget {

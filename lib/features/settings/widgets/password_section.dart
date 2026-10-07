@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../../theme.dart';
+import 'package:sarachat/core/theme/app_theme.dart';
 import '../controllers/settings_controller.dart';
 
 /// Redesigned Security & Password Section with live password strength meter, security checklist, and inset inputs

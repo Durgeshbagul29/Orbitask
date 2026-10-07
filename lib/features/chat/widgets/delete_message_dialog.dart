@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../../theme.dart';
+import 'package:sarachat/core/theme/app_theme.dart';
 
 /// Professional WhatsApp-style confirmation dialog for deleting a message.
 ///

@@ -1,4 +1,4 @@
-import '../../../models/user.dart';
+import 'package:sarachat/shared/models/user.dart';
 
 /// Comprehensive User Profile Model matching OrbiTask API v1
 class UserModel {

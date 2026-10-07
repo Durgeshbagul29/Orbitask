@@ -1,6 +1,6 @@
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
-import '../../../theme.dart';
+import 'package:sarachat/core/theme/app_theme.dart';
 import '../controllers/settings_controller.dart';
 
 /// Redesigned Avatar Section with glowing halo ring, quick action buttons, and loading states

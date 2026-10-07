@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../../theme.dart';
+import 'package:sarachat/core/theme/app_theme.dart';
 import '../models/wiki_page_model.dart';
 import 'wiki_color_picker_widget.dart';
 

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../../theme.dart';
+import 'package:sarachat/core/theme/app_theme.dart';
 
 /// Clean WhatsApp-style emoji popup dialog for selecting emojis into the chat text field.
 class EmojiPickerDialog extends StatefulWidget {

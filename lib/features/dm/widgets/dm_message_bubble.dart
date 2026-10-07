@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import '../../../theme.dart';
+import 'package:sarachat/core/theme/app_theme.dart';
 import 'package:sarachat/core/utils/app_toast.dart';
 import '../models/dm_message_model.dart';
 import 'dm_file_message.dart';

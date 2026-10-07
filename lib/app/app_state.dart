@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get_storage/get_storage.dart';
-import 'package:sarachat/models/user.dart';
-import 'package:sarachat/mock_data.dart';
+import 'package:sarachat/shared/models/user.dart';
+import 'package:sarachat/dev/mock_data.dart';
 import 'package:sarachat/core/storage/session_manager.dart';
 import 'package:sarachat/features/auth/models/user_model.dart';
 

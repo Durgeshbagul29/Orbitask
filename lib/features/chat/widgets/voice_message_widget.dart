@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:just_audio/just_audio.dart';
 import '../../../core/storage/auth_storage.dart';
-import '../../../theme.dart';
+import 'package:sarachat/core/theme/app_theme.dart';
 import '../models/message_model.dart';
 import '../models/media_download_state.dart';
 import '../services/media_download_service.dart';

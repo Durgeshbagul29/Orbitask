@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../../theme.dart';
+import 'package:sarachat/core/theme/app_theme.dart';
 import '../models/dm_conversation_model.dart';
 
 /// Conversation Tile for the Direct Messages List Screen

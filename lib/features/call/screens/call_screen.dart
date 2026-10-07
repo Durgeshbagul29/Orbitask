@@ -1,8 +1,8 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:sarachat/core/theme/app_theme.dart';
-import 'package:sarachat/mock_data.dart';
-import 'package:sarachat/models/project.dart';
+import 'package:sarachat/dev/mock_data.dart';
+import 'package:sarachat/features/projects/data/models/project.dart';
 import 'package:sarachat/shared/widgets/avatar.dart';
 import 'package:sarachat/core/utils/app_toast.dart';
 

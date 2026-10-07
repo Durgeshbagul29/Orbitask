@@ -1,10 +1,10 @@
-import 'models/user.dart';
-import 'models/project.dart';
-import 'models/task_item.dart';
-import 'models/chat_message.dart';
-import 'models/file_item.dart';
-import 'models/issue.dart';
-import 'models/calendar_event.dart';
+import 'package:sarachat/shared/models/user.dart';
+import 'package:sarachat/features/projects/data/models/project.dart';
+import 'package:sarachat/features/tasks/data/models/task_item.dart';
+import 'package:sarachat/features/chat/data/models/chat_message.dart';
+import 'package:sarachat/features/files/data/models/file_item.dart';
+import 'package:sarachat/features/issues/data/models/issue.dart';
+import 'package:sarachat/features/calendar/data/models/calendar_event.dart';
 
 /// All mock/seed data for SaraChat. No network calls anywhere in this app —
 /// every screen reads from here and mutates these in-memory lists directly.

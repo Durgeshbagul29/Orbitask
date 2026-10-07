@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../../theme.dart';
+import 'package:sarachat/core/theme/app_theme.dart';
 import '../models/message_model.dart';
 
 /// Renders a quick-poll message card inside the chat bubble.

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:sarachat/models/user.dart';
+import 'package:sarachat/shared/models/user.dart';
 import 'package:sarachat/features/admin/data/models/admin_models.dart';
-import 'package:sarachat/mock_data.dart';
+import 'package:sarachat/dev/mock_data.dart';
 
 class AdminStore extends ChangeNotifier {
   AdminStore._() {

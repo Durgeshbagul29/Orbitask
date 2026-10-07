@@ -1,6 +1,6 @@
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
-import '../../../theme.dart';
+import 'package:sarachat/core/theme/app_theme.dart';
 import 'package:sarachat/core/utils/app_toast.dart';
 import 'package:sarachat/features/settings/screens/user_details_screen.dart';
 import '../controllers/dm_chat_controller.dart';

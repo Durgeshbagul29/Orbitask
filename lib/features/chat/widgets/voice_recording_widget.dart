@@ -1,6 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
-import '../../../theme.dart';
+import 'package:sarachat/core/theme/app_theme.dart';
 import '../services/audio_recording_service.dart';
 
 /// WhatsApp-style recording bar shown at the bottom of the chat when recording.

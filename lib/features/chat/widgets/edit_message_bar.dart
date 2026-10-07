@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../../theme.dart';
+import 'package:sarachat/core/theme/app_theme.dart';
 import '../models/message_model.dart';
 
 /// Top banner displayed directly above the composer input when editing an existing message.

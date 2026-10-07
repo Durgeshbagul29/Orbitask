@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:sarachat/app/app_state.dart';
 import 'package:sarachat/core/error/api_error_handler.dart';
 import 'package:sarachat/core/storage/session_manager.dart';
-import 'package:sarachat/models/project.dart';
+import 'package:sarachat/features/projects/data/models/project.dart';
 import 'package:sarachat/features/chat/screens/chat_screen.dart';
 import 'package:sarachat/core/theme/app_theme.dart';
 import 'package:sarachat/core/utils/app_toast.dart';

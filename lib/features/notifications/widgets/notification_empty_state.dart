@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../../theme.dart';
+import 'package:sarachat/core/theme/app_theme.dart';
 
 /// Empty state widget when there are no notifications
 class NotificationEmptyState extends StatelessWidget {

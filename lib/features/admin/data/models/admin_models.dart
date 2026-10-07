@@ -1,4 +1,4 @@
-import 'package:sarachat/models/user.dart';
+import 'package:sarachat/shared/models/user.dart';
 
 /// Comprehensive Admin User model
 class AdminUser {

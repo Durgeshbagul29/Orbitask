@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../../theme.dart';
+import 'package:sarachat/core/theme/app_theme.dart';
 import 'package:sarachat/core/utils/app_toast.dart';
 import 'package:sarachat/shared/widgets/shimmer_loading.dart';
 import '../controllers/project_wiki_controller.dart';

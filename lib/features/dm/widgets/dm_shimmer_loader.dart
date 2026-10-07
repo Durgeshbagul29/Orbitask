@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../../theme.dart';
+import 'package:sarachat/core/theme/app_theme.dart';
 
 /// Shimmer skeleton loaders for DM conversation list and message history
 class DmShimmerLoader extends StatefulWidget {

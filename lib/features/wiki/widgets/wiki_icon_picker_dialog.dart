@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../../theme.dart';
+import 'package:sarachat/core/theme/app_theme.dart';
 
 /// Modal dialog for choosing a Notion-style document icon (emoji)
 class WikiIconPickerDialog extends StatelessWidget {

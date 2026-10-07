@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../../theme.dart';
+import 'package:sarachat/core/theme/app_theme.dart';
 import '../models/user_details_model.dart';
 
 /// Projects Section displaying all assigned projects for a user

@@ -10,7 +10,7 @@ import 'package:sarachat/features/projects/models/project_model.dart';
 import 'package:sarachat/core/storage/session_manager.dart';
 import 'package:sarachat/core/error/api_error_handler.dart';
 import 'package:sarachat/core/utils/app_toast.dart';
-import 'package:sarachat/models/project.dart';
+import 'package:sarachat/features/projects/data/models/project.dart';
 import 'package:sarachat/features/chat/screens/chat_screen.dart';
 import 'package:sarachat/features/projects/screens/create_project_screen.dart';
 import 'package:sarachat/features/projects/project_details/screens/project_details_screen.dart';

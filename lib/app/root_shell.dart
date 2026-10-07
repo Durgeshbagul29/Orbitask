@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:sarachat/core/theme/app_theme.dart';
 import 'package:sarachat/app/app_state.dart';
 import 'package:sarachat/core/constants/app_constants.dart';
-import 'package:sarachat/models/user.dart';
+import 'package:sarachat/shared/models/user.dart';
 import 'package:sarachat/shared/widgets/avatar.dart';
 import 'package:sarachat/shared/widgets/profile_sheet.dart';
 import 'package:sarachat/features/notifications/controllers/notifications_controller.dart';

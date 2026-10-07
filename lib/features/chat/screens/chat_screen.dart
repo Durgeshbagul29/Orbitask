@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:sarachat/core/theme/app_theme.dart';
-import 'package:sarachat/models/project.dart';
+import 'package:sarachat/features/projects/data/models/project.dart';
 import 'package:sarachat/features/chat/controllers/chat_controller.dart';
 import 'package:sarachat/features/chat/models/message_model.dart';
 import 'package:sarachat/features/chat/widgets/poll_message_widget.dart';
