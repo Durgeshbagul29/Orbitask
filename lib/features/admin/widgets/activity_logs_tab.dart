@@ -26,6 +26,17 @@ class _ActivityLogsTabState extends State<ActivityLogsTab> {
     super.dispose();
   }
 
+  Color _parseAvatarColor(String? hexString, Color fallback) {
+    if (hexString == null || hexString.isEmpty) return fallback;
+    final hex = hexString.replaceAll('#', '');
+    if (hex.length == 6) {
+      try {
+        return Color(int.parse('FF$hex', radix: 16));
+      } catch (_) {}
+    }
+    return fallback;
+  }
+
   void _showLogDetailDialog(AdminActivityLog log) {
     final c = context.colors;
 
@@ -62,13 +73,23 @@ class _ActivityLogsTabState extends State<ActivityLogsTab> {
             mainAxisSize: MainAxisSize.min,
             children: [
               _buildDetailRow(
-                  'Actor / User', '${log.userName} (${log.userRole.label})'),
-              _buildDetailRow('Action', log.action),
+                  'Actor / User',
+                  log.userUsername.isNotEmpty
+                      ? '${log.userName} (@${log.userUsername})'
+                      : log.userName),
+              if (log.projectName != null && log.projectName!.isNotEmpty)
+                _buildDetailRow('Project', log.projectName!),
+              _buildDetailRow('Action', log.formattedAction),
+              _buildDetailRow('Event Code', log.action),
               _buildDetailRow('Module', log.module),
               _buildDetailRow('Status', log.status.name.toUpperCase()),
               _buildDetailRow('Timestamp',
                   '${log.timestamp.toLocal()} (${log.timeFormatted})'),
-              _buildDetailRow('IP Address', log.ipAddress),
+              if (log.subjectType != null && log.subjectType!.isNotEmpty)
+                _buildDetailRow('Subject',
+                    '${log.subjectType}${log.subjectId != null ? ' (#${log.subjectId})' : ''}'),
+              if (log.ipAddress.isNotEmpty)
+                _buildDetailRow('IP Address', log.ipAddress),
               if (log.details.isNotEmpty) ...[
                 const SizedBox(height: 8),
                 const Text('Operation Details:',
@@ -166,6 +187,8 @@ class _ActivityLogsTabState extends State<ActivityLogsTab> {
       animation: _store,
       builder: (context, _) {
         final allLogs = _store.activityLogs;
+        final dynamicModules =
+            allLogs.map((l) => l.module).toSet().toList()..sort();
 
         final filtered = allLogs.where((log) {
           if (_searchQuery.isNotEmpty) {
@@ -253,11 +276,9 @@ class _ActivityLogsTabState extends State<ActivityLogsTab> {
                           isSelected: _moduleFilter == null,
                           onTap: () => setState(() => _moduleFilter = null),
                         ),
-                        ..._store.modules.map((m) {
+                        ...dynamicModules.map((m) {
                           final count =
                               allLogs.where((l) => l.module == m).length;
-                          if (count == 0 && _moduleFilter != m)
-                            return const SizedBox.shrink();
                           return Padding(
                             padding: const EdgeInsets.only(left: 6),
                             child: _LogFilterChip(
@@ -378,14 +399,21 @@ class _ActivityLogsTabState extends State<ActivityLogsTab> {
                                             CircleAvatar(
                                               radius: 14,
                                               backgroundColor:
-                                                  colorForName(log.userName),
+                                                  _parseAvatarColor(
+                                                log.userAvatarColor,
+                                                colorForName(log.userName),
+                                              ),
                                               child: Text(
-                                                log.userName.isNotEmpty
-                                                    ? log.userName[0]
-                                                    : 'U',
+                                                log.userInitials?.isNotEmpty ==
+                                                        true
+                                                    ? log.userInitials!
+                                                    : (log.userName.isNotEmpty
+                                                        ? log.userName[0]
+                                                            .toUpperCase()
+                                                        : 'U'),
                                                 style: const TextStyle(
                                                     color: Colors.white,
-                                                    fontSize: 11,
+                                                    fontSize: 10,
                                                     fontWeight:
                                                         FontWeight.w700),
                                               ),
@@ -406,10 +434,27 @@ class _ActivityLogsTabState extends State<ActivityLogsTab> {
                                                     ),
                                                   ),
                                                   const SizedBox(width: 6),
-                                                  Text(
-                                                    log.userRole.emoji,
-                                                    style: const TextStyle(
-                                                        fontSize: 12),
+                                                  Container(
+                                                    padding:
+                                                        const EdgeInsets.symmetric(
+                                                            horizontal: 6,
+                                                            vertical: 1.5),
+                                                    decoration: BoxDecoration(
+                                                      color: c.pageBg,
+                                                      borderRadius:
+                                                          BorderRadius.circular(6),
+                                                      border: Border.all(
+                                                          color: c.border),
+                                                    ),
+                                                    child: Text(
+                                                      log.userRole.label,
+                                                      style: TextStyle(
+                                                        fontSize: 10,
+                                                        fontWeight:
+                                                            FontWeight.w600,
+                                                        color: c.textMuted,
+                                                      ),
+                                                    ),
                                                   ),
                                                 ],
                                               ),
@@ -456,10 +501,10 @@ class _ActivityLogsTabState extends State<ActivityLogsTab> {
 
                                         // Action Performed
                                         Text(
-                                          log.action,
+                                          log.formattedAction,
                                           style: TextStyle(
                                             fontSize: 13,
-                                            fontWeight: FontWeight.w600,
+                                            fontWeight: FontWeight.w700,
                                             color: c.textPrimary,
                                             height: 1.3,
                                           ),

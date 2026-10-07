@@ -727,7 +727,7 @@ class _RoleBadge extends StatelessWidget {
         borderRadius: BorderRadius.circular(8),
       ),
       child: Text(
-        '${role.emoji} ${role.label}',
+        role.label,
         style: TextStyle(
           color: fg,
           fontSize: 11,

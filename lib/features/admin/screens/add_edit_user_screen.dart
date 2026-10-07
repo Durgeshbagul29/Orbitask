@@ -263,17 +263,17 @@ class _AddEditUserScreenState extends State<AddEditUserScreen> {
                   segments: [
                     ButtonSegment(
                       value: UserRole.admin,
-                      icon: const Text('👑', style: TextStyle(fontSize: 14)),
+                      icon: const Icon(Icons.admin_panel_settings_outlined, size: 16),
                       label: Text(UserRole.admin.label),
                     ),
                     ButtonSegment(
                       value: UserRole.manager,
-                      icon: const Text('👨‍💼', style: TextStyle(fontSize: 14)),
+                      icon: const Icon(Icons.manage_accounts_outlined, size: 16),
                       label: Text(UserRole.manager.label),
                     ),
                     ButtonSegment(
                       value: UserRole.employee,
-                      icon: const Text('👨‍💻', style: TextStyle(fontSize: 14)),
+                      icon: const Icon(Icons.person_outline_rounded, size: 16),
                       label: Text(UserRole.employee.label),
                     ),
                   ],

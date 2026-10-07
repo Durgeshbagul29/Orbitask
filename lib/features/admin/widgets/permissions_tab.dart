@@ -185,7 +185,7 @@ class _PermissionsTabState extends State<PermissionsTab> {
                             return Padding(
                               padding: const EdgeInsets.only(right: 8),
                               child: FilterChip(
-                                label: Text('${role.emoji} ${role.label}',
+                                label: Text(role.label,
                                     style: const TextStyle(fontSize: 11)),
                                 selected: isAssigned,
                                 selectedColor: c.accentSoft,
@@ -655,9 +655,9 @@ class _PermissionsTabState extends State<PermissionsTab> {
                                                     border: Border.all(
                                                         color: c.border),
                                                   ),
-                                                  child: Text(r.emoji,
-                                                      style: const TextStyle(
-                                                          fontSize: 10)),
+                                                  child: Icon(r.icon,
+                                                      size: 11,
+                                                      color: c.textMuted),
                                                 ),
                                               ),
                                             ))

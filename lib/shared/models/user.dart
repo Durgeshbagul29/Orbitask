@@ -1,3 +1,5 @@
+import 'package:flutter/material.dart';
+
 enum UserRole { admin, manager, employee }
 
 extension UserRoleX on UserRole {
@@ -12,14 +14,14 @@ extension UserRoleX on UserRole {
     }
   }
 
-  String get emoji {
+  IconData get icon {
     switch (this) {
       case UserRole.admin:
-        return '👑';
+        return Icons.admin_panel_settings_outlined;
       case UserRole.manager:
-        return '👨‍💼';
+        return Icons.manage_accounts_outlined;
       case UserRole.employee:
-        return '👨‍💻';
+        return Icons.person_outline_rounded;
     }
   }
 }

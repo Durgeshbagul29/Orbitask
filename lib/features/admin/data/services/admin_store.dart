@@ -80,10 +80,8 @@ class AdminStore extends ChangeNotifier {
     }
     try {
       final logs = await _service.getActivityLogs(perPage: 25);
-      if (logs.isNotEmpty) {
-        _activityLogs.clear();
-        _activityLogs.addAll(logs);
-      }
+      _activityLogs.clear();
+      _activityLogs.addAll(logs);
     } catch (e) {
       debugPrint('AdminStore.fetchActivityLogs error: $e');
     } finally {

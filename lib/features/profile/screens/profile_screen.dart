@@ -353,8 +353,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Text(role.emoji, style: const TextStyle(fontSize: 12)),
-                    const SizedBox(width: 4),
+                    Icon(role.icon, size: 14, color: c.accentStrong),
+                    const SizedBox(width: 5),
                     Text(
                       role.label,
                       style: TextStyle(

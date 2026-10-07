@@ -145,7 +145,7 @@ class _UsersTabState extends State<UsersTab> {
                                   fontSize: 16,
                                   fontWeight: FontWeight.w700)),
                           Text(
-                              '${user.role.emoji} ${user.role.label} · ${user.title}',
+                              '${user.role.label} · ${user.title}',
                               style:
                                   TextStyle(fontSize: 12, color: c.textMuted)),
                         ],
@@ -318,21 +318,21 @@ class _UsersTabState extends State<UsersTab> {
                         ),
                         const SizedBox(width: 6),
                         _FilterChip(
-                          label: '👑 Admins',
+                          label: 'Admins',
                           isSelected: _roleFilter == UserRole.admin,
                           onTap: () =>
                               setState(() => _roleFilter = UserRole.admin),
                         ),
                         const SizedBox(width: 6),
                         _FilterChip(
-                          label: '👨‍💼 Managers',
+                          label: 'Managers',
                           isSelected: _roleFilter == UserRole.manager,
                           onTap: () =>
                               setState(() => _roleFilter = UserRole.manager),
                         ),
                         const SizedBox(width: 6),
                         _FilterChip(
-                          label: '👨‍💻 Employees',
+                          label: 'Employees',
                           isSelected: _roleFilter == UserRole.employee,
                           onTap: () =>
                               setState(() => _roleFilter = UserRole.employee),
@@ -528,8 +528,8 @@ class _UsersTabState extends State<UsersTab> {
                             child: Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
-                                Text(user.role.emoji,
-                                    style: const TextStyle(fontSize: 10)),
+                                Icon(user.role.icon,
+                                    size: 11, color: roleColor),
                                 const SizedBox(width: 4),
                                 Text(
                                   user.role.label,
