@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:sarachat/core/theme/app_theme.dart';
 import 'package:sarachat/dev/mock_data.dart';
 import 'package:sarachat/features/wiki/screens/wiki_hub_screen.dart';
+import 'package:sarachat/features/tasks/controllers/task_controller.dart';
 
 /// Search delegate for searching projects, tasks, and files across the workspace
 class GlobalSearchDelegate extends SearchDelegate<void> {
@@ -33,8 +34,9 @@ class GlobalSearchDelegate extends SearchDelegate<void> {
     final q = query.toLowerCase();
     final projects =
         data.projects.where((p) => p.name.toLowerCase().contains(q)).toList();
-    final tasks =
-        data.tasks.where((t) => t.title.toLowerCase().contains(q)).toList();
+    final tasks = TaskController.instance.allTasks
+        .where((t) => t.title.toLowerCase().contains(q))
+        .toList();
 
     if (projects.isEmpty && tasks.isEmpty) {
       return const Center(child: Text('No results found'));

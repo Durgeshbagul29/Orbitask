@@ -8,6 +8,8 @@ import 'package:sarachat/shared/widgets/avatar.dart';
 import 'package:sarachat/core/utils/app_toast.dart';
 import 'package:sarachat/features/call/screens/call_screen.dart';
 import 'package:sarachat/features/settings/screens/user_details_screen.dart';
+import 'package:sarachat/features/tasks/controllers/task_controller.dart';
+import 'package:sarachat/features/issues/controllers/issue_controller.dart';
 
 class TeamScreen extends StatefulWidget {
   const TeamScreen({super.key});
@@ -22,6 +24,19 @@ class _TeamScreenState extends State<TeamScreen> {
 
   UserRole? _selectedRoleFilter;
   String _searchQuery = '';
+
+  @override
+  void initState() {
+    super.initState();
+    if (TaskController.instance.allTasks.isEmpty &&
+        !TaskController.instance.isAllTasksLoading) {
+      TaskController.instance.fetchAllTasks();
+    }
+    if (IssueController.instance.issues.isEmpty &&
+        !IssueController.instance.isLoading) {
+      IssueController.instance.fetchIssues();
+    }
+  }
 
   @override
   void dispose() {
@@ -62,14 +77,26 @@ class _TeamScreenState extends State<TeamScreen> {
   void _showMemberDetails(AppUser user) {
     final c = context.colors;
     final projects = _getUserProjects(user.id);
-    final userTasks = _data.tasks
-        .where(
-            (t) => t.assigneeId == user.id || t.assigneeIds.contains(user.id))
-        .toList();
-    final userIssues = _data.issues
-        .where(
-            (i) => i.assigneeId == user.id || i.assigneeIds.contains(user.id))
-        .toList();
+    final userTasks = TaskController.instance.allTasks.where((t) {
+      if (t.assignedTo?.toString() == user.id) return true;
+      if (t.assignee?.id?.toString() == user.id) return true;
+      if (t.assignee?.name.toLowerCase() == user.name.toLowerCase())
+        return true;
+      if (t.assignees.any((a) =>
+          a.id?.toString() == user.id ||
+          a.name.toLowerCase() == user.name.toLowerCase())) {
+        return true;
+      }
+      return false;
+    }).toList();
+
+    final userIssues = IssueController.instance.issues.where((i) {
+      if (i.assignedTo?.toString() == user.id) return true;
+      if (i.assignee?.id.toString() == user.id) return true;
+      if (i.assignee?.name.toLowerCase() == user.name.toLowerCase())
+        return true;
+      return false;
+    }).toList();
 
     showModalBottomSheet(
       context: context,
