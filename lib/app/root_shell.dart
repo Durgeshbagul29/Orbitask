@@ -4,7 +4,7 @@ import 'package:sarachat/app/app_state.dart';
 import 'package:sarachat/core/constants/app_constants.dart';
 import 'package:sarachat/shared/models/user.dart';
 import 'package:sarachat/shared/widgets/avatar.dart';
-import 'package:sarachat/shared/widgets/profile_sheet.dart';
+import 'package:sarachat/features/profile/screens/profile_screen.dart';
 import 'package:sarachat/features/notifications/controllers/notifications_controller.dart';
 import 'package:sarachat/features/notifications/screens/notifications_screen.dart';
 import 'package:sarachat/shared/widgets/global_search_delegate.dart';
@@ -41,15 +41,12 @@ class _RootShellState extends State<RootShell> {
     setState(() => _index = i);
   }
 
-  void _openProfileSheet() {
+  void _openProfile() {
     TasksScreen.resetSelection?.call();
     IssuesScreen.resetSelection?.call();
-    showModalBottomSheet(
-      context: context,
-      backgroundColor: Colors.transparent,
-      isScrollControlled: true,
-      useSafeArea: true,
-      builder: (_) => const ProfileSheet(),
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => const ProfileScreen()),
     );
   }
 
@@ -223,7 +220,7 @@ class _RootShellState extends State<RootShell> {
                 Padding(
                   padding: const EdgeInsets.only(right: 12, left: 4),
                   child: GestureDetector(
-                    onTap: _openProfileSheet,
+                    onTap: _openProfile,
                     child: UserAvatar(user: user, size: 32),
                   ),
                 ),

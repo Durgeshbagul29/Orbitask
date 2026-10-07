@@ -14,7 +14,12 @@ import '../widgets/user_info_card.dart';
 
 /// State-of-the-art Redesigned Settings & Profile Screen
 class SettingsScreen extends StatefulWidget {
-  const SettingsScreen({super.key});
+  final int initialTabIndex;
+
+  const SettingsScreen({
+    super.key,
+    this.initialTabIndex = 0,
+  });
 
   @override
   State<SettingsScreen> createState() => _SettingsScreenState();
@@ -23,7 +28,7 @@ class SettingsScreen extends StatefulWidget {
 class _SettingsScreenState extends State<SettingsScreen>
     with SingleTickerProviderStateMixin {
   late final SettingsController _controller;
-  int _selectedTabIndex = 0;
+  late int _selectedTabIndex;
 
   final List<({String title, IconData icon})> _tabs = const [
     (title: 'Profile', icon: Icons.person_rounded),
@@ -34,6 +39,7 @@ class _SettingsScreenState extends State<SettingsScreen>
   @override
   void initState() {
     super.initState();
+    _selectedTabIndex = widget.initialTabIndex.clamp(0, 2);
     _controller = SettingsController();
   }
 

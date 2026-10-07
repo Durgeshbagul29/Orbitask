@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:sarachat/core/theme/app_theme.dart';
 import 'package:sarachat/app/app_state.dart';
-import 'package:sarachat/shared/widgets/profile_sheet.dart';
+import 'package:sarachat/features/profile/screens/profile_screen.dart';
 import 'package:sarachat/features/notifications/screens/notifications_screen.dart';
 import 'package:sarachat/features/settings/screens/settings_screen.dart';
 import 'package:sarachat/features/auth/screens/login_screen.dart';
@@ -103,12 +103,9 @@ class SaraAppBarActions extends StatelessWidget {
             color: Colors.white,
             onSelected: (value) async {
               if (value == 'profile') {
-                showModalBottomSheet(
-                  context: context,
-                  backgroundColor: Colors.transparent,
-                  isScrollControlled: true,
-                  useSafeArea: true,
-                  builder: (_) => const ProfileSheet(),
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => const ProfileScreen()),
                 );
               } else if (value == 'settings') {
                 Navigator.push(
