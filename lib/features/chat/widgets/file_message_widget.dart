@@ -4,15 +4,18 @@ import '../services/media_storage_service.dart';
 import 'image_message_widget.dart';
 import 'document_message_widget.dart';
 import 'voice_message_widget.dart';
+import 'video_message_widget.dart';
 
 export 'document_message_widget.dart';
 export 'image_message_widget.dart';
 export 'voice_message_widget.dart';
+export 'video_message_widget.dart';
 
 /// Smart dispatcher widget that inspects the message attachment
 /// and renders the appropriate WhatsApp-style media card:
 /// - [ImageMessageWidget] for image formats (JPEG, PNG, WEBP, GIF, etc.)
 /// - [VoiceMessageWidget] for audio files (M4A, MP3, WAV, AAC, etc.)
+/// - [VideoMessageWidget] for video files (MP4, MOV, MKV, etc.)
 /// - [DocumentMessageWidget] for documents and all other files (PDF, DOC, ZIP, etc.)
 class FileMessageWidget extends StatelessWidget {
   final ProjectMessage message;
@@ -44,6 +47,11 @@ class FileMessageWidget extends StatelessWidget {
         );
       case MediaCategory.voice:
         return VoiceMessageWidget(
+          message: message,
+          isMe: isMe,
+        );
+      case MediaCategory.video:
+        return VideoMessageWidget.fromProject(
           message: message,
           isMe: isMe,
         );

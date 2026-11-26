@@ -56,6 +56,15 @@ class ChatController extends ChangeNotifier {
   final Set<dynamic> _convertingMessageIds = {};
   final Set<int> _convertedMessageIds = {};
 
+  bool _isDisposed = false;
+  bool get isDisposed => _isDisposed;
+
+  @override
+  void notifyListeners() {
+    if (_isDisposed) return;
+    super.notifyListeners();
+  }
+
   // -------------------------------------------------------------------------
   // Getters
   // -------------------------------------------------------------------------
@@ -589,8 +598,12 @@ class ChatController extends ChangeNotifier {
     }
   }
 
-  /// Sends a file attachment via multipart. Returns true on success.
-  Future<bool> sendFileAttachment(String filePath, {String? mimeType}) async {
+  Future<bool> sendFileAttachment(
+    String filePath, {
+    String? mimeType,
+    String? body,
+    String? type,
+  }) async {
     if (_isSending) return false;
     _isSending = true;
     notifyListeners();
@@ -602,6 +615,8 @@ class ChatController extends ChangeNotifier {
         filePath: filePath,
         mimeType: mimeType,
         socketId: socketId,
+        body: body,
+        type: type,
       );
       final exists = _messages.any((m) => m.id == sentMessage.id);
       if (!exists) _messages.insert(0, sentMessage);
@@ -616,6 +631,69 @@ class ChatController extends ChangeNotifier {
       return false;
     } catch (e) {
       debugPrint('[ChatController] sendFileAttachment error: $e');
+      _errorMessage = ErrorMessages.serverError;
+      _isSending = false;
+      notifyListeners();
+      return false;
+    }
+  }
+
+  /// Sends multiple images, first attempting single multi-file upload,
+  /// with graceful sequential fallback if needed.
+  Future<bool> sendMultipleImages(List<String> filePaths, {String? body}) async {
+    if (filePaths.isEmpty) return false;
+    if (filePaths.length == 1) {
+      return sendFileAttachment(
+        filePaths.first,
+        body: body,
+        type: 'image',
+      );
+    }
+
+    if (_isSending) return false;
+    _isSending = true;
+    notifyListeners();
+
+    try {
+      final socketId = _realtime.socketId;
+      try {
+        final sentMessage = await _service.sendMultipleImages(
+          projectId,
+          filePaths: filePaths,
+          socketId: socketId,
+          body: body,
+        );
+        final exists = _messages.any((m) => m.id == sentMessage.id);
+        if (!exists) _messages.insert(0, sentMessage);
+        _isSending = false;
+        notifyListeners();
+        return true;
+      } catch (multiError) {
+        debugPrint(
+            '[ChatController] sendMultipleImages single request failed ($multiError). Falling back to sequential send...');
+        bool anySuccess = false;
+        for (final path in filePaths) {
+          final singleMsg = await _service.sendFileAttachment(
+            projectId,
+            filePath: path,
+            socketId: socketId,
+            type: 'image',
+          );
+          final exists = _messages.any((m) => m.id == singleMsg.id);
+          if (!exists) _messages.insert(0, singleMsg);
+          anySuccess = true;
+        }
+        _isSending = false;
+        notifyListeners();
+        return anySuccess;
+      }
+    } on AppException catch (e) {
+      _errorMessage = e.message;
+      _isSending = false;
+      notifyListeners();
+      return false;
+    } catch (e) {
+      debugPrint('[ChatController] sendMultipleImages error: $e');
       _errorMessage = ErrorMessages.serverError;
       _isSending = false;
       notifyListeners();
@@ -899,6 +977,7 @@ class ChatController extends ChangeNotifier {
 
   @override
   void dispose() {
+    _isDisposed = true;
     for (final timer in _typingUserTimers.values) {
       timer.cancel();
     }

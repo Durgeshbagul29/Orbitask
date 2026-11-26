@@ -1,3 +1,5 @@
+import '../../../core/storage/session_manager.dart';
+import '../../chat/models/message_model.dart';
 import 'dm_conversation_model.dart';
 
 /// Direct Message (DM) Chat History Response Model
@@ -45,6 +47,7 @@ class DmMessageModel {
   final String? filePath;
   final DmMessageUser? sender;
   final DmMessageUser? receiver;
+  final List<MessageReaction> reactions;
 
   const DmMessageModel({
     required this.id,
@@ -62,7 +65,46 @@ class DmMessageModel {
     this.filePath,
     this.sender,
     this.receiver,
+    this.reactions = const [],
   });
+
+  DmMessageModel copyWith({
+    int? id,
+    int? senderId,
+    int? receiverId,
+    String? body,
+    String? type,
+    Map<String, dynamic>? metadata,
+    String? editedAt,
+    String? readAt,
+    String? createdAt,
+    String? updatedAt,
+    String? deletedAt,
+    String? fileUrl,
+    String? filePath,
+    DmMessageUser? sender,
+    DmMessageUser? receiver,
+    List<MessageReaction>? reactions,
+  }) {
+    return DmMessageModel(
+      id: id ?? this.id,
+      senderId: senderId ?? this.senderId,
+      receiverId: receiverId ?? this.receiverId,
+      body: body ?? this.body,
+      type: type ?? this.type,
+      metadata: metadata ?? this.metadata,
+      editedAt: editedAt ?? this.editedAt,
+      readAt: readAt ?? this.readAt,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      fileUrl: fileUrl ?? this.fileUrl,
+      filePath: filePath ?? this.filePath,
+      sender: sender ?? this.sender,
+      receiver: receiver ?? this.receiver,
+      reactions: reactions ?? this.reactions,
+    );
+  }
 
   factory DmMessageModel.fromJson(Map<String, dynamic> json) {
     Map<String, dynamic>? meta;
@@ -71,6 +113,62 @@ class DmMessageModel {
         meta = json['metadata'] as Map<String, dynamic>;
       } else if (json['metadata'] is Map) {
         meta = Map<String, dynamic>.from(json['metadata'] as Map);
+      }
+    }
+
+    final rawReactions = json['reactions'] ?? json['reactions_summary'];
+    List<MessageReaction> parsedReactions = [];
+    if (rawReactions is List) {
+      final currentUserId = SessionManager.instance.currentUser?.id;
+      final currentUserName = SessionManager.instance.currentUser?.name;
+      final hasCount =
+          rawReactions.any((r) => r is Map && r.containsKey('count'));
+      if (hasCount) {
+        parsedReactions = rawReactions.whereType<Map<String, dynamic>>().map((r) {
+          final isReactedByMe = r['reacted'] == true ||
+              r['reacted_by_me'] == true ||
+              r['is_reacted'] == true ||
+              (currentUserName != null &&
+                  r['users'] is List &&
+                  (r['users'] as List).contains(currentUserName));
+          return MessageReaction(
+            emoji: r['emoji']?.toString() ?? '👍',
+            count: r['count'] is int
+                ? r['count']
+                : int.tryParse(r['count']?.toString() ?? '1') ?? 1,
+            reactedByMe: isReactedByMe,
+          );
+        }).toList();
+      } else {
+        final Map<String, int> counts = {};
+        final Map<String, bool> byMe = {};
+        for (final r in rawReactions) {
+          if (r is Map) {
+            final emoji =
+                r['emoji']?.toString() ?? r['reaction']?.toString() ?? '';
+            if (emoji.isEmpty) continue;
+            counts[emoji] = (counts[emoji] ?? 0) + 1;
+            final uId = r['user_id'] ?? r['userId'];
+            if (currentUserId != null &&
+                uId != null &&
+                uId.toString() == currentUserId.toString()) {
+              byMe[emoji] = true;
+            } else if (r['reacted_by_me'] == true ||
+                r['is_reacted'] == true ||
+                r['reacted'] == true) {
+              byMe[emoji] = true;
+            }
+          } else if (r is String) {
+            counts[r] = (counts[r] ?? 0) + 1;
+          }
+        }
+        counts.forEach((emoji, count) {
+          parsedReactions.add(MessageReaction(
+            emoji: emoji,
+            count: count,
+            reactedByMe: byMe[emoji] == true,
+          ));
+        });
       }
     }
 
@@ -85,7 +183,9 @@ class DmMessageModel {
           ? (json['receiver_id'] as num).toInt()
           : int.tryParse(json['receiver_id']?.toString() ?? '0') ?? 0,
       body: json['body']?.toString() ?? '',
-      type: json['type']?.toString().toLowerCase().trim() ?? 'text',
+      type: (meta != null && (meta['options'] is List || meta['question'] != null))
+          ? 'poll'
+          : (json['type']?.toString().toLowerCase().trim() ?? 'text'),
       metadata: meta,
       editedAt: json['edited_at']?.toString(),
       readAt: json['read_at']?.toString(),
@@ -101,6 +201,7 @@ class DmMessageModel {
           json['receiver'] != null && json['receiver'] is Map<String, dynamic>
               ? DmMessageUser.fromJson(json['receiver'] as Map<String, dynamic>)
               : null,
+      reactions: parsedReactions,
     );
   }
 
@@ -130,6 +231,43 @@ class DmMessageModel {
 
   /// Whether message has been read by recipient
   bool get isRead => readAt != null && readAt!.isNotEmpty;
+
+  /// Whether message was sent by the current user
+  bool isMe(int? currentUserId) => currentUserId != null && senderId == currentUserId;
+
+  /// Whether this message is a video
+  bool get isVideo {
+    if (type == 'video') return true;
+    final lowerName = fileName.toLowerCase();
+    final lowerUrl = (resolvedMediaUrl ?? '').toLowerCase();
+    final lowerBody = body.toLowerCase().trim();
+    if (lowerName.endsWith('.mp4') ||
+        lowerName.endsWith('.mov') ||
+        lowerName.endsWith('.avi') ||
+        lowerName.endsWith('.mkv') ||
+        lowerName.endsWith('.webm') ||
+        lowerName.endsWith('.3gp') ||
+        lowerUrl.contains('.mp4') ||
+        lowerUrl.contains('.mov') ||
+        lowerUrl.contains('.webm') ||
+        lowerBody.endsWith('.mp4') ||
+        lowerBody.endsWith('.mov')) {
+      return true;
+    }
+    if (metadata != null) {
+      final mime = metadata!['mime_type']?.toString().toLowerCase() ?? '';
+      final ext = metadata!['file_ext']?.toString().toLowerCase() ?? '';
+      if (mime.startsWith('video/') ||
+          ext == 'mp4' ||
+          ext == 'mov' ||
+          ext == 'webm' ||
+          ext == 'avi' ||
+          ext == 'mkv') {
+        return true;
+      }
+    }
+    return false;
+  }
 
   /// Resolves the most reliable full media URL
   String? get resolvedMediaUrl {
@@ -202,8 +340,11 @@ class DmMessageModel {
 
   /// Parses Poll Question and Options from metadata
   DmPollData? get pollData {
-    if (type != 'poll' || metadata == null) return null;
-    return DmPollData.fromMetadata(metadata!);
+    if (metadata == null) return null;
+    if (type == 'poll' || metadata!['options'] != null || metadata!['question'] != null) {
+      return DmPollData.fromMetadata(metadata!);
+    }
+    return null;
   }
 
   /// Formatted creation time

@@ -166,6 +166,8 @@ class ApiEndpoints {
   static String markDmMessagesRead(dynamic userId) => '$_base/dm/$userId/read';
   static String searchDmHistory(dynamic userId, {required String query}) =>
       '$_base/dm/$userId/search?q=${Uri.encodeQueryComponent(query)}';
+  static String updateDirectMessage(dynamic messageId) =>
+      '$_base/dm/message/$messageId';
   static String deleteDirectMessage(dynamic messageId) =>
       '$_base/dm/message/$messageId';
 

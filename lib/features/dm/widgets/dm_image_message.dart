@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:sarachat/core/theme/app_theme.dart';
 import '../models/dm_message_model.dart';
 import 'full_screen_image_viewer.dart';
 
@@ -15,6 +16,7 @@ class DmImageMessage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final c = context.colors;
     final mediaUrl = message.resolvedMediaUrl;
 
     if (mediaUrl == null || mediaUrl.isEmpty) {
@@ -29,7 +31,7 @@ class DmImageMessage extends StatelessWidget {
             Text(
               message.body.isNotEmpty ? message.body : 'Image unavailable',
               style: TextStyle(
-                color: isMe ? Colors.white : Colors.black87,
+                color: isMe ? c.chatBubbleSendText : c.textPrimary,
                 fontSize: 13,
               ),
             ),

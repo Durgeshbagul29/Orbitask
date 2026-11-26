@@ -10,14 +10,19 @@ import '../models/message_model.dart';
 /// - Message preview
 /// - Cancel (✕) button
 class EditMessageBar extends StatelessWidget {
-  final ProjectMessage message;
+  final ProjectMessage? message;
+  final String? messageText;
   final VoidCallback onCancel;
 
   const EditMessageBar({
     super.key,
-    required this.message,
+    this.message,
+    this.messageText,
     required this.onCancel,
-  });
+  }) : assert(message != null || messageText != null,
+            'Either message or messageText must be provided');
+
+  String get body => messageText ?? message?.body ?? '';
 
   @override
   Widget build(BuildContext context) {
@@ -77,7 +82,7 @@ class EditMessageBar extends StatelessWidget {
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  message.body,
+                  body,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(

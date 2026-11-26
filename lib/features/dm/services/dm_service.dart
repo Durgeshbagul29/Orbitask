@@ -143,7 +143,7 @@ class DmService {
   }) async {
     final endpoint = ApiEndpoints.sendDirectMessage(userId);
     final payload = {
-      'type': 'poll',
+      'type': 'text',
       'body': question.trim(),
       'metadata': {
         'question': question.trim(),
@@ -206,6 +206,38 @@ class DmService {
     } catch (e) {
       debugPrint('[DmService] markAsRead silent error: $e');
     }
+  }
+
+  /// Updates an existing direct message body
+  /// PUT {{baseUrl}}/dm/message/{{messageId}}
+  Future<DmMessageModel> updateMessage(
+    dynamic messageId, {
+    required String body,
+  }) async {
+    final endpoint = ApiEndpoints.updateDirectMessage(messageId);
+    final res = await ApiClient.put(
+      endpoint,
+      body: {'body': body.trim()},
+      requiresAuth: true,
+    );
+    final data = res['data'] is Map<String, dynamic>
+        ? res['data'] as Map<String, dynamic>
+        : res;
+    return DmMessageModel.fromJson(data);
+  }
+
+  /// Sends or toggles reaction with the selected emoji
+  /// POST {{baseUrl}}/messages/{{messageId}}/react
+  Future<Map<String, dynamic>> reactMessage(
+    dynamic messageId,
+    String emoji,
+  ) async {
+    final endpoint = ApiEndpoints.reactMessage(messageId);
+    return await ApiClient.post(
+      endpoint,
+      body: {'emoji': emoji},
+      requiresAuth: true,
+    );
   }
 
   /// Deletes a direct message

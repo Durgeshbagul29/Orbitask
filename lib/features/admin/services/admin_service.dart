@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:sarachat/core/config/api_endpoints.dart';
 import 'package:sarachat/core/network/api_client.dart';
-import 'package:sarachat/features/admin/data/models/admin_models.dart';
+import 'package:sarachat/features/admin/models/admin_models.dart';
 
 /// Comprehensive Admin API Service implementing all endpoints from OrbiTask / ProjectChat Postman collection
 class AdminService {

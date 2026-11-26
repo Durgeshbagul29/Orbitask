@@ -102,7 +102,8 @@ class MessageAttachment {
 
     final rawSize = json['file_size'] is int
         ? json['file_size']
-        : int.tryParse(json['file_size']?.toString() ?? '');
+        : int.tryParse(
+            json['file_size']?.toString() ?? json['size']?.toString() ?? '');
 
     String formatSize(int? bytes) {
       if (bytes == null || bytes <= 0)
@@ -115,12 +116,12 @@ class MessageAttachment {
     // Check all potential keys for the file URL
     final rawUrl = json['url']?.toString() ??
         json['file_url']?.toString() ??
+        json['full_url']?.toString() ??
         json['attachment_url']?.toString() ??
         json['path']?.toString() ??
         json['file_path']?.toString() ??
         json['media_url']?.toString() ??
         json['download_url']?.toString() ??
-        json['full_url']?.toString() ??
         json['link']?.toString() ??
         json['src']?.toString();
 
@@ -149,6 +150,12 @@ class MessageAttachment {
         resolvedMime = 'image/webp';
       } else if (ext == 'pdf') {
         resolvedMime = 'application/pdf';
+      } else if (ext == 'mp4' ||
+          ext == 'mov' ||
+          ext == 'avi' ||
+          ext == 'mkv' ||
+          ext == '3gp') {
+        resolvedMime = 'video/$ext';
       } else if (ext == 'm4a' ||
           ext == 'mp3' ||
           ext == 'wav' ||
@@ -160,10 +167,13 @@ class MessageAttachment {
       }
     }
 
+    final rawId = json['id'] ?? json['file_id'];
+    final parsedId = rawId is int
+        ? rawId
+        : int.tryParse(rawId?.toString() ?? '');
+
     return MessageAttachment(
-      id: json['id'] is int
-          ? json['id']
-          : int.tryParse(json['id']?.toString() ?? ''),
+      id: parsedId,
       name: resolvedName,
       fileName: json['file_name']?.toString() ?? resolvedName,
       fileSize: rawSize,
@@ -194,6 +204,13 @@ class MessageAttachment {
       mime = 'image/webp';
     } else if (lowerName.endsWith('.pdf')) {
       mime = 'application/pdf';
+    } else if (lowerName.endsWith('.mp4') ||
+        lowerName.endsWith('.mov') ||
+        lowerName.endsWith('.avi') ||
+        lowerName.endsWith('.mkv') ||
+        lowerName.endsWith('.webm') ||
+        lowerName.endsWith('.3gp')) {
+      mime = 'video/mp4';
     } else if (lowerName.endsWith('.m4a') || lowerName.endsWith('.mp3')) {
       mime = 'audio/m4a';
     } else if (lowerName.endsWith('.webm')) {
@@ -210,7 +227,25 @@ class MessageAttachment {
     );
   }
 
+  bool get isVideo {
+    final lower = (fileName ?? name).toLowerCase();
+    final u = (url ?? '').toLowerCase();
+    return lower.endsWith('.mp4') ||
+        lower.endsWith('.mov') ||
+        lower.endsWith('.avi') ||
+        lower.endsWith('.mkv') ||
+        lower.endsWith('.webm') ||
+        lower.endsWith('.3gp') ||
+        u.contains('.mp4') ||
+        u.contains('.mov') ||
+        u.contains('.avi') ||
+        u.contains('.mkv') ||
+        u.contains('.3gp') ||
+        mimeType.startsWith('video/');
+  }
+
   bool get isImage {
+    if (isVideo) return false;
     final lower = (fileName ?? name).toLowerCase();
     final u = (url ?? '').toLowerCase();
     return lower.endsWith('.png') ||
@@ -229,6 +264,7 @@ class MessageAttachment {
   }
 
   bool get isVoice {
+    if (isVideo) return false;
     final lower = (fileName ?? name).toLowerCase();
     final u = (url ?? '').toLowerCase();
     return lower.endsWith('.m4a') ||
@@ -237,12 +273,11 @@ class MessageAttachment {
         lower.endsWith('.wav') ||
         lower.endsWith('.aac') ||
         lower.endsWith('.opus') ||
-        lower.endsWith('.webm') ||
+        (lower.endsWith('.webm') && mimeType.startsWith('audio/')) ||
         u.contains('.m4a') ||
         u.contains('.mp3') ||
         u.contains('.ogg') ||
         u.contains('.wav') ||
-        u.contains('.webm') ||
         mimeType.startsWith('audio/');
   }
 
@@ -402,6 +437,7 @@ class ProjectMessage {
   final int? replyToId;
   final MessageUser user;
   final MessageAttachment? attachment;
+  final List<MessageAttachment> images;
   final MessagePoll? poll;
   final MessageReplyTo? replyTo;
   final List<MessageReaction> reactions;
@@ -427,6 +463,7 @@ class ProjectMessage {
     this.replyToId,
     required this.user,
     this.attachment,
+    this.images = const [],
     this.poll,
     this.replyTo,
     this.reactions = const [],
@@ -437,6 +474,72 @@ class ProjectMessage {
 
   bool get isDeleted => deletedAt != null && deletedAt!.isNotEmpty;
   bool get showEdited => isEdited || (editedAt != null && editedAt!.isNotEmpty);
+
+  bool get hasMultipleImages => images.length > 1;
+
+  List<MessageAttachment> get allImages {
+    if (images.isNotEmpty) return images;
+    if (attachment != null && attachment!.isImage) return [attachment!];
+    return const [];
+  }
+
+  bool get isImage {
+    if (type == 'image') return true;
+    if (images.isNotEmpty) return true;
+    if (attachment != null && attachment!.isImage) return true;
+    if (metadata != null) {
+      if (metadata!['images'] is List &&
+          (metadata!['images'] as List).isNotEmpty) {
+        return true;
+      }
+      final mime = metadata!['mime_type']?.toString().toLowerCase() ?? '';
+      final ext = metadata!['file_ext']?.toString().toLowerCase() ?? '';
+      final cat = metadata!['category']?.toString().toLowerCase() ?? '';
+      if (mime.startsWith('image/') ||
+          cat == 'image' ||
+          ext == 'png' ||
+          ext == 'jpg' ||
+          ext == 'jpeg' ||
+          ext == 'webp' ||
+          ext == 'gif') {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  bool get isVideo {
+    if (type == 'video') return true;
+    if (attachment != null && attachment!.isVideo) return true;
+    final b = body.toLowerCase().trim();
+    if (b.endsWith('.mp4') ||
+        b.endsWith('.mov') ||
+        b.endsWith('.avi') ||
+        b.endsWith('.mkv') ||
+        b.endsWith('.webm') ||
+        b.endsWith('.3gp')) {
+      return true;
+    }
+    if (metadata != null) {
+      final mime = metadata!['mime_type']?.toString().toLowerCase() ?? '';
+      final ext = metadata!['file_ext']?.toString().toLowerCase() ?? '';
+      final name = metadata!['file_name']?.toString().toLowerCase() ?? '';
+      final cat = metadata!['category']?.toString().toLowerCase() ?? '';
+      if (mime.startsWith('video/') ||
+          cat == 'video' ||
+          ext == 'mp4' ||
+          ext == 'mov' ||
+          ext == 'webm' ||
+          ext == 'avi' ||
+          ext == 'mkv' ||
+          name.endsWith('.mp4') ||
+          name.endsWith('.mov') ||
+          name.endsWith('.webm')) {
+        return true;
+      }
+    }
+    return false;
+  }
 
   ProjectMessage copyWith({
     int? id,
@@ -453,6 +556,7 @@ class ProjectMessage {
     int? replyToId,
     MessageUser? user,
     MessageAttachment? attachment,
+    List<MessageAttachment>? images,
     MessagePoll? poll,
     MessageReplyTo? replyTo,
     List<MessageReaction>? reactions,
@@ -475,6 +579,7 @@ class ProjectMessage {
       replyToId: replyToId ?? this.replyToId,
       user: user ?? this.user,
       attachment: attachment ?? this.attachment,
+      images: images ?? this.images,
       poll: poll ?? this.poll,
       replyTo: replyTo ?? this.replyTo,
       reactions: reactions ?? this.reactions,
@@ -542,6 +647,27 @@ class ProjectMessage {
       }
     }
 
+    // Resolve multiple images from root 'images' or 'metadata.images'
+    List<MessageAttachment> imagesList = [];
+    final rawImages = json['images'] ?? rawMetadata?['images'];
+    if (rawImages is List) {
+      for (final img in rawImages) {
+        if (img is Map<String, dynamic>) {
+          imagesList.add(MessageAttachment.fromJson(img));
+        } else if (img is String && img.trim().isNotEmpty) {
+          imagesList.add(MessageAttachment.fromUrl(img, type: 'image'));
+        }
+      }
+    }
+
+    if (resolvedAttachment == null && imagesList.isNotEmpty) {
+      resolvedAttachment = imagesList.first;
+    } else if (imagesList.isEmpty &&
+        resolvedAttachment != null &&
+        resolvedAttachment.isImage) {
+      imagesList = [resolvedAttachment];
+    }
+
     final rawReactions = json['reactions'];
     List<MessageReaction> reactionsList = [];
     if (rawReactions is List) {
@@ -593,14 +719,18 @@ class ProjectMessage {
 
     // Resolve accurate message type
     String resolvedType = json['type']?.toString().toLowerCase() ?? '';
-    if (resolvedType.isEmpty || resolvedType == 'text') {
+    if (imagesList.isNotEmpty) {
+      resolvedType = 'image';
+    } else if (resolvedType.isEmpty || resolvedType == 'text') {
       if (rawPoll != null ||
           (rawMetadata != null && rawMetadata.containsKey('question'))) {
         resolvedType = 'poll';
       } else if (resolvedAttachment != null &&
           resolvedAttachment.url != null &&
           resolvedAttachment.url!.isNotEmpty) {
-        if (resolvedAttachment.isImage) {
+        if (resolvedAttachment.isVideo) {
+          resolvedType = 'video';
+        } else if (resolvedAttachment.isImage) {
           resolvedType = 'image';
         } else if (resolvedAttachment.isVoice) {
           resolvedType = 'voice';
@@ -611,7 +741,9 @@ class ProjectMessage {
         resolvedType = 'text';
       }
     } else if (resolvedType == 'file' && resolvedAttachment != null) {
-      if (resolvedAttachment.isImage) {
+      if (resolvedAttachment.isVideo) {
+        resolvedType = 'video';
+      } else if (resolvedAttachment.isImage) {
         resolvedType = 'image';
       } else if (resolvedAttachment.isVoice) {
         resolvedType = 'voice';
@@ -655,7 +787,7 @@ class ProjectMessage {
 
     if (resolvedAttachment != null && resolvedAttachment.url != null) {
       debugPrint(
-          '[MessageModel] Message $msgId parsed with type "$resolvedType" and URL: ${resolvedAttachment.url}');
+          '[MessageModel] Message $msgId parsed with type "$resolvedType" and URL: ${resolvedAttachment.url} (images: ${imagesList.length})');
     }
 
     return ProjectMessage(
@@ -678,6 +810,7 @@ class ProjectMessage {
       replyToId: rawReplyToId,
       user: MessageUser.fromJson(rawUser),
       attachment: resolvedAttachment,
+      images: imagesList,
       poll: resolvedPoll,
       replyTo: rawReply != null ? MessageReplyTo.fromJson(rawReply) : null,
       reactions: reactionsList,

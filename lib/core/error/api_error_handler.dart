@@ -106,33 +106,32 @@ class ApiErrorHandler {
           validationErrors = decoded['errors'] as Map<String, dynamic>;
         }
 
-        // Priority 1: Backend message (sanitized)
+        // Priority 1: Specific field validation error when present
+        if (validationErrors != null && validationErrors.isNotEmpty) {
+          final firstEntry = validationErrors.entries.first;
+          final val = firstEntry.value;
+          String firstMsg = '';
+          if (val is List && val.isNotEmpty) {
+            firstMsg = val.first.toString();
+          } else if (val is String) {
+            firstMsg = val;
+          }
+          if (firstMsg.isNotEmpty && !_isInternalDebugTrace(firstMsg)) {
+            return ValidationException(
+              message: firstMsg,
+              errors: validationErrors,
+              statusCode: statusCode ?? 422,
+            );
+          }
+        }
+
+        // Priority 2: Backend message (sanitized)
         if (backendMessage != null && backendMessage.isNotEmpty) {
           final isTrace = _isInternalDebugTrace(backendMessage);
           return _mapStatusCodeToException(
             statusCode ?? (isTrace ? 500 : 400),
             customMessage: isTrace ? null : backendMessage,
             errors: validationErrors,
-          );
-        }
-
-        // Priority 2: Backend validation errors
-        if (validationErrors != null && validationErrors.isNotEmpty) {
-          final firstEntry = validationErrors.entries.first;
-          final val = firstEntry.value;
-          String firstMsg = ErrorMessages.validation;
-          if (val is List && val.isNotEmpty) {
-            firstMsg = val.first.toString();
-          } else if (val is String) {
-            firstMsg = val;
-          }
-          if (_isInternalDebugTrace(firstMsg)) {
-            firstMsg = ErrorMessages.validation;
-          }
-          return ValidationException(
-            message: firstMsg,
-            errors: validationErrors,
-            statusCode: statusCode ?? 422,
           );
         }
       }

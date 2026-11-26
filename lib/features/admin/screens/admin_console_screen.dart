@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:sarachat/core/theme/app_theme.dart';
-import 'package:sarachat/features/admin/data/services/admin_store.dart';
+import 'package:sarachat/features/admin/services/admin_store.dart';
 import 'package:sarachat/features/admin/widgets/users_tab.dart';
 import 'package:sarachat/features/admin/widgets/activity_logs_tab.dart';
 import 'package:sarachat/features/admin/screens/add_edit_user_screen.dart';

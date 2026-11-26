@@ -30,7 +30,10 @@ class IssueDetailsController extends ChangeNotifier {
     IssueService? service,
     IssueModel? initialIssue,
   })  : _service = service ?? const IssueService(),
-        _issue = initialIssue;
+        _issue = initialIssue,
+        _isLoading = initialIssue == null,
+        _isLoadingComments = true,
+        _isLoadingHistory = true;
 
   // Getters
   IssueModel? get issue => _issue;
@@ -48,7 +51,7 @@ class IssueDetailsController extends ChangeNotifier {
   String? get errorMessage => _errorMessage;
   bool get isNotFound => _isNotFound;
 
-  /// Fetches complete issue details from GET /issues/{id}
+  /// Fetches complete issue details, comments, and audit history concurrently
   Future<void> fetchIssueDetails({bool isRefresh = false}) async {
     debugPrint(
         '🔄 [IssueDetailsController] Fetching details for Issue #$issueId (isRefresh: $isRefresh)');
@@ -56,29 +59,69 @@ class IssueDetailsController extends ChangeNotifier {
     if (!isRefresh && _issue == null) {
       _isLoading = true;
     }
+    if (!isRefresh && _comments.isEmpty) {
+      _isLoadingComments = true;
+    }
+    if (!isRefresh && _activityLogs.isEmpty) {
+      _isLoadingHistory = true;
+    }
     _errorMessage = null;
     _isNotFound = false;
     notifyListeners();
 
     try {
-      final detailsData = await _service.getIssueDetails(issueId);
-      _issue = detailsData.issue;
-      if (detailsData.comments.isNotEmpty) {
-        _comments = detailsData.comments;
-      }
-      if (detailsData.activityLogs.isNotEmpty) {
-        _activityLogs = detailsData.activityLogs;
-      }
-      _isLoading = false;
-      _errorMessage = null;
-      notifyListeners();
+      // Concurrently fetch issue details, comments, and history in parallel
+      final detailsFuture = _service.getIssueDetails(issueId);
+      final commentsFuture = _service.getIssueComments(issueId).catchError((e) {
+        debugPrint('⚠️ [IssueDetailsController] getIssueComments error: $e');
+        return <IssueComment>[];
+      });
+      final historyFuture = _service.getIssueHistory(issueId).catchError((e) {
+        debugPrint('⚠️ [IssueDetailsController] getIssueHistory error: $e');
+        return <IssueActivityLog>[];
+      });
 
-      // Concurrently ensure comments & history endpoints are fresh
-      fetchComments();
-      fetchHistory();
+      final results = await Future.wait([
+        detailsFuture,
+        commentsFuture,
+        historyFuture,
+      ]);
+
+      final detailsData = results[0] as IssueDetailsData;
+      final commentsList = results[1] as List<IssueComment>;
+      final historyList = results[2] as List<IssueActivityLog>;
+
+      _issue = detailsData.issue;
+
+      // Prioritize live comments list from /comments endpoint, fallback to detailsData comments
+      if (commentsList.isNotEmpty) {
+        _comments = commentsList;
+      } else if (detailsData.comments.isNotEmpty) {
+        _comments = detailsData.comments;
+      } else {
+        _comments = [];
+      }
+
+      // Prioritize live history list from /history endpoint, fallback to detailsData logs
+      if (historyList.isNotEmpty) {
+        _activityLogs = historyList;
+      } else if (detailsData.activityLogs.isNotEmpty) {
+        _activityLogs = detailsData.activityLogs;
+      } else {
+        _activityLogs = [];
+      }
+
+      _isLoading = false;
+      _isLoadingComments = false;
+      _isLoadingHistory = false;
+      _errorMessage = null;
+      _isNotFound = false;
+      notifyListeners();
     } on AppException catch (e) {
       debugPrint('⚠️ [IssueDetailsController] AppException: ${e.message}');
       _isLoading = false;
+      _isLoadingComments = false;
+      _isLoadingHistory = false;
       if (e.statusCode == 404 ||
           e.message.toLowerCase().contains('not found')) {
         _isNotFound = true;
@@ -91,6 +134,8 @@ class IssueDetailsController extends ChangeNotifier {
     } catch (e) {
       debugPrint('⚠️ [IssueDetailsController] Unknown error: $e');
       _isLoading = false;
+      _isLoadingComments = false;
+      _isLoadingHistory = false;
       _errorMessage = ErrorMessages.unknown;
       notifyListeners();
     }

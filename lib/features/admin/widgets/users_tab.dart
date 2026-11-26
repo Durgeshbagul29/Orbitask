@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:sarachat/core/theme/app_theme.dart';
 import 'package:sarachat/shared/models/user.dart';
-import 'package:sarachat/features/admin/data/models/admin_models.dart';
-import 'package:sarachat/features/admin/data/services/admin_store.dart';
+import 'package:sarachat/features/admin/models/admin_models.dart';
+import 'package:sarachat/features/admin/services/admin_store.dart';
 import 'package:sarachat/core/utils/app_toast.dart';
 import 'package:sarachat/features/admin/screens/add_edit_user_screen.dart';
 

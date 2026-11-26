@@ -17,8 +17,8 @@ class AppConstants {
   static const String appVersion = '1.0.0';
   static const String appBuildNumber = '1';
   static const String companyName = 'ProjectChat';
-  static const String supportEmail = 'support@projectchat.abraca-dabra.com';
-  static const String websiteUrl = 'https://projectchat.abraca-dabra.com';
+  static const String supportEmail = 'support@orbitask.abraca-dabra.com';
+  static const String websiteUrl = 'https://orbitask.abraca-dabra.com';
 
   /// Active Color Theme Choice:
   /// - 'current': Existing application colors (unchanged)

@@ -5,13 +5,13 @@ class Env {
   /// Base domain for the backend services
   static const String domain = String.fromEnvironment(
     'DOMAIN',
-    defaultValue: 'https://projectchat.abraca-dabra.com',
+    defaultValue: 'https://orbitask.abraca-dabra.com',
   );
 
   /// Active Base URL for the REST API
   static const String baseUrl = String.fromEnvironment(
     'BASE_URL',
-    defaultValue: 'https://projectchat.abraca-dabra.com/api/v1',
+    defaultValue: 'https://orbitask.abraca-dabra.com/api/v1',
   );
 
   /// Pusher App Key for real-time messaging

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:sarachat/core/theme/app_theme.dart';
 import '../../../core/storage/session_manager.dart';
 import '../models/dm_message_model.dart';
 
@@ -17,11 +18,18 @@ class DmPollMessage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final c = context.colors;
     final poll = message.pollData;
+
+    final primaryTextColor = isMe ? c.chatBubbleSendText : c.textPrimary;
+    final mutedTextColor = isMe
+        ? c.chatBubbleSendText.withValues(alpha: 0.75)
+        : c.textMuted;
+
     if (poll == null) {
       return Text(
         message.body,
-        style: TextStyle(color: isMe ? Colors.white : Colors.black87),
+        style: TextStyle(color: primaryTextColor),
       );
     }
 
@@ -33,9 +41,18 @@ class DmPollMessage extends StatelessWidget {
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: isMe
-            ? Colors.white.withValues(alpha: 0.12)
-            : Colors.black.withValues(alpha: 0.03),
+            ? (c.isDark
+                ? Colors.black26
+                : c.chatBubbleSendText.withValues(alpha: 0.06))
+            : (c.isDark
+                ? Colors.black26
+                : Colors.black.withValues(alpha: 0.03)),
         borderRadius: BorderRadius.circular(12),
+        border: Border.all(
+          color: isMe
+              ? c.chatBubbleSendText.withValues(alpha: 0.15)
+              : c.border.withValues(alpha: 0.5),
+        ),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -51,7 +68,7 @@ class DmPollMessage extends StatelessWidget {
                   style: TextStyle(
                     fontWeight: FontWeight.w700,
                     fontSize: 14,
-                    color: isMe ? Colors.white : Colors.black87,
+                    color: primaryTextColor,
                   ),
                 ),
               ),
@@ -72,13 +89,18 @@ class DmPollMessage extends StatelessWidget {
                 padding:
                     const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
                 decoration: BoxDecoration(
-                  color:
-                      isMe ? Colors.white.withValues(alpha: 0.1) : Colors.white,
+                  color: isMe
+                      ? (c.isDark
+                          ? c.surface.withValues(alpha: 0.6)
+                          : Colors.white.withValues(alpha: 0.85))
+                      : c.surface,
                   borderRadius: BorderRadius.circular(8),
                   border: Border.all(
                     color: hasVoted
                         ? const Color(0xFF10B981)
-                        : (isMe ? Colors.white24 : Colors.grey.shade300),
+                        : (isMe
+                            ? c.chatBubbleSendText.withValues(alpha: 0.2)
+                            : c.border),
                     width: hasVoted ? 1.5 : 1,
                   ),
                 ),
@@ -99,7 +121,9 @@ class DmPollMessage extends StatelessWidget {
                               fontSize: 12.5,
                               fontWeight:
                                   hasVoted ? FontWeight.w700 : FontWeight.w500,
-                              color: isMe ? Colors.white : Colors.black87,
+                              color: hasVoted
+                                  ? const Color(0xFF10B981)
+                                  : primaryTextColor,
                             ),
                           ),
                         ),
@@ -108,7 +132,7 @@ class DmPollMessage extends StatelessWidget {
                           style: TextStyle(
                             fontSize: 11,
                             fontWeight: FontWeight.bold,
-                            color: isMe ? Colors.white70 : Colors.black54,
+                            color: mutedTextColor,
                           ),
                         ),
                       ],
@@ -119,14 +143,11 @@ class DmPollMessage extends StatelessWidget {
                       child: LinearProgressIndicator(
                         value: percentage,
                         minHeight: 4,
-                        backgroundColor:
-                            isMe ? Colors.white24 : Colors.grey.shade200,
-                        valueColor: AlwaysStoppedAnimation(
-                          hasVoted
-                              ? const Color(0xFF10B981)
-                              : (isMe
-                                  ? Colors.white70
-                                  : const Color(0xFF209D77)),
+                        backgroundColor: isMe
+                            ? c.chatBubbleSendText.withValues(alpha: 0.15)
+                            : c.border.withValues(alpha: 0.5),
+                        valueColor: const AlwaysStoppedAnimation(
+                          Color(0xFF10B981),
                         ),
                       ),
                     ),
@@ -144,7 +165,7 @@ class DmPollMessage extends StatelessWidget {
                 '$totalVotes vote${totalVotes == 1 ? '' : 's'}',
                 style: TextStyle(
                   fontSize: 11,
-                  color: isMe ? Colors.white60 : Colors.black45,
+                  color: mutedTextColor,
                 ),
               ),
               Text(
@@ -152,7 +173,7 @@ class DmPollMessage extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 10.5,
                   fontStyle: FontStyle.italic,
-                  color: isMe ? Colors.white60 : Colors.black45,
+                  color: mutedTextColor,
                 ),
               ),
             ],

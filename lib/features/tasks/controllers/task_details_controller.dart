@@ -30,7 +30,9 @@ class TaskDetailsController extends ChangeNotifier {
   TaskDetailsController({
     required this.taskId,
     TaskService? service,
-  }) : _service = service ?? const TaskService();
+  })  : _service = service ?? const TaskService(),
+        _isLoading = true,
+        _isLoadingComments = true;
 
   TaskDetailsData? get data => _data;
   TaskDetailsItem? get task => _data?.task;
@@ -55,29 +57,44 @@ class TaskDetailsController extends ChangeNotifier {
   bool get isLoadingComments => _isLoadingComments;
   String? get commentsError => _commentsError;
 
-  /// Fetches complete task details from GET /tasks/{id} and comments from GET /tasks/{id}/comments
+  /// Fetches complete task details from GET /tasks/{id} and comments from GET /tasks/{id}/comments concurrently
   Future<void> fetchTaskDetails({bool isRefresh = false}) async {
     debugPrint(
         '🔄 [TaskDetailsController] Fetching details for Task #$taskId (isRefresh: $isRefresh)');
 
     if (!isRefresh) {
       _isLoading = true;
+      if (_comments.isEmpty) _isLoadingComments = true;
       _errorMessage = null;
       _isNotFound = false;
       notifyListeners();
     }
 
     try {
-      final result = await _service.getTaskDetails(taskId);
+      // Concurrently fetch task details and dedicated comments endpoint in parallel
+      final detailsFuture = _service.getTaskDetails(taskId);
+      final commentsFuture = _service.getTaskComments(taskId).catchError((e) {
+        debugPrint('⚠️ [TaskDetailsController] getTaskComments error: $e');
+        return <TaskCommentItem>[];
+      });
+
+      final results = await Future.wait([detailsFuture, commentsFuture]);
+      final result = results[0] as TaskDetailsData;
+      final commentsList = results[1] as List<TaskCommentItem>;
+
       _data = result;
-      _comments = List<TaskCommentItem>.from(result.task.comments);
+      if (commentsList.isNotEmpty) {
+        _comments = commentsList;
+      } else if (result.task.comments.isNotEmpty) {
+        _comments = List<TaskCommentItem>.from(result.task.comments);
+      } else {
+        _comments = [];
+      }
+      _commentsError = null;
       _errorMessage = null;
       _isNotFound = false;
       debugPrint(
-          '✅ [TaskDetailsController] Task details loaded successfully for "${result.task.title}"');
-
-      // Also fetch comments from dedicated endpoint GET /tasks/{id}/comments
-      await fetchComments(isRefresh: isRefresh);
+          '✅ [TaskDetailsController] Task details loaded successfully for "${result.task.title}" with ${_comments.length} comments');
     } on AppException catch (e) {
       if (e is NotFoundException ||
           e.statusCode == 404 ||
@@ -94,6 +111,7 @@ class TaskDetailsController extends ChangeNotifier {
       debugPrint('❌ [TaskDetailsController] Unexpected error: $e');
     } finally {
       _isLoading = false;
+      _isLoadingComments = false;
       notifyListeners();
     }
   }

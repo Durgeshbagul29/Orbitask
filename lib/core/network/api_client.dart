@@ -181,6 +181,7 @@ class ApiClient {
     String url, {
     Map<String, String> fields = const {},
     Map<String, String> files = const {},
+    List<http.MultipartFile>? customFiles,
     String? mimeType,
     Map<String, String>? headers,
     bool requiresAuth = true,
@@ -205,7 +206,7 @@ class ApiClient {
         final multipartFile = await http.MultipartFile.fromPath(
           entry.key,
           entry.value,
-          contentType: mimeType != null ? _parseMimeType(mimeType) : null,
+          contentType: mimeType != null ? parseMimeType(mimeType) : null,
         );
         request.files.add(multipartFile);
       } catch (e) {
@@ -214,8 +215,12 @@ class ApiClient {
       }
     }
 
+    if (customFiles != null && customFiles.isNotEmpty) {
+      request.files.addAll(customFiles);
+    }
+
     debugPrint(
-        '🌐 [API MULTIPART] [POST] $url fields=$fields files=${files.keys.toList()}');
+        '🌐 [API MULTIPART] [POST] $url fields=$fields files=${files.keys.toList()} customFiles=${customFiles?.length ?? 0}');
 
     try {
       final client = _client;
@@ -230,7 +235,7 @@ class ApiClient {
     }
   }
 
-  static http.MediaType? _parseMimeType(String mime) {
+  static http.MediaType? parseMimeType(String mime) {
     final parts = mime.split('/');
     if (parts.length == 2) return http.MediaType(parts[0], parts[1]);
     return null;

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:sarachat/core/theme/app_theme.dart';
 import 'package:sarachat/core/utils/app_toast.dart';
 import '../models/dm_message_model.dart';
 
@@ -60,19 +61,34 @@ class DmFileMessage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final c = context.colors;
     final fileName = message.fileName;
     final ext = fileName.contains('.') ? fileName.split('.').last : '';
     final iconColor = _getFileColor(ext);
     final sizeText = message.formattedFileSize;
+
+    final primaryTextColor = isMe ? c.chatBubbleSendText : c.textPrimary;
+    final mutedTextColor = isMe
+        ? c.chatBubbleSendText.withValues(alpha: 0.75)
+        : c.textMuted;
 
     return Container(
       constraints: const BoxConstraints(maxWidth: 260),
       padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(
         color: isMe
-            ? Colors.white.withValues(alpha: 0.15)
-            : Colors.black.withValues(alpha: 0.04),
+            ? (c.isDark
+                ? Colors.black26
+                : c.chatBubbleSendText.withValues(alpha: 0.08))
+            : (c.isDark
+                ? Colors.black26
+                : Colors.black.withValues(alpha: 0.04)),
         borderRadius: BorderRadius.circular(12),
+        border: Border.all(
+          color: isMe
+              ? c.chatBubbleSendText.withValues(alpha: 0.15)
+              : c.border.withValues(alpha: 0.5),
+        ),
       ),
       child: Row(
         children: [
@@ -101,7 +117,7 @@ class DmFileMessage extends StatelessWidget {
                   style: TextStyle(
                     fontWeight: FontWeight.w600,
                     fontSize: 13,
-                    color: isMe ? Colors.white : Colors.black87,
+                    color: primaryTextColor,
                   ),
                 ),
                 if (sizeText != null) ...[
@@ -110,7 +126,7 @@ class DmFileMessage extends StatelessWidget {
                     sizeText,
                     style: TextStyle(
                       fontSize: 11,
-                      color: isMe ? Colors.white70 : Colors.black54,
+                      color: mutedTextColor,
                     ),
                   ),
                 ],
@@ -122,7 +138,7 @@ class DmFileMessage extends StatelessWidget {
             icon: Icon(
               Icons.download_rounded,
               size: 20,
-              color: isMe ? Colors.white : iconColor,
+              color: iconColor,
             ),
             visualDensity: VisualDensity.compact,
             padding: EdgeInsets.zero,

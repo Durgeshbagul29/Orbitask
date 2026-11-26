@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:http/http.dart' as http;
 import 'package:sarachat/core/config/api_endpoints.dart';
 import '../../../core/network/api_client.dart';
 import '../models/message_model.dart';
@@ -238,6 +239,8 @@ class ChatService {
     required String filePath,
     String? mimeType,
     String? socketId,
+    String? body,
+    String? type,
   }) async {
     final endpoint = ApiEndpoints.projectMessages(projectId);
 
@@ -245,11 +248,33 @@ class ChatService {
         ? <String, String>{'X-Socket-ID': socketId}
         : null;
 
-    debugPrint('[ChatService] POST file multipart $endpoint path=$filePath');
+    final fileName = filePath.split(RegExp(r'[/\\]')).last;
+    final isVideo = (mimeType != null && mimeType.startsWith('video/')) ||
+        fileName.toLowerCase().endsWith('.mp4') ||
+        fileName.toLowerCase().endsWith('.mov') ||
+        fileName.toLowerCase().endsWith('.webm');
+    final isImage = (mimeType != null && mimeType.startsWith('image/')) ||
+        fileName.toLowerCase().endsWith('.jpg') ||
+        fileName.toLowerCase().endsWith('.png') ||
+        fileName.toLowerCase().endsWith('.jpeg');
+
+    final resolvedBody = body != null && body.trim().isNotEmpty
+        ? body.trim()
+        : fileName;
+    final resolvedType =
+        type ?? (isVideo ? 'file' : (isImage ? 'image' : 'file'));
+
+    final fields = <String, String>{
+      'body': resolvedBody,
+      'type': resolvedType,
+    };
+
+    debugPrint(
+        '[ChatService] POST file multipart $endpoint path=$filePath fields=$fields');
 
     final responseMap = await ApiClient.postMultipart(
       endpoint,
-      fields: {'body': 'File attachment'},
+      fields: fields,
       files: {'attachment': filePath},
       mimeType: mimeType,
       headers: extraHeaders,
@@ -257,6 +282,76 @@ class ChatService {
     );
 
     debugPrint('[ChatService] File sent: $responseMap');
+
+    final raw = responseMap['data'] is Map<String, dynamic>
+        ? responseMap['data']
+        : responseMap;
+    return ProjectMessage.fromJson(raw as Map<String, dynamic>);
+  }
+
+  /// Sends multiple images via multipart/form-data in a single request.
+  Future<ProjectMessage> sendMultipleImages(
+    dynamic projectId, {
+    required List<String> filePaths,
+    String? socketId,
+    String? body,
+  }) async {
+    final endpoint = ApiEndpoints.projectMessages(projectId);
+
+    final extraHeaders = socketId != null && socketId.isNotEmpty
+        ? <String, String>{'X-Socket-ID': socketId}
+        : null;
+
+    final fields = <String, String>{
+      'body': (body != null && body.trim().isNotEmpty) ? body.trim() : 'Images',
+      'type': 'image',
+    };
+
+    final List<http.MultipartFile> customFiles = [];
+    for (int i = 0; i < filePaths.length; i++) {
+      final path = filePaths[i];
+      final ext = path.split('.').last.toLowerCase();
+      final mime = ext == 'png'
+          ? 'image/png'
+          : ext == 'gif'
+              ? 'image/gif'
+              : ext == 'webp'
+                  ? 'image/webp'
+                  : 'image/jpeg';
+
+      customFiles.add(await http.MultipartFile.fromPath(
+        'images[]',
+        path,
+        contentType: ApiClient.parseMimeType(mime),
+      ));
+
+      customFiles.add(await http.MultipartFile.fromPath(
+        'attachments[]',
+        path,
+        contentType: ApiClient.parseMimeType(mime),
+      ));
+
+      if (i == 0) {
+        customFiles.add(await http.MultipartFile.fromPath(
+          'attachment',
+          path,
+          contentType: ApiClient.parseMimeType(mime),
+        ));
+      }
+    }
+
+    debugPrint(
+        '[ChatService] POST multiple images multipart $endpoint count=${filePaths.length}');
+
+    final responseMap = await ApiClient.postMultipart(
+      endpoint,
+      fields: fields,
+      customFiles: customFiles,
+      headers: extraHeaders,
+      requiresAuth: true,
+    );
+
+    debugPrint('[ChatService] Multiple images sent: $responseMap');
 
     final raw = responseMap['data'] is Map<String, dynamic>
         ? responseMap['data']

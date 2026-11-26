@@ -1,17 +1,20 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:sarachat/core/theme/app_theme.dart';
-import 'package:sarachat/core/utils/app_toast.dart';
 import '../models/dm_message_model.dart';
 import 'dm_file_message.dart';
 import 'dm_image_message.dart';
+import 'dm_message_context_menu.dart';
 import 'dm_poll_message.dart';
 import 'dm_voice_message.dart';
+import '../../../../shared/widgets/mention_text.dart';
+import '../../chat/widgets/video_message_widget.dart';
 
 /// Message Bubble Widget for rendering direct messages
 class DmMessageBubble extends StatelessWidget {
   final DmMessageModel message;
   final bool isMe;
+  final VoidCallback? onEdit;
+  final Function(String emoji)? onReact;
   final VoidCallback? onDelete;
   final void Function(int optionIndex)? onVotePoll;
 
@@ -19,60 +22,22 @@ class DmMessageBubble extends StatelessWidget {
     super.key,
     required this.message,
     required this.isMe,
+    this.onEdit,
+    this.onReact,
     this.onDelete,
     this.onVotePoll,
   });
 
   void _showContextMenu(BuildContext context) {
-    final c = context.colors;
+    if (message.isDeleted) return;
 
-    showModalBottomSheet(
-      context: context,
-      backgroundColor: Colors.transparent,
-      builder: (ctx) => Container(
-        padding: const EdgeInsets.symmetric(vertical: 16),
-        decoration: BoxDecoration(
-          color: c.surface,
-          borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
-        ),
-        child: SafeArea(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Container(
-                width: 36,
-                height: 4,
-                decoration: BoxDecoration(
-                  color: c.border,
-                  borderRadius: BorderRadius.circular(2),
-                ),
-              ),
-              const SizedBox(height: 12),
-              if (message.body.isNotEmpty && !message.isDeleted)
-                ListTile(
-                  leading: const Icon(Icons.copy_rounded, size: 20),
-                  title: const Text('Copy Text'),
-                  onTap: () {
-                    Clipboard.setData(ClipboardData(text: message.body));
-                    Navigator.pop(ctx);
-                    AppToast.success('Copied to clipboard');
-                  },
-                ),
-              if (isMe && !message.isDeleted && onDelete != null)
-                ListTile(
-                  leading: const Icon(Icons.delete_outline_rounded,
-                      size: 20, color: Colors.red),
-                  title: const Text('Delete Message',
-                      style: TextStyle(color: Colors.red)),
-                  onTap: () {
-                    Navigator.pop(ctx);
-                    onDelete!();
-                  },
-                ),
-            ],
-          ),
-        ),
-      ),
+    DmMessageContextMenu.show(
+      context,
+      message: message,
+      isMe: isMe,
+      onReact: (emoji) => onReact?.call(emoji),
+      onEdit: onEdit,
+      onDelete: onDelete,
     );
   }
 
@@ -80,6 +45,16 @@ class DmMessageBubble extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.colors;
     final isDeleted = message.isDeleted;
+    final bubbleColor = isMe ? c.chatBubbleSend : c.surface;
+    final textColor = isMe ? c.chatBubbleSendText : c.textPrimary;
+    final metaColor = isMe
+        ? (c.isDark
+            ? Colors.white70
+            : c.chatBubbleSendText.withValues(alpha: 0.75))
+        : c.textMuted;
+    final checkmarkColor = message.isRead
+        ? (c.isDark ? const Color(0xFF38BDF8) : const Color(0xFF0284C7))
+        : metaColor;
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
@@ -98,7 +73,7 @@ class DmMessageBubble extends StatelessWidget {
                 padding:
                     const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                 decoration: BoxDecoration(
-                  color: isMe ? c.accent : c.surface,
+                  color: bubbleColor,
                   borderRadius: BorderRadius.only(
                     topLeft: const Radius.circular(16),
                     topRight: const Radius.circular(16),
@@ -110,9 +85,9 @@ class DmMessageBubble extends StatelessWidget {
                       : Border.all(color: c.border.withValues(alpha: 0.7)),
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.04),
-                      blurRadius: 4,
-                      offset: const Offset(0, 1.5),
+                      color: Colors.black.withAlpha(c.isDark ? 30 : 8),
+                      blurRadius: 3,
+                      offset: const Offset(0, 1),
                     ),
                   ],
                 ),
@@ -130,7 +105,7 @@ class DmMessageBubble extends StatelessWidget {
                             Icon(
                               Icons.block_rounded,
                               size: 14,
-                              color: isMe ? Colors.white70 : c.textMuted,
+                              color: metaColor,
                             ),
                             const SizedBox(width: 6),
                             Text(
@@ -138,7 +113,7 @@ class DmMessageBubble extends StatelessWidget {
                               style: TextStyle(
                                 fontStyle: FontStyle.italic,
                                 fontSize: 12.5,
-                                color: isMe ? Colors.white70 : c.textMuted,
+                                color: metaColor,
                               ),
                             ),
                           ],
@@ -146,24 +121,33 @@ class DmMessageBubble extends StatelessWidget {
                       )
                     else ...[
                       // Content by Type
-                      if (message.type == 'image')
+                      if (message.isVideo)
+                        VideoMessageWidget.fromDm(message: message, isMe: isMe)
+                      else if (message.type == 'image')
                         DmImageMessage(message: message, isMe: isMe)
                       else if (message.type == 'file' ||
                           message.type == 'document')
                         DmFileMessage(message: message, isMe: isMe)
                       else if (message.type == 'voice')
                         DmVoiceMessage(message: message, isMe: isMe)
-                      else if (message.type == 'poll')
+                      else if (message.type == 'poll' ||
+                          message.pollData != null)
                         DmPollMessage(
                             message: message, isMe: isMe, onVote: onVotePoll)
                       else
-                        Text(
+                        MentionText(
                           message.body,
                           style: TextStyle(
                             fontSize: 14,
-                            color: isMe ? Colors.white : c.textPrimary,
+                            color: textColor,
                             height: 1.35,
                           ),
+                          mentionStyle: TextStyle(
+                            fontSize: 14,
+                            color: isMe ? Colors.white : c.accent,
+                            fontWeight: FontWeight.w700,
+                          ),
+                          selectable: true,
                         ),
                     ],
 
@@ -174,20 +158,19 @@ class DmMessageBubble extends StatelessWidget {
                       children: [
                         if (message.isEdited && !isDeleted) ...[
                           Text(
-                            'Edited',
+                            'Edited ',
                             style: TextStyle(
                               fontSize: 10,
                               fontStyle: FontStyle.italic,
-                              color: isMe ? Colors.white70 : c.textMuted,
+                              color: metaColor,
                             ),
                           ),
-                          const SizedBox(width: 4),
                         ],
                         Text(
                           message.timeFormatted,
                           style: TextStyle(
                             fontSize: 10,
-                            color: isMe ? Colors.white70 : c.textMuted,
+                            color: metaColor,
                           ),
                         ),
                         if (isMe && !isDeleted) ...[
@@ -197,13 +180,67 @@ class DmMessageBubble extends StatelessWidget {
                                 ? Icons.done_all_rounded
                                 : Icons.done_rounded,
                             size: 13,
-                            color: message.isRead
-                                ? const Color(0xFF67E8F9)
-                                : Colors.white70,
+                            color: checkmarkColor,
                           ),
                         ],
                       ],
                     ),
+
+                    // Emoji Reactions Badges
+                    if (message.reactions.isNotEmpty) ...[
+                      const SizedBox(height: 5),
+                      Wrap(
+                        spacing: 4,
+                        runSpacing: 4,
+                        children: message.reactions.map((r) {
+                          return Material(
+                            color: Colors.transparent,
+                            child: InkWell(
+                              onTap: onReact != null
+                                  ? () => onReact!(r.emoji)
+                                  : null,
+                              borderRadius: BorderRadius.circular(12),
+                              child: Container(
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 6, vertical: 2),
+                                decoration: BoxDecoration(
+                                  color: r.reactedByMe
+                                      ? c.accent.withValues(alpha: 0.15)
+                                      : (c.isDark
+                                          ? const Color(0xFF334155)
+                                          : const Color(0xFFE2E8F0)),
+                                  borderRadius: BorderRadius.circular(12),
+                                  border: Border.all(
+                                    color: r.reactedByMe
+                                        ? c.accent
+                                        : Colors.transparent,
+                                    width: 1,
+                                  ),
+                                ),
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Text(r.emoji,
+                                        style: const TextStyle(fontSize: 12)),
+                                    const SizedBox(width: 3),
+                                    Text(
+                                      '${r.count}',
+                                      style: TextStyle(
+                                        fontSize: 10,
+                                        fontWeight: FontWeight.w700,
+                                        color: r.reactedByMe
+                                            ? c.accent
+                                            : c.textPrimary,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          );
+                        }).toList(),
+                      ),
+                    ],
                   ],
                 ),
               ),

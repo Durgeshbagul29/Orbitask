@@ -9,7 +9,8 @@ import 'package:sarachat/features/chat/services/media_download_service.dart';
 import 'package:sarachat/features/chat/services/media_storage_service.dart';
 import 'package:sarachat/features/projects/models/project_details_model.dart';
 
-/// Fullscreen immersive image gallery viewer with pinch-to-zoom and swipe between images.
+/// Fullscreen immersive image gallery viewer with pinch-to-zoom, double-tap zoom,
+/// reset-zoom button, and smooth swipe between multiple images.
 class ImagePreviewViewer extends StatefulWidget {
   final List<ProjectFileDetailModel> images;
   final int initialIndex;
@@ -32,7 +33,9 @@ class _ImagePreviewViewerState extends State<ImagePreviewViewer> {
   late int _currentIndex;
   bool _showChrome = true;
   bool _isDownloading = false;
+  bool _isPageScrollLocked = false;
   final Map<int, String?> _cachedLocalPaths = {};
+  final Map<int, GlobalKey<_ZoomableGalleryImageState>> _itemKeys = {};
 
   @override
   void initState() {
@@ -112,6 +115,10 @@ class _ImagePreviewViewerState extends State<ImagePreviewViewer> {
     setState(() => _showChrome = !_showChrome);
   }
 
+  void _resetCurrentZoom() {
+    _itemKeys[_currentIndex]?.currentState?.resetZoom();
+  }
+
   @override
   Widget build(BuildContext context) {
     if (widget.images.isEmpty) {
@@ -137,60 +144,43 @@ class _ImagePreviewViewerState extends State<ImagePreviewViewer> {
         backgroundColor: Colors.black,
         body: Stack(
           children: [
-            // PageView Gallery
-            GestureDetector(
-              onTap: _toggleChrome,
-              child: PageView.builder(
-                controller: _pageController,
-                itemCount: widget.images.length,
-                onPageChanged: (index) {
-                  setState(() => _currentIndex = index);
-                  _checkLocalCacheForCurrent();
-                },
-                itemBuilder: (context, index) {
-                  final file = widget.images[index];
-                  final localPath = _cachedLocalPaths[index];
+            // PageView Gallery with dynamic scroll physics
+            PageView.builder(
+              controller: _pageController,
+              itemCount: widget.images.length,
+              physics: _isPageScrollLocked
+                  ? const NeverScrollableScrollPhysics()
+                  : const BouncingScrollPhysics(),
+              onPageChanged: (index) {
+                // Reset zoom on previous image
+                _itemKeys[_currentIndex]?.currentState?.resetZoom();
+                setState(() {
+                  _currentIndex = index;
+                  _isPageScrollLocked = false;
+                });
+                _checkLocalCacheForCurrent();
+              },
+              itemBuilder: (context, index) {
+                final file = widget.images[index];
+                final localPath = _cachedLocalPaths[index];
+                final itemKey = _itemKeys.putIfAbsent(
+                  index,
+                  () => GlobalKey<_ZoomableGalleryImageState>(),
+                );
 
-                  return InteractiveViewer(
-                    minScale: 1.0,
-                    maxScale: 4.0,
-                    child: Center(
-                      child: (localPath != null &&
-                              MediaStorageService.isFileValid(localPath))
-                          ? Image.file(
-                              File(localPath),
-                              fit: BoxFit.contain,
-                              errorBuilder: (_, __, ___) => _buildErrorWidget(),
-                            )
-                          : Image.network(
-                              file.resolvedUrl,
-                              headers: headers,
-                              fit: BoxFit.contain,
-                              loadingBuilder: (context, child, progress) {
-                                if (progress == null) return child;
-                                final expected = progress.expectedTotalBytes;
-                                final loaded = progress.cumulativeBytesLoaded;
-                                final val = (expected != null && expected > 0)
-                                    ? loaded / expected
-                                    : null;
-                                return Center(
-                                  child: SizedBox(
-                                    width: 38,
-                                    height: 38,
-                                    child: CircularProgressIndicator(
-                                      value: val,
-                                      strokeWidth: 2.5,
-                                      color: Colors.white70,
-                                    ),
-                                  ),
-                                );
-                              },
-                              errorBuilder: (_, __, ___) => _buildErrorWidget(),
-                            ),
-                    ),
-                  );
-                },
-              ),
+                return _ZoomableGalleryImage(
+                  key: itemKey,
+                  file: file,
+                  localPath: localPath,
+                  headers: headers,
+                  onTap: _toggleChrome,
+                  onZoomChanged: (isZoomed) {
+                    if (_isPageScrollLocked != isZoomed && mounted) {
+                      setState(() => _isPageScrollLocked = isZoomed);
+                    }
+                  },
+                );
+              },
             ),
 
             // Top Bar Overlay
@@ -249,6 +239,12 @@ class _ImagePreviewViewerState extends State<ImagePreviewViewer> {
                           ),
                         ],
                       ),
+                    ),
+                    IconButton(
+                      icon: const Icon(Icons.fit_screen_rounded,
+                          color: Colors.white, size: 22),
+                      onPressed: _resetCurrentZoom,
+                      tooltip: 'Reset Zoom',
                     ),
                     if (_isDownloading)
                       const Padding(
@@ -315,18 +311,152 @@ class _ImagePreviewViewerState extends State<ImagePreviewViewer> {
       ),
     );
   }
+}
+
+/// Zoomable image page item supporting pinch-to-zoom, double-tap zoom, and pan gestures.
+class _ZoomableGalleryImage extends StatefulWidget {
+  final ProjectFileDetailModel file;
+  final String? localPath;
+  final Map<String, String>? headers;
+  final VoidCallback onTap;
+  final ValueChanged<bool> onZoomChanged;
+
+  const _ZoomableGalleryImage({
+    super.key,
+    required this.file,
+    this.localPath,
+    this.headers,
+    required this.onTap,
+    required this.onZoomChanged,
+  });
+
+  @override
+  State<_ZoomableGalleryImage> createState() => _ZoomableGalleryImageState();
+}
+
+class _ZoomableGalleryImageState extends State<_ZoomableGalleryImage> {
+  final TransformationController _controller = TransformationController();
+  bool _isZoomed = false;
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  void resetZoom() {
+    if (!_controller.value.isIdentity()) {
+      _controller.value = Matrix4.identity();
+      if (_isZoomed) {
+        _isZoomed = false;
+        widget.onZoomChanged(false);
+      }
+    }
+  }
+
+  void _onDoubleTap() {
+    if (_controller.value.isIdentity()) {
+      _controller.value = Matrix4.diagonal3Values(2.5, 2.5, 1.0);
+      _isZoomed = true;
+      widget.onZoomChanged(true);
+    } else {
+      resetZoom();
+    }
+  }
+
+  void _handleTransformation() {
+    final scale = _controller.value.getMaxScaleOnAxis();
+    final isZoomed = scale > 1.02;
+    if (isZoomed != _isZoomed) {
+      _isZoomed = isZoomed;
+      widget.onZoomChanged(isZoomed);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final screenSize = MediaQuery.of(context).size;
+
+    return GestureDetector(
+      onTap: widget.onTap,
+      onDoubleTap: _onDoubleTap,
+      behavior: HitTestBehavior.translucent,
+      child: SizedBox(
+        width: screenSize.width,
+        height: screenSize.height,
+        child: InteractiveViewer(
+          transformationController: _controller,
+          minScale: 0.8,
+          maxScale: 6.0,
+          clipBehavior: Clip.none,
+          onInteractionUpdate: (_) => _handleTransformation(),
+          onInteractionEnd: (_) => _handleTransformation(),
+          child: Center(
+            child: SizedBox(
+              width: screenSize.width,
+              height: screenSize.height,
+              child: _buildImageContent(),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildImageContent() {
+    final localPath = widget.localPath;
+    if (localPath != null && MediaStorageService.isFileValid(localPath)) {
+      return Image.file(
+        File(localPath),
+        fit: BoxFit.contain,
+        width: double.infinity,
+        height: double.infinity,
+        errorBuilder: (_, __, ___) => _buildErrorWidget(),
+      );
+    }
+
+    return Image.network(
+      widget.file.resolvedUrl,
+      headers: widget.headers,
+      fit: BoxFit.contain,
+      width: double.infinity,
+      height: double.infinity,
+      loadingBuilder: (context, child, progress) {
+        if (progress == null) return child;
+        final expected = progress.expectedTotalBytes;
+        final loaded = progress.cumulativeBytesLoaded;
+        final val = (expected != null && expected > 0)
+            ? loaded / expected
+            : null;
+        return Center(
+          child: SizedBox(
+            width: 38,
+            height: 38,
+            child: CircularProgressIndicator(
+              value: val,
+              strokeWidth: 2.5,
+              color: Colors.white70,
+            ),
+          ),
+        );
+      },
+      errorBuilder: (_, __, ___) => _buildErrorWidget(),
+    );
+  }
 
   Widget _buildErrorWidget() {
-    return const Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Icon(Icons.broken_image_outlined, size: 48, color: Colors.white38),
-        SizedBox(height: 10),
-        Text(
-          'Failed to load image',
-          style: TextStyle(color: Colors.white60, fontSize: 13),
-        ),
-      ],
+    return const Center(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(Icons.broken_image_outlined, size: 48, color: Colors.white38),
+          SizedBox(height: 10),
+          Text(
+            'Failed to load image',
+            style: TextStyle(color: Colors.white60, fontSize: 13),
+          ),
+        ],
+      ),
     );
   }
 }

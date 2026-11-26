@@ -5,3 +5,6 @@
 build/
 *.iml
 .idea/
+.kotlin/
+android/.kotlin/
+*.log

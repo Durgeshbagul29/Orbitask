@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:sarachat/core/theme/app_theme.dart';
 import '../models/dm_message_model.dart';
 
 /// WhatsApp-style Voice Message Player Bubble
@@ -31,8 +32,17 @@ class _DmVoiceMessageState extends State<DmVoiceMessage> {
 
   @override
   Widget build(BuildContext context) {
+    final c = context.colors;
     final isMe = widget.isMe;
     final duration = widget.message.voiceDuration;
+
+    final primaryColor = isMe ? c.chatBubbleSendText : c.accent;
+    final mutedColor = isMe
+        ? c.chatBubbleSendText.withValues(alpha: 0.75)
+        : c.textMuted;
+    final trackColor = isMe
+        ? c.chatBubbleSendText.withValues(alpha: 0.25)
+        : c.border;
 
     return Container(
       constraints: const BoxConstraints(maxWidth: 240),
@@ -47,13 +57,19 @@ class _DmVoiceMessageState extends State<DmVoiceMessage> {
               width: 36,
               height: 36,
               decoration: BoxDecoration(
-                color: isMe ? Colors.white : Colors.black87,
+                color: isMe
+                    ? primaryColor.withValues(alpha: 0.14)
+                    : c.accentSoft,
                 shape: BoxShape.circle,
+                border: Border.all(
+                  color: primaryColor.withValues(alpha: 0.28),
+                  width: 1.2,
+                ),
               ),
               child: Icon(
                 _isPlaying ? Icons.pause_rounded : Icons.play_arrow_rounded,
                 size: 20,
-                color: isMe ? const Color(0xFF209D77) : Colors.white,
+                color: primaryColor,
               ),
             ),
           ),
@@ -95,9 +111,7 @@ class _DmVoiceMessageState extends State<DmVoiceMessage> {
                         height: barHeight,
                         margin: const EdgeInsets.symmetric(horizontal: 1),
                         decoration: BoxDecoration(
-                          color: isPlayed
-                              ? (isMe ? Colors.white : const Color(0xFF209D77))
-                              : (isMe ? Colors.white38 : Colors.grey.shade400),
+                          color: isPlayed ? primaryColor : trackColor,
                           borderRadius: BorderRadius.circular(2),
                         ),
                       ),
@@ -111,15 +125,15 @@ class _DmVoiceMessageState extends State<DmVoiceMessage> {
                       duration,
                       style: TextStyle(
                         fontSize: 11,
-                        fontWeight: FontWeight.w500,
-                        color: isMe ? Colors.white70 : Colors.black54,
+                        fontWeight: FontWeight.w600,
+                        color: mutedColor,
                       ),
                     ),
                     const Spacer(),
                     Icon(
                       Icons.mic_rounded,
                       size: 13,
-                      color: isMe ? Colors.white70 : Colors.black54,
+                      color: mutedColor,
                     ),
                   ],
                 ),

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../core/error/app_exception.dart';
 import '../../../core/storage/session_manager.dart';
 import 'package:sarachat/core/utils/app_toast.dart';
+import '../../chat/models/message_model.dart';
 import '../models/dm_conversation_model.dart';
 import '../models/dm_message_model.dart';
 import '../services/dm_service.dart';
@@ -22,6 +23,14 @@ class DmChatController extends ChangeNotifier {
   String? errorMessage;
   Timer? _pollingTimer;
 
+  // Editing state
+  DmMessageModel? editingMessage;
+  bool get isEditingMessage => editingMessage != null;
+  bool isUpdatingMessage = false;
+
+  // Reacting in-flight message IDs
+  final Set<int> _reactingMessageIds = {};
+
   List<DmMessageModel> searchResults = [];
   bool isSearchingHistory = false;
   String searchHistoryQuery = '';
@@ -35,8 +44,18 @@ class DmChatController extends ChangeNotifier {
 
   int get currentUserId => SessionManager.instance.currentUser?.id ?? 0;
 
+  bool _isDisposed = false;
+  bool get isDisposed => _isDisposed;
+
+  @override
+  void notifyListeners() {
+    if (_isDisposed) return;
+    super.notifyListeners();
+  }
+
   @override
   void dispose() {
+    _isDisposed = true;
     _pollingTimer?.cancel();
     scrollController.dispose();
     super.dispose();
@@ -160,8 +179,12 @@ class DmChatController extends ChangeNotifier {
   }
 
   /// Sends a file or image attachment
-  Future<bool> sendAttachment(String filePath, String type,
-      {String? body}) async {
+  Future<bool> sendAttachment(
+    String filePath,
+    String type, {
+    String? body,
+    String? mimeType,
+  }) async {
     isSending = true;
     notifyListeners();
 
@@ -171,6 +194,7 @@ class DmChatController extends ChangeNotifier {
         filePath: filePath,
         type: type,
         body: body,
+        mimeType: mimeType,
       );
       messages.add(newMsg);
       isSending = false;
@@ -270,10 +294,209 @@ class DmChatController extends ChangeNotifier {
       // Refresh conversation to update vote counts
       await fetchHistory(isRefresh: true, shouldScroll: false);
     } on AppException catch (e) {
-      AppToast.error(e.message);
+      if (e.message.toLowerCase().contains('not a poll') ||
+          e.statusCode == 422) {
+        _recordLocalVote(messageId, optionIndex);
+      } else {
+        AppToast.error(e.message);
+      }
     } catch (_) {
-      AppToast.error('Failed to register vote');
+      _recordLocalVote(messageId, optionIndex);
     }
+  }
+
+  void _recordLocalVote(int messageId, int optionIndex) {
+    final idx = messages.indexWhere((m) => m.id == messageId);
+    if (idx == -1) return;
+    final msg = messages[idx];
+    if (msg.metadata == null) return;
+
+    final meta = Map<String, dynamic>.from(msg.metadata!);
+    final rawOptions = meta['options'];
+    if (rawOptions is List) {
+      final opts = <Map<String, dynamic>>[];
+      for (int i = 0; i < rawOptions.length; i++) {
+        final optMap = rawOptions[i] is Map
+            ? Map<String, dynamic>.from(rawOptions[i] as Map)
+            : {'text': rawOptions[i].toString(), 'votes': <dynamic>[]};
+        final votes = List<dynamic>.from(optMap['votes'] as List? ?? []);
+        if (i == optionIndex) {
+          if (!votes.contains(currentUserId)) votes.add(currentUserId);
+        } else {
+          votes.remove(currentUserId);
+        }
+        optMap['votes'] = votes;
+        opts.add(optMap);
+      }
+      meta['options'] = opts;
+      messages[idx] = DmMessageModel(
+        id: msg.id,
+        senderId: msg.senderId,
+        receiverId: msg.receiverId,
+        body: msg.body,
+        type: 'poll',
+        metadata: meta,
+        editedAt: msg.editedAt,
+        readAt: msg.readAt,
+        createdAt: msg.createdAt,
+        updatedAt: msg.updatedAt,
+        deletedAt: msg.deletedAt,
+        fileUrl: msg.fileUrl,
+        filePath: msg.filePath,
+        sender: msg.sender,
+        receiver: msg.receiver,
+      );
+      notifyListeners();
+    }
+  }
+
+  /// Starts editing an existing text message
+  void startEditing(DmMessageModel msg) {
+    editingMessage = msg;
+    notifyListeners();
+  }
+
+  /// Cancels editing state
+  void cancelEditing() {
+    editingMessage = null;
+    notifyListeners();
+  }
+
+  /// Updates an existing direct message body
+  Future<bool> updateMessage(int messageId, String newBody) async {
+    final trimmed = newBody.trim();
+    if (trimmed.isEmpty) return false;
+    if (isUpdatingMessage) return false;
+
+    isUpdatingMessage = true;
+    errorMessage = null;
+    notifyListeners();
+
+    try {
+      final updatedMsg = await _service.updateMessage(messageId, body: trimmed);
+      final idx = messages.indexWhere((m) => m.id == messageId);
+      if (idx != -1) {
+        messages[idx] = messages[idx].copyWith(
+          body: updatedMsg.body.isNotEmpty ? updatedMsg.body : trimmed,
+          editedAt: updatedMsg.editedAt ?? DateTime.now().toIso8601String(),
+          updatedAt: updatedMsg.updatedAt,
+        );
+      }
+      editingMessage = null;
+      isUpdatingMessage = false;
+      notifyListeners();
+      return true;
+    } on AppException catch (e) {
+      errorMessage = e.message;
+      isUpdatingMessage = false;
+      notifyListeners();
+      return false;
+    } catch (e) {
+      debugPrint('[DmChatController] updateMessage error: $e');
+      errorMessage = 'Failed to update message';
+      isUpdatingMessage = false;
+      notifyListeners();
+      return false;
+    }
+  }
+
+  /// Sends or toggles reaction with the selected emoji
+  Future<bool> reactMessage(int messageId, String emoji) async {
+    if (_reactingMessageIds.contains(messageId)) return false;
+    _reactingMessageIds.add(messageId);
+    notifyListeners();
+
+    final idx = messages.indexWhere((m) => m.id == messageId);
+    final oldMessage = idx != -1 ? messages[idx] : null;
+
+    // 1. Optimistic reaction toggle
+    if (oldMessage != null) {
+      messages[idx] = _toggleReactionLocally(oldMessage, emoji);
+      notifyListeners();
+    }
+
+    try {
+      final res = await _service.reactMessage(messageId, emoji);
+      if (res['success'] == false) {
+        final errorMsg =
+            res['message']?.toString() ?? 'Failed to update reaction';
+        throw AppException(message: errorMsg);
+      }
+
+      if (res['data'] is Map<String, dynamic> && idx != -1) {
+        final data = res['data'] as Map<String, dynamic>;
+        final rawReactions = data['reactions'] ?? data['reactions_summary'];
+        if (rawReactions is List) {
+          final currentUserName = SessionManager.instance.currentUser?.name;
+          final updatedReactions =
+              rawReactions.whereType<Map<String, dynamic>>().map((r) {
+            final isReactedByMe = r['reacted'] == true ||
+                r['reacted_by_me'] == true ||
+                r['is_reacted'] == true ||
+                (currentUserName != null &&
+                    r['users'] is List &&
+                    (r['users'] as List).contains(currentUserName));
+            return MessageReaction(
+              emoji: r['emoji']?.toString() ?? '👍',
+              count: r['count'] is int
+                  ? r['count']
+                  : int.tryParse(r['count']?.toString() ?? '1') ?? 1,
+              reactedByMe: isReactedByMe,
+            );
+          }).toList();
+          messages[idx] = messages[idx].copyWith(reactions: updatedReactions);
+          notifyListeners();
+        }
+      }
+      return true;
+    } catch (e) {
+      // Revert optimistic update on error
+      if (oldMessage != null && idx != -1) {
+        messages[idx] = oldMessage;
+        notifyListeners();
+      }
+      rethrow;
+    } finally {
+      _reactingMessageIds.remove(messageId);
+      notifyListeners();
+    }
+  }
+
+  DmMessageModel _toggleReactionLocally(
+      DmMessageModel message, String emoji) {
+    final existingReactions = List<MessageReaction>.from(message.reactions);
+    final reactionIndex =
+        existingReactions.indexWhere((r) => r.emoji == emoji);
+
+    if (reactionIndex != -1) {
+      final current = existingReactions[reactionIndex];
+      if (current.reactedByMe) {
+        // Toggling off (unreact)
+        if (current.count <= 1) {
+          existingReactions.removeAt(reactionIndex);
+        } else {
+          existingReactions[reactionIndex] = current.copyWith(
+            count: current.count - 1,
+            reactedByMe: false,
+          );
+        }
+      } else {
+        // User adding reaction
+        existingReactions[reactionIndex] = current.copyWith(
+          count: current.count + 1,
+          reactedByMe: true,
+        );
+      }
+    } else {
+      // Adding new reaction
+      existingReactions.add(MessageReaction(
+        emoji: emoji,
+        count: 1,
+        reactedByMe: true,
+      ));
+    }
+
+    return message.copyWith(reactions: existingReactions);
   }
 
   /// Deletes a direct message
@@ -284,6 +507,9 @@ class DmChatController extends ChangeNotifier {
       final index = messages.indexWhere((m) => m.id == messageId);
       if (index != -1) {
         messages.removeAt(index);
+        if (editingMessage?.id == messageId) {
+          editingMessage = null;
+        }
         notifyListeners();
       }
       AppToast.success('Message deleted');

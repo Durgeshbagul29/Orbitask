@@ -198,7 +198,7 @@ class ThemeColors {
     textMuted: Color(0xFF6C6683),
     textFaint: Color(0xFF9C97B3),
     border: Color(0xFFE6E3F0),
-    chatBubbleSend: Color(0xFFE3F5EE),
+    chatBubbleSend: Color(0xFFCCEBDD),
     chatBubbleSendText: Color(0xFF064E3B),
     isDark: false,
   );
@@ -222,7 +222,7 @@ class ThemeColors {
     textMuted: Color(0xFFA59EB8),
     textFaint: Color(0xFF706A83),
     border: Color(0xFF2E2741),
-    chatBubbleSend: Color(0xFF065F46),
+    chatBubbleSend: Color(0xFF045840),
     chatBubbleSendText: Color(0xFFFFFFFF),
     isDark: true,
   );
@@ -252,7 +252,7 @@ class ThemeColors {
     textMuted: Color(0xFF6C6384),
     textFaint: Color(0xFF9E95B3),
     border: Color(0xFFECE7F6),
-    chatBubbleSend: Color(0xFFEDE9FE),
+    chatBubbleSend: Color(0xFFDDD6FE),
     chatBubbleSendText: Color(0xFF3B0764),
     isDark: false,
   );

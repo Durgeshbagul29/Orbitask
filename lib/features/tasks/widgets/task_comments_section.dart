@@ -6,6 +6,10 @@ import 'package:sarachat/shared/widgets/shimmer_loading.dart';
 import '../../../core/storage/session_manager.dart';
 import '../models/task_details_model.dart';
 import '../controllers/task_details_controller.dart';
+import '../../../shared/models/mention_user.dart';
+import '../../../shared/services/mention_service.dart';
+import '../../../shared/widgets/mention_suggestion_overlay.dart';
+import '../../../shared/widgets/mention_text.dart';
 
 /// Reusable Card displaying a single task comment with avatar, user info, body, and timestamp
 class TaskCommentCard extends StatelessWidget {
@@ -122,13 +126,19 @@ class TaskCommentCard extends StatelessWidget {
           // Comment Body
           Padding(
             padding: const EdgeInsets.only(left: 46),
-            child: SelectableText(
+            child: MentionText(
               comment.body,
               style: TextStyle(
                 fontSize: 14,
                 color: c.textPrimary,
                 height: 1.45,
               ),
+              mentionStyle: TextStyle(
+                fontSize: 14,
+                color: c.accent,
+                fontWeight: FontWeight.w700,
+              ),
+              selectable: true,
             ),
           ),
         ],
@@ -156,11 +166,45 @@ class _TaskCommentInputState extends State<TaskCommentInput> {
   final TextEditingController _textController = TextEditingController();
   final FocusNode _focusNode = FocusNode();
   bool _hasText = false;
+  List<MentionUser> _mentionMembers = [];
+  bool _isLoadingMentionMembers = false;
 
   @override
   void initState() {
     super.initState();
     _textController.addListener(_onTextChanged);
+    _loadMentionMembers();
+  }
+
+  Future<void> _loadMentionMembers() async {
+    final projectMembers =
+        widget.controller.task?.project?.members ?? const [];
+    if (projectMembers.isNotEmpty) {
+      if (mounted) {
+        setState(() {
+          _mentionMembers = projectMembers
+              .map((m) => MentionUser.fromTaskProjectMember(m))
+              .toList();
+        });
+      }
+      return;
+    }
+
+    setState(() => _isLoadingMentionMembers = true);
+    try {
+      final projectId = widget.controller.task?.projectId ??
+          widget.controller.task?.project?.id;
+      final members =
+          await MentionService().getProjectMentionableUsers(projectId);
+      if (mounted) {
+        setState(() {
+          _mentionMembers = members;
+          _isLoadingMentionMembers = false;
+        });
+      }
+    } catch (_) {
+      if (mounted) setState(() => _isLoadingMentionMembers = false);
+    }
   }
 
   void _onTextChanged() {
@@ -205,23 +249,34 @@ class _TaskCommentInputState extends State<TaskCommentInput> {
     final currentUser = SessionManager.instance.currentUser;
     final isSubmitting = widget.controller.isSubmittingComment;
 
-    return Container(
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        color: c.surface,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: c.border),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withAlpha(5),
-            blurRadius: 8,
-            offset: const Offset(0, 2),
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        // WhatsApp / Slack style Mention Overlay
+        MentionSuggestionOverlay(
+          controller: _textController,
+          focusNode: _focusNode,
+          members: _mentionMembers,
+          isLoading: _isLoadingMentionMembers,
+        ),
+        Container(
+          padding: const EdgeInsets.all(12),
+          decoration: BoxDecoration(
+            color: c.surface,
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: c.border),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withAlpha(5),
+                blurRadius: 8,
+                offset: const Offset(0, 2),
+              ),
+            ],
           ),
-        ],
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -266,7 +321,7 @@ class _TaskCommentInputState extends State<TaskCommentInput> {
                   ),
                 ),
               ),
-              const SizedBox(width: 8),
+              const SizedBox(width: 4),
               IconButton.filled(
                 onPressed: (_hasText && !isSubmitting) ? _submit : null,
                 icon: isSubmitting
@@ -295,96 +350,125 @@ class _TaskCommentInputState extends State<TaskCommentInput> {
           ),
         ],
       ),
-    );
+    ),
+  ],
+);
   }
 }
 
 /// Shimmer placeholder loader for comments list
 class CommentListShimmer extends StatelessWidget {
-  const CommentListShimmer({super.key});
+  final int count;
+  const CommentListShimmer({super.key, this.count = 3});
 
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
 
-    return AppShimmer(
-      child: Column(
-        children: List.generate(
-          3,
-          (index) => Container(
-            margin: const EdgeInsets.only(bottom: 10),
-            padding: const EdgeInsets.all(14),
-            decoration: BoxDecoration(
-              color: c.surface,
-              borderRadius: BorderRadius.circular(14),
-              border: Border.all(color: c.border),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    Container(
+    return Column(
+      children: List.generate(
+        count,
+        (index) => Container(
+          margin: const EdgeInsets.only(bottom: 10),
+          padding: const EdgeInsets.all(14),
+          decoration: BoxDecoration(
+            color: c.surface,
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(color: c.border),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  AppShimmer(
+                    child: Container(
                       width: 36,
                       height: 36,
-                      decoration: const BoxDecoration(
-                        color: Colors.white,
+                      decoration: BoxDecoration(
+                        color: c.border,
                         shape: BoxShape.circle,
                       ),
                     ),
-                    const SizedBox(width: 10),
-                    Column(
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Container(
-                          width: 120,
-                          height: 14,
-                          decoration: BoxDecoration(
-                            color: Colors.white,
-                            borderRadius: BorderRadius.circular(4),
-                          ),
+                        Row(
+                          children: [
+                            AppShimmer(
+                              child: Container(
+                                width: 110,
+                                height: 13,
+                                decoration: BoxDecoration(
+                                  color: c.border,
+                                  borderRadius: BorderRadius.circular(4),
+                                ),
+                              ),
+                            ),
+                            const SizedBox(width: 8),
+                            AppShimmer(
+                              child: Container(
+                                width: 55,
+                                height: 11,
+                                decoration: BoxDecoration(
+                                  color: c.border,
+                                  borderRadius: BorderRadius.circular(4),
+                                ),
+                              ),
+                            ),
+                          ],
                         ),
                         const SizedBox(height: 6),
-                        Container(
-                          width: 70,
-                          height: 10,
-                          decoration: BoxDecoration(
-                            color: Colors.white,
-                            borderRadius: BorderRadius.circular(4),
+                        AppShimmer(
+                          child: Container(
+                            width: 70,
+                            height: 10,
+                            decoration: BoxDecoration(
+                              color: c.border,
+                              borderRadius: BorderRadius.circular(4),
+                            ),
                           ),
                         ),
                       ],
                     ),
-                  ],
-                ),
-                const SizedBox(height: 12),
-                Padding(
-                  padding: const EdgeInsets.only(left: 46),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Container(
+                  ),
+                ],
+              ),
+              const SizedBox(height: 12),
+              Padding(
+                padding: const EdgeInsets.only(left: 46),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    AppShimmer(
+                      child: Container(
                         width: double.infinity,
                         height: 12,
                         decoration: BoxDecoration(
-                          color: Colors.white,
+                          color: c.border,
                           borderRadius: BorderRadius.circular(4),
                         ),
                       ),
-                      const SizedBox(height: 6),
-                      Container(
-                        width: 180,
+                    ),
+                    const SizedBox(height: 8),
+                    AppShimmer(
+                      child: Container(
+                        width: index.isEven ? 220 : 160,
                         height: 12,
                         decoration: BoxDecoration(
-                          color: Colors.white,
+                          color: c.border,
                           borderRadius: BorderRadius.circular(4),
                         ),
                       ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
       ),
@@ -405,7 +489,8 @@ class TaskCommentsSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.colors;
     final comments = controller.comments;
-    final isLoading = controller.isLoadingComments;
+    final isLoading = controller.isLoadingComments ||
+        (controller.isLoading && comments.isEmpty);
     final error = controller.commentsError;
 
     return Column(

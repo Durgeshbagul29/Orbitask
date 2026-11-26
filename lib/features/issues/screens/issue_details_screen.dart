@@ -5,6 +5,10 @@ import 'package:sarachat/shared/widgets/avatar.dart';
 import 'package:sarachat/shared/widgets/shimmer_loading.dart';
 import '../models/issue_model.dart';
 import '../controllers/issue_details_controller.dart';
+import '../../../shared/models/mention_user.dart';
+import '../../../shared/services/mention_service.dart';
+import '../../../shared/widgets/mention_suggestion_overlay.dart';
+import '../../../shared/widgets/mention_text.dart';
 
 /// Professional, comprehensive Issue Details Screen matching the Task Details UI/UX standard
 class IssueDetailsScreen extends StatefulWidget {
@@ -27,6 +31,8 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
   final TextEditingController _commentInputController = TextEditingController();
   final FocusNode _commentFocusNode = FocusNode();
   bool _hasCommentText = false;
+  List<MentionUser> _mentionMembers = [];
+  bool _isLoadingMentionMembers = false;
 
   static const List<Map<String, dynamic>> _statusOptions = [
     {'key': 'open', 'label': 'Open', 'color': Color(0xFF3B82F6)},
@@ -59,11 +65,28 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
       }
     });
 
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) {
-        _controller.fetchIssueDetails();
-      }
+    _controller.fetchIssueDetails().then((_) {
+      if (mounted) _loadMentionMembers();
     });
+    _loadMentionMembers();
+  }
+
+  Future<void> _loadMentionMembers() async {
+    setState(() => _isLoadingMentionMembers = true);
+    try {
+      final projectId = widget.initialIssue?.projectId ??
+          _controller.issue?.projectId;
+      final members =
+          await MentionService().getProjectMentionableUsers(projectId);
+      if (mounted) {
+        setState(() {
+          _mentionMembers = members;
+          _isLoadingMentionMembers = false;
+        });
+      }
+    } catch (_) {
+      if (mounted) setState(() => _isLoadingMentionMembers = false);
+    }
   }
 
   @override
@@ -1360,6 +1383,14 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        // WhatsApp / Slack style Mention Overlay
+        MentionSuggestionOverlay(
+          controller: _commentInputController,
+          focusNode: _commentFocusNode,
+          members: _mentionMembers,
+          isLoading: _isLoadingMentionMembers,
+        ),
+
         // Inline Comment Input Box
         Container(
           padding: const EdgeInsets.all(12),
@@ -1441,11 +1472,9 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
         const SizedBox(height: 12),
 
         // Comments List
-        if (_controller.isLoadingComments && comments.isEmpty)
-          const Center(
-              child: Padding(
-                  padding: EdgeInsets.all(24),
-                  child: CircularProgressIndicator()))
+        if ((_controller.isLoadingComments || _controller.isLoading) &&
+            comments.isEmpty)
+          _buildCommentsShimmer(c)
         else if (comments.isEmpty)
           Container(
             padding: const EdgeInsets.symmetric(vertical: 28, horizontal: 20),
@@ -1544,10 +1573,16 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
                       ],
                     ),
                     const SizedBox(height: 10),
-                    Text(
+                    MentionText(
                       comment.body,
                       style: TextStyle(
                           fontSize: 13.5, color: c.textPrimary, height: 1.4),
+                      mentionStyle: TextStyle(
+                        fontSize: 13.5,
+                        color: c.accent,
+                        fontWeight: FontWeight.w700,
+                      ),
+                      selectable: true,
                     ),
                   ],
                 ),
@@ -1555,6 +1590,117 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
             },
           ),
       ],
+    );
+  }
+
+  Widget _buildCommentsShimmer(AppColors c) {
+    return Column(
+      children: List.generate(
+        3,
+        (index) => Container(
+          margin: const EdgeInsets.only(bottom: 10),
+          padding: const EdgeInsets.all(14),
+          decoration: BoxDecoration(
+            color: c.surface,
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(color: c.border),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  AppShimmer(
+                    child: Container(
+                      width: 34,
+                      height: 34,
+                      decoration: BoxDecoration(
+                        color: c.border,
+                        shape: BoxShape.circle,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            AppShimmer(
+                              child: Container(
+                                width: 110,
+                                height: 13,
+                                decoration: BoxDecoration(
+                                  color: c.border,
+                                  borderRadius: BorderRadius.circular(4),
+                                ),
+                              ),
+                            ),
+                            const SizedBox(width: 8),
+                            AppShimmer(
+                              child: Container(
+                                width: 55,
+                                height: 11,
+                                decoration: BoxDecoration(
+                                  color: c.border,
+                                  borderRadius: BorderRadius.circular(4),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 6),
+                        AppShimmer(
+                          child: Container(
+                            width: 65,
+                            height: 10,
+                            decoration: BoxDecoration(
+                              color: c.border,
+                              borderRadius: BorderRadius.circular(4),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 12),
+              Padding(
+                padding: const EdgeInsets.only(left: 44),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    AppShimmer(
+                      child: Container(
+                        width: double.infinity,
+                        height: 12,
+                        decoration: BoxDecoration(
+                          color: c.border,
+                          borderRadius: BorderRadius.circular(4),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    AppShimmer(
+                      child: Container(
+                        width: index.isEven ? 200 : 150,
+                        height: 12,
+                        decoration: BoxDecoration(
+                          color: c.border,
+                          borderRadius: BorderRadius.circular(4),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 

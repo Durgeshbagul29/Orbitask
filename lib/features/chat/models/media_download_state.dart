@@ -18,6 +18,7 @@ enum MediaType {
   image,
   voice,
   document,
+  video,
 }
 
 /// Model capturing current download progress and status for a specific message.

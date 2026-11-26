@@ -26,6 +26,7 @@ class MediaStorageService {
     MediaType.image: 'Images',
     MediaType.voice: 'Voice',
     MediaType.document: 'Documents',
+    MediaType.video: 'Videos',
   };
 
   static final GetStorage _storageBox = GetStorage('OrbiTaskMedia');
@@ -262,6 +263,8 @@ class MediaStorageService {
         return 'webm';
       case MediaType.document:
         return 'pdf';
+      case MediaType.video:
+        return 'mp4';
     }
   }
 
@@ -277,6 +280,17 @@ class MediaStorageService {
 
     final mime = (mimeType ?? '').toLowerCase();
     final name = (fileName ?? '').toLowerCase();
+
+    if (mType == 'video' ||
+        mime.startsWith('video/') ||
+        name.endsWith('.mp4') ||
+        name.endsWith('.mov') ||
+        name.endsWith('.avi') ||
+        name.endsWith('.mkv') ||
+        name.endsWith('.webm') ||
+        name.endsWith('.3gp')) {
+      return MediaType.video;
+    }
 
     if (mime.startsWith('image/') ||
         name.endsWith('.png') ||
@@ -340,6 +354,30 @@ class MediaStorageService {
       return true;
     } catch (e) {
       debugPrint('[MediaStorageService] Error saving to gallery: $e');
+      return false;
+    }
+  }
+
+  /// Saves a video file to the device's native Gallery (album: 'OrbiTask')
+  /// using MediaStore so it immediately appears in the Gallery/Photos app.
+  static Future<bool> saveVideoToGallery(String filePath) async {
+    try {
+      if (!isFileValid(filePath)) return false;
+      final hasAccess = await Gal.hasAccess(toAlbum: true);
+      if (!hasAccess) {
+        final granted = await Gal.requestAccess(toAlbum: true);
+        if (!granted) {
+          debugPrint(
+              '[MediaStorageService] Gallery access permission not granted');
+          return false;
+        }
+      }
+      await Gal.putVideo(filePath, album: 'OrbiTask');
+      debugPrint(
+          '[MediaStorageService] Successfully saved video to Gallery: $filePath');
+      return true;
+    } catch (e) {
+      debugPrint('[MediaStorageService] Error saving video to gallery: $e');
       return false;
     }
   }

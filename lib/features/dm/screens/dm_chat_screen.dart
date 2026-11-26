@@ -3,10 +3,21 @@ import 'package:flutter/material.dart';
 import 'package:sarachat/core/theme/app_theme.dart';
 import 'package:sarachat/core/utils/app_toast.dart';
 import 'package:sarachat/features/settings/screens/user_details_screen.dart';
+import '../../../core/error/app_exception.dart';
+import '../../chat/widgets/attachment_dialog.dart';
+import '../../chat/widgets/create_poll_bottom_sheet.dart';
+import '../../chat/widgets/delete_message_dialog.dart';
+import '../../chat/widgets/edit_message_bar.dart';
+import '../../chat/widgets/emoji_picker_dialog.dart';
+import '../../chat/widgets/voice_recording_widget.dart';
 import '../controllers/dm_chat_controller.dart';
 import '../models/dm_conversation_model.dart';
+import '../models/dm_message_model.dart';
 import '../widgets/dm_message_bubble.dart';
 import '../widgets/dm_shimmer_loader.dart';
+import '../../../shared/models/mention_user.dart';
+import '../../../shared/services/mention_service.dart';
+import '../../../shared/widgets/mention_suggestion_overlay.dart';
 
 /// Production-ready Direct Messages (DM) Chat Screen
 /// Consumes all Direct Message APIs:
@@ -37,6 +48,9 @@ class _DmChatScreenState extends State<DmChatScreen> {
   final FocusNode _focusNode = FocusNode();
   bool _isComposing = false;
   bool _isSearching = false;
+  bool _isRecording = false;
+  List<MentionUser> _mentionMembers = [];
+  bool _isLoadingMentionMembers = false;
 
   @override
   void initState() {
@@ -48,6 +62,22 @@ class _DmChatScreenState extends State<DmChatScreen> {
     _controller.fetchHistory();
     _controller.startPolling();
     _textController.addListener(_onTextChanged);
+    _loadMentionMembers();
+  }
+
+  Future<void> _loadMentionMembers() async {
+    setState(() => _isLoadingMentionMembers = true);
+    try {
+      final members = await MentionService().getDmMentionableUsers();
+      if (mounted) {
+        setState(() {
+          _mentionMembers = members;
+          _isLoadingMentionMembers = false;
+        });
+      }
+    } catch (_) {
+      if (mounted) setState(() => _isLoadingMentionMembers = false);
+    }
   }
 
   @override
@@ -98,283 +128,294 @@ class _DmChatScreenState extends State<DmChatScreen> {
 
   Future<void> _handleSend() async {
     final text = _textController.text.trim();
-    if (text.isEmpty) return;
+    if (text.isEmpty) {
+      AppToast.warning('Blank message cannot be sent');
+      return;
+    }
 
     _textController.clear();
+    setState(() => _isComposing = false);
     final ok = await _controller.sendTextMessage(text);
     if (!ok && mounted) {
       _textController.text = text;
+      setState(() => _isComposing = true);
     }
   }
 
-  Future<void> _pickAndSendFile(String type) async {
+  void _openEmojiDialog() {
+    EmojiPickerDialog.show(
+      context,
+      onEmojiSelected: (emoji) {
+        final text = _textController.text;
+        final selection = _textController.selection;
+        final newText = StringBuffer();
+
+        if (selection.isValid &&
+            selection.baseOffset >= 0 &&
+            selection.extentOffset >= 0) {
+          final start = selection.start;
+          final end = selection.end;
+          newText.write(text.substring(0, start));
+          newText.write(emoji);
+          newText.write(text.substring(end));
+          _textController.text = newText.toString();
+          _textController.selection = TextSelection.collapsed(
+            offset: start + emoji.length,
+          );
+        } else {
+          _textController.text = '$text$emoji';
+          _textController.selection = TextSelection.collapsed(
+            offset: _textController.text.length,
+          );
+        }
+      },
+    );
+  }
+
+  void _openAttachmentDialog() {
+    _focusNode.unfocus();
+    AttachmentDialog.show(
+      context,
+      onImage: _openImagePicker,
+      onVideo: _openVideoPicker,
+      onPoll: _openCreatePoll,
+      onFile: _openFilePicker,
+      onVoice: _openVoiceRecorder,
+    );
+  }
+
+  /// Opens the video picker and uploads the selected video (.mp4) via the image attachment API.
+  Future<void> _openVideoPicker() async {
     try {
-      final res = await FilePicker.pickFiles(
-        type: type == 'image' ? FileType.image : FileType.any,
-      );
+      final res = await FilePicker.pickFiles(type: FileType.video);
       if (res.isEmpty) return;
       final file = res.first;
-      if (file.path == null) return;
+      if (file.path == null) {
+        AppToast.error('Could not access video path');
+        return;
+      }
 
-      AppToast.info('Uploading ${file.name}...');
-      await _controller.sendAttachment(
-        file.path!,
-        type,
-        body: file.name,
-      );
-    } catch (e) {
-      AppToast.error('Failed to pick file: $e');
-    }
-  }
-
-  void _showAttachmentOptions() {
-    final c = context.colors;
-
-    showModalBottomSheet(
-      context: context,
-      backgroundColor: Colors.transparent,
-      builder: (sheetCtx) => Container(
-        padding: const EdgeInsets.fromLTRB(20, 14, 20, 24),
-        decoration: BoxDecoration(
-          color: c.surface,
-          borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
-        ),
-        child: SafeArea(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Container(
-                width: 36,
-                height: 4,
-                decoration: BoxDecoration(
-                  color: c.border,
-                  borderRadius: BorderRadius.circular(2),
-                ),
-              ),
-              const SizedBox(height: 18),
-              Text(
-                'Share Attachment',
-                style: TextStyle(
-                  fontFamily: 'Sora',
-                  fontWeight: FontWeight.w700,
-                  fontSize: 16,
-                  color: c.textPrimary,
-                ),
-              ),
-              const SizedBox(height: 18),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+      // Show sending video progress overlay to prevent premature back navigation
+      if (!mounted) return;
+      showDialog(
+        context: context,
+        barrierDismissible: false,
+        builder: (ctx) => PopScope(
+          canPop: false,
+          child: AlertDialog(
+            backgroundColor: Theme.of(context).cardColor,
+            shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(16)),
+            content: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 8),
+              child: Row(
                 children: [
-                  _buildAttachOption(
-                    icon: Icons.image_rounded,
-                    color: const Color(0xFF3B82F6),
-                    label: 'Photo',
-                    onTap: () {
-                      Navigator.pop(sheetCtx);
-                      _pickAndSendFile('image');
-                    },
+                  const SizedBox(
+                    width: 32,
+                    height: 32,
+                    child: CircularProgressIndicator(
+                      strokeWidth: 3,
+                      color: Color(0xFF00A884),
+                    ),
                   ),
-                  _buildAttachOption(
-                    icon: Icons.insert_drive_file_rounded,
-                    color: const Color(0xFF10B981),
-                    label: 'Document',
-                    onTap: () {
-                      Navigator.pop(sheetCtx);
-                      _pickAndSendFile('file');
-                    },
-                  ),
-                  _buildAttachOption(
-                    icon: Icons.poll_rounded,
-                    color: const Color(0xFF8B5CF6),
-                    label: 'Quick Poll',
-                    onTap: () {
-                      Navigator.pop(sheetCtx);
-                      _showCreatePollDialog();
-                    },
-                  ),
-                  _buildAttachOption(
-                    icon: Icons.mic_rounded,
-                    color: const Color(0xFFF59E0B),
-                    label: 'Voice Note',
-                    onTap: () {
-                      Navigator.pop(sheetCtx);
-                      _controller.sendTextMessage('🎤 Voice audio note');
-                    },
+                  const SizedBox(width: 18),
+                  Expanded(
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Text(
+                          'Sending video...',
+                          style: TextStyle(
+                            fontWeight: FontWeight.w600,
+                            fontSize: 15,
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          file.name,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            fontSize: 12,
+                            color: Colors.grey,
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ],
               ),
-            ],
+            ),
           ),
         ),
-      ),
-    );
+      );
+
+      final success = await _controller.sendAttachment(
+        file.path!,
+        'image',
+        body: file.name,
+        mimeType: 'video/mp4',
+      );
+
+      if (mounted) {
+        Navigator.of(context, rootNavigator: true).pop();
+      }
+
+      if (!mounted) return;
+      if (success) {
+        AppToast.success('Video sent successfully');
+      } else {
+        AppToast.error(_controller.errorMessage ?? 'Failed to send video');
+      }
+    } catch (e) {
+      if (mounted) {
+        Navigator.of(context, rootNavigator: true).maybePop();
+      }
+      AppToast.error('Video picker error: $e');
+    }
   }
 
-  Widget _buildAttachOption({
-    required IconData icon,
-    required Color color,
-    required String label,
-    required VoidCallback onTap,
-  }) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Column(
-        children: [
-          Container(
-            width: 52,
-            height: 52,
-            decoration: BoxDecoration(
-              color: color.withValues(alpha: 0.12),
-              shape: BoxShape.circle,
-            ),
-            child: Icon(icon, color: color, size: 24),
-          ),
-          const SizedBox(height: 8),
-          Text(
-            label,
-            style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
-          ),
-        ],
-      ),
-    );
+  /// Opens the gallery/image picker and uploads the selected photo.
+  Future<void> _openImagePicker() async {
+    try {
+      final res = await FilePicker.pickFiles(type: FileType.image);
+      if (res.isEmpty) return;
+      final file = res.first;
+      if (file.path == null) {
+        AppToast.error('Could not access image path');
+        return;
+      }
+
+      AppToast.info('Uploading ${file.name}...');
+      final success = await _controller.sendAttachment(
+        file.path!,
+        'image',
+        body: file.name,
+      );
+      if (!mounted) return;
+      if (success) {
+        AppToast.success('Image sent successfully');
+      } else {
+        AppToast.error(_controller.errorMessage ?? 'Failed to send image');
+      }
+    } catch (e) {
+      AppToast.error('Image picker error: $e');
+    }
   }
 
-  void _showCreatePollDialog() {
-    final qCtrl = TextEditingController();
-    final opt1Ctrl = TextEditingController();
-    final opt2Ctrl = TextEditingController();
-    final c = context.colors;
+  /// Opens the file picker and uploads the selected file.
+  Future<void> _openFilePicker() async {
+    try {
+      final res = await FilePicker.pickFiles(type: FileType.any);
+      if (res.isEmpty) return;
+      final file = res.first;
+      if (file.path == null) {
+        AppToast.error('Could not access file path');
+        return;
+      }
 
-    showDialog(
+      AppToast.info('Uploading ${file.name}...');
+      final success = await _controller.sendAttachment(
+        file.path!,
+        'file',
+        body: file.name,
+      );
+      if (!mounted) return;
+      if (success) {
+        AppToast.success('File sent successfully');
+      } else {
+        AppToast.error(_controller.errorMessage ?? 'Failed to send file');
+      }
+    } catch (e) {
+      AppToast.error('File picker error: $e');
+    }
+  }
+
+  /// Opens the Quick Poll creation sheet (matching Project Chat UI).
+  void _openCreatePoll() {
+    showModalBottomSheet(
       context: context,
-      builder: (dialogCtx) => AlertDialog(
-        backgroundColor: c.surface,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        title: Row(
-          children: [
-            Container(
-              padding: const EdgeInsets.all(6),
-              decoration: BoxDecoration(
-                color: const Color(0xFF8B5CF6).withValues(alpha: 0.12),
-                borderRadius: BorderRadius.circular(8),
-              ),
-              child: const Icon(Icons.poll_rounded,
-                  color: Color(0xFF8B5CF6), size: 20),
-            ),
-            const SizedBox(width: 10),
-            const Text('Send Quick Poll',
-                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
-          ],
-        ),
-        content: SingleChildScrollView(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              TextField(
-                controller: qCtrl,
-                decoration: const InputDecoration(
-                    labelText: 'Question / Topic',
-                    hintText: 'e.g. Lunch today?'),
-              ),
-              const SizedBox(height: 12),
-              TextField(
-                controller: opt1Ctrl,
-                decoration: const InputDecoration(
-                    labelText: 'Option 1', hintText: 'e.g. Italian 🍕'),
-              ),
-              const SizedBox(height: 8),
-              TextField(
-                controller: opt2Ctrl,
-                decoration: const InputDecoration(
-                    labelText: 'Option 2', hintText: 'e.g. Mexican 🌮'),
-              ),
-            ],
-          ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(dialogCtx),
-            child: const Text('Cancel'),
-          ),
-          ElevatedButton(
-            onPressed: () {
-              final q = qCtrl.text.trim();
-              final o1 = opt1Ctrl.text.trim();
-              final o2 = opt2Ctrl.text.trim();
-              if (q.isNotEmpty && o1.isNotEmpty && o2.isNotEmpty) {
-                Navigator.pop(dialogCtx);
-                _controller.sendPoll(q, [o1, o2]);
-              } else {
-                AppToast.error('Please enter question and both options');
-              }
-            },
-            style: ElevatedButton.styleFrom(
-                backgroundColor: c.accent, foregroundColor: Colors.white),
-            child: const Text('Send Poll'),
-          ),
-        ],
+      backgroundColor: Colors.transparent,
+      isScrollControlled: true,
+      builder: (_) => CreatePollBottomSheet(
+        onSend: (question, options) async {
+          final success = await _controller.sendPoll(question, options);
+          if (!success && mounted) {
+            AppToast.error(_controller.errorMessage ?? 'Failed to send poll');
+          }
+        },
       ),
     );
   }
 
-  void _confirmDeleteMessage(int messageId) {
-    final c = context.colors;
+  /// Switches UI into voice-recording mode.
+  void _openVoiceRecorder() {
+    setState(() => _isRecording = true);
+  }
 
-    showDialog(
-      context: context,
-      builder: (dialogCtx) => AlertDialog(
-        backgroundColor: c.surface,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        title: Row(
-          children: [
-            Container(
-              padding: const EdgeInsets.all(6),
-              decoration: BoxDecoration(
-                color: c.dangerSoft,
-                borderRadius: BorderRadius.circular(8),
-              ),
-              child:
-                  Icon(Icons.delete_outline_rounded, color: c.danger, size: 20),
-            ),
-            const SizedBox(width: 10),
-            Text(
-              'Delete Message?',
-              style: TextStyle(
-                color: c.textPrimary,
-                fontFamily: 'Sora',
-                fontWeight: FontWeight.w700,
-                fontSize: 16,
-              ),
-            ),
-          ],
-        ),
-        content: Text(
-          'Are you sure you want to permanently delete this direct message? This action cannot be undone.',
-          style: TextStyle(color: c.textMuted, fontSize: 13, height: 1.4),
-        ),
-        actionsPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(dialogCtx),
-            child: Text('Cancel',
-                style:
-                    TextStyle(color: c.textMuted, fontWeight: FontWeight.w600)),
-          ),
-          ElevatedButton(
-            onPressed: () {
-              Navigator.pop(dialogCtx);
-              _controller.deleteMessage(messageId);
-            },
-            style: ElevatedButton.styleFrom(
-              backgroundColor: c.danger,
-              foregroundColor: Colors.white,
-              shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(8)),
-            ),
-            child: const Text('Delete'),
-          ),
-        ],
-      ),
+  /// Called when the voice recording widget has a recorded file ready to send.
+  Future<void> _handleVoiceReady(String filePath, String duration) async {
+    setState(() => _isRecording = false);
+    final success = await _controller.sendVoiceNote(filePath, duration);
+    if (!success && mounted) {
+      AppToast.error(_controller.errorMessage ?? 'Failed to send voice note');
+    }
+  }
+
+  void _handleStartEdit(DmMessageModel message) {
+    _controller.startEditing(message);
+    _textController.text = message.body;
+    _textController.selection = TextSelection.fromPosition(
+      TextPosition(offset: message.body.length),
+    );
+    _focusNode.requestFocus();
+  }
+
+  void _handleCancelEdit() {
+    _controller.cancelEditing();
+    _textController.clear();
+  }
+
+  Future<void> _handleUpdateMessage() async {
+    final editingMsg = _controller.editingMessage;
+    if (editingMsg == null) return;
+
+    final text = _textController.text.trim();
+    if (text.isEmpty) {
+      AppToast.error('Message cannot be empty');
+      return;
+    }
+
+    if (text == editingMsg.body.trim()) {
+      AppToast.info('Message content unchanged');
+      _handleCancelEdit();
+      return;
+    }
+
+    final success = await _controller.updateMessage(editingMsg.id, text);
+    if (success) {
+      _textController.clear();
+      AppToast.success('Message updated');
+    } else if (mounted) {
+      AppToast.error(_controller.errorMessage ?? 'Failed to update message');
+    }
+  }
+
+  Future<void> _handleReact(DmMessageModel message, String emoji) async {
+    try {
+      await _controller.reactMessage(message.id, emoji);
+    } on AppException catch (e) {
+      AppToast.error(e.message);
+    } catch (e) {
+      AppToast.error('Could not update reaction: $e');
+    }
+  }
+
+  Future<void> _confirmDeleteMessage(int messageId) async {
+    await DeleteMessageDialog.show(
+      context,
+      onConfirmDelete: () => _controller.deleteMessage(messageId),
     );
   }
 
@@ -611,6 +652,24 @@ class _DmChatScreenState extends State<DmChatScreen> {
                 child: _buildMessagesArea(c, partnerName),
               ),
 
+              // Edit Message Banner (when editing an existing message)
+              if (!_isSearching &&
+                  _controller.isEditingMessage &&
+                  _controller.editingMessage != null)
+                EditMessageBar(
+                  messageText: _controller.editingMessage!.body,
+                  onCancel: _handleCancelEdit,
+                ),
+
+              // Mention Suggestion Popup (WhatsApp style)
+              if (!_isSearching)
+                MentionSuggestionOverlay(
+                  controller: _textController,
+                  focusNode: _focusNode,
+                  members: _mentionMembers,
+                  isLoading: _isLoadingMentionMembers,
+                ),
+
               // Bottom Chat Input Bar (hidden during active search)
               if (!_isSearching) _buildInputBar(c),
             ],
@@ -632,16 +691,21 @@ class _DmChatScreenState extends State<DmChatScreen> {
       }
       if (_controller.searchResults.isEmpty) {
         return Center(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Icon(Icons.search_off_rounded, size: 40, color: c.textMuted),
-              const SizedBox(height: 10),
-              Text(
-                'No messages found for "${_controller.searchHistoryQuery}"',
-                style: TextStyle(fontSize: 14, color: c.textMuted),
-              ),
-            ],
+          child: SingleChildScrollView(
+            physics: const BouncingScrollPhysics(),
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(Icons.search_off_rounded, size: 40, color: c.textMuted),
+                const SizedBox(height: 10),
+                Text(
+                  'No messages found for "${_controller.searchHistoryQuery}"',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(fontSize: 14, color: c.textMuted),
+                ),
+              ],
+            ),
           ),
         );
       }
@@ -656,6 +720,8 @@ class _DmChatScreenState extends State<DmChatScreen> {
           return DmMessageBubble(
             message: msg,
             isMe: isMe,
+            onEdit: () => _handleStartEdit(msg),
+            onReact: (emoji) => _handleReact(msg, emoji),
             onDelete: () => _confirmDeleteMessage(msg.id),
             onVotePoll: (optIndex) => _controller.votePoll(msg.id, optIndex),
           );
@@ -665,7 +731,8 @@ class _DmChatScreenState extends State<DmChatScreen> {
 
     if (_controller.errorMessage != null && _controller.messages.isEmpty) {
       return Center(
-        child: Padding(
+        child: SingleChildScrollView(
+          physics: const BouncingScrollPhysics(),
           padding: const EdgeInsets.all(24),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
@@ -703,10 +770,12 @@ class _DmChatScreenState extends State<DmChatScreen> {
 
     if (_controller.messages.isEmpty) {
       return Center(
-        child: Padding(
-          padding: const EdgeInsets.all(32),
+        child: SingleChildScrollView(
+          physics: const BouncingScrollPhysics(),
+          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
+            mainAxisSize: MainAxisSize.min,
             children: [
               Container(
                 width: 68,
@@ -751,6 +820,8 @@ class _DmChatScreenState extends State<DmChatScreen> {
         return DmMessageBubble(
           message: msg,
           isMe: isMe,
+          onEdit: () => _handleStartEdit(msg),
+          onReact: (emoji) => _handleReact(msg, emoji),
           onDelete: () => _confirmDeleteMessage(msg.id),
           onVotePoll: (optIndex) => _controller.votePoll(msg.id, optIndex),
         );
@@ -759,65 +830,135 @@ class _DmChatScreenState extends State<DmChatScreen> {
   }
 
   Widget _buildInputBar(AppColors c) {
+    if (_isRecording) {
+      return VoiceRecordingWidget(
+        onCancel: () => setState(() => _isRecording = false),
+        onSend: _handleVoiceReady,
+      );
+    }
+
     return Container(
       decoration: BoxDecoration(
         color: c.surface,
         border: Border(top: BorderSide(color: c.border.withValues(alpha: 0.6))),
       ),
       padding: EdgeInsets.fromLTRB(
-        10,
         8,
-        10,
+        6,
+        8,
         8 + MediaQuery.paddingOf(context).bottom,
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.end,
         children: [
-          // Attachment Button (+)
-          IconButton(
-            icon: Icon(Icons.add_circle_outline_rounded,
-                color: c.accent, size: 26),
-            tooltip: 'Add attachment',
-            onPressed: _showAttachmentOptions,
-          ),
-
-          // Text Field
+          // WhatsApp Style Text Input Box Capsule
           Expanded(
             child: Container(
-              margin: const EdgeInsets.symmetric(horizontal: 4),
               decoration: BoxDecoration(
                 color: c.pageBg,
-                borderRadius: BorderRadius.circular(22),
+                borderRadius: BorderRadius.circular(24),
                 border: Border.all(color: c.border.withValues(alpha: 0.7)),
               ),
-              child: TextField(
-                controller: _textController,
-                focusNode: _focusNode,
-                maxLines: 5,
-                minLines: 1,
-                textCapitalization: TextCapitalization.sentences,
-                style: TextStyle(fontSize: 14, color: c.textPrimary),
-                decoration: InputDecoration(
-                  hintText: 'Type a message...',
-                  hintStyle: TextStyle(color: c.textMuted, fontSize: 13.5),
-                  contentPadding:
-                      const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-                  border: InputBorder.none,
-                  isDense: true,
-                ),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  // Emoji Picker Button
+                  IconButton(
+                    icon: Icon(
+                      Icons.emoji_emotions_outlined,
+                      color: c.textMuted,
+                      size: 22,
+                    ),
+                    tooltip: 'Emoji',
+                    onPressed: _openEmojiDialog,
+                  ),
+
+                  // Text Field
+                  Expanded(
+                    child: TextField(
+                      controller: _textController,
+                      focusNode: _focusNode,
+                      maxLines: 5,
+                      minLines: 1,
+                      keyboardType: TextInputType.multiline,
+                      textInputAction: TextInputAction.newline,
+                      textCapitalization: TextCapitalization.sentences,
+                      style: TextStyle(fontSize: 14.5, color: c.textPrimary),
+                      decoration: InputDecoration(
+                        hintText: 'Type a message...',
+                        hintStyle:
+                            TextStyle(color: c.textMuted, fontSize: 14),
+                        border: InputBorder.none,
+                        enabledBorder: InputBorder.none,
+                        focusedBorder: InputBorder.none,
+                        errorBorder: InputBorder.none,
+                        disabledBorder: InputBorder.none,
+                        focusedErrorBorder: InputBorder.none,
+                        contentPadding:
+                            const EdgeInsets.symmetric(vertical: 10),
+                        isDense: true,
+                      ),
+                    ),
+                  ),
+
+                  // Attachment Button
+                  IconButton(
+                    icon: Icon(
+                      Icons.attach_file_rounded,
+                      color: c.textMuted,
+                      size: 22,
+                    ),
+                    tooltip: 'Share attachment',
+                    onPressed: _openAttachmentDialog,
+                  ),
+                ],
               ),
             ),
           ),
+          const SizedBox(width: 6),
 
-          // Send / Mic Button
-          IconButton(
-            icon: Icon(
-              _isComposing ? Icons.send_rounded : Icons.mic_rounded,
-              color: c.accent,
-              size: 24,
+          // Action Button (Send when typing, Mic when empty, Checkmark when editing)
+          Container(
+            width: 44,
+            height: 44,
+            decoration: BoxDecoration(
+              color: _controller.isEditingMessage
+                  ? const Color(0xFFF59E0B) // Amber for Edit Save
+                  : c.accent,
+              shape: BoxShape.circle,
             ),
-            tooltip: _isComposing ? 'Send message' : 'Voice message',
-            onPressed: _isComposing ? _handleSend : _showAttachmentOptions,
+            child: (_controller.isSending || _controller.isUpdatingMessage)
+                ? const Center(
+                    child: SizedBox(
+                      width: 18,
+                      height: 18,
+                      child: CircularProgressIndicator(
+                        strokeWidth: 2,
+                        color: Colors.white,
+                      ),
+                    ),
+                  )
+                : IconButton(
+                    icon: Icon(
+                      _controller.isEditingMessage
+                          ? Icons.check_rounded
+                          : (_isComposing
+                              ? Icons.send_rounded
+                              : Icons.mic_rounded),
+                      color: Colors.white,
+                      size: 20,
+                    ),
+                    tooltip: _controller.isEditingMessage
+                        ? 'Update message'
+                        : (_isComposing
+                            ? 'Send message'
+                            : 'Record voice note'),
+                    onPressed: _controller.isEditingMessage
+                        ? _handleUpdateMessage
+                        : (_isComposing
+                            ? _handleSend
+                            : _openVoiceRecorder),
+                  ),
           ),
         ],
       ),

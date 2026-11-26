@@ -11,6 +11,7 @@ import 'package:sarachat/core/theme/app_theme.dart';
 /// - Dismissible by tapping outside the card
 class AttachmentDialog extends StatelessWidget {
   final VoidCallback? onImage;
+  final VoidCallback? onVideo;
   final VoidCallback? onPoll;
   final VoidCallback? onFile;
   final VoidCallback? onVoice;
@@ -18,6 +19,7 @@ class AttachmentDialog extends StatelessWidget {
   const AttachmentDialog({
     super.key,
     this.onImage,
+    this.onVideo,
     this.onPoll,
     this.onFile,
     this.onVoice,
@@ -27,6 +29,7 @@ class AttachmentDialog extends StatelessWidget {
   static Future<void> show(
     BuildContext context, {
     VoidCallback? onImage,
+    VoidCallback? onVideo,
     VoidCallback? onPoll,
     VoidCallback? onFile,
     VoidCallback? onVoice,
@@ -55,6 +58,7 @@ class AttachmentDialog extends StatelessWidget {
               color: Colors.transparent,
               child: AttachmentDialog(
                 onImage: onImage,
+                onVideo: onVideo,
                 onPoll: onPoll,
                 onFile: onFile,
                 onVoice: onVoice,
@@ -139,6 +143,19 @@ class AttachmentDialog extends StatelessWidget {
             },
           ),
           _WhatsAppAttachItem(
+            icon: Icons.videocam_rounded,
+            label: 'Video',
+            gradient: const LinearGradient(
+              colors: [Color(0xFFE11D48), Color(0xFFBE123C)],
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+            ),
+            onTap: () {
+              Navigator.pop(context);
+              onVideo?.call();
+            },
+          ),
+          _WhatsAppAttachItem(
             icon: Icons.headset_rounded,
             label: 'Audio',
             gradient: const LinearGradient(
@@ -201,22 +218,22 @@ class _WhatsAppAttachItem extends StatelessWidget {
             children: [
               // WhatsApp circular gradient icon button
               Container(
-                width: 54,
-                height: 54,
+                width: 48,
+                height: 48,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   gradient: gradient,
                   boxShadow: [
                     BoxShadow(
                       color: gradient.colors.first.withAlpha(75),
-                      blurRadius: 10,
-                      offset: const Offset(0, 4),
+                      blurRadius: 8,
+                      offset: const Offset(0, 3),
                     ),
                   ],
                 ),
-                child: Icon(icon, color: Colors.white, size: 26),
+                child: Icon(icon, color: Colors.white, size: 24),
               ),
-              const SizedBox(height: 8),
+              const SizedBox(height: 6),
               // WhatsApp clean label beneath icon
               Text(
                 label,
@@ -224,7 +241,7 @@ class _WhatsAppAttachItem extends StatelessWidget {
                 overflow: TextOverflow.ellipsis,
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  fontSize: 12,
+                  fontSize: 11,
                   fontWeight: FontWeight.w600,
                   color: c.isDark
                       ? const Color(0xFF94A3B8)

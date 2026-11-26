@@ -9,6 +9,7 @@ import 'package:sarachat/features/chat/widgets/create_poll_bottom_sheet.dart';
 import 'package:sarachat/features/chat/widgets/voice_message_widget.dart';
 import 'package:sarachat/features/chat/widgets/voice_recording_widget.dart';
 import 'package:sarachat/features/chat/widgets/image_message_widget.dart';
+import 'package:sarachat/features/chat/widgets/video_message_widget.dart';
 import 'package:sarachat/features/chat/widgets/document_message_widget.dart';
 import 'package:sarachat/features/chat/widgets/attachment_dialog.dart';
 import 'package:sarachat/features/chat/widgets/delete_message_dialog.dart';
@@ -21,6 +22,10 @@ import 'package:sarachat/core/storage/session_manager.dart';
 import 'package:sarachat/shared/widgets/shimmer_loading.dart';
 import 'package:sarachat/core/utils/app_toast.dart';
 import 'package:sarachat/features/projects/project_details/screens/project_details_screen.dart';
+import '../../../shared/models/mention_user.dart';
+import '../../../shared/services/mention_service.dart';
+import '../../../shared/widgets/mention_suggestion_overlay.dart';
+import '../../../shared/widgets/mention_text.dart';
 
 /// Production-grade WhatsApp-style Project Chat Screen powered by live messages API
 class ChatScreen extends StatefulWidget {
@@ -48,6 +53,8 @@ class _ChatScreenState extends State<ChatScreen> {
   final FocusNode _focusNode = FocusNode();
   bool _isComposing = false;
   bool _isRecording = false;
+  List<MentionUser> _mentionMembers = [];
+  bool _isLoadingMentionMembers = false;
 
   @override
   void initState() {
@@ -63,6 +70,23 @@ class _ChatScreenState extends State<ChatScreen> {
 
     _scrollController.addListener(_onScroll);
     _textController.addListener(_onTextChanged);
+    _loadMentionMembers();
+  }
+
+  Future<void> _loadMentionMembers() async {
+    setState(() => _isLoadingMentionMembers = true);
+    try {
+      final members =
+          await MentionService().getProjectMentionableUsers(_projectId);
+      if (mounted) {
+        setState(() {
+          _mentionMembers = members;
+          _isLoadingMentionMembers = false;
+        });
+      }
+    } catch (_) {
+      if (mounted) setState(() => _isLoadingMentionMembers = false);
+    }
   }
 
   @override
@@ -134,8 +158,11 @@ class _ChatScreenState extends State<ChatScreen> {
   }
 
   void _handleSendMessage() async {
-    final text = _textController.text;
-    if (text.trim().isEmpty) return;
+    final text = _textController.text.trim();
+    if (text.isEmpty) {
+      AppToast.warning('Blank message cannot be sent');
+      return;
+    }
 
     _textController.clear();
     final success = await _controller.sendMessage(text);
@@ -157,37 +184,212 @@ class _ChatScreenState extends State<ChatScreen> {
     AttachmentDialog.show(
       context,
       onImage: _openImagePicker,
+      onVideo: _openVideoPicker,
       onPoll: _openCreatePoll,
       onFile: _openFilePicker,
       onVoice: _openVoiceRecorder,
     );
   }
 
-  /// Opens the gallery/image picker and uploads the selected photo.
+  /// Opens the video picker and uploads the selected video (.mp4).
+  Future<void> _openVideoPicker() async {
+    try {
+      final files = await FilePicker.pickFiles(
+        type: FileType.video,
+      );
+      if (files.isEmpty) return;
+      final file = files.first;
+      if (file.path == null) {
+        AppToast.error('Could not access video path');
+        return;
+      }
+
+      // Show sending video progress overlay to prevent premature back navigation
+      if (!mounted) return;
+      showDialog(
+        context: context,
+        barrierDismissible: false,
+        builder: (ctx) => PopScope(
+          canPop: false,
+          child: AlertDialog(
+            backgroundColor: Theme.of(context).cardColor,
+            shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(16)),
+            content: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 8),
+              child: Row(
+                children: [
+                  const SizedBox(
+                    width: 32,
+                    height: 32,
+                    child: CircularProgressIndicator(
+                      strokeWidth: 3,
+                      color: Color(0xFF00A884),
+                    ),
+                  ),
+                  const SizedBox(width: 18),
+                  Expanded(
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Text(
+                          'Sending video...',
+                          style: TextStyle(
+                            fontWeight: FontWeight.w600,
+                            fontSize: 15,
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          file.name,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            fontSize: 12,
+                            color: Colors.grey,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+
+      final success = await _controller.sendFileAttachment(
+        file.path!,
+        mimeType: file.extension != null
+            ? _mimeFromExtension(file.extension!)
+            : 'video/mp4',
+        body: file.name,
+        type: 'file',
+      );
+
+      if (mounted) {
+        Navigator.of(context, rootNavigator: true).pop();
+      }
+
+      if (!mounted) return;
+      if (success) {
+        AppToast.success('Video sent successfully');
+        if (_scrollController.hasClients) {
+          _scrollController.animateTo(0.0,
+              duration: const Duration(milliseconds: 250),
+              curve: Curves.easeOut);
+        }
+      } else {
+        AppToast.error(_controller.errorMessage ?? 'Failed to send video');
+      }
+    } catch (e) {
+      if (mounted) {
+        Navigator.of(context, rootNavigator: true).maybePop();
+      }
+      AppToast.error('Video picker error: ${e.toString()}');
+    }
+  }
+
+  /// Opens the gallery/image picker and uploads the selected photo(s).
   Future<void> _openImagePicker() async {
     try {
       final files = await FilePicker.pickFiles(
         type: FileType.image,
       );
       if (files.isEmpty) return;
-      final file = files.first;
-      if (file.path == null) {
-        AppToast.error('Could not access image path');
+
+      final validPaths = files.map((f) => f.path).whereType<String>().toList();
+      if (validPaths.isEmpty) {
+        AppToast.error('Could not access selected image path(s)');
         return;
       }
-      final success = await _controller.sendFileAttachment(
-        file.path!,
-        mimeType: file.extension != null
-            ? _mimeFromExtension(file.extension!)
-            : 'image/jpeg',
+
+      // Show sending image(s) progress overlay to prevent premature back navigation (same as video upload)
+      if (!mounted) return;
+      showDialog(
+        context: context,
+        barrierDismissible: false,
+        builder: (ctx) => PopScope(
+          canPop: false,
+          child: AlertDialog(
+            backgroundColor: Theme.of(context).cardColor,
+            shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(16)),
+            content: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 8),
+              child: Row(
+                children: [
+                  const SizedBox(
+                    width: 32,
+                    height: 32,
+                    child: CircularProgressIndicator(
+                      strokeWidth: 3,
+                      color: Color(0xFF00A884),
+                    ),
+                  ),
+                  const SizedBox(width: 18),
+                  Expanded(
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          validPaths.length > 1
+                              ? 'Sending ${validPaths.length} images...'
+                              : 'Sending image...',
+                          style: const TextStyle(
+                            fontWeight: FontWeight.w600,
+                            fontSize: 15,
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          validPaths.length > 1
+                              ? files.map((f) => f.name).take(2).join(', ') +
+                                  (files.length > 2 ? '...' : '')
+                              : files.first.name,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            fontSize: 12,
+                            color: Colors.grey,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
       );
-      if (!success && mounted) {
+
+      final success = await _controller.sendMultipleImages(validPaths);
+
+      if (mounted) {
+        Navigator.of(context, rootNavigator: true).pop();
+      }
+
+      if (!mounted) return;
+      if (success) {
+        AppToast.success(validPaths.length > 1
+            ? '${validPaths.length} images sent successfully'
+            : 'Image sent successfully');
+        if (_scrollController.hasClients) {
+          _scrollController.animateTo(0.0,
+              duration: const Duration(milliseconds: 250),
+              curve: Curves.easeOut);
+        }
+      } else {
         AppToast.error(_controller.errorMessage ?? 'Failed to send image');
-      } else if (success && _scrollController.hasClients) {
-        _scrollController.animateTo(0.0,
-            duration: const Duration(milliseconds: 250), curve: Curves.easeOut);
       }
     } catch (e) {
+      if (mounted) {
+        Navigator.of(context, rootNavigator: true).maybePop();
+      }
       AppToast.error('Image picker error: ${e.toString()}');
     }
   }
@@ -242,18 +444,88 @@ class _ChatScreenState extends State<ChatScreen> {
         AppToast.error('Could not access file path');
         return;
       }
+
+      // Show sending file progress overlay
+      if (!mounted) return;
+      showDialog(
+        context: context,
+        barrierDismissible: false,
+        builder: (ctx) => PopScope(
+          canPop: false,
+          child: AlertDialog(
+            backgroundColor: Theme.of(context).cardColor,
+            shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(16)),
+            content: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 8),
+              child: Row(
+                children: [
+                  const SizedBox(
+                    width: 32,
+                    height: 32,
+                    child: CircularProgressIndicator(
+                      strokeWidth: 3,
+                      color: Color(0xFF00A884),
+                    ),
+                  ),
+                  const SizedBox(width: 18),
+                  Expanded(
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Text(
+                          'Sending file...',
+                          style: TextStyle(
+                            fontWeight: FontWeight.w600,
+                            fontSize: 15,
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          file.name,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            fontSize: 12,
+                            color: Colors.grey,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+
       final success = await _controller.sendFileAttachment(
         file.path!,
         mimeType:
             file.extension != null ? _mimeFromExtension(file.extension!) : null,
       );
-      if (!success && mounted) {
+
+      if (mounted) {
+        Navigator.of(context, rootNavigator: true).pop();
+      }
+
+      if (!mounted) return;
+      if (success) {
+        AppToast.success('File sent successfully');
+        if (_scrollController.hasClients) {
+          _scrollController.animateTo(0.0,
+              duration: const Duration(milliseconds: 250),
+              curve: Curves.easeOut);
+        }
+      } else {
         AppToast.error(_controller.errorMessage ?? 'Failed to send file');
-      } else if (success && _scrollController.hasClients) {
-        _scrollController.animateTo(0.0,
-            duration: const Duration(milliseconds: 250), curve: Curves.easeOut);
       }
     } catch (e) {
+      if (mounted) {
+        Navigator.of(context, rootNavigator: true).maybePop();
+      }
       AppToast.error('File picker error: ${e.toString()}');
     }
   }
@@ -520,6 +792,14 @@ class _ChatScreenState extends State<ChatScreen> {
             )
           else if (_controller.replyingTo != null)
             _buildReplyingBanner(c, _controller.replyingTo!),
+
+          // Mention Suggestion Popup (WhatsApp style)
+          MentionSuggestionOverlay(
+            controller: _textController,
+            focusNode: _focusNode,
+            members: _mentionMembers,
+            isLoading: _isLoadingMentionMembers,
+          ),
 
           // Composer Bar
           _buildComposer(c),
@@ -911,6 +1191,11 @@ class _ChatScreenState extends State<ChatScreen> {
                           ),
                         ],
                       )
+                    else if (message.isVideo)
+                      VideoMessageWidget.fromProject(
+                        message: message,
+                        isMe: isMe,
+                      )
                     else if (message.type == 'voice' ||
                         message.type == 'audio' ||
                         (message.attachment != null &&
@@ -919,10 +1204,7 @@ class _ChatScreenState extends State<ChatScreen> {
                         message: message,
                         isMe: isMe,
                       )
-                    else if (message.type == 'image' ||
-                        (message.attachment != null &&
-                            (message.attachment!.isImage) &&
-                            message.type != 'poll'))
+                    else if (message.isImage && message.type != 'poll')
                       ImageMessageWidget(
                         message: message,
                         isMe: isMe,
@@ -942,13 +1224,19 @@ class _ChatScreenState extends State<ChatScreen> {
                             _controller.votePoll(message.id, optIdx),
                       )
                     else
-                      Text(
+                      MentionText(
                         message.body,
                         style: TextStyle(
                           fontSize: 14.5,
                           height: 1.35,
                           color: textColor,
                         ),
+                        mentionStyle: TextStyle(
+                          fontSize: 14.5,
+                          color: isMe ? Colors.white : c.accent,
+                          fontWeight: FontWeight.w700,
+                        ),
+                        selectable: true,
                       ),
 
                     const SizedBox(height: 3),
