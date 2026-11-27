@@ -32,7 +32,8 @@ class CreateEditRoleCloneSelector extends StatelessWidget {
         ),
         const SizedBox(height: 6),
         DropdownButtonFormField<RoleModel?>(
-          value: selectedClonedRole,
+          key: ValueKey(selectedClonedRole?.id),
+          initialValue: selectedClonedRole,
           isExpanded: true,
           decoration: InputDecoration(
             hintText: 'Select a role to clone...',

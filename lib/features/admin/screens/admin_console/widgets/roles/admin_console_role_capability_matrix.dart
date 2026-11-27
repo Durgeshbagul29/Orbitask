@@ -259,7 +259,7 @@ class _AdminConsoleRoleCapabilityMatrixState extends State<AdminConsoleRoleCapab
                       const SizedBox(width: 12),
                       Switch(
                         value: isGranted,
-                        activeColor: role.badgeColor,
+                        activeThumbColor: role.badgeColor,
                         onChanged: isSuperAdmin
                             ? null
                             : (val) => widget.onTogglePermission(role, perm, val),

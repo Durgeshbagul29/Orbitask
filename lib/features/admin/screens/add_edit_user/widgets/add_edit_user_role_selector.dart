@@ -99,7 +99,8 @@ class AddEditUserRoleSelector extends StatelessWidget {
           ),
           const SizedBox(height: 6),
           DropdownButtonFormField<String?>(
-            value: isUsingCustomRole ? customRole : null,
+            key: ValueKey(isUsingCustomRole ? customRole : 'standard'),
+            initialValue: isUsingCustomRole ? customRole : null,
             isExpanded: true,
             decoration: InputDecoration(
               hintText: 'Select custom RBAC role...',

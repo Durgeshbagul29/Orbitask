@@ -3,6 +3,7 @@ import 'package:sarachat/core/config/api_endpoints.dart';
 import 'package:sarachat/core/network/api_client.dart';
 import 'package:sarachat/features/admin/models/admin_activity_log.dart';
 import 'package:sarachat/features/admin/models/admin_analytics.dart';
+import 'package:sarachat/features/admin/models/admin_invitation_model.dart';
 import 'package:sarachat/features/admin/models/admin_user.dart';
 import 'package:sarachat/features/admin/models/permission_catalog_response.dart';
 import 'package:sarachat/features/admin/models/role_model.dart';
@@ -123,63 +124,59 @@ class AdminService {
 
   /// 7. GET {{baseUrl}}/admin/invitations?status=pending
   /// Retrieves pending, accepted, or revoked team invitations
-  Future<List<dynamic>> getInvitations({String? status = 'pending'}) async {
+  Future<List<AdminInvitationModel>> getInvitations({String? status = 'pending'}) async {
     final endpoint = ApiEndpoints.adminInvitations(status: status);
     final res = await ApiClient.get(endpoint, requiresAuth: true);
-    final rawList = res['data'];
-    if (rawList is List) {
-      return rawList;
-    }
-    return [];
+    final rawData = res['data'];
+    final List<dynamic> rawList = rawData is List
+        ? rawData
+        : (rawData is Map && rawData['invitations'] is List
+            ? rawData['invitations'] as List
+            : (rawData is Map && rawData['data'] is List
+                ? rawData['data'] as List
+                : []));
+
+    return rawList
+        .whereType<Map<String, dynamic>>()
+        .map((m) => AdminInvitationModel.fromJson(m))
+        .toList();
   }
 
   /// 8. POST {{baseUrl}}/admin/invitations
-  /// Sends an invitation email to a prospective team member
-  Future<bool> sendInvitation({
+  /// Creates a secure, time-limited token and dispatches onboarding invitation email
+  Future<AdminInvitationModel?> sendInvitation({
     required String email,
     required String role,
     List<int>? projectIds,
   }) async {
-    try {
-      final endpoint = ApiEndpoints.adminSendInvitation;
-      final body = <String, dynamic>{
-        'email': email,
-        'role': role.toLowerCase(),
-        if (projectIds != null && projectIds.isNotEmpty) 'projects': projectIds,
-      };
-      final res =
-          await ApiClient.post(endpoint, body: body, requiresAuth: true);
-      return res['success'] == true;
-    } catch (e) {
-      debugPrint('AdminService.sendInvitation error: $e');
-      return false;
+    final endpoint = ApiEndpoints.adminSendInvitation;
+    final body = <String, dynamic>{
+      'email': email.trim().toLowerCase(),
+      'role': role.trim().toLowerCase(),
+      if (projectIds != null && projectIds.isNotEmpty) 'projects': projectIds,
+    };
+    final res = await ApiClient.post(endpoint, body: body, requiresAuth: true);
+    final data = res['data'];
+    if (data is Map<String, dynamic>) {
+      return AdminInvitationModel.fromJson(data);
     }
+    return null;
   }
 
   /// 9. POST {{baseUrl}}/admin/invitations/{{inviteId}}/resend
-  /// Resends an invitation link email
+  /// Refreshes expiration timestamp and resends onboarding email
   Future<bool> resendInvitation(dynamic inviteId) async {
-    try {
-      final endpoint = ApiEndpoints.adminResendInvitation(inviteId);
-      final res = await ApiClient.post(endpoint, requiresAuth: true);
-      return res['success'] == true;
-    } catch (e) {
-      debugPrint('AdminService.resendInvitation error: $e');
-      return false;
-    }
+    final endpoint = ApiEndpoints.adminResendInvitation(inviteId);
+    final res = await ApiClient.post(endpoint, requiresAuth: true);
+    return res['success'] == true || res['status'] == 'success';
   }
 
   /// 10. DELETE {{baseUrl}}/admin/invitations/{{inviteId}}
   /// Revokes an invitation link
   Future<bool> revokeInvitation(dynamic inviteId) async {
-    try {
-      final endpoint = ApiEndpoints.adminRevokeInvitation(inviteId);
-      final res = await ApiClient.delete(endpoint, requiresAuth: true);
-      return res['success'] == true;
-    } catch (e) {
-      debugPrint('AdminService.revokeInvitation error: $e');
-      return false;
-    }
+    final endpoint = ApiEndpoints.adminRevokeInvitation(inviteId);
+    final res = await ApiClient.delete(endpoint, requiresAuth: true);
+    return res['success'] == true || res['status'] == 'success';
   }
 
   /// 11. GET {{baseUrl}}/admin/permissions?scope=system|project|both

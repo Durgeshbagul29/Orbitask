@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:sarachat/core/theme/app_theme.dart';
 import 'package:sarachat/features/admin/controllers/permission_catalog_controller.dart';
 import 'package:sarachat/features/admin/controllers/role_management_controller.dart';
-import 'package:sarachat/features/admin/screens/add_edit_user/add_edit_user_screen.dart';
+import 'package:sarachat/features/admin/screens/invitations/team_invitations_screen.dart';
 import 'package:sarachat/features/admin/services/admin_store.dart';
 import 'widgets/audit_logs/admin_console_audit_logs.dart';
 import 'widgets/overview/admin_console_overview.dart';
@@ -50,10 +50,10 @@ class _AdminConsoleScreenState extends State<AdminConsoleScreen>
     super.dispose();
   }
 
-  void _openAddUser() {
+  void _openInvitations() {
     Navigator.push(
       context,
-      MaterialPageRoute(builder: (_) => const AddEditUserScreen()),
+      MaterialPageRoute(builder: (_) => const TeamInvitationsScreen()),
     ).then((_) {
       if (mounted) setState(() {});
     });
@@ -117,9 +117,9 @@ class _AdminConsoleScreenState extends State<AdminConsoleScreen>
                 Padding(
                   padding: const EdgeInsets.only(right: 8),
                   child: TextButton.icon(
-                    onPressed: _openAddUser,
-                    icon: const Icon(Icons.person_add_alt, size: 18),
-                    label: const Text('Add User'),
+                    onPressed: _openInvitations,
+                    icon: const Icon(Icons.mark_email_unread_outlined, size: 18),
+                    label: const Text('Invitations'),
                   ),
                 )
               else if (_tabController.index == 1)
@@ -155,13 +155,13 @@ class _AdminConsoleScreenState extends State<AdminConsoleScreen>
           ),
           floatingActionButton: _tabController.index == 0
               ? FloatingActionButton.extended(
-                  heroTag: 'admin_add_user_fab',
-                  onPressed: _openAddUser,
+                  heroTag: 'admin_invitations_fab',
+                  onPressed: _openInvitations,
                   backgroundColor: c.accent,
                   foregroundColor: Colors.white,
-                  icon: const Icon(Icons.person_add_rounded, size: 20),
+                  icon: const Icon(Icons.outgoing_mail, size: 20),
                   label: const Text(
-                    'Add User',
+                    'Invitations',
                     style: TextStyle(fontWeight: FontWeight.w700),
                   ),
                 )

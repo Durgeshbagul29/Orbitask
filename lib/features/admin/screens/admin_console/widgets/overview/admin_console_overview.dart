@@ -5,6 +5,7 @@ import 'package:sarachat/features/admin/models/admin_user.dart';
 import 'package:sarachat/features/admin/services/admin_store.dart';
 import 'package:sarachat/core/utils/app_toast.dart';
 import 'package:sarachat/features/admin/screens/add_edit_user/add_edit_user_screen.dart';
+import 'package:sarachat/features/admin/screens/invitations/team_invitations_screen.dart';
 
 /// Admin Console Overview / Users tab widget
 class AdminConsoleOverview extends StatefulWidget {
@@ -31,10 +32,10 @@ class _AdminConsoleOverviewState extends State<AdminConsoleOverview> {
     super.dispose();
   }
 
-  void _openAddUser() {
+  void _openInvitations() {
     Navigator.push(
       context,
-      MaterialPageRoute(builder: (_) => const AddEditUserScreen()),
+      MaterialPageRoute(builder: (_) => const TeamInvitationsScreen()),
     ).then((_) => setState(() {}));
   }
 
@@ -264,10 +265,10 @@ class _AdminConsoleOverviewState extends State<AdminConsoleOverview> {
                                     ),
                                     const SizedBox(height: 16),
                                     ElevatedButton.icon(
-                                      onPressed: _openAddUser,
-                                      icon: const Icon(Icons.person_add_rounded,
+                                      onPressed: _openInvitations,
+                                      icon: const Icon(Icons.outgoing_mail,
                                           size: 18),
-                                      label: const Text('Add New User'),
+                                      label: const Text('Invite Team Members'),
                                     ),
                                   ],
                                 ),
