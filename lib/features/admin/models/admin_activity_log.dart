@@ -1,4 +1,3 @@
-import 'package:sarachat/core/theme/app_theme.dart';
 import 'package:sarachat/shared/models/user.dart';
 
 /// Admin Activity Log model

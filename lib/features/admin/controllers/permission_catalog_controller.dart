@@ -2,7 +2,6 @@ import 'package:flutter/foundation.dart';
 import 'package:sarachat/core/error/app_exception.dart';
 import 'package:sarachat/core/error/error_messages.dart';
 import 'package:sarachat/features/admin/models/permission_model.dart';
-import 'package:sarachat/features/admin/models/permission_catalog_response.dart';
 import 'package:sarachat/features/admin/services/admin_service.dart';
 
 /// Controller managing Permission Catalog state, API fetching, filtering, search, and category expansion
