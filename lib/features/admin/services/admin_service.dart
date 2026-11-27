@@ -44,7 +44,7 @@ class AdminService {
     String? title,
     List<int>? projectIds,
   }) async {
-    final endpoint = '${ApiConfig.baseUrl}/admin/users';
+    final endpoint = ApiEndpoints.adminCreateUser;
     final body = <String, dynamic>{
       'name': name,
       'email': email,
@@ -71,7 +71,7 @@ class AdminService {
     String? title,
     List<int>? projectIds,
   }) async {
-    final endpoint = '${ApiConfig.baseUrl}/admin/users/$userId';
+    final endpoint = ApiEndpoints.adminUserDetails(userId);
     final body = <String, dynamic>{
       if (name != null) 'name': name,
       if (role != null) 'role': role.toLowerCase(),
@@ -91,7 +91,7 @@ class AdminService {
   /// Permanently removes a user from workspace
   Future<bool> deleteUser(dynamic userId) async {
     try {
-      final endpoint = '${ApiConfig.baseUrl}/admin/users/$userId';
+      final endpoint = ApiEndpoints.adminUserDetails(userId);
       final res = await ApiClient.delete(endpoint, requiresAuth: true);
       return res['success'] == true;
     } catch (e) {
@@ -137,7 +137,7 @@ class AdminService {
     List<int>? projectIds,
   }) async {
     try {
-      final endpoint = '${ApiConfig.baseUrl}/admin/invitations';
+      final endpoint = ApiEndpoints.adminSendInvitation;
       final body = <String, dynamic>{
         'email': email,
         'role': role.toLowerCase(),

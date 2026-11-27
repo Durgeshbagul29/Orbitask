@@ -2,12 +2,14 @@
 /// synchronized with OrbiTask API Schema & Postman Collection.
 library;
 
+import 'package:sarachat/core/config/api_endpoints.dart';
+
 /// Core Application Branding & Global Configuration Constants
 class AppConstants {
   AppConstants._();
 
   /// Default App Name
-  static const String defaultAppName = 'ProjectChat';
+  static const String defaultAppName = 'OrbiTask';
 
   /// Dynamic App Name (modifiable at runtime if needed)
   static String appName = defaultAppName;
@@ -16,9 +18,11 @@ class AppConstants {
   static const String appTagline = 'Workspace & Project Management';
   static const String appVersion = '1.0.0';
   static const String appBuildNumber = '1';
-  static const String companyName = 'ProjectChat';
+  static const String companyName = 'OrbiTask';
   static const String supportEmail = 'support@orbitask.abraca-dabra.com';
-  static const String websiteUrl = 'https://orbitask.abraca-dabra.com';
+
+  /// Website domain dynamically sourced from ApiConfig (Single Source of Truth)
+  static String get websiteUrl => ApiConfig.domain;
 
   /// Active Color Theme Choice:
   /// - 'current': Existing application colors (unchanged)
