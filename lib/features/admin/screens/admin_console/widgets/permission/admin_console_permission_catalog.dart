@@ -154,48 +154,49 @@ class _AdminConsolePermissionCatalogState
 
                     // Header for Categories with Expand/Collapse All
                     Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text(
-                          'Categories & Permissions (${_controller.filteredPermissions.length})',
-                          style: TextStyle(
-                            fontFamily: 'Sora',
-                            fontSize: 13,
-                            fontWeight: FontWeight.w700,
-                            color: c.textPrimary,
+                        Expanded(
+                          child: Text(
+                            'Categories & Permissions (${_controller.filteredPermissions.length})',
+                            style: TextStyle(
+                              fontFamily: 'Sora',
+                              fontSize: 13,
+                              fontWeight: FontWeight.w700,
+                              color: c.textPrimary,
+                            ),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
                           ),
                         ),
-                        if (hasResults)
-                          Row(
-                            children: [
-                              TextButton.icon(
-                                style: TextButton.styleFrom(
-                                  padding: const EdgeInsets.symmetric(
-                                      horizontal: 8, vertical: 4),
-                                  visualDensity: VisualDensity.compact,
-                                ),
-                                onPressed: () =>
-                                    _controller.expandAllCategories(),
-                                icon: const Icon(Icons.unfold_more_rounded,
-                                    size: 15),
-                                label: const Text('Expand All',
-                                    style: TextStyle(fontSize: 11)),
-                              ),
-                              TextButton.icon(
-                                style: TextButton.styleFrom(
-                                  padding: const EdgeInsets.symmetric(
-                                      horizontal: 8, vertical: 4),
-                                  visualDensity: VisualDensity.compact,
-                                ),
-                                onPressed: () =>
-                                    _controller.collapseAllCategories(),
-                                icon: const Icon(Icons.unfold_less_rounded,
-                                    size: 15),
-                                label: const Text('Collapse All',
-                                    style: TextStyle(fontSize: 11)),
-                              ),
-                            ],
+                        if (hasResults) ...[
+                          const SizedBox(width: 4),
+                          TextButton.icon(
+                            style: TextButton.styleFrom(
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 6, vertical: 4),
+                              visualDensity: VisualDensity.compact,
+                            ),
+                            onPressed: () =>
+                                _controller.expandAllCategories(),
+                            icon: const Icon(Icons.unfold_more_rounded,
+                                size: 14),
+                            label: const Text('Expand',
+                                style: TextStyle(fontSize: 11)),
                           ),
+                          TextButton.icon(
+                            style: TextButton.styleFrom(
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 6, vertical: 4),
+                              visualDensity: VisualDensity.compact,
+                            ),
+                            onPressed: () =>
+                                _controller.collapseAllCategories(),
+                            icon: const Icon(Icons.unfold_less_rounded,
+                                size: 14),
+                            label: const Text('Collapse',
+                                style: TextStyle(fontSize: 11)),
+                          ),
+                        ],
                       ],
                     ),
 
