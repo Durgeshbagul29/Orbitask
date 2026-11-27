@@ -1,18 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:sarachat/core/theme/app_theme.dart';
 import 'package:sarachat/shared/models/user.dart';
-import 'package:sarachat/features/admin/models/admin_models.dart';
+import 'package:sarachat/features/admin/models/admin_activity_log.dart';
 import 'package:sarachat/features/admin/services/admin_store.dart';
 import 'package:sarachat/core/utils/app_toast.dart';
 
-class ActivityLogsTab extends StatefulWidget {
-  const ActivityLogsTab({super.key});
+/// Admin Console Audit Logs Tab Widget
+class AdminConsoleAuditLogs extends StatefulWidget {
+  const AdminConsoleAuditLogs({super.key});
 
   @override
-  State<ActivityLogsTab> createState() => _ActivityLogsTabState();
+  State<AdminConsoleAuditLogs> createState() => _AdminConsoleAuditLogsState();
 }
 
-class _ActivityLogsTabState extends State<ActivityLogsTab> {
+// Backward compatibility alias
+typedef ActivityLogsTab = AdminConsoleAuditLogs;
+
+class _AdminConsoleAuditLogsState extends State<AdminConsoleAuditLogs> {
   final AdminStore _store = AdminStore.instance;
   final TextEditingController _searchCtrl = TextEditingController();
 

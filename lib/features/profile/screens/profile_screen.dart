@@ -4,7 +4,7 @@ import 'package:sarachat/app/app_state.dart';
 import 'package:sarachat/core/storage/session_manager.dart';
 import 'package:sarachat/core/theme/app_theme.dart';
 import 'package:sarachat/core/utils/app_toast.dart';
-import 'package:sarachat/features/admin/screens/admin_console_screen.dart';
+import 'package:sarachat/features/admin/screens/admin_console/admin_console_screen.dart';
 import 'package:sarachat/features/auth/models/user_model.dart';
 import 'package:sarachat/features/auth/screens/login_screen.dart';
 import 'package:sarachat/features/auth/services/auth_service.dart';

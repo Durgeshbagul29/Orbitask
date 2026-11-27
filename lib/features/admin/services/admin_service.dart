@@ -1,7 +1,11 @@
 import 'package:flutter/foundation.dart';
 import 'package:sarachat/core/config/api_endpoints.dart';
 import 'package:sarachat/core/network/api_client.dart';
-import 'package:sarachat/features/admin/models/admin_models.dart';
+import 'package:sarachat/features/admin/models/admin_activity_log.dart';
+import 'package:sarachat/features/admin/models/admin_analytics.dart';
+import 'package:sarachat/features/admin/models/admin_user.dart';
+import 'package:sarachat/features/admin/models/permission_catalog_response.dart';
+import 'package:sarachat/features/admin/models/role_model.dart';
 
 /// Comprehensive Admin API Service implementing all endpoints from OrbiTask / ProjectChat Postman collection
 class AdminService {
@@ -175,6 +179,156 @@ class AdminService {
     } catch (e) {
       debugPrint('AdminService.revokeInvitation error: $e');
       return false;
+    }
+  }
+
+  /// 11. GET {{baseUrl}}/admin/permissions?scope=system|project|both
+  /// Retrieves workspace permission catalog definitions dynamically
+  Future<PermissionCatalogResponse> getPermissions({String? scope}) async {
+    final endpoint = ApiEndpoints.adminPermissions(scope: scope);
+    final res = await ApiClient.get(endpoint, requiresAuth: true);
+    return PermissionCatalogResponse.fromJson(res);
+  }
+
+  /// 12. GET {{baseUrl}}/admin/roles?scope=system|project
+  /// Lists all system & project roles with permissions and assigned user counts
+  Future<List<RoleModel>> getRoles({String? scope}) async {
+    final endpoint = ApiEndpoints.adminRoles(scope: scope);
+    final res = await ApiClient.get(endpoint, requiresAuth: true);
+    final rawData = res['data'];
+    final List<dynamic> list = rawData is List
+        ? rawData
+        : (rawData is Map && rawData['roles'] is List
+            ? rawData['roles'] as List
+            : []);
+
+    return list
+        .whereType<Map<String, dynamic>>()
+        .map((m) => RoleModel.fromJson(m))
+        .toList();
+  }
+
+  /// 13. POST {{baseUrl}}/admin/roles
+  /// Creates a custom system or project role
+  Future<RoleModel?> createRole({
+    required String displayName,
+    required String name,
+    String? description,
+    String scope = 'system',
+    String? color,
+    List<String>? permissions,
+    dynamic cloneRoleId,
+  }) async {
+    final endpoint = ApiEndpoints.adminCreateRole;
+    final body = <String, dynamic>{
+      'display_name': displayName,
+      'name': name.toLowerCase().replaceAll(' ', '_'),
+      if (description != null && description.isNotEmpty)
+        'description': description,
+      'scope': scope.toLowerCase(),
+      if (color != null && color.isNotEmpty) 'color': color,
+      if (permissions != null) 'permissions': permissions,
+      if (cloneRoleId != null) 'clone_role_id': cloneRoleId,
+    };
+
+    final res = await ApiClient.post(endpoint, body: body, requiresAuth: true);
+    final data = res['data'];
+    if (data is Map<String, dynamic>) {
+      return RoleModel.fromJson(data);
+    }
+    return null;
+  }
+
+  /// 14. GET {{baseUrl}}/admin/roles/{{roleId}}
+  /// Fetches a single role with its attached permissions and member count
+  Future<RoleModel?> getRoleDetails(dynamic roleId) async {
+    final endpoint = ApiEndpoints.adminRoleDetails(roleId);
+    final res = await ApiClient.get(endpoint, requiresAuth: true);
+    final data = res['data'];
+    if (data is Map<String, dynamic>) {
+      return RoleModel.fromJson(data);
+    }
+    return null;
+  }
+
+  /// 15. PUT {{baseUrl}}/admin/roles/{{roleId}}
+  /// Updates display_name, description, and badge color for an existing role
+  Future<RoleModel?> updateRole({
+    required dynamic roleId,
+    String? displayName,
+    String? description,
+    String? color,
+  }) async {
+    final endpoint = ApiEndpoints.adminUpdateRole(roleId);
+    final body = <String, dynamic>{
+      if (displayName != null && displayName.isNotEmpty)
+        'display_name': displayName,
+      if (description != null) 'description': description,
+      if (color != null && color.isNotEmpty) 'color': color,
+    };
+
+    final res = await ApiClient.put(endpoint, body: body, requiresAuth: true);
+    final data = res['data'];
+    if (data is Map<String, dynamic>) {
+      return RoleModel.fromJson(data);
+    }
+    return null;
+  }
+
+  /// 16. POST {{baseUrl}}/admin/roles/{{roleId}}/toggle-permission
+  /// Grants or revokes a single capability on a role and flushes permission caches
+  Future<bool> toggleRolePermission({
+    required dynamic roleId,
+    String? permissionName,
+    int? permissionId,
+    required bool granted,
+  }) async {
+    try {
+      final endpoint = ApiEndpoints.adminToggleRolePermission(roleId);
+      final body = <String, dynamic>{
+        if (permissionName != null) 'permission_name': permissionName,
+        if (permissionId != null) 'permission_id': permissionId,
+        'granted': granted,
+      };
+      final res =
+          await ApiClient.post(endpoint, body: body, requiresAuth: true);
+      return res['success'] == true;
+    } catch (e) {
+      debugPrint('AdminService.toggleRolePermission error: $e');
+      rethrow;
+    }
+  }
+
+  /// 17. POST {{baseUrl}}/admin/roles/{{roleId}}/sync-permissions
+  /// Replaces the full capability set for a role and flushes caches
+  Future<bool> syncRolePermissions({
+    required dynamic roleId,
+    required List<String> permissions,
+  }) async {
+    try {
+      final endpoint = ApiEndpoints.adminSyncRolePermissions(roleId);
+      final body = <String, dynamic>{
+        'permissions': permissions,
+      };
+      final res =
+          await ApiClient.post(endpoint, body: body, requiresAuth: true);
+      return res['success'] == true;
+    } catch (e) {
+      debugPrint('AdminService.syncRolePermissions error: $e');
+      rethrow;
+    }
+  }
+
+  /// 18. DELETE {{baseUrl}}/admin/roles/{{roleId}}
+  /// Deletes a custom role and reassigns any assigned users back to employee
+  Future<bool> deleteRole(dynamic roleId) async {
+    try {
+      final endpoint = ApiEndpoints.adminDeleteRole(roleId);
+      final res = await ApiClient.delete(endpoint, requiresAuth: true);
+      return res['success'] == true;
+    } catch (e) {
+      debugPrint('AdminService.deleteRole error: $e');
+      rethrow;
     }
   }
 }

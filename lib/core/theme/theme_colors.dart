@@ -63,6 +63,7 @@ class AppColors extends ThemeExtension<AppColors> {
   Color get error => danger;
   Color get errorSoft => dangerSoft;
   Color get background => pageBg;
+  Color get borderLight => border;
 
   // Dedicated Chat Bubble Tokens for Sent / Outgoing Messages
   Color get sendBubble => chatBubbleSend;

@@ -345,8 +345,20 @@ class ApiEndpoints {
   static String get adminSendInvitation => '$_base/admin/invitations';
   static String adminResendInvitation(dynamic inviteId) => '$_base/admin/invitations/$inviteId/resend';
   static String adminRevokeInvitation(dynamic inviteId) => '$_base/admin/invitations/$inviteId';
-  static String get adminPermissions => '$_base/admin/permissions';
-  static String get adminRoles => '$_base/admin/roles';
+  static String adminPermissions({String? scope}) {
+    if (scope != null && scope.isNotEmpty && scope.toLowerCase() != 'all') {
+      return '$_base/admin/permissions?scope=${Uri.encodeQueryComponent(scope)}';
+    }
+    return '$_base/admin/permissions';
+  }
+
+  static String adminRoles({String? scope}) {
+    if (scope != null && scope.isNotEmpty && scope.toLowerCase() != 'all') {
+      return '$_base/admin/roles?scope=${Uri.encodeQueryComponent(scope)}';
+    }
+    return '$_base/admin/roles';
+  }
+
   static String get adminCreateRole => '$_base/admin/roles';
   static String adminRoleDetails(dynamic roleId) => '$_base/admin/roles/$roleId';
   static String adminUpdateRole(dynamic roleId) => '$_base/admin/roles/$roleId';

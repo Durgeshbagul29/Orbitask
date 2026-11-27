@@ -1,19 +1,23 @@
 import 'package:flutter/material.dart';
 import 'package:sarachat/core/theme/app_theme.dart';
 import 'package:sarachat/shared/models/user.dart';
-import 'package:sarachat/features/admin/models/admin_models.dart';
+import 'package:sarachat/features/admin/models/admin_user.dart';
 import 'package:sarachat/features/admin/services/admin_store.dart';
 import 'package:sarachat/core/utils/app_toast.dart';
-import 'package:sarachat/features/admin/screens/add_edit_user_screen.dart';
+import 'package:sarachat/features/admin/screens/add_edit_user/add_edit_user_screen.dart';
 
-class UsersTab extends StatefulWidget {
-  const UsersTab({super.key});
+/// Admin Console Overview / Users tab widget
+class AdminConsoleOverview extends StatefulWidget {
+  const AdminConsoleOverview({super.key});
 
   @override
-  State<UsersTab> createState() => _UsersTabState();
+  State<AdminConsoleOverview> createState() => _AdminConsoleOverviewState();
 }
 
-class _UsersTabState extends State<UsersTab> {
+// Backward compatibility alias
+typedef UsersTab = AdminConsoleOverview;
+
+class _AdminConsoleOverviewState extends State<AdminConsoleOverview> {
   final AdminStore _store = AdminStore.instance;
   final TextEditingController _searchCtrl = TextEditingController();
 

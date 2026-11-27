@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:sarachat/shared/models/user.dart';
-import 'package:sarachat/features/admin/models/admin_models.dart';
+import 'package:sarachat/features/admin/models/admin_activity_log.dart';
+import 'package:sarachat/features/admin/models/admin_analytics.dart';
+import 'package:sarachat/features/admin/models/admin_user.dart';
 import 'package:sarachat/features/admin/services/admin_service.dart';
 
 class AdminStore extends ChangeNotifier {
@@ -113,7 +115,7 @@ class AdminStore extends ChangeNotifier {
         name: user.name,
         email: user.email,
         password: password ?? 'Password123!',
-        role: user.role.label.toLowerCase(),
+        role: user.customRole ?? user.role.label.toLowerCase(),
         title: user.title,
         projectIds: projectIds,
       );
@@ -147,7 +149,7 @@ class AdminStore extends ChangeNotifier {
         await _service.updateUser(
           userId: updatedUser.id,
           name: updatedUser.name,
-          role: updatedUser.role.label.toLowerCase(),
+          role: updatedUser.customRole ?? updatedUser.role.label.toLowerCase(),
           title: updatedUser.title,
           projectIds: projectIds,
         );

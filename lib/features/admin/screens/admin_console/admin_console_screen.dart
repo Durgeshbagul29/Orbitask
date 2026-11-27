@@ -1,10 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:sarachat/core/theme/app_theme.dart';
+import 'package:sarachat/features/admin/controllers/permission_catalog_controller.dart';
+import 'package:sarachat/features/admin/controllers/role_management_controller.dart';
+import 'package:sarachat/features/admin/screens/add_edit_user/add_edit_user_screen.dart';
 import 'package:sarachat/features/admin/services/admin_store.dart';
-import 'package:sarachat/features/admin/widgets/users_tab.dart';
-import 'package:sarachat/features/admin/widgets/activity_logs_tab.dart';
-import 'package:sarachat/features/admin/screens/add_edit_user_screen.dart';
+import 'widgets/audit_logs/admin_console_audit_logs.dart';
+import 'widgets/overview/admin_console_overview.dart';
+import 'widgets/permission/admin_console_permission_catalog.dart';
+import 'widgets/roles/admin_console_roles_tab.dart';
+import 'widgets/admin_console_tabs.dart';
 
+/// Admin Console main screen managing layout, tab navigation, and composition
 class AdminConsoleScreen extends StatefulWidget {
   const AdminConsoleScreen({super.key});
 
@@ -16,13 +22,25 @@ class _AdminConsoleScreenState extends State<AdminConsoleScreen>
     with SingleTickerProviderStateMixin {
   late TabController _tabController;
   final AdminStore _store = AdminStore.instance;
+  final PermissionCatalogController _permController =
+      PermissionCatalogController.instance;
+  final RoleManagementController _roleController =
+      RoleManagementController.instance;
 
   @override
   void initState() {
     super.initState();
-    _tabController = TabController(length: 2, vsync: this);
+    // 4 tabs: 0 = Overview (Users), 1 = Roles & Dynamic RBAC, 2 = Permission Catalog, 3 = Audit Logs
+    _tabController = TabController(length: 4, vsync: this);
     _tabController.addListener(() {
       if (mounted) setState(() {});
+    });
+
+    // Ensure live data is refreshed when entering Admin Console
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _store.refreshAll();
+      _roleController.fetchRoles();
+      _permController.fetchPermissions();
     });
   }
 
@@ -46,14 +64,17 @@ class _AdminConsoleScreenState extends State<AdminConsoleScreen>
     final c = context.colors;
 
     return AnimatedBuilder(
-      animation: _store,
+      animation: Listenable.merge([_store, _permController, _roleController]),
       builder: (context, _) {
         final totalUsers = _store.users.length;
         final totalLogs = _store.activityLogs.length;
+        final totalRoles = _roleController.totalRoles;
+        final totalPerms = _permController.totalPermissions;
 
         return Scaffold(
           backgroundColor: c.pageBg,
           appBar: AppBar(
+            elevation: 0,
             leading: IconButton(
               icon: Icon(
                 Icons.arrow_back_ios_new_rounded,
@@ -69,53 +90,27 @@ class _AdminConsoleScreenState extends State<AdminConsoleScreen>
                 const Text(
                   'Admin Console',
                   style: TextStyle(
-                      fontFamily: 'Sora',
-                      fontSize: 18,
-                      fontWeight: FontWeight.w700),
+                    fontFamily: 'Sora',
+                    fontSize: 18,
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
                 Text(
                   'Workspace Access & Policy Control',
                   style: TextStyle(
-                      fontSize: 11,
-                      color: c.textMuted,
-                      fontWeight: FontWeight.w500),
+                    fontSize: 11,
+                    color: c.textMuted,
+                    fontWeight: FontWeight.w500,
+                  ),
                 ),
               ],
             ),
-            bottom: TabBar(
+            bottom: AdminConsoleTabs(
               controller: _tabController,
-              isScrollable: true,
-              tabAlignment: TabAlignment.start,
-              indicatorColor: c.accent,
-              indicatorWeight: 3,
-              labelColor: c.accentStrong,
-              unselectedLabelColor: c.textMuted,
-              labelStyle:
-                  const TextStyle(fontWeight: FontWeight.w700, fontSize: 13),
-              unselectedLabelStyle:
-                  const TextStyle(fontWeight: FontWeight.w500, fontSize: 13),
-              tabs: [
-                Tab(
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      const Icon(Icons.people_alt_outlined, size: 16),
-                      const SizedBox(width: 6),
-                      Text('Users ($totalUsers)'),
-                    ],
-                  ),
-                ),
-                Tab(
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      const Icon(Icons.history_rounded, size: 16),
-                      const SizedBox(width: 6),
-                      Text('Activity Logs ($totalLogs)'),
-                    ],
-                  ),
-                ),
-              ],
+              overviewCount: totalUsers,
+              rolesCount: totalRoles,
+              permissionsCount: totalPerms,
+              auditLogsCount: totalLogs,
             ),
             actions: [
               if (_tabController.index == 0)
@@ -126,14 +121,36 @@ class _AdminConsoleScreenState extends State<AdminConsoleScreen>
                     icon: const Icon(Icons.person_add_alt, size: 18),
                     label: const Text('Add User'),
                   ),
+                )
+              else if (_tabController.index == 1)
+                Padding(
+                  padding: const EdgeInsets.only(right: 8),
+                  child: IconButton(
+                    tooltip: 'Refresh Roles',
+                    icon: const Icon(Icons.refresh_rounded, size: 20),
+                    onPressed: () =>
+                        _roleController.fetchRoles(isRefresh: true),
+                  ),
+                )
+              else if (_tabController.index == 2)
+                Padding(
+                  padding: const EdgeInsets.only(right: 8),
+                  child: IconButton(
+                    tooltip: 'Refresh Permissions',
+                    icon: const Icon(Icons.refresh_rounded, size: 20),
+                    onPressed: () =>
+                        _permController.fetchPermissions(isRefresh: true),
+                  ),
                 ),
             ],
           ),
           body: TabBarView(
             controller: _tabController,
             children: const [
-              UsersTab(),
-              ActivityLogsTab(),
+              AdminConsoleOverview(),
+              AdminConsoleRolesTab(),
+              AdminConsolePermissionCatalog(),
+              AdminConsoleAuditLogs(),
             ],
           ),
           floatingActionButton: _tabController.index == 0
