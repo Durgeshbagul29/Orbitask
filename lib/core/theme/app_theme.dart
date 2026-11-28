@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:sarachat/core/constants/app_constants.dart';
+import 'package:sarachat/shared/widgets/app_system_ui_overlay.dart';
 import 'theme_colors.dart';
 
 export 'theme_colors.dart';
@@ -105,6 +106,11 @@ ThemeData buildTheme([
       foregroundColor: c.textPrimary,
       elevation: 0,
       surfaceTintColor: Colors.transparent,
+      systemOverlayStyle: AppSystemUiOverlay.getOverlayStyle(
+        isDark: brightness == Brightness.dark,
+        navigationBarColor: c.surface,
+        navigationBarDividerColor: c.border,
+      ),
       titleTextStyle: TextStyle(
         color: c.textPrimary,
         fontSize: 18,

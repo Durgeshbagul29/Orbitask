@@ -189,6 +189,7 @@ class _CreateProjectScreenState extends State<CreateProjectScreen> {
         ),
       ),
       body: SafeArea(
+        top: false,
         child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
           child: Form(

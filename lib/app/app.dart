@@ -4,6 +4,7 @@ import 'package:sarachat/core/constants/app_constants.dart';
 import 'package:sarachat/core/theme/app_theme.dart';
 import 'package:sarachat/core/utils/app_toast.dart';
 import 'package:sarachat/features/auth/screens/auth_gate.dart';
+import 'package:sarachat/shared/widgets/app_system_ui_overlay.dart';
 import 'package:sarachat/shared/widgets/connectivity_gate.dart';
 
 final RouteObserver<ModalRoute<void>> routeObserver =
@@ -40,6 +41,19 @@ class _SaraChatAppState extends State<SaraChatApp> {
         themeMode: _appState.themeMode,
         theme: buildTheme(AppColors.light, Brightness.light),
         darkTheme: buildTheme(AppColors.dark, Brightness.dark),
+        builder: (context, child) {
+          final isDark = Theme.of(context).brightness == Brightness.dark;
+          final c = context.colors;
+          return AppSystemUiOverlay(
+            statusBarIconBrightness:
+                isDark ? Brightness.light : Brightness.dark,
+            navigationBarColor: c.surface,
+            navigationBarIconBrightness:
+                isDark ? Brightness.light : Brightness.dark,
+            navigationBarDividerColor: c.border,
+            child: child ?? const SizedBox.shrink(),
+          );
+        },
         home: const ConnectivityGate(
           child: AuthGate(),
         ),

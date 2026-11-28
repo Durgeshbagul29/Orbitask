@@ -497,6 +497,7 @@ class _CreateTaskScreenState extends State<CreateTaskScreen> {
         ),
       ),
       body: SafeArea(
+        top: false,
         child: SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(20, 16, 20, 36),
           child: Form(

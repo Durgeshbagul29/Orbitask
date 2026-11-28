@@ -4,6 +4,7 @@ import 'package:sarachat/app/app_state.dart';
 import 'package:sarachat/core/constants/app_constants.dart';
 import 'package:sarachat/shared/models/user.dart';
 import 'package:sarachat/shared/widgets/avatar.dart';
+import 'package:sarachat/shared/widgets/app_system_ui_overlay.dart';
 import 'package:sarachat/features/profile/screens/profile_screen.dart';
 import 'package:sarachat/features/notifications/controllers/notifications_controller.dart';
 import 'package:sarachat/features/notifications/screens/notifications_screen.dart';
@@ -126,8 +127,13 @@ class _RootShellState extends State<RootShell> {
         : const [false, true, true, true, true];
 
     final currentIndex = _index.clamp(0, tabLabels.length - 1);
+    final isDark = Theme.of(context).brightness == Brightness.dark;
 
-    return Scaffold(
+    return AppSystemUiOverlay(
+      navigationBarColor: c.surface,
+      navigationBarIconBrightness: isDark ? Brightness.light : Brightness.dark,
+      navigationBarDividerColor: c.border,
+      child: Scaffold(
       appBar: ownsAppBar[currentIndex]
           ? null
           : AppBar(
@@ -259,6 +265,7 @@ class _RootShellState extends State<RootShell> {
           }),
         ),
       ),
-    );
-  }
+    ),
+  );
+}
 }
