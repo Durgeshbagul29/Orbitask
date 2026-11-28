@@ -199,7 +199,7 @@ class _RootShellState extends State<RootShell> {
                                 color: c.accent,
                                 borderRadius: BorderRadius.circular(10),
                                 border:
-                                    Border.all(color: Colors.white, width: 1.5),
+                                    Border.all(color: c.surface, width: 1.5),
                               ),
                               child: Text(
                                 unreadCount > 99 ? '99+' : '$unreadCount',
@@ -229,11 +229,11 @@ class _RootShellState extends State<RootShell> {
       body: IndexedStack(index: currentIndex, children: screens),
       bottomNavigationBar: Container(
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: c.surface,
           border: Border(top: BorderSide(color: c.border, width: 1)),
         ),
         child: BottomNavigationBar(
-          backgroundColor: Colors.white,
+          backgroundColor: c.surface,
           elevation: 0,
           currentIndex: currentIndex,
           onTap: (i) => _setIndex(i),
@@ -248,9 +248,11 @@ class _RootShellState extends State<RootShell> {
             return BottomNavigationBarItem(
               icon: Padding(
                 padding: const EdgeInsets.only(bottom: 3),
-                child: Icon(
-                    currentIndex == i ? tabIconsSelected[i] : tabIcons[i],
-                    size: 22),
+                child: Icon(tabIcons[i], size: 22),
+              ),
+              activeIcon: Padding(
+                padding: const EdgeInsets.only(bottom: 3),
+                child: Icon(tabIconsSelected[i], size: 22),
               ),
               label: tabLabels[i],
             );

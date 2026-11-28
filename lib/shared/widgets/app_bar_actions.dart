@@ -72,7 +72,7 @@ class SaraAppBarActions extends StatelessWidget {
                       decoration: BoxDecoration(
                         color: c.accent,
                         borderRadius: BorderRadius.circular(10),
-                        border: Border.all(color: Colors.white, width: 1.5),
+                        border: Border.all(color: c.surface, width: 1.5),
                       ),
                       child: Text(
                         unreadCount > 99 ? '99+' : '$unreadCount',
@@ -100,7 +100,7 @@ class SaraAppBarActions extends StatelessWidget {
               side: BorderSide(color: c.border.withAlpha(120)),
             ),
             elevation: 6,
-            color: Colors.white,
+            color: c.surface,
             onSelected: (value) async {
               if (value == 'profile') {
                 Navigator.push(
