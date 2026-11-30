@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get_storage/get_storage.dart';
-import 'package:sarachat/shared/models/user.dart';
-import 'package:sarachat/core/storage/session_manager.dart';
-import 'package:sarachat/features/auth/models/user_model.dart';
+import 'package:projectchat/core/storage/session_manager.dart';
+import 'package:projectchat/data/models/user.dart';
+import 'package:projectchat/features/auth/models/user_model.dart';
 
 /// App-wide state holder driving role, theme, layout, and authenticated user profile
 class AppState extends ChangeNotifier {

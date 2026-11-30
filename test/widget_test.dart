@@ -9,7 +9,7 @@ import 'dart:io';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_storage/get_storage.dart';
-import 'package:sarachat/app/app.dart';
+import 'package:projectchat/app/app.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -30,8 +30,8 @@ void main() {
   });
 
   testWidgets('App loads smoke test', (WidgetTester tester) async {
-    await tester.pumpWidget(const SaraChatApp());
+    await tester.pumpWidget(const ProjectChatApp());
     await tester.pumpAndSettle();
-    expect(find.byType(SaraChatApp), findsOneWidget);
+    expect(find.byType(ProjectChatApp), findsOneWidget);
   });
 }

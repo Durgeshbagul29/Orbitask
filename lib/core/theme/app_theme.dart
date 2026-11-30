@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:sarachat/core/constants/app_constants.dart';
-import 'package:sarachat/shared/widgets/app_system_ui_overlay.dart';
+import 'package:projectchat/core/constants/app_constants.dart';
+import 'package:projectchat/data/widgets/app_system_ui_overlay.dart';
 import 'theme_colors.dart';
 
 export 'theme_colors.dart';

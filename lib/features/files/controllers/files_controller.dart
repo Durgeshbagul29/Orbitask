@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:open_filex/open_filex.dart';
-import '../../projects/models/project_model.dart';
-import '../../projects/services/project_service.dart';
+import 'package:projectchat/features/project/models/project_model.dart';
+import 'package:projectchat/features/project/services/project_service.dart';
 import '../models/project_file_model.dart';
 import '../services/file_service.dart';
 

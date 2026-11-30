@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get_storage/get_storage.dart';
-import 'package:sarachat/app/app.dart';
-import 'package:sarachat/core/network/connectivity_service.dart';
-import 'package:sarachat/core/storage/session_manager.dart';
-import 'package:sarachat/core/utils/app_toast.dart';
-import 'package:sarachat/features/auth/screens/login_screen.dart';
+import 'package:projectchat/app/app.dart';
+import 'package:projectchat/core/storage/session_manager.dart';
+import 'package:projectchat/core/utils/app_toast.dart';
+import 'package:projectchat/data/services/connectivity_service.dart';
+import 'package:projectchat/features/auth/screens/login/login_screen.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -26,5 +26,5 @@ void main() async {
     );
   };
 
-  runApp(const SaraChatApp());
+  runApp(const ProjectChatApp());
 }

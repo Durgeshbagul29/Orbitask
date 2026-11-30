@@ -1,4 +1,4 @@
-import 'package:sarachat/core/config/api_endpoints.dart';
+import 'package:projectchat/core/config/api_endpoints.dart';
 import '../../../core/network/api_client.dart';
 import '../models/wiki_hub_model.dart';
 import '../models/wiki_page_model.dart';

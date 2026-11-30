@@ -3,14 +3,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:just_audio/just_audio.dart';
 import 'package:open_filex/open_filex.dart';
-import 'package:sarachat/core/theme/app_theme.dart';
-import 'package:sarachat/core/utils/app_toast.dart';
-import 'package:sarachat/shared/widgets/shimmer_loading.dart';
+import 'package:projectchat/core/theme/app_theme.dart';
+import 'package:projectchat/core/utils/app_toast.dart';
+import 'package:projectchat/data/widgets/shimmer_loading.dart';
+import 'package:projectchat/features/project/models/project_details_model.dart';
+import 'package:projectchat/features/project/screens/project_details/widgets/image_preview_viewer.dart';
 import '../models/project_file_model.dart';
 import '../services/file_service.dart';
-import 'package:sarachat/features/projects/project_details/widgets/image_preview_viewer.dart';
-import 'package:sarachat/features/projects/models/project_details_model.dart';
-import '../widgets/file_delete_dialog.dart';
+import 'widgets/file_delete_dialog.dart';
 
 /// Professional, comprehensive File Details Screen matching GET /files/{id}
 /// and downloading via GET /files/{id}/download with format-specific preview.

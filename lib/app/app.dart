@@ -1,26 +1,23 @@
 import 'package:flutter/material.dart';
-import 'package:sarachat/app/app_state.dart';
-import 'package:sarachat/core/constants/app_constants.dart';
-import 'package:sarachat/core/theme/app_theme.dart';
-import 'package:sarachat/core/utils/app_toast.dart';
-import 'package:sarachat/features/auth/screens/auth_gate.dart';
-import 'package:sarachat/shared/widgets/app_system_ui_overlay.dart';
-import 'package:sarachat/shared/widgets/connectivity_gate.dart';
-
+import 'package:projectchat/app/app_state.dart';
+import 'package:projectchat/core/constants/app_constants.dart';
+import 'package:projectchat/core/theme/app_theme.dart';
+import 'package:projectchat/core/utils/app_toast.dart';
+import 'package:projectchat/data/widgets/app_system_ui_overlay.dart';
+import 'package:projectchat/data/widgets/connectivity_gate.dart';
+import 'package:projectchat/features/auth/screens/auth_gate.dart';
 final RouteObserver<ModalRoute<void>> routeObserver =
     RouteObserver<ModalRoute<void>>();
 
 /// Root Application Widget
-typedef ProjectChatApp = SaraChatApp;
-
-class SaraChatApp extends StatefulWidget {
-  const SaraChatApp({super.key});
+class ProjectChatApp extends StatefulWidget {
+  const ProjectChatApp({super.key});
 
   @override
-  State<SaraChatApp> createState() => _SaraChatAppState();
+  State<ProjectChatApp> createState() => _ProjectChatAppState();
 }
 
-class _SaraChatAppState extends State<SaraChatApp> {
+class _ProjectChatAppState extends State<ProjectChatApp> {
   final AppState _appState = AppState.fromStorage();
 
   @override

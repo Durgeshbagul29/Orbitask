@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:get_storage/get_storage.dart';
-import 'package:sarachat/core/theme/app_theme.dart';
-import 'package:sarachat/app/app_state.dart';
-import 'package:sarachat/shared/models/user.dart';
-import 'package:sarachat/app/root_shell.dart';
-import 'package:sarachat/core/utils/app_toast.dart';
-import 'package:sarachat/core/constants/app_constants.dart';
+import 'package:projectchat/core/theme/app_theme.dart';
+import 'package:projectchat/app/app_state.dart';
+import 'package:projectchat/app/root_shell.dart';
+import 'package:projectchat/core/utils/app_toast.dart';
+import 'package:projectchat/core/constants/app_constants.dart';
+import 'package:projectchat/data/models/user.dart';
 
 class RegisterScreen extends StatefulWidget {
   const RegisterScreen({super.key});

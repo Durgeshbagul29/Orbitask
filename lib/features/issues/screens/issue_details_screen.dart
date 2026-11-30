@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
-import 'package:sarachat/core/theme/app_theme.dart';
-import 'package:sarachat/core/utils/app_toast.dart';
-import 'package:sarachat/shared/widgets/avatar.dart';
-import 'package:sarachat/shared/widgets/shimmer_loading.dart';
+import 'package:projectchat/core/theme/app_theme.dart';
+import 'package:projectchat/core/utils/app_toast.dart';
+import '../../../data/models/mention_user.dart';
+import '../../../data/services/mention_service.dart';
+import '../../../data/widgets/avatar.dart';
+import '../../../data/widgets/mention_suggestion_overlay.dart';
+import '../../../data/widgets/mention_text.dart';
+import '../../../data/widgets/shimmer_loading.dart';
 import '../models/issue_model.dart';
 import '../controllers/issue_details_controller.dart';
-import '../../../shared/models/mention_user.dart';
-import '../../../shared/services/mention_service.dart';
-import '../../../shared/widgets/mention_suggestion_overlay.dart';
-import '../../../shared/widgets/mention_text.dart';
 
 /// Professional, comprehensive Issue Details Screen matching the Task Details UI/UX standard
 class IssueDetailsScreen extends StatefulWidget {

@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:sarachat/core/theme/app_theme.dart';
-import 'package:sarachat/core/utils/app_toast.dart';
-import '../../../features/projects/controllers/project_controller.dart';
-import '../../../features/projects/models/project_member_model.dart';
-import '../../../features/projects/services/project_service.dart';
+import 'package:projectchat/core/theme/app_theme.dart';
+import 'package:projectchat/core/utils/app_toast.dart';
+import '../../project/controllers/project_controller.dart';
+import '../../project/models/project_member_model.dart';
+import '../../project/services/project_service.dart';
 import '../controllers/issue_controller.dart';
 
 /// Full screen interface to report and create a new issue

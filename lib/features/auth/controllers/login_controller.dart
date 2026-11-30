@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:projectchat/data/services/device_info_service.dart';
 import '../../../core/error/api_error_handler.dart';
 import '../../../core/error/app_exception.dart';
 import '../../../core/error/error_messages.dart';
-import '../../../core/services/device_info_service.dart';
 import '../models/login_request.dart';
 import '../models/me_response.dart';
 import '../services/auth_service.dart';

@@ -1,5 +1,5 @@
-name: sarachat
-description: "SaraChat — team workspace UI (mock data, no backend)."
+name: projectchat
+description: "ProjectChat — team workspace UI (mock data, no backend)."
 publish_to: 'none'
 version: 1.0.0+1
 

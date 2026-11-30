@@ -1,16 +1,17 @@
 import 'package:flutter/material.dart';
-import 'package:sarachat/core/error/app_exception.dart';
-import 'package:sarachat/core/theme/app_theme.dart';
-import 'package:sarachat/app/app.dart';
-import 'package:sarachat/core/utils/app_toast.dart';
-import 'package:sarachat/shared/widgets/avatar.dart';
-import 'package:sarachat/shared/widgets/shimmer_loading.dart';
-import 'package:sarachat/features/issues/models/issue_model.dart';
-import 'package:sarachat/features/issues/controllers/issue_controller.dart';
-import 'package:sarachat/features/issues/screens/issue_details_screen.dart';
-import 'package:sarachat/features/issues/screens/report_issue_screen.dart';
-import 'package:sarachat/features/projects/controllers/project_controller.dart';
-import 'package:sarachat/features/projects/models/project_model.dart';
+import 'package:projectchat/core/error/app_exception.dart';
+import 'package:projectchat/core/theme/app_theme.dart';
+import 'package:projectchat/app/app.dart';
+import 'package:projectchat/core/utils/app_toast.dart';
+import 'package:projectchat/features/issues/models/issue_model.dart';
+import 'package:projectchat/features/issues/controllers/issue_controller.dart';
+import 'package:projectchat/features/issues/screens/issue_details_screen.dart';
+import 'package:projectchat/features/issues/screens/report_issue_screen.dart';
+
+import '../../../data/widgets/avatar.dart';
+import '../../../data/widgets/shimmer_loading.dart';
+import '../../project/controllers/project_controller.dart';
+import '../../project/models/project_model.dart';
 
 class IssuesScreen extends StatefulWidget {
   const IssuesScreen({super.key});

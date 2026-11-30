@@ -8,3 +8,4 @@ build/
 .kotlin/
 android/.kotlin/
 *.log
+lib/core/config/api_endpoints.dart

@@ -1,10 +1,9 @@
 import 'package:flutter/foundation.dart';
-import 'package:sarachat/core/config/api_endpoints.dart';
+import 'package:projectchat/core/config/api_endpoints.dart';
+import 'package:projectchat/features/project/models/media_download_state.dart';
+import 'package:projectchat/features/project/services/media_download_service.dart';
 import '../../../core/network/api_client.dart';
 import '../models/project_file_model.dart';
-import '../../chat/services/media_download_service.dart';
-import '../../chat/models/media_download_state.dart';
-
 /// Service executing Files & Documents API operations
 class FileService {
   final MediaDownloadService _downloadService;

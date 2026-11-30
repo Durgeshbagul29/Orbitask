@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sarachat/core/theme/app_theme.dart';
+import 'package:projectchat/core/theme/app_theme.dart';
 
 void main() {
   test('Current light theme colors match original exactly', () {

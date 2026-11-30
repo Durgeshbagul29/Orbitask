@@ -2,7 +2,7 @@
 /// synchronized with OrbiTask API Schema & Postman Collection.
 library;
 
-import 'package:sarachat/core/config/api_endpoints.dart';
+import 'package:projectchat/core/config/api_endpoints.dart';
 
 /// Core Application Branding & Global Configuration Constants
 class AppConstants {

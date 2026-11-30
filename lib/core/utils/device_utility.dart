@@ -2,7 +2,7 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:sarachat/core/utils/app_toast.dart';
+import 'package:projectchat/core/utils/app_toast.dart';
 
 /// Device and screen utility helpers for responsive layout and system UI management.
 class AppDeviceHelpers {

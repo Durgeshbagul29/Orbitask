@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:get_storage/get_storage.dart';
-import 'package:sarachat/app/app_state.dart';
+import 'package:projectchat/app/app_state.dart';
+import 'package:projectchat/features/auth/screens/login/login_screen.dart';
+import 'package:projectchat/features/auth/screens/login/onboarding_screen.dart';
 import '../../../core/storage/session_manager.dart';
-import 'package:sarachat/core/utils/app_toast.dart';
-import 'package:sarachat/app/root_shell.dart';
-import 'package:sarachat/features/onboarding/screens/onboarding_screen.dart';
+import 'package:projectchat/core/utils/app_toast.dart';
+import 'package:projectchat/app/root_shell.dart';
 import '../services/auth_service.dart';
-import 'login_screen.dart';
 
 /// Application Startup Gate verifying local session, calling /auth/me,
 /// and restoring role-based routing without any intermediate loading screen.

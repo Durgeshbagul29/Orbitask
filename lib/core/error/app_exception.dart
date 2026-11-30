@@ -1,4 +1,4 @@
-/// Structured Application Exception for consistent error handling across SaraChat
+/// Structured Application Exception for consistent error handling across ProjectChat
 library;
 
 class AppException implements Exception {

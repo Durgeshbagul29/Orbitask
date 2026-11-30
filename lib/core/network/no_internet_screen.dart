@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:sarachat/core/theme/app_theme.dart';
-import 'package:sarachat/core/network/connectivity_service.dart';
-import 'package:sarachat/core/utils/app_toast.dart';
+import 'package:projectchat/core/theme/app_theme.dart';
+import 'package:projectchat/core/utils/app_toast.dart';
+import 'package:projectchat/data/services/connectivity_service.dart';
 
 class NoInternetScreen extends StatefulWidget {
   const NoInternetScreen({super.key});

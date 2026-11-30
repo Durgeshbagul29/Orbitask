@@ -1,19 +1,21 @@
 import 'package:flutter/material.dart';
-import 'package:sarachat/core/theme/app_theme.dart';
-import 'package:sarachat/app/app_state.dart';
-import 'package:sarachat/core/constants/app_constants.dart';
-import 'package:sarachat/shared/models/user.dart';
-import 'package:sarachat/shared/widgets/avatar.dart';
-import 'package:sarachat/shared/widgets/app_system_ui_overlay.dart';
-import 'package:sarachat/features/profile/screens/profile_screen.dart';
-import 'package:sarachat/features/notifications/controllers/notifications_controller.dart';
-import 'package:sarachat/features/notifications/screens/notifications_screen.dart';
-import 'package:sarachat/shared/widgets/global_search_delegate.dart';
-import 'package:sarachat/features/dashboard/screens/dashboard_screen.dart';
-import 'package:sarachat/features/projects/screens/groups_screen.dart';
-import 'package:sarachat/features/tasks/screens/tasks_screen.dart';
-import 'package:sarachat/features/files/screens/files_screen.dart';
-import 'package:sarachat/features/issues/screens/issues_screen.dart';
+import 'package:projectchat/core/theme/app_theme.dart';
+import 'package:projectchat/app/app_state.dart';
+import 'package:projectchat/core/constants/app_constants.dart';
+import 'package:projectchat/data/models/user.dart';
+import 'package:projectchat/data/widgets/app_system_ui_overlay.dart';
+import 'package:projectchat/data/widgets/avatar.dart';
+import 'package:projectchat/data/widgets/global_search_delegate.dart';
+import 'package:projectchat/features/personalization/screens/profile/profile_screen.dart';
+import 'package:projectchat/features/personalization/controllers/notifications_controller.dart';
+import 'package:projectchat/features/personalization/screens/notifications/notifications_screen.dart';
+import 'package:projectchat/features/personalization/screens/dashboard/dashboard_screen.dart';
+import 'package:projectchat/features/files/screens/files_screen.dart';
+import 'package:projectchat/features/issues/screens/issues_screen.dart';
+import 'package:projectchat/features/project/screens/projects/groups_screen.dart';
+import 'package:projectchat/features/task/screens/tasks/tasks_screen.dart';
+
+
 
 /// Application Root Shell containing Bottom Navigation and Tab Screens
 class RootShell extends StatefulWidget {
@@ -29,7 +31,11 @@ class _RootShellState extends State<RootShell> {
   @override
   void initState() {
     super.initState();
-    NotificationsController.instance.refreshUnreadCount();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) {
+        NotificationsController.instance.refreshUnreadCount();
+      }
+    });
   }
 
   void _setIndex(int i) {

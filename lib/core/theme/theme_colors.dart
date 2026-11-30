@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:sarachat/core/constants/app_constants.dart';
+import 'package:projectchat/core/constants/app_constants.dart';
 
 /// Central color tokens and ThemeExtension for ProjectChat.
 class AppColors extends ThemeExtension<AppColors> {

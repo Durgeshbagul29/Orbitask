@@ -1,6 +1,6 @@
 import 'dart:convert';
 import 'package:flutter/foundation.dart';
-import 'package:sarachat/core/config/api_endpoints.dart';
+import 'package:projectchat/core/config/api_endpoints.dart';
 import '../../../core/network/api_client.dart';
 import '../../../core/error/app_exception.dart';
 import '../models/issue_model.dart';

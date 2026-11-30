@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:sarachat/core/theme/app_theme.dart';
-import 'package:sarachat/features/files/controllers/files_controller.dart';
-import 'package:sarachat/features/files/models/project_file_model.dart';
-import 'package:sarachat/features/files/widgets/file_card_grid.dart';
-import 'package:sarachat/features/files/widgets/file_card_list.dart';
-import 'package:sarachat/features/files/widgets/file_empty_state.dart';
-import 'package:sarachat/features/files/widgets/file_shimmer_loader.dart';
-import 'package:sarachat/features/files/widgets/file_upload_dialog.dart';
+import 'package:projectchat/core/theme/app_theme.dart';
+import 'package:projectchat/features/files/controllers/files_controller.dart';
+import 'package:projectchat/features/files/models/project_file_model.dart';
+import 'package:projectchat/features/files/screens/widgets/file_card_grid.dart';
+import 'package:projectchat/features/files/screens/widgets/file_card_list.dart';
+import 'package:projectchat/features/files/screens/widgets/file_empty_state.dart';
+import 'package:projectchat/features/files/screens/widgets/file_shimmer_loader.dart';
+import 'package:projectchat/features/files/screens/widgets/file_upload_dialog.dart';
 
 /// Professional Project Files Screen matching the Task Details design language.
 /// Fetches live files from: GET {{baseUrl}}/files?project_id={{projectId}}
