@@ -4,10 +4,10 @@ import 'package:projectchat/core/utils/app_toast.dart';
 import '../../../../data/widgets/shimmer_loading.dart';
 import '../../controllers/project_wiki_controller.dart';
 import '../../models/wiki_page_model.dart';
-import 'widgets/wiki_color_picker_widget.dart';
+import '../wiki_page_edit/widgets/wiki_color_picker_widget.dart';
 import 'widgets/wiki_tree_item_widget.dart';
-import 'wiki_page_detail_screen.dart';
-import 'wiki_page_edit_screen.dart';
+import '../wiki_page_detail/wiki_page_detail_screen.dart';
+import '../wiki_page_edit/wiki_page_edit_screen.dart';
 
 /// Project Wiki Explorer Screen (GET /projects/:projectId/wiki)
 class ProjectWikiScreen extends StatefulWidget {

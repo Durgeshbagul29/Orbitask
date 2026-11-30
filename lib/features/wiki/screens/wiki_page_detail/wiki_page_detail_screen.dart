@@ -5,9 +5,9 @@ import 'package:projectchat/core/utils/app_toast.dart';
 import '../../../../data/widgets/shimmer_loading.dart';
 import '../../controllers/wiki_page_detail_controller.dart';
 import '../../models/wiki_page_model.dart';
-import 'widgets/wiki_color_picker_widget.dart';
+import '../wiki_page_edit/widgets/wiki_color_picker_widget.dart';
 import 'widgets/wiki_revisions_sheet.dart';
-import 'wiki_page_edit_screen.dart';
+import '../wiki_page_edit/wiki_page_edit_screen.dart';
 
 /// Single Wiki Page Detail & Markdown Reader (GET /projects/:projectId/wiki/:wikiPageId)
 class WikiPageDetailScreen extends StatefulWidget {

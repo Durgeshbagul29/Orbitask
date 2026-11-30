@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:projectchat/core/theme/app_theme.dart';
+import 'package:projectchat/features/wiki/screens/project_wiki/project_wiki_screen.dart';
+import 'package:projectchat/features/wiki/screens/wiki_page_detail/wiki_page_detail_screen.dart';
+import 'package:projectchat/features/wiki/screens/wiki_page_edit/widgets/wiki_color_picker_widget.dart';
 import '../../../../data/widgets/shimmer_loading.dart';
 import '../../controllers/wiki_hub_controller.dart';
 import '../../models/wiki_hub_model.dart';
 import '../../models/wiki_page_model.dart';
-import 'widgets/wiki_color_picker_widget.dart';
-import 'project_wiki_screen.dart';
-import 'wiki_page_detail_screen.dart';
 
 /// Global Knowledge Base & Wiki Hub Screen (GET /wiki)
 class WikiHubScreen extends StatefulWidget {

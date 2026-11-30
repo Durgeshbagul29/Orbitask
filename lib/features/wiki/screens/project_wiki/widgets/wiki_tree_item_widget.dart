@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:projectchat/core/theme/app_theme.dart';
 import '../../../models/wiki_page_model.dart';
-import 'wiki_color_picker_widget.dart';
+import '../../wiki_page_edit/widgets/wiki_color_picker_widget.dart';
 
 /// Recursive Tree Node Widget representing a nested document in the Wiki hierarchy
 class WikiTreeItemWidget extends StatelessWidget {

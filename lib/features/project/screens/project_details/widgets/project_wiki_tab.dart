@@ -3,10 +3,10 @@ import 'package:projectchat/core/theme/app_theme.dart';
 import 'package:projectchat/core/utils/app_toast.dart';
 import 'package:projectchat/features/wiki/controllers/project_wiki_controller.dart';
 import 'package:projectchat/features/wiki/models/wiki_page_model.dart';
-import 'package:projectchat/features/wiki/screens/wiki/widgets/wiki_tree_item_widget.dart';
-import 'package:projectchat/features/wiki/screens/wiki/project_wiki_screen.dart';
-import 'package:projectchat/features/wiki/screens/wiki/wiki_page_detail_screen.dart';
-import 'package:projectchat/features/wiki/screens/wiki/wiki_page_edit_screen.dart';
+import 'package:projectchat/features/wiki/screens/project_wiki/widgets/wiki_tree_item_widget.dart';
+import 'package:projectchat/features/wiki/screens/project_wiki/project_wiki_screen.dart';
+import 'package:projectchat/features/wiki/screens/wiki_page_detail/wiki_page_detail_screen.dart';
+import 'package:projectchat/features/wiki/screens/wiki_page_edit/wiki_page_edit_screen.dart';
 
 import '../../../../../data/widgets/shimmer_loading.dart';
 

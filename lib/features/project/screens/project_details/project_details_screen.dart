@@ -5,7 +5,7 @@ import 'package:projectchat/core/error/api_error_handler.dart';
 import 'package:projectchat/core/storage/session_manager.dart';
 import 'package:projectchat/core/theme/app_theme.dart';
 import 'package:projectchat/core/utils/app_toast.dart';
-import 'package:projectchat/features/wiki/screens/wiki/project_wiki_screen.dart';
+import 'package:projectchat/features/wiki/screens/project_wiki/project_wiki_screen.dart';
 
 import '../chat/chat_screen.dart';
 import '../../models/project.dart';
