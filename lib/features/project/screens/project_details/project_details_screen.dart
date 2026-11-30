@@ -5,6 +5,7 @@ import 'package:projectchat/core/error/api_error_handler.dart';
 import 'package:projectchat/core/storage/session_manager.dart';
 import 'package:projectchat/core/theme/app_theme.dart';
 import 'package:projectchat/core/utils/app_toast.dart';
+import 'package:projectchat/data/widgets/app_system_ui_overlay.dart';
 import 'package:projectchat/features/wiki/screens/project_wiki/project_wiki_screen.dart';
 
 import '../chat/chat_screen.dart';
@@ -17,6 +18,7 @@ import 'widgets/add_project_member_sheet.dart';
 import 'widgets/project_action_menu.dart';
 import 'widgets/project_details_shimmer.dart';
 import 'widgets/project_files_tab.dart';
+import 'widgets/project_meetings_tab.dart';
 import 'widgets/project_wiki_tab.dart';
 
 /// WhatsApp Group Details-style Project Screen.
@@ -195,8 +197,10 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
                   ),
                 ],
               ),
-              child: SingleChildScrollView(
-                child: Column(
+              child: SafeArea(
+                top: false,
+                child: SingleChildScrollView(
+                  child: Column(
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -447,6 +451,7 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
                     ),
                   ],
                 ),
+                ),
               ),
             );
           },
@@ -628,14 +633,16 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
       context: context,
       backgroundColor: Colors.transparent,
       builder: (ctx) => Container(
-        padding: const EdgeInsets.all(22),
+        padding: const EdgeInsets.fromLTRB(22, 22, 22, 16),
         decoration: BoxDecoration(
           color: c.surface,
           borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
         ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
+        child: SafeArea(
+          top: false,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
             Container(
               width: 36,
               height: 4,
@@ -707,6 +714,7 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
               ),
             ],
           ],
+          ),
         ),
       ),
     );
@@ -742,12 +750,16 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
     final projectColor = project.color;
     final members = _controller.members;
 
-    return Scaffold(
-      backgroundColor: c.pageBg,
-      body: RefreshIndicator(
-        onRefresh: _handleRefresh,
-        color: c.accent,
-        child: CustomScrollView(
+    return AppSystemUiOverlay(
+      navigationBarColor: c.pageBg,
+      child: Scaffold(
+        backgroundColor: c.pageBg,
+        body: SafeArea(
+          top: false,
+          child: RefreshIndicator(
+            onRefresh: _handleRefresh,
+            color: c.accent,
+            child: CustomScrollView(
           controller: _scrollController,
           slivers: [
             // 1. WhatsApp-Style Collapsing SliverAppBar
@@ -880,70 +892,70 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
             SliverToBoxAdapter(
               child: Container(
                 color: c.surface,
-                padding: const EdgeInsets.only(top: 4, bottom: 8),
+                padding: const EdgeInsets.fromLTRB(10, 4, 10, 8),
                 child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                   children: [
                     // Chat Button
-                    _buildQuickActionBtn(
-                      icon: Icons.chat_bubble_outline_rounded,
-                      label: 'Chat',
-                      color: c.accentStrong,
-                      onTap: _openChat,
+                    Expanded(
+                      child: _buildQuickActionBtn(
+                        icon: Icons.chat_bubble_outline_rounded,
+                        label: 'Chat',
+                        color: c.accentStrong,
+                        onTap: _openChat,
+                      ),
                     ),
-                    const SizedBox(width: 28),
 
                     // Progress Button
-                    _buildQuickActionBtn(
-                      icon: Icons.tune_rounded,
-                      label: 'Progress',
-                      color: const Color(0xFFE08A2E),
-                      onTap: _openProgressUpdateDialog,
+                    Expanded(
+                      child: _buildQuickActionBtn(
+                        icon: Icons.tune_rounded,
+                        label: 'Progress',
+                        color: const Color(0xFFE08A2E),
+                        onTap: _openProgressUpdateDialog,
+                      ),
                     ),
-                    const SizedBox(width: 28),
 
                     // Add Member Button
-                    _buildQuickActionBtn(
-                      icon: Icons.person_add_outlined,
-                      label: 'Add',
-                      color: c.info,
-                      onTap: _openAddMemberSheet,
+                    Expanded(
+                      child: _buildQuickActionBtn(
+                        icon: Icons.person_add_outlined,
+                        label: 'Add',
+                        color: c.info,
+                        onTap: _openAddMemberSheet,
+                      ),
                     ),
-                    const SizedBox(width: 28),
 
                     // Wiki / Docs Button
-                    _buildQuickActionBtn(
-                      icon: Icons.auto_stories_outlined,
-                      label: 'Wiki',
-                      color: c.accent,
-                      onTap: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (_) => ProjectWikiScreen(
-                              projectId: widget.projectId,
-                              projectName: project.name,
-                              projectColor: project.color,
+                    Expanded(
+                      child: _buildQuickActionBtn(
+                        icon: Icons.auto_stories_outlined,
+                        label: 'Wiki',
+                        color: c.accent,
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) => ProjectWikiScreen(
+                                projectId: widget.projectId,
+                                projectName: project.name,
+                                projectColor: project.color,
+                              ),
                             ),
-                          ),
-                        );
-                      },
+                          );
+                        },
+                      ),
                     ),
 
-                    /* Audio and Video Calls commented out as feature is currently not available
-                    _buildQuickActionBtn(
-                      icon: Icons.call_outlined,
-                      label: 'Audio',
-                      color: c.textMuted,
-                      onTap: () {},
+                    // Video Meetings Button
+                    Expanded(
+                      child: _buildQuickActionBtn(
+                        icon: Icons.videocam_outlined,
+                        label: 'Meet',
+                        color: c.accentStrong,
+                        onTap: () => setState(() => _selectedTab = 6),
+                      ),
                     ),
-                    _buildQuickActionBtn(
-                      icon: Icons.videocam_outlined,
-                      label: 'Video',
-                      color: c.textMuted,
-                      onTap: () {},
-                    ),
-                    */
                   ],
                 ),
               ),
@@ -970,6 +982,8 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
                       const SizedBox(width: 6),
                       _buildTabChip('Wiki', 5),
                       const SizedBox(width: 6),
+                      _buildTabChip('Meetings', 6),
+                      const SizedBox(width: 6),
                       _buildTabChip('Activity', 4),
                     ],
                   ),
@@ -994,6 +1008,8 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
               ),
             ),
           ],
+        ),
+          ),
         ),
       ),
     );
@@ -1095,6 +1111,11 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
           projectId: widget.projectId,
           projectName: project.name,
           projectColor: project.color,
+        );
+      case 6:
+        return ProjectMeetingsTab(
+          projectId: _resolvedProjectId,
+          projectName: project.name,
         );
       default:
         return const SizedBox.shrink();

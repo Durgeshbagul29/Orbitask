@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:projectchat/core/error/api_error_handler.dart';
+import 'package:projectchat/features/video_call/services/global_call_listener_service.dart';
 
 import 'project_controller.dart';
 import '../models/project_details_model.dart';
@@ -123,6 +124,7 @@ class ProjectDetailsController extends ChangeNotifier {
       final message =
           await _service.addMemberToProject(projectId, userId, role: role);
       await fetchProjectDetails(isRefresh: true);
+      unawaited(GlobalCallListenerService.instance.refreshProjectSubscriptions());
       return message;
     } finally {
       _isAddingMember = false;
@@ -144,6 +146,7 @@ class ProjectDetailsController extends ChangeNotifier {
         } catch (_) {}
       }
       await fetchProjectDetails(isRefresh: true);
+      unawaited(GlobalCallListenerService.instance.refreshProjectSubscriptions());
       return successCount;
     } finally {
       _isAddingMember = false;
@@ -163,6 +166,7 @@ class ProjectDetailsController extends ChangeNotifier {
       );
       notifyListeners();
     }
+    unawaited(GlobalCallListenerService.instance.refreshProjectSubscriptions());
     return message;
   }
 
@@ -175,6 +179,7 @@ class ProjectDetailsController extends ChangeNotifier {
       final message = await _service.deleteProject(projectId);
       ProjectController.instance.removeProject(projectId);
       unawaited(ProjectController.instance.fetchProjects(isRefresh: true));
+      unawaited(GlobalCallListenerService.instance.refreshProjectSubscriptions());
       return message;
     } finally {
       _isDeletingProject = false;

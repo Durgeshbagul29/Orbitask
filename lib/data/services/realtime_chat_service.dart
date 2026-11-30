@@ -5,6 +5,7 @@ import 'package:http/http.dart' as http;
 import 'package:pusher_channels_flutter/pusher_channels_flutter.dart';
 import 'package:projectchat/core/config/api_endpoints.dart';
 import 'package:projectchat/core/storage/auth_storage.dart';
+import 'package:projectchat/core/storage/session_manager.dart';
 
 /// Payload for typing indicator whisper events
 class TypingIndicatorPayload {
@@ -66,7 +67,12 @@ class RealtimeChatService {
   Completer<String>? _connectCompleter;
   final Map<String, Completer<void>> _subscribeCompleters = {};
   final Set<String> _subscribedChannels = {};
+  final Set<String> _persistentChannels = {};
   final Map<String, Set<int>> _channelOnlineUsers = {};
+  Future<void> _subscribeQueue = Future<void>.value();
+  String? _activeSubscribingChannel;
+  bool _hasConnectedOnce = false;
+  bool _handlingUnauthorized = false;
 
   // Per-channel event callbacks keyed by channelName
   final Map<String, Function(Map<String, dynamic>)> _onNewMessage = {};
@@ -77,6 +83,99 @@ class RealtimeChatService {
   final Map<String, Function(Map<String, dynamic>)> _onMemberAdded = {};
   final Map<String, Function(Map<String, dynamic>)> _onMemberRemoved = {};
   final Map<String, Function(Set<int>)> _onPresenceChanged = {};
+
+  /// Hook for video call real-time events across project, user, and private-call channels.
+  void Function(String channelName, String eventName, Map<String, dynamic> data)?
+      onCallEvent;
+
+  /// Connection lifecycle callbacks used by global call listener.
+  VoidCallback? onReconnected;
+  VoidCallback? onDisconnected;
+  void Function(String channelName, int statusCode)? onChannelAuthFailed;
+
+  Set<String> get subscribedChannels => Set.unmodifiable(_subscribedChannels);
+  Set<String> get persistentChannels => Set.unmodifiable(_persistentChannels);
+
+  bool isChannelSubscribed(String channelName) =>
+      _subscribedChannels.contains(channelName);
+
+  /// Marks a channel as persistent so leaving an individual screen (e.g. ChatScreen)
+  /// does not tear down global call signaling on that channel.
+  void retainChannel(String channelName) {
+    _persistentChannels.add(channelName);
+  }
+
+  /// Subscribes to any private or presence channel using the shared Pusher connection.
+  /// Serializes subscription calls so native channel authorization/error callbacks
+  /// map cleanly to each channel.
+  Future<void> subscribeChannel(
+    String channelName, {
+    bool persistent = false,
+  }) async {
+    if (persistent) {
+      _persistentChannels.add(channelName);
+    }
+    if (!_isConnected || socketId == null || socketId!.isEmpty) {
+      await initAndConnect();
+    }
+    if (_subscribedChannels.contains(channelName)) return;
+
+    final task = _subscribeQueue.then((_) async {
+      if (_subscribedChannels.contains(channelName)) return;
+
+      final completer = Completer<void>();
+      _subscribeCompleters[channelName] = completer;
+      _activeSubscribingChannel = channelName;
+
+      try {
+        await _pusher.subscribe(channelName: channelName);
+        await completer.future.timeout(
+          const Duration(seconds: 15),
+          onTimeout: () =>
+              throw TimeoutException('Subscription to $channelName timed out'),
+        );
+      } catch (e) {
+        final msg = e.toString().toLowerCase();
+        if (msg.contains('already subscribed')) {
+          _subscribedChannels.add(channelName);
+          if (!completer.isCompleted) completer.complete();
+          return;
+        }
+        _subscribeCompleters.remove(channelName);
+        rethrow;
+      } finally {
+        if (_activeSubscribingChannel == channelName) {
+          _activeSubscribingChannel = null;
+        }
+      }
+    });
+
+    _subscribeQueue = task.catchError((_) {});
+    return task;
+  }
+
+  /// Unsubscribes from a channel previously subscribed via [subscribeChannel].
+  /// Persistent channels are retained unless [force] is true (e.g., logout or
+  /// membership removal).
+  Future<void> unsubscribeChannel(
+    String channelName, {
+    bool force = false,
+  }) async {
+    if (!force && _persistentChannels.contains(channelName)) {
+      return;
+    }
+    _persistentChannels.remove(channelName);
+    _subscribeCompleters.remove(channelName);
+    if (_subscribedChannels.contains(channelName)) {
+      _subscribedChannels.remove(channelName);
+      try {
+        await _pusher.unsubscribe(channelName: channelName);
+      } catch (e) {
+        debugPrint(
+            '[Pusher] Subscription error: Failed to unsubscribe $channelName - $e');
+      }
+    }
+  }
 
   // ---------------------------------------------------------------------------
   // Connection Lifecycle
@@ -111,7 +210,9 @@ class RealtimeChatService {
             if (current == 'CONNECTING') {
               debugPrint('[Pusher] Connecting');
             } else if (current == 'CONNECTED') {
+              final wasPreviouslyConnected = _hasConnectedOnce;
               _isConnected = true;
+              _hasConnectedOnce = true;
               debugPrint('[Pusher] Connected');
               try {
                 final id = await _pusher.getSocketId();
@@ -127,8 +228,12 @@ class RealtimeChatService {
                 debugPrint(
                     '[Pusher] Connection error: Failed to get socket ID - $e');
               }
+              if (wasPreviouslyConnected) {
+                onReconnected?.call();
+              }
             } else if (current == 'DISCONNECTED') {
               _isConnected = false;
+              onDisconnected?.call();
             } else if (current == 'FAILED') {
               _isConnected = false;
               debugPrint('[Pusher] Connection error: State FAILED');
@@ -171,6 +276,14 @@ class RealtimeChatService {
           },
           onSubscriptionError: (message, error) {
             debugPrint('[Pusher] Subscription error: $message - $error');
+            final active = _activeSubscribingChannel;
+            if (active != null) {
+              final comp = _subscribeCompleters[active];
+              if (comp != null && !comp.isCompleted) {
+                comp.completeError('$message ($error)');
+                return;
+              }
+            }
             for (final entry in _subscribeCompleters.entries) {
               if (!entry.value.isCompleted) {
                 entry.value.completeError('$message ($error)');
@@ -252,6 +365,13 @@ class RealtimeChatService {
         debugPrint(
           '[Pusher] Subscription error: Channel auth failed HTTP ${response.statusCode} - ${response.body}',
         );
+        if (response.statusCode == 401 && !_handlingUnauthorized) {
+          _handlingUnauthorized = true;
+          unawaited(SessionManager.instance.handleUnauthorized());
+        } else if (response.statusCode == 403) {
+          _persistentChannels.remove(channelName);
+          onChannelAuthFailed?.call(channelName, response.statusCode);
+        }
         return {};
       }
     } catch (e) {
@@ -310,29 +430,9 @@ class RealtimeChatService {
       return;
     }
 
-    // 4. Subscribe and wait for confirmation
+    // 4. Subscribe and wait for confirmation (serialized via subscribeChannel)
     debugPrint('[Pusher] Subscribing: $channelName');
-    final completer = Completer<void>();
-    _subscribeCompleters[channelName] = completer;
-
-    try {
-      // NOTE: Do not pass untyped callbacks to _pusher.subscribe.
-      // The centralized listeners registered in _pusher.init handle all events cleanly,
-      // avoiding 'type (PusherEvent) => Null is not a subtype of ((dynamic) => dynamic)?'.
-      await _pusher.subscribe(channelName: channelName);
-
-      await completer.future.timeout(
-        const Duration(seconds: 15),
-        onTimeout: () {
-          debugPrint(
-              '[Pusher] Subscription error: Timeout subscribing to $channelName');
-          throw TimeoutException('Subscription to $channelName timed out');
-        },
-      );
-    } catch (e) {
-      _subscribeCompleters.remove(channelName);
-      rethrow;
-    }
+    await subscribeChannel(channelName);
   }
 
   // ---------------------------------------------------------------------------
@@ -345,9 +445,18 @@ class RealtimeChatService {
     _onNewMessage.remove(channelName);
     _onReaction.remove(channelName);
     _onTyping.remove(channelName);
+    _onMessageUpdated.remove(channelName);
+    _onMessageDeleted.remove(channelName);
     _onMemberAdded.remove(channelName);
     _onMemberRemoved.remove(channelName);
     _onPresenceChanged.remove(channelName);
+
+    // Keep persistent project channels alive so global incoming calls
+    // continue working after the user leaves ChatScreen.
+    if (_persistentChannels.contains(channelName)) {
+      return;
+    }
+
     _subscribeCompleters.remove(channelName);
     _channelOnlineUsers.remove(channelName);
 
@@ -488,7 +597,11 @@ class RealtimeChatService {
         case 'typing':
           _onTyping[channelName]?.call(TypingIndicatorPayload.fromJson(data));
         default:
-          debugPrint('[Pusher] Unhandled event: $eventName on $channelName');
+          if (onCallEvent != null) {
+            onCallEvent!(channelName, eventName, data);
+          } else {
+            debugPrint('[Pusher] Unhandled event: $eventName on $channelName');
+          }
       }
     } catch (e) {
       debugPrint(
@@ -552,16 +665,22 @@ class RealtimeChatService {
   // ---------------------------------------------------------------------------
 
   Future<void> disconnect() async {
-    if (!_isConnected && !_isInitialized) return;
+    if (!_isConnected && !_isInitialized && _subscribedChannels.isEmpty) {
+      _persistentChannels.clear();
+      return;
+    }
     try {
       _onNewMessage.clear();
       _onReaction.clear();
       _onTyping.clear();
+      _onMessageUpdated.clear();
+      _onMessageDeleted.clear();
       _onMemberAdded.clear();
       _onMemberRemoved.clear();
       _onPresenceChanged.clear();
       _subscribeCompleters.clear();
       _subscribedChannels.clear();
+      _persistentChannels.clear();
       _channelOnlineUsers.clear();
       await _pusher.disconnect();
     } catch (e) {
@@ -569,6 +688,9 @@ class RealtimeChatService {
     } finally {
       _isConnected = false;
       _isInitialized = false;
+      _hasConnectedOnce = false;
+      _handlingUnauthorized = false;
+      _activeSubscribingChannel = null;
       socketId = null;
       _connectCompleter = null;
     }

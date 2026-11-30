@@ -1,5 +1,7 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:projectchat/core/theme/app_theme.dart';
+import 'package:projectchat/features/video_call/services/global_call_listener_service.dart';
 import 'package:projectchat/app/app_state.dart';
 import 'package:projectchat/core/constants/app_constants.dart';
 import 'package:projectchat/data/models/user.dart';
@@ -34,6 +36,7 @@ class _RootShellState extends State<RootShell> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) {
         NotificationsController.instance.refreshUnreadCount();
+        unawaited(GlobalCallListenerService.instance.initialize());
       }
     });
   }

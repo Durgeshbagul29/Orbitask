@@ -1,7 +1,10 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:projectchat/core/theme/app_theme.dart';
 import 'package:projectchat/app/app_state.dart';
 import 'package:projectchat/core/constants/app_constants.dart';
+import 'package:projectchat/features/video_call/services/global_call_listener_service.dart';
 import '../../../../core/error/app_exception.dart';
 import '../../../../core/error/error_messages.dart';
 import 'package:projectchat/core/utils/app_toast.dart';
@@ -77,6 +80,9 @@ class _LoginScreenState extends State<LoginScreen> {
       final appState = AppStateScope.of(context);
       final role = response.user.toAppUser().role;
       appState.setRole(role);
+
+      // Start global incoming-call Pusher listener once authenticated
+      unawaited(GlobalCallListenerService.instance.initialize());
 
       // Navigate to main application shell
       Navigator.pushAndRemoveUntil(

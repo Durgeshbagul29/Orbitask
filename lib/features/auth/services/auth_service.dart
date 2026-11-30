@@ -1,4 +1,5 @@
 import 'package:projectchat/core/config/api_endpoints.dart';
+import 'package:projectchat/features/video_call/services/global_call_listener_service.dart';
 import '../../../core/network/api_client.dart';
 import '../../../core/storage/auth_storage.dart';
 import '../../../core/storage/session_manager.dart';
@@ -106,6 +107,8 @@ class AuthService {
         // Proceed with local cleanup regardless of network/server failure
       }
     } finally {
+      // Tear down global call listener & Pusher subscriptions cleanly on logout
+      await GlobalCallListenerService.instance.disposeAndReset();
       // Clear all stored tokens, user profile, and cached login state
       await AuthStorage.clearAuth();
       await SessionManager.instance.clearSession();

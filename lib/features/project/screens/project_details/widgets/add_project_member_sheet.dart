@@ -162,9 +162,11 @@ class _AddProjectMemberSheetState extends State<AddProjectMemberSheet> {
           ),
         ],
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
+      child: SafeArea(
+        top: false,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
           // Drag Handle
           Center(
             child: Container(
@@ -313,6 +315,7 @@ class _AddProjectMemberSheetState extends State<AddProjectMemberSheet> {
             ),
           ),
         ],
+        ),
       ),
     );
   }

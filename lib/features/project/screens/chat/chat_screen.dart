@@ -12,6 +12,7 @@ import '../../../../data/widgets/mention_text.dart';
 import '../../../../data/widgets/shimmer_loading.dart';
 import '../../models/project.dart';
 import '../project_details/project_details_screen.dart';
+import '../../../video_call/screens/shared/widgets/quick_start_meeting_sheet.dart';
 import '../../controllers/chat_controller.dart';
 import '../../models/message_model.dart';
 import 'widgets/attachment_dialog.dart';
@@ -765,6 +766,35 @@ class _ChatScreenState extends State<ChatScreen> {
           ),
         ),
         actions: [
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 8),
+            child: Tooltip(
+              message: 'Start video meeting',
+              child: InkWell(
+                onTap: () => QuickStartMeetingSheet.show(
+                  context,
+                  projectId: _projectId,
+                  projectName: _projectName,
+                ),
+                borderRadius: BorderRadius.circular(12),
+                child: Container(
+                  width: 38,
+                  height: 38,
+                  decoration: BoxDecoration(
+                    color: c.accentSoft,
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  alignment: Alignment.center,
+                  child: Icon(
+                    Icons.video_call_rounded,
+                    color: c.accentStrong,
+                    size: 22,
+                  ),
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(width: 4),
           IconButton(
             icon: const Icon(Icons.info_outline_rounded),
             tooltip: 'Project details',

@@ -1,11 +1,16 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:projectchat/app/app_state.dart';
 import 'package:projectchat/core/constants/app_constants.dart';
+import 'package:projectchat/core/storage/session_manager.dart';
 import 'package:projectchat/core/theme/app_theme.dart';
 import 'package:projectchat/core/utils/app_toast.dart';
 import 'package:projectchat/data/widgets/app_system_ui_overlay.dart';
 import 'package:projectchat/data/widgets/connectivity_gate.dart';
 import 'package:projectchat/features/auth/screens/auth_gate.dart';
+import 'package:projectchat/features/video_call/screens/incoming_call/incoming_call_screen.dart';
+import 'package:projectchat/features/video_call/services/global_call_listener_service.dart';
 final RouteObserver<ModalRoute<void>> routeObserver =
     RouteObserver<ModalRoute<void>>();
 
@@ -24,6 +29,11 @@ class _ProjectChatAppState extends State<ProjectChatApp> {
   void initState() {
     super.initState();
     _appState.addListener(() => setState(() {}));
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (SessionManager.instance.isLoggedIn) {
+        unawaited(GlobalCallListenerService.instance.initialize());
+      }
+    });
   }
 
   @override
@@ -48,7 +58,9 @@ class _ProjectChatAppState extends State<ProjectChatApp> {
             navigationBarIconBrightness:
                 isDark ? Brightness.light : Brightness.dark,
             navigationBarDividerColor: c.border,
-            child: child ?? const SizedBox.shrink(),
+            child: IncomingCallOverlayHost(
+              child: child ?? const SizedBox.shrink(),
+            ),
           );
         },
         home: const ConnectivityGate(
