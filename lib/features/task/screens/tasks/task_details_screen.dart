@@ -372,77 +372,96 @@ class _TaskDetailsScreenState extends State<TaskDetailsScreen> {
     final c = context.colors;
     showModalBottomSheet(
       context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
       backgroundColor: Colors.transparent,
       builder: (ctx) => Container(
+        constraints: BoxConstraints(
+          maxHeight: MediaQuery.sizeOf(ctx).height * 0.85,
+        ),
         decoration: BoxDecoration(
           color: c.surface,
           borderRadius: const BorderRadius.vertical(top: Radius.circular(22)),
         ),
-        padding: const EdgeInsets.symmetric(vertical: 14),
         child: SafeArea(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Container(
-                margin: const EdgeInsets.only(bottom: 12),
-                width: 42,
-                height: 4,
-                decoration: BoxDecoration(
-                  color: c.border,
-                  borderRadius: BorderRadius.circular(2),
-                ),
-              ),
-              Padding(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 20, vertical: 6),
-                child: Text(
-                  'Change Task Status',
-                  style: TextStyle(
-                    color: c.textPrimary,
-                    fontSize: 17,
-                    fontWeight: FontWeight.w700,
+          top: false,
+          maintainBottomViewPadding: true,
+          minimum: const EdgeInsets.only(bottom: 14),
+          child: Padding(
+            padding: const EdgeInsets.only(top: 14),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Container(
+                  margin: const EdgeInsets.only(bottom: 12),
+                  width: 42,
+                  height: 4,
+                  decoration: BoxDecoration(
+                    color: c.border,
+                    borderRadius: BorderRadius.circular(2),
                   ),
                 ),
-              ),
-              const SizedBox(height: 8),
-              Divider(height: 1, color: c.border),
-              ...[
-                'To Do',
-                'In Progress',
-                'Review',
-                'Testing',
-                'Completed',
-                'Blocked',
-              ].map((s) {
-                final isSelected =
-                    s.toLowerCase() == task.statusDisplay.toLowerCase();
-                return ListTile(
-                  contentPadding:
-                      const EdgeInsets.symmetric(horizontal: 20, vertical: 2),
-                  leading: StatusPill(s),
-                  title: Text(
-                    s,
+                Padding(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 20, vertical: 6),
+                  child: Text(
+                    'Change Task Status',
                     style: TextStyle(
-                      color: isSelected ? c.accent : c.textPrimary,
-                      fontWeight:
-                          isSelected ? FontWeight.w700 : FontWeight.w500,
+                      color: c.textPrimary,
+                      fontSize: 17,
+                      fontWeight: FontWeight.w700,
                     ),
                   ),
-                  trailing: isSelected
-                      ? Icon(Icons.check_circle_rounded, color: c.accent)
-                      : null,
-                  onTap: () async {
-                    Navigator.pop(ctx);
-                    final success = await _controller.updateStatus(s);
-                    if (success) {
-                      AppToast.success('Task status updated to $s');
-                    } else {
-                      AppToast.error('Failed to update status');
-                    }
-                  },
-                );
-              }),
-            ],
+                ),
+                const SizedBox(height: 8),
+                Divider(height: 1, color: c.border),
+                Flexible(
+                  child: SingleChildScrollView(
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        'To Do',
+                        'In Progress',
+                        'Review',
+                        'Testing',
+                        'Completed',
+                        'Blocked',
+                      ].map((s) {
+                        final isSelected =
+                            s.toLowerCase() == task.statusDisplay.toLowerCase();
+                        return ListTile(
+                          contentPadding: const EdgeInsets.symmetric(
+                              horizontal: 20, vertical: 2),
+                          leading: StatusPill(s),
+                          title: Text(
+                            s,
+                            style: TextStyle(
+                              color: isSelected ? c.accent : c.textPrimary,
+                              fontWeight: isSelected
+                                  ? FontWeight.w700
+                                  : FontWeight.w500,
+                            ),
+                          ),
+                          trailing: isSelected
+                              ? Icon(Icons.check_circle_rounded,
+                                  color: c.accent)
+                              : null,
+                          onTap: () async {
+                            Navigator.pop(ctx);
+                            final success = await _controller.updateStatus(s);
+                            if (success) {
+                              AppToast.success('Task status updated to $s');
+                            } else {
+                              AppToast.error('Failed to update status');
+                            }
+                          },
+                        );
+                      }).toList(),
+                    ),
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),
@@ -738,7 +757,12 @@ class _TaskDetailsScreenState extends State<TaskDetailsScreen> {
       backgroundColor: c.surface,
       child: SingleChildScrollView(
         physics: const AlwaysScrollableScrollPhysics(),
-        padding: const EdgeInsets.fromLTRB(16, 12, 16, 100),
+        padding: EdgeInsets.fromLTRB(
+          16,
+          12,
+          16,
+          100 + MediaQuery.paddingOf(context).bottom,
+        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -2091,8 +2115,10 @@ class _TaskDetailsScreenState extends State<TaskDetailsScreen> {
 
   /// Shimmer loading placeholder
   Widget _buildShimmerLoading() {
-    return SingleChildScrollView(
-      padding: const EdgeInsets.all(16),
+    return SafeArea(
+      top: false,
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.all(16),
       child: AppShimmer(
         child: Column(
           children: [
@@ -2130,6 +2156,7 @@ class _TaskDetailsScreenState extends State<TaskDetailsScreen> {
           ],
         ),
       ),
+      ),
     );
   }
 
@@ -2152,86 +2179,89 @@ class _TaskDetailsScreenState extends State<TaskDetailsScreen> {
         : (_controller.errorMessage ??
             'An unexpected error occurred while fetching task details.');
 
-    return Center(
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 40),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Container(
-              width: 80,
-              height: 80,
-              decoration: BoxDecoration(
-                color: iconBgColor,
-                shape: BoxShape.circle,
+    return SafeArea(
+      top: false,
+      child: Center(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 40),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Container(
+                width: 80,
+                height: 80,
+                decoration: BoxDecoration(
+                  color: iconBgColor,
+                  shape: BoxShape.circle,
+                ),
+                alignment: Alignment.center,
+                child: Icon(
+                  iconData,
+                  size: 40,
+                  color: iconColor,
+                ),
               ),
-              alignment: Alignment.center,
-              child: Icon(
-                iconData,
-                size: 40,
-                color: iconColor,
-              ),
-            ),
-            const SizedBox(height: 20),
-            Text(
-              titleText,
-              style: TextStyle(
-                color: c.textPrimary,
-                fontSize: 19,
-                fontWeight: FontWeight.w700,
-                fontFamily: 'Outfit',
-              ),
-              textAlign: TextAlign.center,
-            ),
-            const SizedBox(height: 8),
-            ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 320),
-              child: Text(
-                descText,
+              const SizedBox(height: 20),
+              Text(
+                titleText,
                 style: TextStyle(
-                  color: c.textMuted,
-                  fontSize: 13.5,
-                  height: 1.4,
+                  color: c.textPrimary,
+                  fontSize: 19,
+                  fontWeight: FontWeight.w700,
+                  fontFamily: 'Outfit',
                 ),
                 textAlign: TextAlign.center,
               ),
-            ),
-            const SizedBox(height: 24),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                OutlinedButton.icon(
-                  onPressed: () => Navigator.maybePop(context),
-                  icon: const Icon(Icons.arrow_back_rounded, size: 18),
-                  label: const Text('Go Back'),
-                  style: OutlinedButton.styleFrom(
-                    foregroundColor: c.textPrimary,
-                    side: BorderSide(color: c.border),
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 18, vertical: 12),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(10),
+              const SizedBox(height: 8),
+              ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 320),
+                child: Text(
+                  descText,
+                  style: TextStyle(
+                    color: c.textMuted,
+                    fontSize: 13.5,
+                    height: 1.4,
+                  ),
+                  textAlign: TextAlign.center,
+                ),
+              ),
+              const SizedBox(height: 24),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  OutlinedButton.icon(
+                    onPressed: () => Navigator.maybePop(context),
+                    icon: const Icon(Icons.arrow_back_rounded, size: 18),
+                    label: const Text('Go Back'),
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: c.textPrimary,
+                      side: BorderSide(color: c.border),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 18, vertical: 12),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10),
+                      ),
                     ),
                   ),
-                ),
-                const SizedBox(width: 12),
-                ElevatedButton.icon(
-                  onPressed: () => _controller.fetchTaskDetails(),
-                  icon: const Icon(Icons.refresh_rounded, size: 18),
-                  label: Text(isNotFound ? 'Retry' : 'Try Again'),
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: c.accent,
-                    foregroundColor: Colors.white,
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 18, vertical: 12),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(10),
+                  const SizedBox(width: 12),
+                  ElevatedButton.icon(
+                    onPressed: () => _controller.fetchTaskDetails(),
+                    icon: const Icon(Icons.refresh_rounded, size: 18),
+                    label: Text(isNotFound ? 'Retry' : 'Try Again'),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: c.accent,
+                      foregroundColor: Colors.white,
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 18, vertical: 12),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10),
+                      ),
                     ),
                   ),
-                ),
-              ],
-            ),
-          ],
+                ],
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -2239,85 +2269,88 @@ class _TaskDetailsScreenState extends State<TaskDetailsScreen> {
 
   /// Empty State
   Widget _buildEmptyState(AppColors c) {
-    return Center(
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 40),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Container(
-              width: 80,
-              height: 80,
-              decoration: BoxDecoration(
-                color: c.accentSoft,
-                shape: BoxShape.circle,
+    return SafeArea(
+      top: false,
+      child: Center(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 40),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Container(
+                width: 80,
+                height: 80,
+                decoration: BoxDecoration(
+                  color: c.accentSoft,
+                  shape: BoxShape.circle,
+                ),
+                alignment: Alignment.center,
+                child: Icon(
+                  Icons.assignment_outlined,
+                  size: 40,
+                  color: c.accentStrong,
+                ),
               ),
-              alignment: Alignment.center,
-              child: Icon(
-                Icons.assignment_outlined,
-                size: 40,
-                color: c.accentStrong,
-              ),
-            ),
-            const SizedBox(height: 20),
-            Text(
-              'Task Details Not Found',
-              style: TextStyle(
-                color: c.textPrimary,
-                fontSize: 19,
-                fontWeight: FontWeight.w700,
-                fontFamily: 'Outfit',
-              ),
-            ),
-            const SizedBox(height: 8),
-            ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 320),
-              child: Text(
-                'The requested task (#${_controller.taskId}) could not be retrieved from the server.',
+              const SizedBox(height: 20),
+              Text(
+                'Task Details Not Found',
                 style: TextStyle(
-                  color: c.textMuted,
-                  fontSize: 13.5,
-                  height: 1.4,
+                  color: c.textPrimary,
+                  fontSize: 19,
+                  fontWeight: FontWeight.w700,
+                  fontFamily: 'Outfit',
                 ),
-                textAlign: TextAlign.center,
               ),
-            ),
-            const SizedBox(height: 24),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                OutlinedButton.icon(
-                  onPressed: () => Navigator.maybePop(context),
-                  icon: const Icon(Icons.arrow_back_rounded, size: 18),
-                  label: const Text('Go Back'),
-                  style: OutlinedButton.styleFrom(
-                    foregroundColor: c.textPrimary,
-                    side: BorderSide(color: c.border),
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 18, vertical: 12),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(10),
+              const SizedBox(height: 8),
+              ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 320),
+                child: Text(
+                  'The requested task (#${_controller.taskId}) could not be retrieved from the server.',
+                  style: TextStyle(
+                    color: c.textMuted,
+                    fontSize: 13.5,
+                    height: 1.4,
+                  ),
+                  textAlign: TextAlign.center,
+                ),
+              ),
+              const SizedBox(height: 24),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  OutlinedButton.icon(
+                    onPressed: () => Navigator.maybePop(context),
+                    icon: const Icon(Icons.arrow_back_rounded, size: 18),
+                    label: const Text('Go Back'),
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: c.textPrimary,
+                      side: BorderSide(color: c.border),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 18, vertical: 12),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10),
+                      ),
                     ),
                   ),
-                ),
-                const SizedBox(width: 12),
-                ElevatedButton.icon(
-                  onPressed: () => _controller.fetchTaskDetails(),
-                  icon: const Icon(Icons.refresh_rounded, size: 18),
-                  label: const Text('Refresh'),
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: c.accent,
-                    foregroundColor: Colors.white,
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 18, vertical: 12),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(10),
+                  const SizedBox(width: 12),
+                  ElevatedButton.icon(
+                    onPressed: () => _controller.fetchTaskDetails(),
+                    icon: const Icon(Icons.refresh_rounded, size: 18),
+                    label: const Text('Refresh'),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: c.accent,
+                      foregroundColor: Colors.white,
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 18, vertical: 12),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10),
+                      ),
                     ),
                   ),
-                ),
-              ],
-            ),
-          ],
+                ],
+              ),
+            ],
+          ),
         ),
       ),
     );

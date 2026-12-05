@@ -115,7 +115,6 @@ class CallLifecycleService {
     if (!kIsWeb && Platform.isAndroid) {
       try {
         await _channel.invokeMethod<bool>('endCallSession');
-      } on MissingPluginException {
       } catch (_) {}
     }
   }

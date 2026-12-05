@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:projectchat/core/theme/app_theme.dart';
 
 import '../../../controllers/video_call_controller.dart';
-import '../../../models/call_reaction_model.dart';
 
 /// Renders floating animated reactions on the video stage and provides a reaction picker sheet.
 class MeetingReactionPanel extends StatelessWidget {

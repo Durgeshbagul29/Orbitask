@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_markdown/flutter_markdown.dart';
 import 'package:projectchat/core/theme/app_theme.dart';
 import 'package:projectchat/core/utils/app_toast.dart';
 import '../../models/wiki_page_model.dart';
 import '../../services/wiki_service.dart';
 import 'widgets/wiki_color_picker_widget.dart';
 import 'widgets/wiki_icon_picker_dialog.dart';
+import 'widgets/wiki_page_appearance_card.dart';
+import 'widgets/wiki_page_editor_card.dart';
+import 'widgets/wiki_page_revision_summary_field.dart';
+import 'widgets/wiki_page_title_field.dart';
 
 /// Document Editor Screen for Creating or Updating Wiki Pages
 class WikiPageEditScreen extends StatefulWidget {
@@ -148,37 +151,6 @@ class _WikiPageEditScreenState extends State<WikiPageEditScreen> {
     }
   }
 
-  List<DropdownMenuItem<int?>> _buildParentDropdownItems() {
-    final items = <DropdownMenuItem<int?>>[
-      const DropdownMenuItem<int?>(
-        value: null,
-        child: Text('None (Root Document)'),
-      ),
-    ];
-
-    void addNodes(List<WikiTreeNode> nodes, int level) {
-      for (final n in nodes) {
-        if (isEditing && n.id == widget.existingPage!.id) continue;
-        final indent = '  ' * level;
-        items.add(
-          DropdownMenuItem<int?>(
-            value: n.id,
-            child: Text('$indent${n.icon} ${n.title}'),
-          ),
-        );
-        if (n.children.isNotEmpty) {
-          addNodes(n.children, level + 1);
-        }
-      }
-    }
-
-    if (widget.treeNodes != null) {
-      addNodes(widget.treeNodes!, 0);
-    }
-
-    return items;
-  }
-
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
@@ -227,396 +199,35 @@ class _WikiPageEditScreenState extends State<WikiPageEditScreen> {
         physics: const BouncingScrollPhysics(),
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 40),
         children: [
-          // Icon & Cover Color Card
-          Container(
-            padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(
-              color: c.surface,
-              borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: c.border.withAlpha(50)),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    // Icon selector
-                    GestureDetector(
-                      onTap: _showIconPicker,
-                      child: Stack(
-                        children: [
-                          Container(
-                            width: 52,
-                            height: 52,
-                            decoration: BoxDecoration(
-                              color: coverColor.withAlpha(30),
-                              borderRadius: BorderRadius.circular(14),
-                              border: Border.all(
-                                  color: coverColor.withAlpha(80), width: 1.5),
-                            ),
-                            alignment: Alignment.center,
-                            child: Text(_selectedIcon,
-                                style: const TextStyle(fontSize: 26)),
-                          ),
-                          Positioned(
-                            bottom: 0,
-                            right: 0,
-                            child: Container(
-                              padding: const EdgeInsets.all(3),
-                              decoration: BoxDecoration(
-                                color: coverColor,
-                                shape: BoxShape.circle,
-                              ),
-                              child: const Icon(Icons.edit_rounded,
-                                  color: Colors.white, size: 10),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(width: 16),
-
-                    // Color picker label & palette
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          const Text(
-                            'Cover Theme Color',
-                            style: TextStyle(
-                              fontFamily: 'Sora',
-                              fontSize: 13,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                          const SizedBox(height: 8),
-                          WikiColorPickerWidget(
-                            selectedColorHex: _selectedCoverColor,
-                            onColorSelected: (hex) =>
-                                setState(() => _selectedCoverColor = hex),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-
-                // Parent document selector (if tree nodes provided)
-                if (widget.treeNodes != null &&
-                    widget.treeNodes!.isNotEmpty) ...[
-                  const SizedBox(height: 16),
-                  const Divider(height: 1),
-                  const SizedBox(height: 12),
-                  const Text(
-                    'Parent Page (Hierarchy)',
-                    style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
-                  ),
-                  const SizedBox(height: 6),
-                  DropdownButtonFormField<int?>(
-                    initialValue: _selectedParentId,
-                    decoration: InputDecoration(
-                      filled: true,
-                      fillColor: c.surface,
-                      contentPadding: const EdgeInsets.symmetric(
-                          horizontal: 12, vertical: 10),
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(10),
-                        borderSide: BorderSide(color: c.border.withAlpha(50)),
-                      ),
-                    ),
-                    items: _buildParentDropdownItems(),
-                    onChanged: (val) => setState(() => _selectedParentId = val),
-                  ),
-                ],
-
-                // Pinned checkbox (for new pages)
-                if (!isEditing) ...[
-                  const SizedBox(height: 12),
-                  CheckboxListTile(
-                    value: _isPinned,
-                    onChanged: (val) =>
-                        setState(() => _isPinned = val ?? false),
-                    title: const Text('Pin this document to top',
-                        style: TextStyle(fontSize: 13)),
-                    dense: true,
-                    contentPadding: EdgeInsets.zero,
-                    controlAffinity: ListTileControlAffinity.leading,
-                    activeColor: coverColor,
-                  ),
-                ],
-              ],
-            ),
+          WikiPageAppearanceCard(
+            selectedIcon: _selectedIcon,
+            selectedCoverColor: _selectedCoverColor,
+            selectedParentId: _selectedParentId,
+            isPinned: _isPinned,
+            isEditing: isEditing,
+            treeNodes: widget.treeNodes,
+            existingPageId: widget.existingPage?.id,
+            onIconTap: _showIconPicker,
+            onColorSelected: (hex) => setState(() => _selectedCoverColor = hex),
+            onParentChanged: (val) => setState(() => _selectedParentId = val),
+            onPinnedChanged: (val) => setState(() => _isPinned = val),
           ),
           const SizedBox(height: 16),
-
-          // Title input
-          Container(
-            decoration: BoxDecoration(
-              color: c.surface,
-              borderRadius: BorderRadius.circular(14),
-              border: Border.all(color: c.border.withAlpha(50)),
-            ),
-            child: TextField(
-              controller: _titleController,
-              style: const TextStyle(
-                  fontFamily: 'Sora',
-                  fontSize: 18,
-                  fontWeight: FontWeight.w700),
-              decoration: InputDecoration(
-                hintText: 'Document Title...',
-                hintStyle: TextStyle(
-                    color: c.textMuted,
-                    fontSize: 18,
-                    fontWeight: FontWeight.w700),
-                border: InputBorder.none,
-                contentPadding:
-                    const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-              ),
-            ),
+          WikiPageTitleField(controller: _titleController),
+          const SizedBox(height: 16),
+          WikiPageEditorCard(
+            activeTab: _activeTab,
+            coverColor: coverColor,
+            bodyController: _bodyController,
+            onTabChanged: (tab) => setState(() => _activeTab = tab),
+            onInsertPrefix: (prefix) => _insertMarkdown(prefix),
+            onInsertWrap: (prefix, suffix) => _insertMarkdown(prefix, suffix),
           ),
           const SizedBox(height: 16),
-
-          // Write / Preview Tabs & Quick formatting toolbar
-          Container(
-            decoration: BoxDecoration(
-              color: c.surface,
-              borderRadius: BorderRadius.circular(14),
-              border: Border.all(color: c.border.withAlpha(50)),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                // Tab switcher (Write vs Preview)
-                Container(
-                  padding: const EdgeInsets.all(4),
-                  decoration: BoxDecoration(
-                    color: c.surface,
-                    borderRadius:
-                        const BorderRadius.vertical(top: Radius.circular(14)),
-                  ),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: InkWell(
-                          onTap: () => setState(() => _activeTab = 0),
-                          borderRadius: BorderRadius.circular(8),
-                          child: Container(
-                            padding: const EdgeInsets.symmetric(vertical: 8),
-                            decoration: BoxDecoration(
-                              color: _activeTab == 0
-                                  ? c.surface
-                                  : Colors.transparent,
-                              borderRadius: BorderRadius.circular(8),
-                              boxShadow: _activeTab == 0
-                                  ? [
-                                      BoxShadow(
-                                          color: Colors.black.withAlpha(10),
-                                          blurRadius: 4)
-                                    ]
-                                  : null,
-                            ),
-                            alignment: Alignment.center,
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                Icon(
-                                  Icons.edit_note_rounded,
-                                  size: 16,
-                                  color: _activeTab == 0
-                                      ? coverColor
-                                      : c.textMuted,
-                                ),
-                                const SizedBox(width: 6),
-                                Text(
-                                  'Write Markdown',
-                                  style: TextStyle(
-                                    fontSize: 12,
-                                    fontWeight: _activeTab == 0
-                                        ? FontWeight.w700
-                                        : FontWeight.w500,
-                                    color: _activeTab == 0
-                                        ? coverColor
-                                        : c.textMuted,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                      ),
-                      Expanded(
-                        child: InkWell(
-                          onTap: () => setState(() => _activeTab = 1),
-                          borderRadius: BorderRadius.circular(8),
-                          child: Container(
-                            padding: const EdgeInsets.symmetric(vertical: 8),
-                            decoration: BoxDecoration(
-                              color: _activeTab == 1
-                                  ? c.surface
-                                  : Colors.transparent,
-                              borderRadius: BorderRadius.circular(8),
-                              boxShadow: _activeTab == 1
-                                  ? [
-                                      BoxShadow(
-                                          color: Colors.black.withAlpha(10),
-                                          blurRadius: 4)
-                                    ]
-                                  : null,
-                            ),
-                            alignment: Alignment.center,
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                Icon(
-                                  Icons.visibility_rounded,
-                                  size: 16,
-                                  color: _activeTab == 1
-                                      ? coverColor
-                                      : c.textMuted,
-                                ),
-                                const SizedBox(width: 6),
-                                Text(
-                                  'Live Preview',
-                                  style: TextStyle(
-                                    fontSize: 12,
-                                    fontWeight: _activeTab == 1
-                                        ? FontWeight.w700
-                                        : FontWeight.w500,
-                                    color: _activeTab == 1
-                                        ? coverColor
-                                        : c.textMuted,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-
-                // Markdown quick toolbar (only shown in Write tab)
-                if (_activeTab == 0)
-                  SingleChildScrollView(
-                    scrollDirection: Axis.horizontal,
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                    child: Row(
-                      children: [
-                        _buildToolBtn('H1', () => _insertMarkdown('# ')),
-                        _buildToolBtn('H2', () => _insertMarkdown('## ')),
-                        _buildToolBtn('H3', () => _insertMarkdown('### ')),
-                        _buildToolIcon(Icons.format_bold_rounded,
-                            () => _insertMarkdown('**', '**')),
-                        _buildToolIcon(Icons.format_italic_rounded,
-                            () => _insertMarkdown('*', '*')),
-                        _buildToolIcon(Icons.format_list_bulleted_rounded,
-                            () => _insertMarkdown('- ')),
-                        _buildToolIcon(Icons.format_list_numbered_rounded,
-                            () => _insertMarkdown('1. ')),
-                        _buildToolIcon(Icons.code_rounded,
-                            () => _insertMarkdown('```\n', '\n```')),
-                        _buildToolIcon(Icons.format_quote_rounded,
-                            () => _insertMarkdown('> ')),
-                        _buildToolIcon(Icons.link_rounded,
-                            () => _insertMarkdown('[link title](', ')')),
-                        _buildToolIcon(Icons.check_box_outlined,
-                            () => _insertMarkdown('- [ ] ')),
-                      ],
-                    ),
-                  ),
-
-                const Divider(height: 1),
-
-                // Editor / Preview Body
-                if (_activeTab == 0)
-                  TextField(
-                    controller: _bodyController,
-                    maxLines: 16,
-                    style: const TextStyle(
-                        fontFamily: 'Outfit', fontSize: 14, height: 1.5),
-                    decoration: InputDecoration(
-                      hintText:
-                          '# Architecture Overview\n\nWrite your document using Markdown...',
-                      hintStyle: TextStyle(color: c.textMuted, fontSize: 14),
-                      border: InputBorder.none,
-                      contentPadding: const EdgeInsets.all(16),
-                    ),
-                  )
-                else
-                  Container(
-                    constraints: const BoxConstraints(minHeight: 280),
-                    padding: const EdgeInsets.all(16),
-                    child: MarkdownBody(
-                      data: _bodyController.text.trim().isNotEmpty
-                          ? _bodyController.text
-                          : '_Nothing to preview yet._',
-                      styleSheet:
-                          MarkdownStyleSheet.fromTheme(Theme.of(context)),
-                    ),
-                  ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 16),
-
-          // Revision Summary Note (when editing)
           if (isEditing) ...[
-            Container(
-              decoration: BoxDecoration(
-                color: c.surface,
-                borderRadius: BorderRadius.circular(14),
-                border: Border.all(color: c.border.withAlpha(50)),
-              ),
-              child: TextField(
-                controller: _summaryController,
-                decoration: InputDecoration(
-                  labelText: 'Revision Summary (Optional)',
-                  labelStyle: TextStyle(color: c.textMuted, fontSize: 13),
-                  hintText: 'e.g., Updated API endpoints and setup guide',
-                  hintStyle: TextStyle(color: c.textMuted, fontSize: 12),
-                  border: InputBorder.none,
-                  contentPadding:
-                      const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                ),
-              ),
-            ),
+            WikiPageRevisionSummaryField(controller: _summaryController),
           ],
         ],
-      ),
-    );
-  }
-
-  Widget _buildToolBtn(String label, VoidCallback onTap) {
-    final c = context.colors;
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(6),
-      child: Container(
-        margin: const EdgeInsets.symmetric(horizontal: 2),
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
-        child: Text(
-          label,
-          style: TextStyle(
-            fontWeight: FontWeight.w700,
-            fontSize: 12,
-            color: c.textPrimary,
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildToolIcon(IconData icon, VoidCallback onTap) {
-    final c = context.colors;
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(6),
-      child: Container(
-        margin: const EdgeInsets.symmetric(horizontal: 2),
-        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
-        child: Icon(icon, size: 17, color: c.textPrimary),
       ),
     );
   }

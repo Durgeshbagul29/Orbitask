@@ -210,7 +210,6 @@ class CallAudioService extends ChangeNotifier {
     if (!kIsWeb && Platform.isAndroid) {
       try {
         await _audioFocusChannel.invokeMethod<bool>('abandonAudioFocus');
-      } on MissingPluginException {
       } catch (_) {}
       try {
         await Helper.clearAndroidCommunicationDevice();
