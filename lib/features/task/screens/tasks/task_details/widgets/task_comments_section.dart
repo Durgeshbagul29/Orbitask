@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:projectchat/core/theme/app_theme.dart';
 import 'package:projectchat/core/utils/app_toast.dart';
-import '../../../../../core/storage/session_manager.dart';
-import '../../../../../data/models/mention_user.dart';
-import '../../../../../data/services/mention_service.dart';
-import '../../../../../data/widgets/avatar.dart';
-import '../../../../../data/widgets/mention_suggestion_overlay.dart';
-import '../../../../../data/widgets/mention_text.dart';
-import '../../../../../data/widgets/shimmer_loading.dart';
-import '../../../controllers/task_details_controller.dart';
-import '../../../models/task_details_model.dart';
+import 'package:projectchat/core/storage/session_manager.dart';
+import 'package:projectchat/data/models/mention_user.dart';
+import 'package:projectchat/data/services/mention_service.dart';
+import 'package:projectchat/data/widgets/avatar.dart';
+import 'package:projectchat/data/widgets/mention_suggestion_overlay.dart';
+import 'package:projectchat/data/widgets/mention_text.dart';
+import 'package:projectchat/data/widgets/shimmer_loading.dart';
+import 'package:projectchat/features/task/controllers/task_details_controller.dart';
+import 'package:projectchat/features/task/models/task_details_model.dart';
 
 /// Reusable Card displaying a single task comment with avatar, user info, body, and timestamp
 class TaskCommentCard extends StatelessWidget {

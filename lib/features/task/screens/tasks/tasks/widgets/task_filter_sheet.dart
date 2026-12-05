@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:projectchat/core/theme/app_theme.dart';
 
-import '../../../../project/controllers/project_controller.dart';
+import 'package:projectchat/features/project/controllers/project_controller.dart';
 
 
 

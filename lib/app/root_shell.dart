@@ -15,7 +15,7 @@ import 'package:projectchat/features/personalization/screens/dashboard/dashboard
 import 'package:projectchat/features/files/screens/files_screen.dart';
 import 'package:projectchat/features/issues/screens/issues_screen.dart';
 import 'package:projectchat/features/project/screens/projects/groups_screen.dart';
-import 'package:projectchat/features/task/screens/tasks/tasks_screen.dart';
+import 'package:projectchat/features/task/screens/tasks/tasks/tasks_screen.dart';
 
 
 

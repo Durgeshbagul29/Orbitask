@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:projectchat/core/theme/app_theme.dart';
-import 'package:projectchat/features/task/screens/tasks/task_details_screen.dart';
+import 'package:projectchat/features/task/screens/tasks/task_details/task_details_screen.dart';
 import '../../../controllers/calendar_controller.dart';
 import '../../../models/calendar_event_model.dart';
 import 'calendar_delete_dialog.dart';
