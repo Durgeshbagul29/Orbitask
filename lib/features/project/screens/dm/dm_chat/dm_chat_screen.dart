@@ -3,21 +3,21 @@ import 'package:flutter/material.dart';
 import 'package:projectchat/core/theme/app_theme.dart';
 import 'package:projectchat/core/utils/app_toast.dart';
 import 'package:projectchat/features/personalization/screens/user_details/user_details_screen.dart';
-import '../../../../core/error/app_exception.dart';
-import '../../../../data/models/mention_user.dart';
-import '../../../../data/services/mention_service.dart';
-import '../../../../data/widgets/mention_suggestion_overlay.dart';
-import '../chat/widgets/attachment_dialog.dart';
-import '../chat/widgets/create_poll_bottom_sheet.dart';
-import '../chat/widgets/delete_message_dialog.dart';
-import '../chat/widgets/edit_message_bar.dart';
-import '../chat/widgets/emoji_picker_dialog.dart';
-import '../chat/widgets/voice_recording_widget.dart';
-import '../../controllers/dm_chat_controller.dart';
-import '../../models/dm_conversation_model.dart';
-import '../../models/dm_message_model.dart';
+import '../../../../../core/error/app_exception.dart';
+import '../../../../../data/models/mention_user.dart';
+import '../../../../../data/services/mention_service.dart';
+import '../../../../../data/widgets/mention_suggestion_overlay.dart';
+import '../../chat/widgets/attachment_dialog.dart';
+import '../../chat/widgets/create_poll_bottom_sheet.dart';
+import '../../chat/widgets/delete_message_dialog.dart';
+import '../../chat/widgets/edit_message_bar.dart';
+import '../../chat/widgets/emoji_picker_dialog.dart';
+import '../../chat/widgets/voice_recording_widget.dart';
+import '../../../controllers/dm_chat_controller.dart';
+import '../../../models/dm_conversation_model.dart';
+import '../../../models/dm_message_model.dart';
 import 'widgets/dm_message_bubble.dart';
-import 'widgets/dm_shimmer_loader.dart';
+import '../widgets/dm_shimmer_loader.dart';
 
 /// Production-ready Direct Messages (DM) Chat Screen
 class DmChatScreen extends StatefulWidget {

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:projectchat/core/theme/app_theme.dart';
-import 'package:projectchat/features/project/screens/dm/dm_chat_screen.dart';
+import 'package:projectchat/features/project/screens/dm/dm_chat/dm_chat_screen.dart';
 import '../../../../project/models/dm_conversation_model.dart';
 import '../../../../project/screens/project_details/project_details_screen.dart';
 import '../../../models/notification_model.dart';

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:projectchat/core/theme/app_theme.dart';
 import 'package:projectchat/core/utils/app_toast.dart';
-import '../../../models/dm_message_model.dart';
+import '../../../../models/dm_message_model.dart';
 
 /// WhatsApp-style contextual action menu shown on DM message long-press.
 ///

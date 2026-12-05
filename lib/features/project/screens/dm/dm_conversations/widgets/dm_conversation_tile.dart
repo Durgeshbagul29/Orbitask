@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:projectchat/core/theme/app_theme.dart';
-import '../../../models/dm_conversation_model.dart';
+import '../../../../models/dm_conversation_model.dart';
 
 /// Conversation Tile for the Direct Messages List Screen
 class DmConversationTile extends StatelessWidget {

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:projectchat/core/theme/app_theme.dart';
-import '../../../../../core/storage/session_manager.dart';
-import '../../../models/dm_message_model.dart';
+import '../../../../../../core/storage/session_manager.dart';
+import '../../../../models/dm_message_model.dart';
 
 /// Dedicated Interactive Poll Message Card Widget
 class DmPollMessage extends StatelessWidget {

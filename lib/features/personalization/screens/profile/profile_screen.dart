@@ -9,7 +9,7 @@ import 'package:projectchat/features/auth/models/user_model.dart';
 import 'package:projectchat/features/auth/screens/login/login_screen.dart';
 import 'package:projectchat/features/auth/services/auth_service.dart';
 import 'package:projectchat/features/personalization/screens/notifications/notifications_screen.dart';
-import 'package:projectchat/features/project/screens/dm/dm_conversations_screen.dart';
+import 'package:projectchat/features/project/screens/dm/dm_conversations/dm_conversations_screen.dart';
 import 'package:projectchat/features/personalization/screens/settings/settings_screen.dart';
 import 'package:projectchat/features/wiki/screens/wiki_hub/wiki_hub_screen.dart';
 

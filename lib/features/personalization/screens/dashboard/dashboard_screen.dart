@@ -6,8 +6,8 @@ import 'package:projectchat/data/widgets/section_card.dart';
 import 'package:projectchat/data/widgets/shimmer_loading.dart';
 import 'package:projectchat/features/personalization/controllers/dashboard_controller.dart';
 import 'package:projectchat/features/personalization/models/dashboard_model.dart';
-import 'package:projectchat/features/project/screens/dm/dm_conversations_screen.dart';
-import 'package:projectchat/features/project/screens/dm/dm_chat_screen.dart';
+import 'package:projectchat/features/project/screens/dm/dm_conversations/dm_conversations_screen.dart';
+import 'package:projectchat/features/project/screens/dm/dm_chat/dm_chat_screen.dart';
 import 'package:projectchat/features/task/screens/tasks/tasks/tasks_screen.dart';
 import 'package:projectchat/features/wiki/screens/wiki_hub/wiki_hub_screen.dart';
 

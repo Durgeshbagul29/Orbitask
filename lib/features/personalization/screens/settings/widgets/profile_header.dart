@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:projectchat/core/theme/app_theme.dart';
 import 'package:projectchat/core/utils/app_toast.dart';
-import 'package:projectchat/features/project/screens/dm/dm_chat_screen.dart';
+import 'package:projectchat/features/project/screens/dm/dm_chat/dm_chat_screen.dart';
 import '../../../models/user_details_model.dart';
 
 /// User Details Profile Header with Avatar, Role, Status, and Contact Info

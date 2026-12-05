@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:projectchat/core/theme/app_theme.dart';
-import '../../../models/dm_message_model.dart';
+import '../../../../models/dm_message_model.dart';
 
 /// WhatsApp-style Voice Message Player Bubble
 class DmVoiceMessage extends StatefulWidget {

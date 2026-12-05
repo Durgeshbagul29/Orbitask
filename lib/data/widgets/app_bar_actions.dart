@@ -7,7 +7,7 @@ import 'package:projectchat/features/auth/screens/login/login_screen.dart';
 import 'package:projectchat/features/auth/services/auth_service.dart';
 import 'package:projectchat/core/utils/app_toast.dart';
 import 'package:projectchat/features/personalization/controllers/notifications_controller.dart';
-import 'package:projectchat/features/project/screens/dm/dm_conversations_screen.dart';
+import 'package:projectchat/features/project/screens/dm/dm_conversations/dm_conversations_screen.dart';
 
 import '../../features/personalization/screens/notifications/notifications_screen.dart';
 

@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:projectchat/core/theme/app_theme.dart';
-import '../../controllers/dm_conversations_controller.dart';
+import '../../../controllers/dm_conversations_controller.dart';
 import 'widgets/dm_conversation_tile.dart';
-import 'widgets/dm_shimmer_loader.dart';
-import 'dm_chat_screen.dart';
+import '../widgets/dm_shimmer_loader.dart';
+import '../dm_chat/dm_chat_screen.dart';
 
 /// Production-ready Direct Messages (DM) Conversations List Screen
 /// Consumes GET {{baseUrl}}/dm/conversations
