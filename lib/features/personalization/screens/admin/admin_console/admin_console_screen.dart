@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:projectchat/core/theme/app_theme.dart';
 import 'package:projectchat/features/personalization/controllers/permission_catalog_controller.dart';
 import 'package:projectchat/features/personalization/controllers/role_management_controller.dart';
+import 'package:projectchat/features/personalization/screens/admin/add_edit_user/add_edit_user_screen.dart';
 import 'package:projectchat/features/personalization/screens/admin/invitations/team_invitations_screen.dart';
 import 'package:projectchat/features/personalization/services/admin_store.dart';
 import 'widgets/audit_logs/admin_console_audit_logs.dart';
@@ -54,6 +55,15 @@ class _AdminConsoleScreenState extends State<AdminConsoleScreen>
     Navigator.push(
       context,
       MaterialPageRoute(builder: (_) => const TeamInvitationsScreen()),
+    ).then((_) {
+      if (mounted) setState(() {});
+    });
+  }
+
+  void _openAddMember() {
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => const AddEditUserScreen()),
     ).then((_) {
       if (mounted) setState(() {});
     });
@@ -155,13 +165,13 @@ class _AdminConsoleScreenState extends State<AdminConsoleScreen>
           ),
           floatingActionButton: _tabController.index == 0
               ? FloatingActionButton.extended(
-                  heroTag: 'admin_invitations_fab',
-                  onPressed: _openInvitations,
+                  heroTag: 'admin_add_member_fab',
+                  onPressed: _openAddMember,
                   backgroundColor: c.accent,
                   foregroundColor: Colors.white,
-                  icon: const Icon(Icons.outgoing_mail, size: 20),
+                  icon: const Icon(Icons.person_add_alt_1_rounded, size: 20),
                   label: const Text(
-                    'Invitations',
+                    'Add New Member',
                     style: TextStyle(fontWeight: FontWeight.w700),
                   ),
                 )
