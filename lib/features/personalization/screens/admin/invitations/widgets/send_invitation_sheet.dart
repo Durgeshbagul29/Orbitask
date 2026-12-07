@@ -139,10 +139,12 @@ class _SendInvitationSheetState extends State<SendInvitationSheet> {
       child: AnimatedPadding(
         duration: const Duration(milliseconds: 200),
         padding: EdgeInsets.only(bottom: bottomInset),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
+        child: SafeArea(
+          top: false,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
             // Top Drag Handle
             Center(
               child: Container(
@@ -535,6 +537,7 @@ class _SendInvitationSheetState extends State<SendInvitationSheet> {
               ),
             ),
           ],
+          ),
         ),
       ),
     );
