@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>Project Chat — Enterprise Product Presentation</title>
+<style>
+  @page { size: 13.333in 7.5in; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', -apple-system, sans-serif; background: #0f172a; }
+  .slide {
+    width: 13.333in; height: 7.5in; position: relative; overflow: hidden;
+    page-break-after: always; display: flex; flex-direction: column;
+  }
+  .top-accent { height: 5px; background: linear-gradient(90deg, #2563eb, #6d5bd0, #0d9488); width: 100%; }
+  .slide-header { padding: 18px 44px 10px 44px; border-bottom: 1.5px solid #e2e8f0; }
+  .sec-pill { display:inline-block; background:#e0e7ff; color:#2563eb; font-size:10px; font-weight:800; padding:4px 12px; border-radius:999px; letter-spacing:0.5px; text-transform:uppercase; }
+  .sec-pill.dark { background:#1e3a8a; color:#93c5fd; }
+  .slide-header h1 { font-size:28px; font-weight:800; color:#0f172a; margin-top:6px; }
+  .slide-header h1.dark { color:#fff; }
+  .slide-header .sub { font-size:14px; color:#475569; margin-top:3px; }
+  .slide-header .sub.dark { color:#94a3b8; }
+  .slide-body { flex:1; padding: 18px 44px; display:flex; flex-direction:column; justify-content:center; }
+  .slide-footer { height:34px; padding:0 44px; display:flex; justify-content:space-between; align-items:center; font-size:11px; color:#64748b; border-top:1px solid #e2e8f0; }
+  .grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  .grid-3 { display:grid; grid-template-columns:repeat(3, 1fr); gap:18px; }
+  .ecard { background:#fff; border:1.5px solid #e2e8f0; border-radius:14px; padding:18px 20px; box-shadow:0 4px 16px rgba(15,23,42,0.05); }
+  .ecard h3 { font-size:16px; font-weight:800; color:#0f172a; margin:6px 0 8px 0; }
+  .ecard ul { padding-left:18px; font-size:13px; color:#334155; line-height:1.65; }
+  .ecard p { font-size:13.5px; color:#334155; line-height:1.65; }
+  .b-blue { border-top:5px solid #2563eb; } .b-purple { border-top:5px solid #6d5bd0; }
+  .b-teal { border-top:5px solid #0d9488; } .b-navy { border-top:5px solid #0f172a; }
+  .b-red { border-top:5px solid #e11d48; } .b-amber { border-top:5px solid #d97706; }
+  .b-green { border-top:5px solid #16a34a; }
+  .tag { display:inline-block; font-size:10px; font-weight:800; padding:3px 9px; border-radius:999px; text-transform:uppercase; }
+  .t-green { background:#dcfce7; color:#166534; } .t-amber { background:#fef3c7; color:#92400e; }
+  .t-blue { background:#dbeafe; color:#1e40af; } .t-purple { background:#ede9fe; color:#5b21b6; }
+  .t-teal { background:#ccfbf1; color:#115e59; }
+  .img-wrap { display:flex; justify-content:center; align-items:center; height:100%; }
+  .img-wrap img { max-width:100%; box-shadow:0 8px 24px rgba(15,23,42,0.08); }
+  .split-left-img { display:flex; gap:26px; align-items:center; }
+  .stack { display:flex; flex-direction:column; gap:14px; flex:1; }
+  .etable { width:100%; border-collapse:collapse; background:#fff; border-radius:12px; overflow:hidden; box-shadow:0 4px 16px rgba(15,23,42,0.05); }
+  .etable th { background:#0f172a; color:#fff; padding:10px 14px; font-size:12.5px; text-align:left; }
+  .etable td { padding:9px 14px; font-size:12px; border-bottom:1px solid #e2e8f0; color:#0f172a; }
+  .etable tr:nth-child(even) td { background:#f8fafc; }
+  .ok { color:#16a34a; font-weight:700; } .no { color:#e11d48; } .part { color:#d97706; font-weight:700; }
+  .note-amber { margin-top:12px; background:#fef3c7; border:1px solid #f59e0b; color:#92400e; padding:10px 14px; border-radius:10px; font-size:11.5px; }
+  code { background:#f1f5f9; padding:1px 5px; border-radius:4px; font-size:11.5px; }
+  @media print { body { background:#fff; } }
+</style>
+</head>
+<body>
+
+    <section class="slide" style="background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%); color:#fff;">
+      <div class="top-accent"></div>
+      
+      <div class="slide-body">
+<div style="display:flex; height:100%; align-items:center; justify-content:space-between; padding:0 60px;">
+  <div style="max-width:660px;">
+    <img src="assets/logo.png" style="width:68px; border-radius:14px; margin-bottom:24px;"/>
+    <div style="font-size:56px; font-weight:900; letter-spacing:-1px; line-height:1.05;">PROJECT CHAT</div>
+    <div style="font-size:24px; font-weight:700; color:#93c5fd; margin-top:12px;">Enterprise Collaboration &amp; Project Management Platform</div>
+    <div style="font-size:20px; font-weight:600; color:#5eead4; margin-top:18px;">Connect. Collaborate. Track. Deliver.</div>
+    <div style="font-size:13px; color:#94a3b8; margin-top:36px;">Codebase-Verified Product &amp; Technical Architecture Presentation &bull; OrbiTask v1.0.0</div>
+  </div>
+  <div style="width:360px; background:#1e293b; border:1.5px solid #2563eb; border-radius:20px; padding:34px; text-align:center;">
+    <img src="assets/logo.png" style="width:140px; border-radius:24px; margin-bottom:24px;"/>
+    <div style="text-align:left; font-size:13.5px; line-height:1.9; color:#e2e8f0;">
+      <div><b style="color:#38bdf8;">10+ Modules:</b> Chat, Tasks, Files, Wiki, Issues</div>
+      <div><b style="color:#a78bfa;">Real-Time:</b> Pusher Channels + LiveKit SFU</div>
+      <div><b style="color:#5eead4;">Governance:</b> RBAC Roles &amp; Audit Logs</div>
+    </div>
+  </div>
+</div>
+</div>
+      
+    </section>
+    <section class="slide" style="background:#f8fafc; color:#0f172a;">
+      <div class="top-accent"></div>
+      
+    <div class="slide-header">
+      <div class="sec-pill ">Section A &bull; Product Introduction</div>
+      <h1 class="">Executive Summary</h1>
+      <p class="sub ">Unifying team communication, task execution, documentation, and live video in one mobile-first platform.</p>
+    </div>
+      <div class="slide-body">
+<div class="grid-2">
+  <div class="ecard b-blue"><h3>What is Project Chat?</h3><ul><li>Cross-platform Flutter app (OrbiTask / projectchat v1.0.0)</li><li>Combines project chat, DMs, tasks, files, issues, wiki &amp; LiveKit video calls</li><li>Powered by REST API v1, Pusher Channels &amp; LiveKit SFU</li></ul></div>
+  <div class="ecard b-purple"><h3>Business Problem Solved</h3><ul><li>Eliminates fragmented conversations across chat &amp; email</li><li>Converts ad-hoc chat messages directly into tracked tasks</li><li>Centralizes project files, bug reports, and documentation</li></ul></div>
+  <div class="ecard b-teal"><h3>Who Will Use It?</h3><ul><li><b>Administrators:</b> User governance, RBAC &amp; audit logs</li><li><b>Managers:</b> Project setup, member allocation &amp; KPI tracking</li><li><b>Employees:</b> Execution, chat, time logs &amp; video meetings</li></ul></div>
+  <div class="ecard b-navy"><h3>Value Delivered</h3><ul><li>Single source of truth per project (Chat + Tasks + Wiki)</li><li>Faster decision-to-execution via polls &amp; message-to-task</li><li>Live visibility into deadlines, progress % &amp; on-time rate</li></ul></div>
+</div></div>
+      
+    <div class="slide-footer ">
+      <span>Project Chat (OrbiTask) &bull; Enterprise Collaboration &amp; Project Management Platform</span>
+      <span>2 / 29</span>
+    </div>
+    </section>
+    <section class="slide" style="background:#f8fafc; color:#0f172a;">
+      <div class="top-accent"></div>
+      
+    <div class="slide-header">
+      <div class="sec-pill ">Section A &bull; Product Introduction</div>
+      <h1 class="">Vision, Mission &amp; Long-Term Objective</h1>
+      <p class="sub ">Guiding principles behind Project Chat's unified collaboration architecture.</p>
+    </div>
+      <div class="slide-body">
+<div class="grid-3">
+  <div class="ecard b-blue"><span class="tag t-blue">Vision</span><h3>Product Vision</h3><p>Become the unified operating system for project teams where every conversation seamlessly drives measurable delivery—bridging real-time communication and structured execution.</p></div>
+  <div class="ecard b-purple"><span class="tag t-purple">Mission</span><h3>Product Mission</h3><p>Empower organizations to connect, collaborate, track, and deliver from one fast, cross-platform workspace integrating chat, Kanban tasks, issues, wiki, files, and LiveKit video calls.</p></div>
+  <div class="ecard b-teal"><span class="tag t-teal">Objective</span><h3>Long-Term Objective</h3><p>Scale into full enterprise readiness with FCM push notifications, granular RBAC enforcement, executive analytics, and dedicated web &amp; calendar integrations.</p></div>
+</div></div>
+      
+    <div class="slide-footer ">
+      <span>Project Chat (OrbiTask) &bull; Enterprise Collaboration &amp; Project Management Platform</span>
+      <span>3 / 29</span>
+    </div>
+    </section>
+    <section class="slide" style="background:#f8fafc; color:#0f172a;">
+      <div class="top-accent"></div>
+      
+    <div class="slide-header">
+      <div class="sec-pill ">Section A &bull; Product Introduction</div>
+      <h1 class="">Workplace Collaboration Challenges</h1>
+      <p class="sub ">Why modern teams struggle when communication and project tracking live in separate silos.</p>
+    </div>
+      <div class="slide-body">
+<div class="grid-3">
+  <div class="ecard b-red"><h3>1. Scattered Communication</h3><ul><li>Teams switch between chat, email, and call links</li><li>Critical context is lost across disconnected threads</li></ul></div>
+  <div class="ecard b-amber"><h3>2. Unorganized Discussions</h3><ul><li>Decisions buried in generic group chats</li><li>No link between discussion and deliverables</li></ul></div>
+  <div class="ecard b-blue"><h3>3. Lack of Task Ownership</h3><ul><li>Action items agreed in chat go unassigned</li><li>Unclear accountability across team members</li></ul></div>
+  <div class="ecard b-purple"><h3>4. Missed Deadlines</h3><ul><li>No unified view of upcoming or overdue tasks</li><li>Delayed visibility into blocked work and bugs</li></ul></div>
+  <div class="ecard b-teal"><h3>5. Poor Progress Visibility</h3><ul><li>Managers lack real-time KPIs &amp; on-time rates</li><li>Manual status meetings waste productive hours</li></ul></div>
+  <div class="ecard b-navy"><h3>6. Distributed Files</h3><ul><li>Documents scattered across drives &amp; attachments</li><li>Hard to locate specs, media, and wiki docs</li></ul></div>
+</div></div>
+      
+    <div class="slide-footer ">
+      <span>Project Chat (OrbiTask) &bull; Enterprise Collaboration &amp; Project Management Platform</span>
+      <span>4 / 29</span>
+    </div>
+    </section>
+    <section class="slide" style="background:#f8fafc; color:#0f172a;">
+      <div class="top-accent"></div>
+      
+    <div class="slide-header">
+      <div class="sec-pill ">Section A &bull; Product Introduction</div>
+      <h1 class="">Our Solution: One Unified Workspace</h1>
+      <p class="sub ">Project Chat connects every conversation, task, file, bug, wiki page, and video call to its project.</p>
+    </div>
+      <div class="slide-body">
+<div class="grid-2">
+  <div class="ecard b-blue"><span class="tag t-green">Implemented</span><h3>Project-Centric Channels</h3><ul><li>Dedicated <code>presence-project.{id}</code> chat per project</li><li>Direct 1-on-1 messaging, @mentions, polls &amp; voice notes</li></ul></div>
+  <div class="ecard b-purple"><span class="tag t-green">Implemented</span><h3>Chat-to-Task Conversion</h3><ul><li>Convert any chat message into a tracked task in 1 tap</li><li>Full Kanban &amp; List views with subtasks and time logs</li></ul></div>
+  <div class="ecard b-teal"><span class="tag t-green">Implemented</span><h3>Centralized Files &amp; Wiki</h3><ul><li>Categorized project files (Docs, Images, Audio, Video, ZIP)</li><li>Markdown Project Wiki with nested trees &amp; revision history</li></ul></div>
+  <div class="ecard b-navy"><span class="tag t-green">Implemented</span><h3>Integrated LiveKit Video</h3><ul><li>Instant &amp; scheduled project video meetings with screen share</li><li>In-call chat, reactions, participant controls &amp; lobby</li></ul></div>
+</div></div>
+      
+    <div class="slide-footer ">
+      <span>Project Chat (OrbiTask) &bull; Enterprise Collaboration &amp; Project Management Platform</span>
+      <span>5 / 29</span>
+    </div>
+    </section>
+    <section class="slide" style="background:#f8fafc; color:#0f172a;">
+      <div class="top-accent"></div>
+      
+    <div class="slide-header">
+      <div class="sec-pill ">Section B &bull; Product Modules</div>
+      <h1 class="">Complete Product Overview</h1>
+      <p class="sub ">10+ verified functional modules discovered in the Project Chat (OrbiTask) codebase.</p>
+    </div>
+      <div class="slide-body">
+<div class="img-wrap"><img src="assets/diag_01_modules.png" style="max-height:510px; border-radius:12px;"/></div></div>
+      
+    <div class="slide-footer ">
+      <span>Project Chat (OrbiTask) &bull; Enterprise Collaboration &amp; Project Management Platform</span>
+      <span>6 / 29</span>
+    </div>
+    </section>
+    <section class="slide" style="background:#f8fafc; color:#0f172a;">
+      <div class="top-accent"></div>
+      
+    <div class="slide-header">
+      <div class="sec-pill ">Section B &bull; Product Modules</div>
+      <h1 class="">Application Navigation &amp; Dashboard</h1>
+      <p class="sub ">Role-adaptive RootShell navigation and live executive KPIs (UI Mockup derived from source code).</p>
+    </div>
+      <div class="slide-body">
+<div class="split-left-img">
+  <img src="assets/ui_01_dashboard.png" style="height:500px; border-radius:14px;"/>
+  <div class="stack">
+    <div class="ecard b-blue"><span class="tag t-green">Implemented</span><h3>Role-Adaptive RootShell</h3><ul><li><b>Admin &amp; Manager (5 Tabs):</b> Home, Projects, Tasks, Files, Issues</li><li><b>Employee (4 Tabs):</b> Projects, Tasks, Files, Issues</li><li><b>Top Bar:</b> GlobalSearchDelegate, Notifications unread badge &amp; Profile</li></ul></div>
+    <div class="ecard b-purple"><span class="tag t-amber">UI Mockup (From Source)</span><h3>Live DashboardScreen</h3><ul><li><b>KPI Cards:</b> Active Projects, Open Tasks, Due This Week, On-Time Rate</li><li><b>Charts &amp; Feeds:</b> Task Status Donut, Upcoming Deadlines &amp; Activity</li></ul></div>
+  </div>
+</div></div>
+      
+    <div class="slide-footer ">
+      <span>Project Chat (OrbiTask) &bull; Enterprise Collaboration &amp; Project Management Platform</span>
+      <span>7 / 29</span>
+    </div>
+    </section>
+    <section class="slide" style="background:#f8fafc; color:#0f172a;">
+      <div class="top-accent"></div>
+      
+    <div class="slide-header">
+      <div class="sec-pill ">Section B &bull; Product Modules</div>
+      <h1 class="">User Authentication &amp; Session Lifecycle</h1>
+      <p class="sub ">Instant AuthGate routing, Bearer token persistence, invite onboarding, and global 401 protection.</p>
+    </div>
+      <div class="slide-body">
+<div class="grid-2" style="margin-bottom:14px;">
+  <div class="ecard b-blue"><span class="tag t-green">Implemented</span><h3>Startup &amp; Login Flow</h3><ul><li><code>ConnectivityGate</code> guards offline state</li><li><code>AuthGate</code> routes via GetStorage without splash delay</li><li><code>POST /auth/login</code> &rarr; <code>GET /auth/me</code> syncs role &amp; permissions</li><li><code>POST /auth/forgot-password</code> recovery flow</li></ul></div>
+  <div class="ecard b-teal"><span class="tag t-green">Implemented</span><h3>Session &amp; Logout Governance</h3><ul><li><code>SessionManager</code> persists Bearer token &amp; <code>UserModel</code></li><li>Global <code>401</code> interceptor clears session &amp; resets call listener</li><li><code>POST /auth/logout</code> &amp; <code>/auth/logout-all</code></li><li><code>ProfileScreen</code>: Appearance, Password &amp; Workspace menu</li></ul></div>
+</div>
+<div class="ecard b-amber"><span class="tag t-amber">Codebase Verification Note</span><h3>Onboarding &amp; Registration</h3><ul><li><b>Implemented:</b> Admin-driven <code>TeamInvitationsScreen</code> (<code>/admin/invitations</code> &amp; <code>/auth/invitations/{token}</code>).</li><li><b>Mock/Unwired:</b> <code>RegisterScreen</code> uses local GetStorage mock logic and is not connected to a backend signup endpoint.</li></ul></div></div>
+      
+    <div class="slide-footer ">
+      <span>Project Chat (OrbiTask) &bull; Enterprise Collaboration &amp; Project Management Platform</span>
+      <span>8 / 29</span>
+    </div>
+    </section>
+    <section class="slide" style="background:#f8fafc; color:#0f172a;">
+      <div class="top-accent"></div>
+      
+    <div class="slide-header">
+      <div class="sec-pill ">Section C &bull; User Roles &amp; Permissions</div>
+      <h1 class="">User Roles Overview &amp; Hierarchy</h1>
+      <p class="sub ">Three core workspace roles defined in AppState, ApiUserRole, and AdminConsole.</p>
+    </div>
+      <div class="slide-body">
+<div class="img-wrap"><img src="assets/diag_02_roles_hierarchy.png" style="max-height:500px; border-radius:12px;"/></div></div>
+      
+    <div class="slide-footer ">
+      <span>Project Chat (OrbiTask) &bull; Enterprise Collaboration &amp; Project Management Platform</span>
+      <span>9 / 29</span>
+    </div>
+    </section>
+    <section class="slide" style="background:#f8fafc; color:#0f172a;">
+      <div class="top-accent"></div>
+      
+    <div class="slide-header">
+      <div class="sec-pill ">Section C &bull; User Roles &amp; Permissions</div>
+      <h1 class="">Role-Based Access Control (RBAC) Matrix</h1>
+      <p class="sub ">Verified against RootShell, GroupsScreen, ProjectDetailsScreen, TasksScreen, and AdminConsole.</p>
+    </div>
+      <div class="slide-body">
+<table class="etable">
+  <thead><tr><th>Capability</th><th>Admin</th><th>Manager</th><th>Employee</th><th>Codebase Verification</th></tr></thead>
+  <tbody>
+    <tr><td>Create Project</td><td class="ok">&#10003; Yes</td><td class="ok">&#10003; Yes</td><td class="no">&#10007; No</td><td><code>isManagerPlus</code> in groups_screen.dart</td></tr>
+    <tr><td>Manage / Delete Project</td><td class="ok">&#10003; Delete + Edit</td><td class="part">&#9680; Edit Only</td><td class="no">&#10007; No</td><td><code>_isAdminUser()</code> required for Delete</td></tr>
+    <tr><td>Create Project Group</td><td class="ok">&#10003; Auto</td><td class="ok">&#10003; Auto</td><td class="no">&#10007; No</td><td>Auto-provisioned per Project</td></tr>
+    <tr><td>Add / Remove Members</td><td class="ok">&#10003; Yes</td><td class="ok">&#10003; Yes</td><td class="no">&#10007; No</td><td><code>_canManageMembers()</code> in project_details</td></tr>
+    <tr><td>Send Messages &amp; Files</td><td class="ok">&#10003; Yes</td><td class="ok">&#10003; Yes</td><td class="ok">&#10003; Yes</td><td>ChatScreen, DmChatScreen, FilesScreen</td></tr>
+    <tr><td>Create &amp; Assign Tasks</td><td class="ok">&#10003; Yes</td><td class="ok">&#10003; Yes</td><td class="no">&#10007; UI Gated</td><td><code>isManagerPlus</code> in tasks_screen.dart</td></tr>
+    <tr><td>Update Task Status</td><td class="ok">&#10003; Yes</td><td class="ok">&#10003; Yes</td><td class="ok">&#10003; Yes</td><td><code>PATCH /tasks/{id}/status</code></td></tr>
+    <tr><td>View Project Progress</td><td class="ok">&#10003; Full + KPIs</td><td class="ok">&#10003; Full + KPIs</td><td class="part">&#9680; Assigned</td><td>Dashboard (Admin/Mgr) &amp; ProjectDetails</td></tr>
+    <tr><td>Manage Users &amp; Roles</td><td class="ok">&#10003; Yes</td><td class="no">&#10007; No</td><td class="no">&#10007; No</td><td>AdminConsoleScreen (Admin-only)</td></tr>
+  </tbody>
+</table>
+<div class="note-amber"><b>Implementation Note:</b> Backend supports dynamic Roles &amp; Permission Catalog (<code>/admin/roles</code>, <code>/admin/permissions</code>), while Flutter UI currently gates most actions via role checks (<code>isAdmin</code> / <code>isManagerPlus</code>).</div></div>
+      
+    <div class="slide-footer ">
+      <span>Project Chat (OrbiTask) &bull; Enterprise Collaboration &amp; Project Management Platform</span>
+      <span>10 / 29</span>
+    </div>
+    </section>
+    <section class="slide" style="background:#f8fafc; color:#0f172a;">
+      <div class="top-accent"></div>
+      
+    <div class="slide-header">
+      <div class="sec-pill ">Section D &bull; Business Workflows</div>
+      <h1 class="">End-to-End Project Lifecycle Workflow</h1>
+      <p class="sub ">Connected 9-stage delivery pipeline from project inception to completion.</p>
+    </div>
+      <div class="slide-body">
+<div class="img-wrap"><img src="assets/diag_04_project_lifecycle.png" style="max-height:500px; border-radius:12px;"/></div></div>
+      
+    <div class="slide-footer ">
+      <span>Project Chat (OrbiTask) &bull; Enterprise Collaboration &amp; Project Management Platform</span>
+      <span>11 / 29</span>
+    </div>
+    </section>
+    <section class="slide" style="background:#f8fafc; color:#0f172a;">
+      <div class="top-accent"></div>
+      
+    <div class="slide-header">
+      <div class="sec-pill ">Section D &bull; Business Workflows</div>
+      <h1 class="">Project Management Workflow</h1>
+      <p class="sub ">Structured project catalog, 6-tab ProjectDetailsScreen, member allocation, and progress tracking.</p>
+    </div>
+      <div class="slide-body">
+<div class="grid-2" style="margin-bottom:14px;">
+  <div class="ecard b-blue"><span class="tag t-green">Implemented</span><h3>Project Creation &amp; Metadata</h3><ul><li><code>CreateProjectScreen</code> (Admin / Manager)</li><li>Captures name, description, status, deadline &amp; color</li><li>Filterable catalog in <code>GroupsScreen</code></li></ul></div>
+  <div class="ecard b-purple"><span class="tag t-green">Implemented</span><h3>ProjectDetailsScreen Tabs</h3><ul><li><b>Members:</b> Search, add &amp; remove members</li><li><b>Overview:</b> Progress %, deadlines &amp; counts</li><li><b>Integrated:</b> Tasks, Files, Wiki &amp; Meetings</li></ul></div>
+</div>
+<div class="ecard b-teal"><span class="tag t-green">Implemented</span><h3>Progress Monitoring &amp; Governance</h3><ul><li>Progress updates via <code>PATCH /projects/{id}/progress</code> and Dashboard KPI aggregation</li><li>Project read receipts and Admin-only safe project deletion</li></ul></div></div>
+      
+    <div class="slide-footer ">
+      <span>Project Chat (OrbiTask) &bull; Enterprise Collaboration &amp; Project Management Platform</span>
+      <span>12 / 29</span>
+    </div>
+    </section>
+    <section class="slide" style="background:#f8fafc; color:#0f172a;">
+      <div class="top-accent"></div>
+      
+    <div class="slide-header">
+      <div class="sec-pill ">Section D &bull; Business Workflows</div>
+      <h1 class="">Group Chat &amp; Direct Messaging Workflow</h1>
+      <p class="sub ">Rich project-based messaging with voice notes, polls, reactions, and @mentions (UI Mockup).</p>
+    </div>
+      <div class="slide-body">
+<div class="split-left-img">
+  <img src="assets/ui_04_chat.png" style="height:500px; border-radius:14px;"/>
+  <div class="stack">
+    <div class="ecard b-blue"><span class="tag t-green">Implemented</span><h3>Project Group Chat (ChatScreen)</h3><ul><li>Subscribes to <code>presence-project.{id}</code> for live online count</li><li><b>Rich Media:</b> Voice notes (<code>record</code> + <code>just_audio</code>), images, videos &amp; files</li><li><b>Collaboration:</b> @mentions, reactions, pin, edit, delete &amp; polls</li></ul></div>
+    <div class="ecard b-purple"><span class="tag t-amber">UI Mockup (From Source)</span><h3>Direct Messaging &amp; Actionability</h3><ul><li>1-on-1 DM conversations with history search &amp; polls</li><li><b>1-Tap Convert Message to Task:</b> <code>POST /messages/{id}/convert-task</code></li></ul></div>
+  </div>
+</div></div>
+      
+    <div class="slide-footer ">
+      <span>Project Chat (OrbiTask) &bull; Enterprise Collaboration &amp; Project Management Platform</span>
+      <span>13 / 29</span>
+    </div>
+    </section>
+    <section class="slide" style="background:#f8fafc; color:#0f172a;">
+      <div class="top-accent"></div>
+      
+    <div class="slide-header">
+      <div class="sec-pill ">Section D &bull; Business Workflows</div>
+      <h1 class="">Task Management Workflow</h1>
+      <p class="sub ">From chat discussion to completed deliverable with Kanban, List, Subtasks, and Time Logging.</p>
+    </div>
+      <div class="slide-body">
+<img src="assets/diag_05_task_workflow.png" style="width:100%; max-height:190px; object-fit:contain; border-radius:10px; margin-bottom:10px;"/>
+<div class="split-left-img" style="align-items:stretch;">
+  <img src="assets/ui_05_tasks.png" style="height:295px; border-radius:12px;"/>
+  <div class="ecard b-teal" style="flex:1;"><span class="tag t-green">Implemented</span><h3>Verified Task Capabilities</h3><ul><li><b>Dual Views:</b> List &amp; Kanban Board + multi-criteria filter sheet</li><li><b>Task Details:</b> Subtasks CRUD, comments, labels &amp; time logging (<code>/time</code>)</li><li><b>Bulk Actions:</b> Multi-select bulk update &amp; bulk delete</li><li><b>CalendarScreen:</b> Monthly grid projecting task deadlines + custom events</li></ul></div>
+</div></div>
+      
+    <div class="slide-footer ">
+      <span>Project Chat (OrbiTask) &bull; Enterprise Collaboration &amp; Project Management Platform</span>
+      <span>14 / 29</span>
+    </div>
+    </section>
+    <section class="slide" style="background:#f8fafc; color:#0f172a;">
+      <div class="top-accent"></div>
+      
+    <div class="slide-header">
+      <div class="sec-pill ">Section D &bull; Business Workflows</div>
+      <h1 class="">File &amp; Document Management</h1>
+      <p class="sub ">Centralized project file repository with category filtering, native preview, and gallery export.</p>
+    </div>
+      <div class="slide-body">
+<div class="split-left-img">
+  <img src="assets/ui_06_files.png" style="height:500px; border-radius:14px;"/>
+  <div class="stack">
+    <div class="ecard b-blue"><span class="tag t-green">Implemented</span><h3>Supported Categories &amp; Organization</h3><ul><li><b>6 Tabs:</b> All Files, Documents, Images, Audio, Video, Archives</li><li>Grid &amp; List switcher with search and project filter</li><li>Tracks uploader, size, MIME type &amp; linked <code>messageId</code></li></ul></div>
+    <div class="ecard b-teal"><span class="tag t-amber">UI Mockup (From Source)</span><h3>Upload, Preview &amp; Download</h3><ul><li>Upload via <code>file_picker</code> (<code>POST /api/v1/files</code>)</li><li>Preview sheet + native open via <code>open_filex</code></li><li>Save media to device gallery via <code>gal</code></li></ul></div>
+  </div>
+</div></div>
+      
+    <div class="slide-footer ">
+      <span>Project Chat (OrbiTask) &bull; Enterprise Collaboration &amp; Project Management Platform</span>
+      <span>15 / 29</span>
+    </div>
+    </section>
+    <section class="slide" style="background:#f8fafc; color:#0f172a;">
+      <div class="top-accent"></div>
+      
+    <div class="slide-header">
+      <div class="sec-pill ">Section E &bull; Communication &amp; Collaboration</div>
+      <h1 class="">Real-Time Communication Architecture</h1>
+      <p class="sub ">Implemented Pusher Channels WebSocket layer vs. planned offline/background push infrastructure.</p>
+    </div>
+      <div class="slide-body">
+<div class="img-wrap"><img src="assets/diag_06_group_comm.png" style="max-height:500px; border-radius:12px;"/></div></div>
+      
+    <div class="slide-footer ">
+      <span>Project Chat (OrbiTask) &bull; Enterprise Collaboration &amp; Project Management Platform</span>
+      <span>16 / 29</span>
+    </div>
+    </section>
+    <section class="slide" style="background:#f8fafc; color:#0f172a;">
+      <div class="top-accent"></div>
+      
+    <div class="slide-header">
+      <div class="sec-pill ">Section E &bull; Communication &amp; Collaboration</div>
+      <h1 class="">Video Calling — LiveKit Integration</h1>
+      <p class="sub ">Google Meet-style project video &amp; audio calling powered by livekit_client and flutter_webrtc.</p>
+    </div>
+      <div class="slide-body">
+<div class="split-left-img">
+  <img src="assets/ui_07_videocall.png" style="height:500px; border-radius:14px;"/>
+  <div class="stack" style="flex:1;">
+    <img src="assets/diag_07_video_arch.png" style="width:100%; max-height:310px; object-fit:contain; border-radius:10px;"/>
+    <div class="ecard b-purple"><h3>Verified Capabilities &amp; Known Scope</h3><ul><li><b>Implemented:</b> 1-to-1 &amp; Group Project Calls, Lobby, 360p/540p/720p Simulcast, Screen Share, In-Call Chat, Reactions, Host Kick, In-App Ringing (60s).</li><li><b>Future Work:</b> FCM push ringing for terminated apps &amp; native CallKit / ConnectionService.</li></ul></div>
+  </div>
+</div></div>
+      
+    <div class="slide-footer ">
+      <span>Project Chat (OrbiTask) &bull; Enterprise Collaboration &amp; Project Management Platform</span>
+      <span>17 / 29</span>
+    </div>
+    </section>
+    <section class="slide" style="background:#f8fafc; color:#0f172a;">
+      <div class="top-accent"></div>
+      
+    <div class="slide-header">
+      <div class="sec-pill ">Section E &bull; Communication &amp; Collaboration</div>
+      <h1 class="">Notifications &amp; Alerts</h1>
+      <p class="sub ">In-app notification center, unread badges, and clear distinction from planned mobile push.</p>
+    </div>
+      <div class="slide-body">
+<div class="grid-2">
+  <div class="ecard b-blue"><span class="tag t-green">Implemented</span><h3>In-App Notification Workflows</h3><ul><li><code>NotificationsController</code> &amp; <code>NotificationsScreen</code> with pagination</li><li>All vs. Unread Only filter toggle</li><li>Live unread badge in <code>RootShell</code> (<code>/notifications/count</code>)</li><li>Mark single or all read (<code>/notifications/read-all</code>)</li></ul></div>
+  <div class="ecard b-amber"><span class="tag t-amber">Gap &amp; Roadmap Note</span><h3>Current Delivery vs. Planned Push</h3><ul><li><b>Current:</b> REST API fetch + active Pusher WebSocket while app is open</li><li><b>Verified Absence:</b> No <code>firebase_messaging</code> / FCM SDK in codebase</li><li><b>Planned:</b> Background &amp; lock-screen push alerts for chat, tasks &amp; calls</li></ul></div>
+</div></div>
+      
+    <div class="slide-footer ">
+      <span>Project Chat (OrbiTask) &bull; Enterprise Collaboration &amp; Project Management Platform</span>
+      <span>18 / 29</span>
+    </div>
+    </section>
+    <section class="slide" style="background:#f8fafc; color:#0f172a;">
+      <div class="top-accent"></div>
+      
+    <div class="slide-header">
+      <div class="sec-pill ">Section F &bull; Technical Architecture</div>
+      <h1 class="">Technology Stack (Verified in pubspec.yaml)</h1>
+      <p class="sub ">Actual frameworks, state management, networking, real-time, and media libraries used.</p>
+    </div>
+      <div class="slide-body">
+<div class="grid-3">
+  <div class="ecard b-blue"><h3>UI &amp; Core Framework</h3><ul><li>Flutter (Material Design 3)</li><li>Dart SDK (<code>&gt;=3.0.0 &lt;4.0.0</code>)</li><li>Fonts: Outfit, Sora, Nunito, Roboto</li></ul></div>
+  <div class="ecard b-purple"><h3>State &amp; Local Storage</h3><ul><li>Native <code>ChangeNotifier</code> / <code>ValueNotifier</code></li><li><code>AppStateScope</code> (<b>No GetX</b>)</li><li><code>get_storage</code> for local key-value cache</li></ul></div>
+  <div class="ecard b-teal"><h3>Networking &amp; Resilience</h3><ul><li><code>http</code> + <code>IOClient</code> custom <code>ApiClient</code></li><li><code>connectivity_plus</code> + <code>ConnectivityGate</code></li><li><code>device_info_plus</code></li></ul></div>
+  <div class="ecard b-navy"><h3>Real-Time &amp; Video</h3><ul><li><code>pusher_channels_flutter</code></li><li><code>livekit_client</code></li><li><code>flutter_webrtc</code> + <code>flutter_background</code></li></ul></div>
+  <div class="ecard b-blue"><h3>Media, Audio &amp; Files</h3><ul><li><code>record</code> &amp; <code>just_audio</code></li><li><code>video_player</code> &amp; <code>flutter_markdown</code></li><li><code>file_picker</code>, <code>open_filex</code>, <code>gal</code></li></ul></div>
+  <div class="ecard b-green"><h3>Backend &amp; External</h3><ul><li>REST API v1 (Bearer Auth)</li><li>Pusher Channels (<code>ap2</code>)</li><li>LiveKit SFU (Backend-issued JWT)</li></ul></div>
+</div></div>
+      
+    <div class="slide-footer ">
+      <span>Project Chat (OrbiTask) &bull; Enterprise Collaboration &amp; Project Management Platform</span>
+      <span>19 / 29</span>
+    </div>
+    </section>
+    <section class="slide" style="background:#f8fafc; color:#0f172a;">
+      <div class="top-accent"></div>
+      
+    <div class="slide-header">
+      <div class="sec-pill ">Section F &bull; Technical Architecture</div>
+      <h1 class="">Enterprise System Architecture</h1>
+      <p class="sub ">End-to-end flow from Flutter Mobile App through API/Service layers to Backend, Pusher, and LiveKit.</p>
+    </div>
+      <div class="slide-body">
+<div class="img-wrap"><img src="assets/diag_09_system_api.png" style="max-height:500px; border-radius:12px;"/></div></div>
+      
+    <div class="slide-footer ">
+      <span>Project Chat (OrbiTask) &bull; Enterprise Collaboration &amp; Project Management Platform</span>
+      <span>20 / 29</span>
+    </div>
+    </section>
+    <section class="slide" style="background:#f8fafc; color:#0f172a;">
+      <div class="top-accent"></div>
+      
+    <div class="slide-header">
+      <div class="sec-pill ">Section F &bull; Technical Architecture</div>
+      <h1 class="">Flutter Application Architecture</h1>
+      <p class="sub ">Feature-First directory layout and 4-layer separation of concerns in <code>lib/</code>.</p>
+    </div>
+      <div class="slide-body">
+<div class="img-wrap"><img src="assets/diag_08_flutter_arch.png" style="max-height:500px; border-radius:12px;"/></div></div>
+      
+    <div class="slide-footer ">
+      <span>Project Chat (OrbiTask) &bull; Enterprise Collaboration &amp; Project Management Platform</span>
+      <span>21 / 29</span>
+    </div>
+    </section>
+    <section class="slide" style="background:#f8fafc; color:#0f172a;">
+      <div class="top-accent"></div>
+      
+    <div class="slide-header">
+      <div class="sec-pill ">Section F &bull; Technical Architecture</div>
+      <h1 class="">Data &amp; REST API v1 Integration</h1>
+      <p class="sub ">17 verified API domains in <code>lib/core/config/api_endpoints.dart</code> (no credentials exposed).</p>
+    </div>
+      <div class="slide-body">
+<table class="etable">
+  <thead><tr><th>API Domain</th><th>Key Verified Endpoints (<code>/api/v1/...</code>)</th><th>Purpose</th></tr></thead>
+  <tbody>
+    <tr><td>1. Auth &amp; Onboarding</td><td><code>/auth/login</code>, <code>/auth/me</code>, <code>/auth/invitations/{token}</code>, <code>/auth/logout</code></td><td>Authentication, role sync &amp; invites</td></tr>
+    <tr><td>2. Dashboard &amp; Search</td><td><code>/dashboard</code>, <code>/search?q=...</code></td><td>KPI metrics &amp; global search</td></tr>
+    <tr><td>3. Projects &amp; Members</td><td><code>/projects</code>, <code>/projects/{id}/progress</code>, <code>/projects/{id}/members</code></td><td>Project CRUD &amp; team allocation</td></tr>
+    <tr><td>4. Chat &amp; Direct Msgs</td><td><code>/projects/{id}/messages</code>, <code>/messages/{id}/convert-task</code>, <code>/dm/{userId}</code></td><td>Group chat, DMs, polls &amp; reactions</td></tr>
+    <tr><td>5. Tasks &amp; Calendar</td><td><code>/tasks</code>, <code>/tasks/mine</code>, <code>/tasks/{id}/time</code>, <code>/calendar</code></td><td>Kanban/List tasks, time logs &amp; events</td></tr>
+    <tr><td>6. Files, Issues &amp; Wiki</td><td><code>/files</code>, <code>/issues</code>, <code>/projects/{id}/wiki</code></td><td>Documents, bugs &amp; Markdown wiki</td></tr>
+    <tr><td>7. Notifications &amp; Admin</td><td><code>/notifications</code>, <code>/admin/users</code>, <code>/admin/roles</code>, <code>/admin/activity-logs</code></td><td>Alerts, RBAC governance &amp; audit logs</td></tr>
+    <tr><td>8. Video Calls</td><td><code>/projects/{id}/calls</code>, <code>/calls/{id}/join</code>, <code>/calls/{id}/kick/{userId}</code></td><td>LiveKit rooms, tokens &amp; in-call chat</td></tr>
+  </tbody>
+</table></div>
+      
+    <div class="slide-footer ">
+      <span>Project Chat (OrbiTask) &bull; Enterprise Collaboration &amp; Project Management Platform</span>
+      <span>22 / 29</span>
+    </div>
+    </section>
+    <section class="slide" style="background:#f8fafc; color:#0f172a;">
+      <div class="top-accent"></div>
+      
+    <div class="slide-header">
+      <div class="sec-pill ">Section F &bull; Technical Architecture</div>
+      <h1 class="">Security &amp; Access Management</h1>
+      <p class="sub ">Verified client-side security controls vs. recommended enterprise hardening.</p>
+    </div>
+      <div class="slide-body">
+<div class="grid-2">
+  <div class="ecard b-blue"><span class="tag t-green">Verified Implemented</span><h3>Implemented Security Measures</h3><ul><li>Bearer Token Authorization injected by <code>ApiClient</code></li><li>Global <code>401</code> Guard wipes tokens &amp; resets call listener</li><li>Pusher Private/Presence Auth via <code>/api/broadcasting/auth</code></li><li>Android <code>network_security_config.xml</code> policy</li><li>Runtime permissions &amp; Admin Audit Logs</li></ul></div>
+  <div class="ecard b-amber"><span class="tag t-amber">Recommended Hardening</span><h3>Recommended Improvements</h3><ul><li>Migrate token storage to hardware-backed Keychain / Keystore</li><li>Enforce granular per-permission checks across all UI actions</li><li>Add token refresh rotation &amp; biometric app lock</li><li>Retire or wire legacy mock <code>RegisterScreen</code></li></ul></div>
+</div></div>
+      
+    <div class="slide-footer ">
+      <span>Project Chat (OrbiTask) &bull; Enterprise Collaboration &amp; Project Management Platform</span>
+      <span>23 / 29</span>
+    </div>
+    </section>
+    <section class="slide" style="background:#f8fafc; color:#0f172a;">
+      <div class="top-accent"></div>
+      
+    <div class="slide-header">
+      <div class="sec-pill ">Section G &bull; Business Value &amp; Roadmap</div>
+      <h1 class="">Key Business Benefits</h1>
+      <p class="sub ">Measurable operational impact for leadership, project managers, and delivery teams.</p>
+    </div>
+      <div class="slide-body">
+<div class="grid-2">
+  <div class="ecard b-blue"><h3>Centralized Communication</h3><ul><li>Replaces scattered chat/email with project-bound channels &amp; DMs</li><li>Keeps context alongside tasks, files, and wiki</li></ul></div>
+  <div class="ecard b-purple"><h3>Clear Task Ownership</h3><ul><li>1-tap message-to-task conversion eliminates dropped items</li><li>Explicit assignees, priority levels, and due dates</li></ul></div>
+  <div class="ecard b-teal"><h3>Project Visibility &amp; KPIs</h3><ul><li>Live active projects, open tasks, and on-time % metrics</li><li>Admin Console provides user &amp; audit log governance</li></ul></div>
+  <div class="ecard b-navy"><h3>Faster Collaboration</h3><ul><li>Built-in LiveKit video calls &amp; screen share</li><li>In-chat polls and @mentions accelerate decisions</li></ul></div>
+</div></div>
+      
+    <div class="slide-footer ">
+      <span>Project Chat (OrbiTask) &bull; Enterprise Collaboration &amp; Project Management Platform</span>
+      <span>24 / 29</span>
+    </div>
+    </section>
+    <section class="slide" style="background:#f8fafc; color:#0f172a;">
+      <div class="top-accent"></div>
+      
+    <div class="slide-header">
+      <div class="sec-pill ">Section G &bull; Business Value &amp; Roadmap</div>
+      <h1 class="">Competitive Positioning</h1>
+      <p class="sub ">Factual capability comparison against Slack, Microsoft Teams, and Google Workspace.</p>
+    </div>
+      <div class="slide-body">
+<table class="etable">
+  <thead><tr><th>Capability</th><th>Project Chat</th><th>Slack</th><th>Microsoft Teams</th><th>Google Workspace</th></tr></thead>
+  <tbody>
+    <tr><td>Project Chat &amp; DMs</td><td class="ok">&#10003; Built-in</td><td class="ok">&#10003; Core</td><td class="ok">&#10003; Core</td><td class="ok">&#10003; Chat</td></tr>
+    <tr><td>Native Kanban &amp; Tasks</td><td class="ok">&#10003; Built-in</td><td class="part">&#9680; Apps/Lists</td><td class="part">&#9680; Planner</td><td class="part">&#9680; Basic</td></tr>
+    <tr><td>Chat-to-Task Conversion</td><td class="ok">&#10003; 1-Tap Native</td><td class="part">&#9680; Workflows</td><td class="part">&#9680; Manual</td><td class="no">&#10007; Limited</td></tr>
+    <tr><td>Project Wiki &amp; Issues</td><td class="ok">&#10003; Built-in</td><td class="part">&#9680; Canvas</td><td class="part">&#9680; Add-ons</td><td class="part">&#9680; Docs</td></tr>
+    <tr><td>Video &amp; Screen Share</td><td class="ok">&#10003; LiveKit SFU</td><td class="ok">&#10003; Huddles</td><td class="ok">&#10003; Enterprise</td><td class="ok">&#10003; Meet</td></tr>
+    <tr><td>Push &amp; Bg Ringing</td><td class="part">&#9680; Planned (FCM)</td><td class="ok">&#10003; Mature</td><td class="ok">&#10003; Mature</td><td class="ok">&#10003; Mature</td></tr>
+    <tr><td>Web &amp; App Ecosystem</td><td class="part">&#9680; Planned</td><td class="ok">&#10003; 2,600+</td><td class="ok">&#10003; M365</td><td class="ok">&#10003; Workspace</td></tr>
+  </tbody>
+</table></div>
+      
+    <div class="slide-footer ">
+      <span>Project Chat (OrbiTask) &bull; Enterprise Collaboration &amp; Project Management Platform</span>
+      <span>25 / 29</span>
+    </div>
+    </section>
+    <section class="slide" style="background:#f8fafc; color:#0f172a;">
+      <div class="top-accent"></div>
+      
+    <div class="slide-header">
+      <div class="sec-pill ">Section G &bull; Business Value &amp; Roadmap</div>
+      <h1 class="">Future Product Roadmap (Planned)</h1>
+      <p class="sub ">Phased evolution from current v1.0.0 mobile foundation to full enterprise scale.</p>
+    </div>
+      <div class="slide-body">
+<div class="img-wrap"><img src="assets/diag_10_roadmap.png" style="max-height:500px; border-radius:12px;"/></div></div>
+      
+    <div class="slide-footer ">
+      <span>Project Chat (OrbiTask) &bull; Enterprise Collaboration &amp; Project Management Platform</span>
+      <span>26 / 29</span>
+    </div>
+    </section>
+    <section class="slide" style="background:#f8fafc; color:#0f172a;">
+      <div class="top-accent"></div>
+      
+    <div class="slide-header">
+      <div class="sec-pill ">Section G &bull; Business Value &amp; Roadmap</div>
+      <h1 class="">Scalability &amp; Enterprise Readiness</h1>
+      <p class="sub ">Current client-side resilience vs. infrastructure requirements for large enterprise deployments.</p>
+    </div>
+      <div class="slide-body">
+<div class="grid-2">
+  <div class="ecard b-teal"><span class="tag t-green">Verified Current</span><h3>Current Client Strengths</h3><ul><li><code>ApiClient</code> transient retry &amp; socket pool recycling</li><li>Paginated endpoints for chat, alerts, users &amp; logs</li><li>LiveKit AdaptiveStream, Dynacast &amp; Simulcast</li><li>Single shared Pusher connection across screens</li></ul></div>
+  <div class="ecard b-purple"><span class="tag t-amber">Scale Roadmap</span><h3>Enterprise Scaling Needs</h3><ul><li>Multi-tenant / multi-organization isolation</li><li>Object storage + CDN for high-volume files</li><li>Reliable FCM/APNs background push delivery</li><li>Offline local DB sync &amp; scaled LiveKit/WS clusters</li></ul></div>
+</div></div>
+      
+    <div class="slide-footer ">
+      <span>Project Chat (OrbiTask) &bull; Enterprise Collaboration &amp; Project Management Platform</span>
+      <span>27 / 29</span>
+    </div>
+    </section>
+    <section class="slide" style="background:#f8fafc; color:#0f172a;">
+      <div class="top-accent"></div>
+      
+    <div class="slide-header">
+      <div class="sec-pill ">Section G &bull; Business Value &amp; Roadmap</div>
+      <h1 class="">Product Summary</h1>
+      <p class="sub ">Everything your teams need to move from initial discussion to verified delivery.</p>
+    </div>
+      <div class="slide-body">
+<div class="grid-2">
+  <div class="ecard b-blue"><h3>1. One Unified Platform</h3><ul><li>10+ integrated modules in a single Flutter app</li><li>Chat, DMs, Tasks, Calendar, Files, Issues, Wiki &amp; Calls</li></ul></div>
+  <div class="ecard b-purple"><h3>2. Clear User Responsibilities</h3><ul><li>Role-adaptive navigation for Admin, Manager &amp; Employee</li><li>Dynamic RBAC governance &amp; audit logging</li></ul></div>
+  <div class="ecard b-teal"><h3>3. Connected Workflows</h3><ul><li>1-tap Chat-to-Task conversion &amp; project-scoped rooms</li><li>Real-time Pusher events + LiveKit SFU video calls</li></ul></div>
+  <div class="ecard b-navy"><h3>4. Clear Path to Scale</h3><ul><li>Transparent v1.0.0 foundation &amp; Phase 1–4 roadmap</li><li>Ready for FCM push, granular RBAC &amp; enterprise rollout</li></ul></div>
+</div></div>
+      
+    <div class="slide-footer ">
+      <span>Project Chat (OrbiTask) &bull; Enterprise Collaboration &amp; Project Management Platform</span>
+      <span>28 / 29</span>
+    </div>
+    </section>
+    <section class="slide" style="background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%); color:#fff;">
+      <div class="top-accent"></div>
+      
+      <div class="slide-body">
+<div style="height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;">
+  <img src="assets/logo.png" style="width:110px; border-radius:20px; margin-bottom:24px;"/>
+  <div style="font-size:52px; font-weight:900; letter-spacing:-1px;">PROJECT CHAT</div>
+  <div style="font-size:26px; font-weight:700; color:#93c5fd; margin-top:12px;">&ldquo;From Conversations to Completion.&rdquo;</div>
+  <div style="font-size:20px; font-weight:600; color:#5eead4; margin-top:14px;">Connect. Collaborate. Track. Deliver.</div>
+  <div style="font-size:14px; color:#94a3b8; margin-top:34px;">Thank You &bull; Questions &amp; Technical Deep-Dive</div>
+</div></div>
+      
+    </section>
+</body>
+</html>
