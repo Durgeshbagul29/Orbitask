@@ -4,9 +4,10 @@ import '../../../controllers/call_connection_controller.dart';
 import 'call_timer.dart';
 import 'connection_status_indicator.dart';
 
-/// Top header bar displaying meeting title, timer, participant count, security & connection status.
+/// Top header bar displaying meeting title, status, timer, participant count, & connection status.
 class MeetingTopBar extends StatelessWidget {
   final String title;
+  final String? statusLabel;
   final Duration elapsed;
   final int participantCount;
   final CallConnectionStatus connectionStatus;
@@ -16,6 +17,7 @@ class MeetingTopBar extends StatelessWidget {
   const MeetingTopBar({
     super.key,
     required this.title,
+    this.statusLabel,
     required this.elapsed,
     required this.participantCount,
     required this.connectionStatus,
@@ -70,6 +72,23 @@ class MeetingTopBar extends StatelessWidget {
                   runSpacing: 4,
                   crossAxisAlignment: WrapCrossAlignment.center,
                   children: [
+                    if (statusLabel != null && statusLabel!.isNotEmpty)
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 7, vertical: 3),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFF10B981).withValues(alpha: 0.2),
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        child: Text(
+                          statusLabel!,
+                          style: const TextStyle(
+                            color: Color(0xFF34D399),
+                            fontSize: 11,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ),
                     CallTimer(elapsed: elapsed),
                     ConnectionStatusIndicator(status: connectionStatus),
                     Container(

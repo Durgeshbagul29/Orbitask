@@ -12,6 +12,7 @@ import '../../models/meeting_model.dart';
 import '../../models/video_call_model.dart';
 import '../../services/call_audio_service.dart';
 import '../../services/livekit_service.dart';
+import '../meeting_lobby/meeting_lobby_screen.dart';
 import '../meeting_lobby/widgets/audio_device_selector.dart';
 import 'widgets/meeting_chat_panel.dart';
 import 'widgets/meeting_control_bar.dart';
@@ -57,6 +58,7 @@ class _VideoCallScreenState extends State<VideoCallScreen>
   late final VideoCallController _controller;
   bool _wasCameraOnBeforeBackground = false;
   bool _handledRemoteEnd = false;
+  bool _navigatedToLobby = false;
 
   @override
   void initState() {
@@ -94,13 +96,49 @@ class _VideoCallScreenState extends State<VideoCallScreen>
 
   void _onControllerUpdate() {
     if (!mounted) return;
-    if (_controller.callEndedRemotely && !_handledRemoteEnd) {
+    if (_controller.callEndedRemotely &&
+        _controller.remoteCleanupComplete &&
+        !_handledRemoteEnd) {
       _handledRemoteEnd = true;
       AppToast.info('The host ended the meeting.');
-      Navigator.of(context).pop();
+      _navigateToLobby(endedByHost: false, endedRemotely: true);
       return;
     }
     setState(() {});
+  }
+
+  void _navigateToLobby({
+    required bool endedByHost,
+    required bool endedRemotely,
+  }) {
+    if (!mounted || _navigatedToLobby) return;
+    _navigatedToLobby = true;
+
+    final meetingSnapshot = _controller.meeting ??
+        widget.meeting ??
+        MeetingModel(
+          id: widget.callId,
+          projectId: int.tryParse(widget.projectId.toString()) ?? 0,
+          projectName: widget.projectName,
+          title: widget.projectName,
+          status: (endedByHost || endedRemotely)
+              ? MeetingStatus.ended
+              : MeetingStatus.active,
+        );
+
+    Navigator.of(context).pushReplacement(
+      MaterialPageRoute(
+        builder: (_) => MeetingLobbyScreen.postCall(
+          projectId: widget.projectId,
+          projectName: widget.projectName,
+          meeting: meetingSnapshot,
+          endedByHost: endedByHost,
+          endedRemotely: endedRemotely,
+          callDuration: _controller.elapsed,
+          allowRejoin: !endedByHost && !endedRemotely && !meetingSnapshot.isEnded,
+        ),
+      ),
+    );
   }
 
   @override
@@ -132,8 +170,9 @@ class _VideoCallScreenState extends State<VideoCallScreen>
   }
 
   Future<void> _leave() async {
+    if (_controller.isLeaving || _navigatedToLobby) return;
     await _controller.leaveMeeting();
-    if (mounted) Navigator.of(context).pop();
+    _navigateToLobby(endedByHost: false, endedRemotely: false);
   }
 
   Future<void> _confirmEndForEveryone() async {
@@ -175,7 +214,7 @@ class _VideoCallScreenState extends State<VideoCallScreen>
     if (confirmed == true) {
       try {
         await _controller.endMeetingForEveryone();
-        if (mounted) Navigator.of(context).pop();
+        _navigateToLobby(endedByHost: true, endedRemotely: false);
       } catch (e) {
         AppToast.error(e.toString());
       }
@@ -248,11 +287,16 @@ class _VideoCallScreenState extends State<VideoCallScreen>
   Widget build(BuildContext context) {
     final conn = _controller.connectionController;
     final screenShare = _controller.activeScreenShare;
+    final isFullScreen = _controller.fullScreenParticipant != null;
 
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (didPop, _) async {
         if (!didPop) {
+          if (isFullScreen) {
+            _controller.exitFullScreen();
+            return;
+          }
           await _leave();
         }
       },
@@ -264,14 +308,16 @@ class _VideoCallScreenState extends State<VideoCallScreen>
               // Main video stage or screen share presentation
               Column(
                 children: [
-                  MeetingTopBar(
-                    title: _controller.meeting?.title ?? widget.projectName,
-                    elapsed: _controller.elapsed,
-                    participantCount: _controller.participantCount,
-                    connectionStatus: conn.status,
-                    onAudioRouteTap: _openAudioSelector,
-                    onSettingsTap: _openSettings,
-                  ),
+                  if (!isFullScreen)
+                    MeetingTopBar(
+                      title: _controller.meeting?.title ?? widget.projectName,
+                      statusLabel: _controller.meeting?.status.label ?? 'Live',
+                      elapsed: _controller.elapsed,
+                      participantCount: _controller.participantCount,
+                      connectionStatus: conn.status,
+                      onAudioRouteTap: _openAudioSelector,
+                      onSettingsTap: _openSettings,
+                    ),
                   Expanded(
                     child: _controller.isJoining
                         ? const Center(
@@ -325,6 +371,8 @@ class _VideoCallScreenState extends State<VideoCallScreen>
                     screenShareEnabled: _controller.screenShareEnabled,
                     handRaised: _controller.handRaised,
                     participantCount: _controller.participantCount,
+                    canEndForEveryone: _controller.canEndForEveryone,
+                    isLeaving: _controller.isLeaving,
                     onToggleMic: () async {
                       try {
                         await _controller.toggleMicrophone();
@@ -358,6 +406,9 @@ class _VideoCallScreenState extends State<VideoCallScreen>
                       onEndForEveryone: _confirmEndForEveryone,
                     ),
                     onLeave: _leave,
+                    onEndForEveryone: _controller.canEndForEveryone
+                        ? _confirmEndForEveryone
+                        : null,
                   ),
                 ],
               ),
@@ -385,6 +436,33 @@ class _VideoCallScreenState extends State<VideoCallScreen>
                         color: Colors.white,
                         fontSize: 12.5,
                         fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
+                ),
+              // Leaving / Ending overlay
+              if (_controller.isLeaving)
+                Positioned.fill(
+                  child: Container(
+                    color: Colors.black.withValues(alpha: 0.65),
+                    child: Center(
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          const CircularProgressIndicator(color: Colors.white),
+                          const SizedBox(height: 14),
+                          Text(
+                            _controller.endedByHost ||
+                                    _controller.callEndedRemotely
+                                ? 'Ending meeting...'
+                                : 'Leaving meeting...',
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 15,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ],
                       ),
                     ),
                   ),

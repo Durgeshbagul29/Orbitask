@@ -1,13 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:projectchat/core/theme/app_theme.dart';
-import 'package:projectchat/features/personalization/controllers/role_management_controller.dart';
+import 'package:projectchat/features/personalization/models/role_model.dart';
 
 import '../../../../../../data/models/user.dart';
 
-/// Role selector segmented button & dynamic RBAC role picker for Add/Edit User screen
+/// Role selector segmented button & dynamic system-scoped RBAC role picker for Add/Edit User screen
 class AddEditUserRoleSelector extends StatelessWidget {
   final UserRole selectedRole;
   final String? customRole;
+  final List<RoleModel> systemRoles;
+  final bool isLoadingRoles;
   final ValueChanged<UserRole> onRoleChanged;
   final ValueChanged<String?> onCustomRoleChanged;
 
@@ -15,6 +17,8 @@ class AddEditUserRoleSelector extends StatelessWidget {
     super.key,
     required this.selectedRole,
     this.customRole,
+    this.systemRoles = const [],
+    this.isLoadingRoles = false,
     required this.onRoleChanged,
     required this.onCustomRoleChanged,
   });
@@ -22,10 +26,14 @@ class AddEditUserRoleSelector extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    final roleController = RoleManagementController.instance;
-    final customRoles = roleController.roles.where((r) => !r.isSystem).toList();
+    // Only system-scoped custom roles can be assigned as a user's system role.
+    final customRoles = systemRoles
+        .where((r) => r.scope.toLowerCase() == 'system' && !r.isSystem)
+        .toList();
 
     final isUsingCustomRole = customRole != null && customRole!.isNotEmpty;
+    final hasMatchingCustomRole =
+        isUsingCustomRole && customRoles.any((cr) => cr.name == customRole);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -88,7 +96,23 @@ class AddEditUserRoleSelector extends StatelessWidget {
           },
         ),
 
-        if (customRoles.isNotEmpty) ...[
+        if (isLoadingRoles && customRoles.isEmpty) ...[
+          const SizedBox(height: 12),
+          Row(
+            children: [
+              const SizedBox(
+                width: 14,
+                height: 14,
+                child: CircularProgressIndicator(strokeWidth: 2),
+              ),
+              const SizedBox(width: 8),
+              Text(
+                'Loading system roles...',
+                style: TextStyle(fontSize: 12, color: c.textMuted),
+              ),
+            ],
+          ),
+        ] else if (customRoles.isNotEmpty) ...[
           const SizedBox(height: 12),
           Text(
             'Or Assign Dynamic Custom Role:',
@@ -100,8 +124,8 @@ class AddEditUserRoleSelector extends StatelessWidget {
           ),
           const SizedBox(height: 6),
           DropdownButtonFormField<String?>(
-            key: ValueKey(isUsingCustomRole ? customRole : 'standard'),
-            initialValue: isUsingCustomRole ? customRole : null,
+            key: ValueKey(hasMatchingCustomRole ? customRole : 'standard'),
+            initialValue: hasMatchingCustomRole ? customRole : null,
             isExpanded: true,
             decoration: InputDecoration(
               hintText: 'Select custom RBAC role...',

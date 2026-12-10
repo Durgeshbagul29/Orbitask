@@ -105,36 +105,30 @@ class AdminStore extends ChangeNotifier {
   // User Actions
   Future<void> addUser(
     AdminUser user, {
-    String? password,
+    required String password,
     List<int>? projectIds,
   }) async {
-    _users.insert(0, user);
-    notifyListeners();
-
     try {
       final created = await _service.createUser(
         name: user.name,
         email: user.email,
-        password: password ?? 'Password123!',
+        password: password,
         role: user.customRole ?? user.role.label.toLowerCase(),
         title: user.title,
         projectIds: projectIds,
       );
-      if (created != null) {
-        final idx = _users.indexWhere((u) => u.id == user.id);
-        if (idx != -1) _users[idx] = created;
-      }
+      _users.insert(0, created ?? user);
+      _logAction(
+        action: 'Created new user "${user.name}" (${user.role.label})',
+        module: 'Users',
+        status: ActivityStatus.success,
+        details: 'Registered ${user.email} (${user.title}).',
+      );
+      notifyListeners();
     } catch (e) {
       debugPrint('AdminStore.addUser API error: $e');
+      rethrow;
     }
-
-    _logAction(
-      action: 'Created new user "${user.name}" (${user.role.label})',
-      module: 'Users',
-      status: ActivityStatus.success,
-      details: 'Registered ${user.email} (${user.title}).',
-    );
-    notifyListeners();
   }
 
   Future<void> updateUser(

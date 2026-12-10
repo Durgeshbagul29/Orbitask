@@ -85,7 +85,9 @@ class VideoCallController extends ChangeNotifier {
   bool _isJoining = false;
   bool _isLeaving = false;
   bool _hasLeft = false;
+  bool _endedByHost = false;
   bool _callEndedRemotely = false;
+  bool _remoteCleanupComplete = false;
   String? _fatalError;
 
   MeetingModel? _meeting;
@@ -121,7 +123,10 @@ class VideoCallController extends ChangeNotifier {
   bool get isJoining => _isJoining;
   bool get isLeaving => _isLeaving;
   bool get hasLeft => _hasLeft;
+  bool get endedByHost => _endedByHost;
   bool get callEndedRemotely => _callEndedRemotely;
+  bool get remoteCleanupComplete => _remoteCleanupComplete;
+  bool get isMeetingEnded => _endedByHost || _callEndedRemotely;
   String? get fatalError => _fatalError;
 
   bool get micEnabled => _micEnabled;
@@ -176,6 +181,30 @@ class VideoCallController extends ChangeNotifier {
 
   CallParticipantModel? backendMetaFor(Participant p) =>
       participantController.backendMetaFor(p);
+
+  String? get pinnedParticipantIdentity =>
+      participantController.pinnedParticipantIdentity;
+  Participant? get pinnedParticipant => participantController.pinnedParticipant;
+  String? get fullScreenParticipantIdentity =>
+      participantController.fullScreenParticipantIdentity;
+  Participant? get fullScreenParticipant =>
+      participantController.fullScreenParticipant;
+
+  bool isParticipantPinned(Participant p) =>
+      participantController.pinnedParticipantIdentity == p.identity;
+
+  void togglePinParticipant(Participant p) =>
+      participantController.togglePinParticipant(p.identity);
+
+  void unpinParticipant() => participantController.unpinParticipant();
+
+  void enterFullScreen(Participant p) =>
+      participantController.enterFullScreen(p.identity);
+
+  void exitFullScreen() => participantController.exitFullScreen();
+
+  void toggleFullScreen(Participant p) =>
+      participantController.toggleFullScreen(p.identity);
 
   void _safeNotify() {
     if (!_disposed) notifyListeners();
@@ -374,10 +403,17 @@ class VideoCallController extends ChangeNotifier {
     } else if (event is RoomReconnectedEvent) {
       connectionController.setConnected();
     } else if (event is RoomDisconnectedEvent) {
+      if (event.reason == DisconnectReason.roomDeleted) {
+        _handleRemoteCallEnded();
+        return;
+      }
       if (!_isLeaving && !_hasLeft && !_callEndedRemotely) {
         connectionController
             .setFailed('Disconnected from meeting. Tap Retry to rejoin.');
       }
+    } else if (event is ParticipantDisconnectedEvent) {
+      participantController
+          .handleParticipantDisconnected(event.participant.identity);
     } else if (event is ActiveSpeakersChangedEvent) {
       participantController.updateActiveSpeakers(event.speakers);
     } else if (event is DataReceivedEvent) {
@@ -649,14 +685,27 @@ class VideoCallController extends ChangeNotifier {
   }
 
   void _handleRemoteCallEnded() {
-    if (_hasLeft || _isLeaving) return;
+    if (_hasLeft || _isLeaving || _callEndedRemotely) return;
     _callEndedRemotely = true;
-    unawaited(
-      CallLifecycleService.instance.cleanupActiveMeeting(
-        reason: 'meeting_ended',
-      ),
-    );
+    _isLeaving = true;
     _safeNotify();
+    unawaited(_finishRemoteCallEnded());
+  }
+
+  Future<void> _finishRemoteCallEnded() async {
+    try {
+      await CallLifecycleService.instance.cleanupActiveMeeting(
+        reason: 'meeting_ended',
+      );
+    } catch (e) {
+      debugPrint('[VideoCallController] remote cleanup error: $e');
+    } finally {
+      _session = null;
+      _hasLeft = true;
+      _isLeaving = false;
+      _remoteCleanupComplete = true;
+      _safeNotify();
+    }
   }
 
   // ---------------------------------------------------------------------------
@@ -690,18 +739,18 @@ class VideoCallController extends ChangeNotifier {
 
     try {
       await _api.endCall(projectId: _effectiveProjectId, callId: callId);
+      _endedByHost = true;
       await CallLifecycleService.instance.cleanupActiveMeeting(
         reason: 'meeting_ended',
       );
-    } catch (e) {
-      _isLeaving = false;
-      _safeNotify();
-      throw ApiErrorHandler.handle(e);
-    } finally {
       _session = null;
       _hasLeft = true;
       _isLeaving = false;
       _safeNotify();
+    } catch (e) {
+      _isLeaving = false;
+      _safeNotify();
+      throw ApiErrorHandler.handle(e);
     }
   }
 

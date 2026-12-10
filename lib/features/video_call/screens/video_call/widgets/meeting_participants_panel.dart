@@ -87,15 +87,29 @@ class MeetingParticipantsPanel extends StatelessWidget {
                 final camOn = p.isCameraEnabled();
                 final sharing = controller.isParticipantScreenSharing(p);
                 final handRaised = controller.isParticipantHandRaised(p);
+                final isSpeaking = controller.isParticipantSpeaking(p);
+                final isPinned = controller.isParticipantPinned(p);
                 final canKick =
                     controller.canKickParticipants && !isLocal && !isHost && meta != null;
 
                 return ListTile(
-                  leading: UserAvatar(
-                    name: name,
-                    avatarUrl: meta?.avatarUrl,
-                    avatarColor: meta?.avatarColor,
-                    size: 40,
+                  leading: Container(
+                    padding: const EdgeInsets.all(2),
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      border: Border.all(
+                        color: isSpeaking
+                            ? const Color(0xFF34D399)
+                            : Colors.transparent,
+                        width: 2,
+                      ),
+                    ),
+                    child: UserAvatar(
+                      name: name,
+                      avatarUrl: meta?.avatarUrl,
+                      avatarColor: meta?.avatarColor,
+                      size: 40,
+                    ),
                   ),
                   title: Row(
                     children: [
@@ -135,6 +149,12 @@ class MeetingParticipantsPanel extends StatelessWidget {
                   trailing: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
+                      if (isSpeaking)
+                        const Padding(
+                          padding: EdgeInsets.only(right: 6),
+                          child: Icon(Icons.graphic_eq_rounded,
+                              color: Color(0xFF34D399), size: 18),
+                        ),
                       if (sharing)
                         const Padding(
                           padding: EdgeInsets.only(right: 6),
@@ -159,6 +179,19 @@ class MeetingParticipantsPanel extends StatelessWidget {
                             : Icons.videocam_off_rounded,
                         size: 19,
                         color: camOn ? c.accent : c.textMuted,
+                      ),
+                      IconButton(
+                        tooltip: isPinned ? 'Unpin' : 'Pin participant',
+                        icon: Icon(
+                          isPinned
+                              ? Icons.push_pin_rounded
+                              : Icons.push_pin_outlined,
+                          size: 18,
+                          color: isPinned ? c.accent : c.textMuted,
+                        ),
+                        onPressed: () {
+                          controller.togglePinParticipant(p);
+                        },
                       ),
                       if (canKick)
                         IconButton(

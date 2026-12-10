@@ -9,6 +9,8 @@ class MeetingControlBar extends StatelessWidget {
   final bool screenShareEnabled;
   final bool handRaised;
   final int participantCount;
+  final bool canEndForEveryone;
+  final bool isLeaving;
   final VoidCallback onToggleMic;
   final VoidCallback onToggleCamera;
   final VoidCallback onSwitchCamera;
@@ -19,6 +21,7 @@ class MeetingControlBar extends StatelessWidget {
   final VoidCallback onOpenChat;
   final VoidCallback onOpenMore;
   final VoidCallback onLeave;
+  final VoidCallback? onEndForEveryone;
 
   const MeetingControlBar({
     super.key,
@@ -27,6 +30,8 @@ class MeetingControlBar extends StatelessWidget {
     required this.screenShareEnabled,
     required this.handRaised,
     required this.participantCount,
+    this.canEndForEveryone = false,
+    this.isLeaving = false,
     required this.onToggleMic,
     required this.onToggleCamera,
     required this.onSwitchCamera,
@@ -37,6 +42,7 @@ class MeetingControlBar extends StatelessWidget {
     required this.onOpenChat,
     required this.onOpenMore,
     required this.onLeave,
+    this.onEndForEveryone,
   });
 
   @override
@@ -67,9 +73,19 @@ class MeetingControlBar extends StatelessWidget {
                 icon: Icons.call_end_rounded,
                 bgColor: const Color(0xFFDC2626),
                 iconColor: Colors.white,
-                onTap: onLeave,
+                onTap: isLeaving ? () {} : onLeave,
                 width: 54,
               ),
+              if (canEndForEveryone && onEndForEveryone != null) ...[
+                const SizedBox(width: 8),
+                _ControlBtn(
+                  tooltip: 'End meeting for everyone',
+                  icon: Icons.power_settings_new_rounded,
+                  bgColor: const Color(0xFF7F1D1D),
+                  iconColor: const Color(0xFFFCA5A5),
+                  onTap: isLeaving ? () {} : onEndForEveryone!,
+                ),
+              ],
               const SizedBox(width: 10),
               _ControlBtn(
                 tooltip: micEnabled ? 'Mute microphone' : 'Unmute microphone',

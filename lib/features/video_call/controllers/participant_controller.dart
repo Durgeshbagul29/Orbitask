@@ -9,6 +9,9 @@ class ParticipantController extends ChangeNotifier {
   final Map<int, CallParticipantModel> _backendParticipants = {};
   final Set<String> _raisedHandIdentities = {};
   final Set<String> _activeSpeakerIdentities = {};
+  String? _pinnedParticipantIdentity;
+  String? _fullScreenParticipantIdentity;
+  String? _lastActiveSpeakerIdentity;
   Room? _room;
   bool _localHandRaised = false;
   bool _disposed = false;
@@ -16,6 +19,9 @@ class ParticipantController extends ChangeNotifier {
   bool get localHandRaised => _localHandRaised;
   Set<String> get activeSpeakerIdentities =>
       Set.unmodifiable(_activeSpeakerIdentities);
+  String? get pinnedParticipantIdentity => _pinnedParticipantIdentity;
+  String? get fullScreenParticipantIdentity => _fullScreenParticipantIdentity;
+  String? get lastActiveSpeakerIdentity => _lastActiveSpeakerIdentity;
 
   void attachRoom(Room? room) {
     _room = room;
@@ -38,10 +44,101 @@ class ParticipantController extends ChangeNotifier {
   }
 
   void updateActiveSpeakers(List<Participant> speakers) {
+    final next = speakers.map((s) => s.identity).toSet();
+    final changed = next.length != _activeSpeakerIdentities.length ||
+        !_activeSpeakerIdentities.containsAll(next);
+    if (!changed) return;
+
     _activeSpeakerIdentities
       ..clear()
-      ..addAll(speakers.map((s) => s.identity));
+      ..addAll(next);
+    if (speakers.isNotEmpty) {
+      _lastActiveSpeakerIdentity = speakers.first.identity;
+    }
     _safeNotify();
+  }
+
+  void pinParticipant(String identity) {
+    if (identity.isEmpty || _pinnedParticipantIdentity == identity) return;
+    _pinnedParticipantIdentity = identity;
+    _safeNotify();
+  }
+
+  void unpinParticipant() {
+    if (_pinnedParticipantIdentity == null) return;
+    _pinnedParticipantIdentity = null;
+    _safeNotify();
+  }
+
+  void togglePinParticipant(String identity) {
+    if (_pinnedParticipantIdentity == identity) {
+      unpinParticipant();
+    } else {
+      pinParticipant(identity);
+    }
+  }
+
+  void enterFullScreen(String identity) {
+    if (identity.isEmpty || _fullScreenParticipantIdentity == identity) return;
+    _fullScreenParticipantIdentity = identity;
+    _safeNotify();
+  }
+
+  void exitFullScreen() {
+    if (_fullScreenParticipantIdentity == null) return;
+    _fullScreenParticipantIdentity = null;
+    _safeNotify();
+  }
+
+  void toggleFullScreen(String identity) {
+    if (_fullScreenParticipantIdentity == identity) {
+      exitFullScreen();
+    } else {
+      enterFullScreen(identity);
+    }
+  }
+
+  void handleParticipantDisconnected(String identity) {
+    bool changed = false;
+    if (_pinnedParticipantIdentity == identity) {
+      _pinnedParticipantIdentity = null;
+      changed = true;
+    }
+    if (_fullScreenParticipantIdentity == identity) {
+      _fullScreenParticipantIdentity = null;
+      changed = true;
+    }
+    if (_activeSpeakerIdentities.remove(identity)) {
+      changed = true;
+    }
+    if (_lastActiveSpeakerIdentity == identity) {
+      _lastActiveSpeakerIdentity = null;
+    }
+    if (changed) _safeNotify();
+  }
+
+  Participant? findParticipantByIdentity(String? identity) {
+    if (identity == null || identity.isEmpty) return null;
+    for (final p in participants) {
+      if (p.identity == identity) return p;
+    }
+    return null;
+  }
+
+  Participant? get pinnedParticipant {
+    final p = findParticipantByIdentity(_pinnedParticipantIdentity);
+    if (p == null && _pinnedParticipantIdentity != null) {
+      _pinnedParticipantIdentity = null;
+    }
+    return p;
+  }
+
+  Participant? get fullScreenParticipant {
+    final p = findParticipantByIdentity(_fullScreenParticipantIdentity);
+    if (p == null && _fullScreenParticipantIdentity != null) {
+      _fullScreenParticipantIdentity = null;
+    }
+    return p;
   }
 
   void syncBackendParticipants(List<CallParticipantModel> list,
@@ -122,6 +219,9 @@ class ParticipantController extends ChangeNotifier {
     _backendParticipants.clear();
     _raisedHandIdentities.clear();
     _activeSpeakerIdentities.clear();
+    _pinnedParticipantIdentity = null;
+    _fullScreenParticipantIdentity = null;
+    _lastActiveSpeakerIdentity = null;
     _localHandRaised = false;
     _safeNotify();
   }

@@ -3,6 +3,8 @@ import 'package:projectchat/core/theme/app_theme.dart';
 import 'package:projectchat/core/utils/app_toast.dart';
 import 'package:projectchat/features/personalization/controllers/admin_invitation_controller.dart';
 import 'package:projectchat/features/personalization/controllers/role_management_controller.dart';
+import 'package:projectchat/features/personalization/models/role_model.dart';
+import 'package:projectchat/features/personalization/services/admin_service.dart';
 import 'package:projectchat/features/project/models/project_model.dart';
 import 'package:projectchat/features/project/services/project_service.dart';
 
@@ -26,11 +28,13 @@ class SendInvitationSheet extends StatefulWidget {
 class _SendInvitationSheetState extends State<SendInvitationSheet> {
   final _formKey = GlobalKey<FormState>();
   final TextEditingController _emailCtrl = TextEditingController();
+  final AdminService _adminService = const AdminService();
   final ProjectService _projectService = const ProjectService();
 
   String _selectedRole = 'employee';
   final List<int> _selectedProjectIds = [];
 
+  List<RoleModel> _systemRoles = [];
   List<ProjectModel> _availableProjects = [];
   bool _isLoadingProjects = true;
   bool _isSending = false;
@@ -40,9 +44,27 @@ class _SendInvitationSheetState extends State<SendInvitationSheet> {
   void initState() {
     super.initState();
     _loadProjects();
-    // Ensure roles are available
-    if (RoleManagementController.instance.roles.isEmpty) {
-      RoleManagementController.instance.fetchRoles();
+    _loadSystemRoles();
+  }
+
+  Future<void> _loadSystemRoles() async {
+    try {
+      final roles = await _adminService.getRoles(scope: 'system');
+      if (mounted) {
+        setState(() {
+          _systemRoles = roles
+              .where((r) => r.scope.toLowerCase() == 'system')
+              .toList();
+        });
+      }
+    } catch (_) {
+      if (mounted) {
+        setState(() {
+          _systemRoles = RoleManagementController.instance.roles
+              .where((r) => r.scope.toLowerCase() == 'system')
+              .toList();
+        });
+      }
     }
   }
 
@@ -103,7 +125,9 @@ class _SendInvitationSheetState extends State<SendInvitationSheet> {
   Widget build(BuildContext context) {
     final c = context.colors;
     final bottomInset = MediaQuery.of(context).viewInsets.bottom;
-    final roles = RoleManagementController.instance.roles;
+    final roles = _systemRoles
+        .where((r) => r.scope.toLowerCase() == 'system')
+        .toList();
 
     // Build role options list
     final List<Map<String, String>> roleOptions = [
