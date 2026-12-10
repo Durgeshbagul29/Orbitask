@@ -25,9 +25,9 @@ class AppConstants {
   static String get websiteUrl => ApiConfig.domain;
 
   /// Active Color Theme Choice:
-  /// - 'current': Existing application colors (unchanged)
-  /// - 'logo': Professional color palette derived from the app logo
-  static const String themeChoice = 'logo';
+  /// - 'purple': Royal Purple (#6D5BD0)
+  /// - 'blue': Electric Blue (#2563EB)
+  static const String themeChoice = 'purple';
 }
 
 class AppStorageKeys {

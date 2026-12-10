@@ -71,14 +71,16 @@ class AppColors extends ThemeExtension<AppColors> {
   Color get chatBubbleMe => chatBubbleSend;
   Color get chatBubbleMeText => chatBubbleSendText;
 
-  // Active theme based on AppConstants.themeChoice
+  // Active theme choice synced at runtime by AppState
+  static String activeThemeChoice = AppConstants.themeChoice;
+
   static AppColors get light => ThemeColors.get(
-        themeChoice: AppConstants.themeChoice,
+        themeChoice: activeThemeChoice,
         brightness: Brightness.light,
       );
 
   static AppColors get dark => ThemeColors.get(
-        themeChoice: AppConstants.themeChoice,
+        themeChoice: activeThemeChoice,
         brightness: Brightness.dark,
       );
 
@@ -284,6 +286,108 @@ class ThemeColors {
     isDark: true,
   );
 
+  // ==========================================
+  // 3. Royal Purple Theme (#6D5BD0)
+  // ==========================================
+  static const purpleLight = AppColors(
+    railBg: Color(0xFF1F1A2E),
+    railHover: Color(0xFF2D2644),
+    railTextInactive: Color(0xFFB8B0CE),
+    railTextActive: Color(0xFFFFFFFF),
+    accent: Color(0xFF6D5BD0),
+    accentStrong: Color(0xFF5746B8),
+    accentSoft: Color(0xFFEFEDFC),
+    secondary: Color(0xFF209D77),
+    secondarySoft: Color(0xFFE3F5EE),
+    danger: Color(0xFFD8434B),
+    dangerSoft: Color(0xFFFBE7E8),
+    info: Color(0xFF2563EB),
+    pageBg: Color(0xFFF8F7FC),
+    surface: Color(0xFFFFFFFF),
+    textPrimary: Color(0xFF1C1830),
+    textMuted: Color(0xFF6C6683),
+    textFaint: Color(0xFF9C97B3),
+    border: Color(0xFFE7E4F3),
+    chatBubbleSend: Color(0xFFE0DCFA),
+    chatBubbleSendText: Color(0xFF2E226B),
+    isDark: false,
+  );
+
+  static const purpleDark = AppColors(
+    railBg: Color(0xFF13101D),
+    railHover: Color(0xFF211B33),
+    railTextInactive: Color(0xFF88809E),
+    railTextActive: Color(0xFFFFFFFF),
+    accent: Color(0xFF8B7AE8),
+    accentStrong: Color(0xFFA799F2),
+    accentSoft: Color(0xFF28204B),
+    secondary: Color(0xFF34B88F),
+    secondarySoft: Color(0xFF14352B),
+    danger: Color(0xFFFB7185),
+    dangerSoft: Color(0xFF4C0519),
+    info: Color(0xFF60A5FA),
+    pageBg: Color(0xFF0F0D18),
+    surface: Color(0xFF1A1627),
+    textPrimary: Color(0xFFF4F2FC),
+    textMuted: Color(0xFFA6A0BC),
+    textFaint: Color(0xFF706986),
+    border: Color(0xFF2C2540),
+    chatBubbleSend: Color(0xFF362A69),
+    chatBubbleSendText: Color(0xFFF4F2FC),
+    isDark: true,
+  );
+
+  // ==========================================
+  // 4. Electric Blue Theme (#2563EB)
+  // ==========================================
+  static const blueLight = AppColors(
+    railBg: Color(0xFF131F38),
+    railHover: Color(0xFF1D2E52),
+    railTextInactive: Color(0xFFA7B8D9),
+    railTextActive: Color(0xFFFFFFFF),
+    accent: Color(0xFF2563EB),
+    accentStrong: Color(0xFF1D4ED8),
+    accentSoft: Color(0xFFEFF6FF),
+    secondary: Color(0xFF0EA5E9),
+    secondarySoft: Color(0xFFE0F2FE),
+    danger: Color(0xFFD8434B),
+    dangerSoft: Color(0xFFFBE7E8),
+    info: Color(0xFF2563EB),
+    pageBg: Color(0xFFF6F9FE),
+    surface: Color(0xFFFFFFFF),
+    textPrimary: Color(0xFF132038),
+    textMuted: Color(0xFF5C6B85),
+    textFaint: Color(0xFF8F9DB5),
+    border: Color(0xFFE2E9F5),
+    chatBubbleSend: Color(0xFFDBEAFE),
+    chatBubbleSendText: Color(0xFF1E3A8A),
+    isDark: false,
+  );
+
+  static const blueDark = AppColors(
+    railBg: Color(0xFF0D1526),
+    railHover: Color(0xFF172440),
+    railTextInactive: Color(0xFF7D90B2),
+    railTextActive: Color(0xFFFFFFFF),
+    accent: Color(0xFF3B82F6),
+    accentStrong: Color(0xFF60A5FA),
+    accentSoft: Color(0xFF172B4D),
+    secondary: Color(0xFF38BDF8),
+    secondarySoft: Color(0xFF112D3E),
+    danger: Color(0xFFFB7185),
+    dangerSoft: Color(0xFF4C0519),
+    info: Color(0xFF60A5FA),
+    pageBg: Color(0xFF0B111E),
+    surface: Color(0xFF141D2F),
+    textPrimary: Color(0xFFF1F5FB),
+    textMuted: Color(0xFF98A7C2),
+    textFaint: Color(0xFF637391),
+    border: Color(0xFF23304A),
+    chatBubbleSend: Color(0xFF1E3A6E),
+    chatBubbleSendText: Color(0xFFF1F5FB),
+    isDark: true,
+  );
+
   /// Resolves the active theme based on [themeChoice] and [brightness].
   static AppColors get({
     String themeChoice = AppConstants.themeChoice,
@@ -291,11 +395,15 @@ class ThemeColors {
   }) {
     final isDark = brightness == Brightness.dark;
     switch (themeChoice.toLowerCase().trim()) {
+      case 'blue':
+        return isDark ? blueDark : blueLight;
       case 'logo':
         return isDark ? logoDark : logoLight;
       case 'current':
-      default:
         return isDark ? currentDark : currentLight;
+      case 'purple':
+      default:
+        return isDark ? purpleDark : purpleLight;
     }
   }
 }

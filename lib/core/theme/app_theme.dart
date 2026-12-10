@@ -5,6 +5,49 @@ import 'theme_colors.dart';
 
 export 'theme_colors.dart';
 
+/// Color themes selectable in Appearance settings.
+enum AppColorTheme {
+  purple('Royal Purple', 'purple', Color(0xFF6D5BD0)),
+  blue('Electric Blue', 'blue', Color(0xFF2563EB));
+
+  const AppColorTheme(this.label, this.key, this.swatch);
+  final String label;
+  final String key;
+  final Color swatch;
+
+  static AppColorTheme fromName(String? name) {
+    if (name == null || name.isEmpty) return AppColorTheme.purple;
+    for (final option in AppColorTheme.values) {
+      if (option.name == name || option.key == name) {
+        return option;
+      }
+    }
+    return AppColorTheme.purple;
+  }
+}
+
+/// Bundled font families selectable in Appearance settings.
+enum AppFontOption {
+  outfit('Outfit', 'Outfit'),
+  roboto('Roboto', 'Roboto'),
+  nunito('Nunito', 'Nunito'),
+  ptSans('PT Sans', 'PTSans');
+
+  const AppFontOption(this.label, this.fontFamily);
+  final String label;
+  final String fontFamily;
+
+  static AppFontOption fromName(String? name) {
+    if (name == null || name.isEmpty) return AppFontOption.outfit;
+    for (final option in AppFontOption.values) {
+      if (option.name == name || option.fontFamily == name) {
+        return option;
+      }
+    }
+    return AppFontOption.outfit;
+  }
+}
+
 /// Deterministic avatar color from a name, per the 8-color palette.
 const List<Color> avatarPalette = [
   Color(0xFF6D5BD0),
@@ -70,14 +113,16 @@ ThemeData buildTheme([
   AppColors? colors,
   Brightness brightness = Brightness.light,
   String? themeChoice,
+  AppFontOption fontOption = AppFontOption.outfit,
 ]) {
   final choice = themeChoice ?? AppConstants.themeChoice;
   final c =
       colors ?? ThemeColors.get(themeChoice: choice, brightness: brightness);
+  final fontFamily = fontOption.fontFamily;
 
   final base = ThemeData(
     brightness: brightness,
-    fontFamily: 'Outfit',
+    fontFamily: fontFamily,
     useMaterial3: true,
   );
 
@@ -91,7 +136,7 @@ ThemeData buildTheme([
       surface: c.surface,
     ),
     textTheme: base.textTheme.apply(
-      fontFamily: 'Outfit',
+      fontFamily: fontFamily,
       bodyColor: c.textPrimary,
       displayColor: c.textPrimary,
     ),
