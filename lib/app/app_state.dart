@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:projectchat/core/storage/session_manager.dart';
+import 'package:projectchat/core/theme/app_theme.dart';
 import 'package:projectchat/data/models/user.dart';
 import 'package:projectchat/features/auth/models/user_model.dart';
 
@@ -10,6 +11,7 @@ class AppState extends ChangeNotifier {
 
   AppState([UserRole initialRole = UserRole.admin])
       : _activeRole = initialRole {
+    AppColors.activeThemeChoice = colorTheme.key;
     SessionManager.instance.addListener(_onSessionUpdate);
   }
 
@@ -68,6 +70,31 @@ class AppState extends ChangeNotifier {
   void setTheme(String theme) {
     GetStorage().write('pref_theme', theme);
     GetStorage().write('app_theme', theme);
+    notifyListeners();
+  }
+
+  AppFontOption get fontOption {
+    final saved = GetStorage().read<String>('pref_font_option') ??
+        GetStorage().read<String>('app_font_option');
+    return AppFontOption.fromName(saved);
+  }
+
+  void setFontOption(AppFontOption font) {
+    GetStorage().write('pref_font_option', font.name);
+    GetStorage().write('app_font_option', font.name);
+    notifyListeners();
+  }
+
+  AppColorTheme get colorTheme {
+    final saved = GetStorage().read<String>('pref_color_theme') ??
+        GetStorage().read<String>('app_color_theme');
+    return AppColorTheme.fromName(saved);
+  }
+
+  void setColorTheme(AppColorTheme theme) {
+    GetStorage().write('pref_color_theme', theme.key);
+    GetStorage().write('app_color_theme', theme.key);
+    AppColors.activeThemeChoice = theme.key;
     notifyListeners();
   }
 

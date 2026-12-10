@@ -46,8 +46,18 @@ class _ProjectChatAppState extends State<ProjectChatApp> {
         navigatorObservers: [routeObserver],
         debugShowCheckedModeBanner: false,
         themeMode: _appState.themeMode,
-        theme: buildTheme(AppColors.light, Brightness.light),
-        darkTheme: buildTheme(AppColors.dark, Brightness.dark),
+        theme: buildTheme(
+          null,
+          Brightness.light,
+          _appState.colorTheme.key,
+          _appState.fontOption,
+        ),
+        darkTheme: buildTheme(
+          null,
+          Brightness.dark,
+          _appState.colorTheme.key,
+          _appState.fontOption,
+        ),
         builder: (context, child) {
           final isDark = Theme.of(context).brightness == Brightness.dark;
           final c = context.colors;
