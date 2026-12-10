@@ -8,6 +8,7 @@ import 'package:projectchat/core/utils/app_toast.dart';
 import '../models/preferences_model.dart';
 import '../models/profile_model.dart';
 import '../services/settings_service.dart';
+import 'package:projectchat/core/theme/app_theme.dart';
 
 /// Comprehensive controller managing Profile, Avatar, Password, and Preferences states
 class SettingsController extends ChangeNotifier {
@@ -402,6 +403,24 @@ class SettingsController extends ChangeNotifier {
     }
     notifyListeners();
     _syncPreferences();
+  }
+
+  Future<void> setFontOption(AppFontOption font, BuildContext context) async {
+    preferences = preferences.copyWith(fontOption: font.name);
+    await preferences.saveToStorage();
+    if (context.mounted) {
+      AppStateScope.of(context).setFontOption(font);
+    }
+    notifyListeners();
+  }
+
+  Future<void> setColorTheme(AppColorTheme colorTheme, BuildContext context) async {
+    preferences = preferences.copyWith(colorTheme: colorTheme.key);
+    await preferences.saveToStorage();
+    if (context.mounted) {
+      AppStateScope.of(context).setColorTheme(colorTheme);
+    }
+    notifyListeners();
   }
 
   Future<void> toggleEmailNotifications(bool val) async {

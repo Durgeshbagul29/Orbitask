@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:projectchat/core/theme/app_theme.dart';
 import '../../../controllers/settings_controller.dart';
+import 'color_theme_option_tile.dart';
+import 'font_option_tile.dart';
 import 'notification_toggle.dart';
 
 /// Redesigned Preferences Section with interactive visual cards for Theme, View Mode, and categorized notification matrix
@@ -69,7 +71,69 @@ class PreferencesSection extends StatelessWidget {
         ),
         const SizedBox(height: 24),
 
-        // 2. Default Task View Mode
+        // 2. Theme Colour Section
+        _buildSectionHeader(
+          c: c,
+          title: 'Theme Colour',
+          subtitle: 'Select your primary accent palette across the workspace',
+          icon: Icons.color_lens_outlined,
+        ),
+        const SizedBox(height: 12),
+        Row(
+          children: [
+            for (var i = 0; i < AppColorTheme.values.length; i++) ...[
+              if (i > 0) const SizedBox(width: 10),
+              Expanded(
+                child: ColorThemeOptionTile(
+                  option: AppColorTheme.values[i],
+                  selected: AppColorTheme.fromName(prefs.colorTheme) ==
+                      AppColorTheme.values[i],
+                  isDefault: AppColorTheme.values[i] == AppColorTheme.purple,
+                  onTap: () => controller.setColorTheme(
+                    AppColorTheme.values[i],
+                    context,
+                  ),
+                ),
+              ),
+            ],
+          ],
+        ),
+        const SizedBox(height: 24),
+
+        // 3. Font Family Section
+        _buildSectionHeader(
+          c: c,
+          title: 'Font Family',
+          subtitle: 'Choose your preferred typography across the app',
+          icon: Icons.font_download_outlined,
+        ),
+        const SizedBox(height: 12),
+        LayoutBuilder(
+          builder: (context, constraints) {
+            const spacing = 10.0;
+            final tileWidth = (constraints.maxWidth - spacing) / 2;
+            final selectedFont = AppFontOption.fromName(prefs.fontOption);
+            return Wrap(
+              spacing: spacing,
+              runSpacing: spacing,
+              children: [
+                for (final option in AppFontOption.values)
+                  SizedBox(
+                    width: tileWidth,
+                    child: FontOptionTile(
+                      option: option,
+                      selected: selectedFont == option,
+                      isDefault: option == AppFontOption.outfit,
+                      onTap: () => controller.setFontOption(option, context),
+                    ),
+                  ),
+              ],
+            );
+          },
+        ),
+        const SizedBox(height: 24),
+
+        // 3. Default Task View Mode
         _buildSectionHeader(
           c: c,
           title: 'Default Task View',
@@ -233,7 +297,6 @@ class PreferencesSection extends StatelessWidget {
                 fontSize: 13.5,
                 fontWeight: FontWeight.w700,
                 color: c.textPrimary,
-                fontFamily: 'Sora',
               ),
             ),
             Text(
@@ -301,7 +364,6 @@ class PreferencesSection extends StatelessWidget {
                 fontSize: 13,
                 fontWeight: isSelected ? FontWeight.w700 : FontWeight.w600,
                 color: isSelected ? c.accent : c.textPrimary,
-                fontFamily: 'Sora',
               ),
             ),
             const SizedBox(height: 2),
@@ -392,7 +454,6 @@ class PreferencesSection extends StatelessWidget {
                       fontWeight:
                           isSelected ? FontWeight.w700 : FontWeight.w600,
                       color: isSelected ? c.accent : c.textPrimary,
-                      fontFamily: 'Sora',
                     ),
                   ),
                   const SizedBox(height: 1),

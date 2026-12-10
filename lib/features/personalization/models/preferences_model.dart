@@ -4,6 +4,8 @@ import 'package:get_storage/get_storage.dart';
 /// and OrbiTask backend response structure
 class PreferencesModel {
   final String theme; // 'light', 'dark', 'system'
+  final String colorTheme; // 'purple', 'blue'
+  final String fontOption; // 'outfit', 'roboto', 'nunito', 'ptSans'
   final bool notificationsEmail;
   final bool notificationsBrowser;
   final bool taskNotifications;
@@ -15,6 +17,8 @@ class PreferencesModel {
 
   const PreferencesModel({
     this.theme = 'system',
+    this.colorTheme = 'purple',
+    this.fontOption = 'outfit',
     this.notificationsEmail = true,
     this.notificationsBrowser = true,
     this.taskNotifications = true,
@@ -54,6 +58,8 @@ class PreferencesModel {
 
     return PreferencesModel(
       theme: data['theme']?.toString() ?? theme,
+      colorTheme: data['color_theme']?.toString() ?? colorTheme,
+      fontOption: data['font_option']?.toString() ?? fontOption,
       notificationsEmail: parseBool(
         data['email_notifications'] ?? data['notifications_email'],
         notificationsEmail,
@@ -88,6 +94,8 @@ class PreferencesModel {
 
   PreferencesModel copyWith({
     String? theme,
+    String? colorTheme,
+    String? fontOption,
     bool? notificationsEmail,
     bool? notificationsBrowser,
     bool? taskNotifications,
@@ -99,6 +107,8 @@ class PreferencesModel {
   }) {
     return PreferencesModel(
       theme: theme ?? this.theme,
+      colorTheme: colorTheme ?? this.colorTheme,
+      fontOption: fontOption ?? this.fontOption,
       notificationsEmail: notificationsEmail ?? this.notificationsEmail,
       notificationsBrowser: notificationsBrowser ?? this.notificationsBrowser,
       taskNotifications: taskNotifications ?? this.taskNotifications,
@@ -114,6 +124,10 @@ class PreferencesModel {
   Future<void> saveToStorage() async {
     final box = GetStorage();
     await box.write('pref_theme', theme);
+    await box.write('pref_color_theme', colorTheme);
+    await box.write('app_color_theme', colorTheme);
+    await box.write('pref_font_option', fontOption);
+    await box.write('app_font_option', fontOption);
     await box.write('pref_notifications_email', notificationsEmail);
     await box.write('pref_notifications_browser', notificationsBrowser);
     await box.write('pref_task_notifications', taskNotifications);
@@ -129,6 +143,12 @@ class PreferencesModel {
     final box = GetStorage();
     return PreferencesModel(
       theme: box.read<String>('pref_theme') ?? 'system',
+      colorTheme: box.read<String>('pref_color_theme') ??
+          box.read<String>('app_color_theme') ??
+          'purple',
+      fontOption: box.read<String>('pref_font_option') ??
+          box.read<String>('app_font_option') ??
+          'outfit',
       notificationsEmail: box.read<bool>('pref_notifications_email') ?? true,
       notificationsBrowser:
           box.read<bool>('pref_notifications_browser') ?? true,
