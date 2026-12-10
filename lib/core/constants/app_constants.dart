@@ -19,7 +19,7 @@ class AppConstants {
   static const String appVersion = '1.0.0';
   static const String appBuildNumber = '1';
   static const String companyName = 'OrbiTask';
-  static const String supportEmail = 'support@orbitask.abraca-dabra.com';
+  static const String supportEmail = 'support@orbitask.app';
 
   /// Website domain dynamically sourced from ApiConfig (Single Source of Truth)
   static String get websiteUrl => ApiConfig.domain;
