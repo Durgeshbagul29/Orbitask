@@ -327,7 +327,6 @@ class _MeetingLobbyScreenState extends State<MeetingLobbyScreen> {
         title: Text(
           'Meeting Lobby',
           style: TextStyle(
-            fontFamily: 'Sora',
             fontSize: 17,
             fontWeight: FontWeight.w700,
             color: c.textPrimary,
@@ -388,7 +387,6 @@ class _MeetingLobbyScreenState extends State<MeetingLobbyScreen> {
                     Text(
                       widget.meeting.title,
                       style: TextStyle(
-                        fontFamily: 'Sora',
                         fontSize: 19,
                         fontWeight: FontWeight.w700,
                         color: c.textPrimary,
@@ -487,7 +485,6 @@ class _MeetingLobbyScreenState extends State<MeetingLobbyScreen> {
         title: Text(
           'Meeting Lobby',
           style: TextStyle(
-            fontFamily: 'Sora',
             fontSize: 17,
             fontWeight: FontWeight.w700,
             color: c.textPrimary,
@@ -527,7 +524,6 @@ class _MeetingLobbyScreenState extends State<MeetingLobbyScreen> {
                     headline,
                     textAlign: TextAlign.center,
                     style: TextStyle(
-                      fontFamily: 'Sora',
                       fontSize: 22,
                       fontWeight: FontWeight.w700,
                       color: c.textPrimary,
@@ -603,7 +599,6 @@ class _MeetingLobbyScreenState extends State<MeetingLobbyScreen> {
                         Text(
                           widget.meeting.title,
                           style: TextStyle(
-                            fontFamily: 'Sora',
                             fontSize: 17,
                             fontWeight: FontWeight.w700,
                             color: c.textPrimary,
@@ -658,7 +653,6 @@ class _MeetingLobbyScreenState extends State<MeetingLobbyScreen> {
                         label: Text(
                           _isRejoining ? 'Rejoining...' : 'Rejoin Meeting',
                           style: const TextStyle(
-                            fontFamily: 'Sora',
                             fontSize: 15,
                             fontWeight: FontWeight.w700,
                           ),
@@ -684,7 +678,6 @@ class _MeetingLobbyScreenState extends State<MeetingLobbyScreen> {
                             label: const Text(
                               'Back to Workspace',
                               style: TextStyle(
-                                fontFamily: 'Sora',
                                 fontSize: 15,
                                 fontWeight: FontWeight.w600,
                               ),
@@ -703,7 +696,6 @@ class _MeetingLobbyScreenState extends State<MeetingLobbyScreen> {
                             label: const Text(
                               'Back to Workspace',
                               style: TextStyle(
-                                fontFamily: 'Sora',
                                 fontSize: 15,
                                 fontWeight: FontWeight.w700,
                               ),

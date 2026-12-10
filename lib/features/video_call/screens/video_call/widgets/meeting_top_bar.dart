@@ -58,7 +58,6 @@ class MeetingTopBar extends StatelessWidget {
                 Text(
                   title,
                   style: const TextStyle(
-                    fontFamily: 'Sora',
                     color: Colors.white,
                     fontSize: 15,
                     fontWeight: FontWeight.w700,

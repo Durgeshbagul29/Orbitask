@@ -122,8 +122,7 @@ class WikiPageEditorCard extends StatelessWidget {
             TextField(
               controller: bodyController,
               maxLines: 16,
-              style: const TextStyle(
-                  fontFamily: 'Outfit', fontSize: 14, height: 1.5),
+              style: const TextStyle( fontSize: 14, height: 1.5),
               decoration: InputDecoration(
                 hintText:
                     '# Architecture Overview\n\nWrite your document using Markdown...',

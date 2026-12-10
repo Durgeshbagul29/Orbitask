@@ -171,7 +171,6 @@ class InvitationCard extends StatelessWidget {
                       Text(
                         invitation.email,
                         style: TextStyle(
-                          fontFamily: 'Sora',
                           fontSize: 14,
                           fontWeight: FontWeight.w700,
                           color: c.textPrimary,

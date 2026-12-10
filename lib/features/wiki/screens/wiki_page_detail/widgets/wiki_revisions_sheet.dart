@@ -32,8 +32,7 @@ class WikiRevisionsSheet extends StatelessWidget {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
         title: const Text(
           'Restore Revision?',
-          style: TextStyle(
-              fontFamily: 'Sora', fontWeight: FontWeight.w700, fontSize: 16),
+          style: TextStyle( fontWeight: FontWeight.w700, fontSize: 16),
         ),
         content: Text(
           'Are you sure you want to restore document to Revision #${rev.id} created on ${_formatDate(rev.createdAt)}? The current document contents will be updated.',
@@ -116,7 +115,6 @@ class WikiRevisionsSheet extends StatelessWidget {
                         Text(
                           'Revision History',
                           style: TextStyle(
-                            fontFamily: 'Sora',
                             fontSize: 17,
                             fontWeight: FontWeight.w700,
                           ),
@@ -180,7 +178,6 @@ class WikiRevisionsSheet extends StatelessWidget {
                           Text(
                             'No revisions found',
                             style: TextStyle(
-                              fontFamily: 'Sora',
                               fontWeight: FontWeight.w600,
                               fontSize: 15,
                               color: c.textMuted,

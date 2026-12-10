@@ -43,7 +43,6 @@ class WikiHubStatsBanner extends StatelessWidget {
                 const Text(
                   'Team Knowledge Base',
                   style: TextStyle(
-                    fontFamily: 'Sora',
                     fontSize: 17,
                     fontWeight: FontWeight.w700,
                     color: Colors.white,
@@ -73,7 +72,6 @@ class WikiHubStatsBanner extends StatelessWidget {
                 Text(
                   '$totalDocuments',
                   style: const TextStyle(
-                    fontFamily: 'Sora',
                     fontSize: 20,
                     fontWeight: FontWeight.w800,
                     color: Colors.white,

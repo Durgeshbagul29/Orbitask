@@ -44,7 +44,6 @@ class TeamInvitationsEmptyState extends StatelessWidget {
                     ? 'No matching invitations'
                     : 'No $selectedStatus invitations',
                 style: TextStyle(
-                  fontFamily: 'Sora',
                   fontSize: 17,
                   fontWeight: FontWeight.w700,
                   color: c.textPrimary,

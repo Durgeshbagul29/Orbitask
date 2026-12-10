@@ -124,7 +124,6 @@ class _MeetingChatPanelState extends State<MeetingChatPanel> {
                 Text(
                   'In-Call Messages',
                   style: TextStyle(
-                    fontFamily: 'Sora',
                     fontSize: 16,
                     fontWeight: FontWeight.w700,
                     color: c.textPrimary,

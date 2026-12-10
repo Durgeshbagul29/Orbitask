@@ -203,7 +203,6 @@ class _SendInvitationSheetState extends State<SendInvitationSheet> {
                         Text(
                           'Invite Team Member',
                           style: TextStyle(
-                            fontFamily: 'Sora',
                             fontSize: 18,
                             fontWeight: FontWeight.w700,
                             color: c.textPrimary,

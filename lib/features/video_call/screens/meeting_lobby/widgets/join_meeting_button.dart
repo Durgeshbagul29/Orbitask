@@ -43,7 +43,6 @@ class JoinMeetingButton extends StatelessWidget {
         label: Text(
           isLoading ? 'Joining Meeting...' : 'Join Meeting',
           style: const TextStyle(
-            fontFamily: 'Sora',
             fontSize: 15.5,
             fontWeight: FontWeight.w700,
           ),

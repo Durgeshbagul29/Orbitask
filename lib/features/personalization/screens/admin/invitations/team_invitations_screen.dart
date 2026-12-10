@@ -72,7 +72,6 @@ class _TeamInvitationsScreenState extends State<TeamInvitationsScreen> {
                 const Text(
                   'Team Invitations',
                   style: TextStyle(
-                    fontFamily: 'Sora',
                     fontSize: 18,
                     fontWeight: FontWeight.w700,
                   ),

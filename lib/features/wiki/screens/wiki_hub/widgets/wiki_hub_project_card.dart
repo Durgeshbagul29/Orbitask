@@ -44,7 +44,6 @@ class WikiHubProjectCard extends StatelessWidget {
               child: Text(
                 project.name.isNotEmpty ? project.name[0].toUpperCase() : 'P',
                 style: TextStyle(
-                  fontFamily: 'Sora',
                   fontSize: 18,
                   fontWeight: FontWeight.w700,
                   color: projectColor,
@@ -61,7 +60,6 @@ class WikiHubProjectCard extends StatelessWidget {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
-                      fontFamily: 'Sora',
                       fontSize: 14,
                       fontWeight: FontWeight.w600,
                     ),

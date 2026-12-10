@@ -89,8 +89,7 @@ class _ProjectWikiTabState extends State<ProjectWikiTab> {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
         title: const Text(
           'Delete Document?',
-          style: TextStyle(
-              fontFamily: 'Sora', fontWeight: FontWeight.w700, fontSize: 16),
+          style: TextStyle( fontWeight: FontWeight.w700, fontSize: 16),
         ),
         content: Text(
           'Are you sure you want to delete "${node.title}"?',
@@ -176,7 +175,6 @@ class _ProjectWikiTabState extends State<ProjectWikiTab> {
                 Text(
                   'Documentation (${_controller.totalPages})',
                   style: const TextStyle(
-                    fontFamily: 'Sora',
                     fontSize: 14,
                     fontWeight: FontWeight.w700,
                   ),
@@ -257,7 +255,6 @@ class _ProjectWikiTabState extends State<ProjectWikiTab> {
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
                             style: const TextStyle(
-                              fontFamily: 'Sora',
                               fontSize: 12,
                               fontWeight: FontWeight.w600,
                             ),
@@ -291,7 +288,6 @@ class _ProjectWikiTabState extends State<ProjectWikiTab> {
                 const Text(
                   'No Wiki Pages Yet',
                   style: TextStyle(
-                      fontFamily: 'Sora',
                       fontWeight: FontWeight.w700,
                       fontSize: 14),
                 ),

@@ -45,7 +45,6 @@ class NotificationEmptyState extends StatelessWidget {
                   ? "You're all caught up!"
                   : 'No notifications yet',
               style: const TextStyle(
-                fontFamily: 'Sora',
                 fontSize: 18,
                 fontWeight: FontWeight.w700,
               ),
@@ -57,7 +56,6 @@ class NotificationEmptyState extends StatelessWidget {
                   : "When you receive messages, mentions, task updates, or announcements, they'll appear here.",
               textAlign: TextAlign.center,
               style: TextStyle(
-                fontFamily: 'Outfit',
                 fontSize: 13.5,
                 color: c.textMuted,
                 height: 1.4,

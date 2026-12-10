@@ -69,7 +69,6 @@ class UserInfoCard extends StatelessWidget {
                         style: TextStyle(
                           fontSize: 15,
                           fontWeight: FontWeight.w700,
-                          fontFamily: 'Sora',
                           color: c.textPrimary,
                           letterSpacing: -0.2,
                         ),

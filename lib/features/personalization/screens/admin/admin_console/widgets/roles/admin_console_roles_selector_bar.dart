@@ -28,7 +28,6 @@ class AdminConsoleRolesSelectorBar extends StatelessWidget {
             Text(
               'Select Role to Govern (${roles.length})',
               style: TextStyle(
-                fontFamily: 'Sora',
                 fontSize: 13,
                 fontWeight: FontWeight.w700,
                 color: c.textPrimary,
@@ -86,7 +85,6 @@ class AdminConsoleRolesSelectorBar extends StatelessWidget {
                         Text(
                           r.displayName,
                           style: TextStyle(
-                            fontFamily: 'Sora',
                             fontSize: 12.5,
                             fontWeight: isSelected ? FontWeight.w700 : FontWeight.w600,
                             color: isSelected ? col : c.textPrimary,

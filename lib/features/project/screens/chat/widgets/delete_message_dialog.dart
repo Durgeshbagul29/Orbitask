@@ -64,7 +64,6 @@ class _DeleteMessageDialogState extends State<DeleteMessageDialog> {
             Text(
               'Delete message?',
               style: TextStyle(
-                fontFamily: 'Sora',
                 fontSize: 17,
                 fontWeight: FontWeight.w700,
                 color: c.textPrimary,

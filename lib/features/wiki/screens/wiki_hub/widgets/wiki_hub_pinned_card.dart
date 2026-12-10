@@ -56,7 +56,6 @@ class WikiHubPinnedCard extends StatelessWidget {
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
               style: const TextStyle(
-                fontFamily: 'Sora',
                 fontSize: 12,
                 fontWeight: FontWeight.w600,
               ),

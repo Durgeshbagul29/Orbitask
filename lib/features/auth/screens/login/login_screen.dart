@@ -153,7 +153,6 @@ class _LoginScreenState extends State<LoginScreen> {
                     AppConstants.appName,
                     textAlign: TextAlign.center,
                     style: TextStyle(
-                      fontFamily: 'Sora',
                       color: c.textPrimary,
                       fontSize: 28,
                       fontWeight: FontWeight.w800,

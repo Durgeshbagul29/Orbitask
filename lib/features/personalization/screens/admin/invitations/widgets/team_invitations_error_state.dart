@@ -27,7 +27,6 @@ class TeamInvitationsErrorState extends StatelessWidget {
             Text(
               'Failed to load invitations',
               style: TextStyle(
-                fontFamily: 'Sora',
                 fontSize: 16,
                 fontWeight: FontWeight.w700,
                 color: c.textPrimary,

@@ -125,7 +125,6 @@ class _PasswordSectionState extends State<PasswordSection> {
                         fontSize: 13,
                         fontWeight: FontWeight.w700,
                         color: c.textPrimary,
-                        fontFamily: 'Sora',
                       ),
                     ),
                     const SizedBox(height: 2),
@@ -312,7 +311,6 @@ class _PasswordSectionState extends State<PasswordSection> {
                         style: TextStyle(
                           fontSize: 14.5,
                           fontWeight: FontWeight.w700,
-                          fontFamily: 'Sora',
                         ),
                       ),
                     ],

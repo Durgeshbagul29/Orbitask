@@ -685,7 +685,6 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
                 child: Text(
                   '#${issue.id}',
                   style: TextStyle(
-                    fontFamily: 'Sora',
                     fontWeight: FontWeight.w700,
                     fontSize: 12,
                     color: c.textPrimary,
@@ -733,7 +732,6 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
           Text(
             issue.title,
             style: TextStyle(
-              fontFamily: 'Sora',
               fontWeight: FontWeight.w700,
               fontSize: 18,
               color: c.textPrimary,

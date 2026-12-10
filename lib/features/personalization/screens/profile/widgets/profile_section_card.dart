@@ -36,7 +36,6 @@ class ProfileSectionCard extends StatelessWidget {
                 Text(
                   title,
                   style: const TextStyle(
-                    fontFamily: 'Sora',
                     fontSize: 14.5,
                     fontWeight: FontWeight.w700,
                   ),

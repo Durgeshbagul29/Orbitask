@@ -94,7 +94,6 @@ class _DmConversationsScreenState extends State<DmConversationsScreen> {
                       Text(
                         'Direct Messages',
                         style: TextStyle(
-                          fontFamily: 'Sora',
                           fontWeight: FontWeight.w700,
                           fontSize: 18,
                           color: c.textPrimary,
@@ -181,7 +180,6 @@ class _DmConversationsScreenState extends State<DmConversationsScreen> {
                 style: TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.w700,
-                  fontFamily: 'Sora',
                   color: c.textPrimary,
                 ),
               ),
@@ -240,7 +238,6 @@ class _DmConversationsScreenState extends State<DmConversationsScreen> {
                 style: TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.w700,
-                  fontFamily: 'Sora',
                   color: c.textPrimary,
                 ),
               ),

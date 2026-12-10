@@ -127,7 +127,6 @@ class WikiPageAppearanceCard extends StatelessWidget {
                     const Text(
                       'Cover Theme Color',
                       style: TextStyle(
-                        fontFamily: 'Sora',
                         fontSize: 13,
                         fontWeight: FontWeight.w600,
                       ),

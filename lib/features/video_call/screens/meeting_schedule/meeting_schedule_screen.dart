@@ -119,7 +119,6 @@ class _MeetingScheduleScreenState extends State<MeetingScheduleScreen> {
             Text(
               'Schedule Meeting',
               style: TextStyle(
-                fontFamily: 'Sora',
                 fontSize: 16.5,
                 fontWeight: FontWeight.w700,
                 color: c.textPrimary,

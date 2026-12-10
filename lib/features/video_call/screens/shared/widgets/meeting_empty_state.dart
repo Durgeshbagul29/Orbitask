@@ -34,7 +34,6 @@ class MeetingEmptyState extends StatelessWidget {
             title,
             textAlign: TextAlign.center,
             style: TextStyle(
-              fontFamily: 'Sora',
               fontSize: 15,
               fontWeight: FontWeight.w700,
               color: c.textPrimary,

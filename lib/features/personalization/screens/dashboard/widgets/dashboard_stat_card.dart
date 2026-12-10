@@ -72,7 +72,6 @@ class DashboardStatCard extends StatelessWidget {
           Text(
             value,
             style: const TextStyle(
-              fontFamily: 'Sora',
               fontSize: 22,
               fontWeight: FontWeight.w800,
               letterSpacing: -0.5,

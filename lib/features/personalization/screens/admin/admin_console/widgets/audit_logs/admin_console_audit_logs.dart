@@ -65,7 +65,6 @@ class _AdminConsoleAuditLogsState extends State<AdminConsoleAuditLogs> {
               child: Text(
                 'Audit Log Details',
                 style: TextStyle(
-                    fontFamily: 'Sora',
                     fontSize: 16,
                     fontWeight: FontWeight.w700),
               ),
@@ -352,7 +351,6 @@ class _AdminConsoleAuditLogsState extends State<AdminConsoleAuditLogs> {
                                     const SizedBox(height: 12),
                                     Text('No activity logs found',
                                         style: TextStyle(
-                                            fontFamily: 'Sora',
                                             fontSize: 16,
                                             fontWeight: FontWeight.w700,
                                             color: c.textPrimary)),

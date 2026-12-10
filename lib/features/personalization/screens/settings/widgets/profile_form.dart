@@ -168,7 +168,6 @@ class ProfileForm extends StatelessWidget {
                         color: Colors.white,
                         fontSize: 12,
                         fontWeight: FontWeight.bold,
-                        fontFamily: 'Sora',
                       ),
                     ),
                   ),
@@ -183,7 +182,6 @@ class ProfileForm extends StatelessWidget {
                             fontSize: 13.5,
                             fontWeight: FontWeight.w700,
                             color: c.textPrimary,
-                            fontFamily: 'Sora',
                           ),
                         ),
                         Text(
@@ -305,7 +303,6 @@ class ProfileForm extends StatelessWidget {
                         style: TextStyle(
                           fontSize: 14.5,
                           fontWeight: FontWeight.w700,
-                          fontFamily: 'Sora',
                         ),
                       ),
                     ],

@@ -143,7 +143,6 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
             'Forgot Password?',
             textAlign: TextAlign.center,
             style: TextStyle(
-              fontFamily: 'Sora',
               color: c.textPrimary,
               fontSize: 26,
               fontWeight: FontWeight.w800,
@@ -356,7 +355,6 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
           'Reset Link Sent',
           textAlign: TextAlign.center,
           style: TextStyle(
-            fontFamily: 'Sora',
             color: c.textPrimary,
             fontSize: 26,
             fontWeight: FontWeight.w800,

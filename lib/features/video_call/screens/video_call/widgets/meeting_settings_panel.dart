@@ -84,7 +84,6 @@ class MeetingSettingsPanel extends StatelessWidget {
                 Text(
                   'Meeting Settings',
                   style: TextStyle(
-                    fontFamily: 'Sora',
                     fontSize: 16.5,
                     fontWeight: FontWeight.w700,
                     color: c.textPrimary,
@@ -118,7 +117,6 @@ class MeetingSettingsPanel extends StatelessWidget {
                       Text(
                         controller.meeting?.title ?? controller.projectName,
                         style: TextStyle(
-                          fontFamily: 'Sora',
                           fontWeight: FontWeight.w700,
                           fontSize: 14.5,
                           color: c.textPrimary,
@@ -294,7 +292,6 @@ class MeetingSettingsPanel extends StatelessWidget {
       child: Text(
         title,
         style: TextStyle(
-          fontFamily: 'Sora',
           fontSize: 12.5,
           fontWeight: FontWeight.w700,
           color: c.textMuted,

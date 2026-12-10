@@ -37,7 +37,6 @@ class DashboardHeader extends StatelessWidget {
                     child: Text(
                       '${_getGreeting()}, $firstName 👋',
                       style: const TextStyle(
-                        fontFamily: 'Sora',
                         fontSize: 22,
                         fontWeight: FontWeight.w700,
                         letterSpacing: -0.3,

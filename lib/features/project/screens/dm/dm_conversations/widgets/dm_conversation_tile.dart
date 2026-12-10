@@ -90,7 +90,6 @@ class DmConversationTile extends StatelessWidget {
                                   color: Colors.white,
                                   fontWeight: FontWeight.bold,
                                   fontSize: 18,
-                                  fontFamily: 'Sora',
                                 ),
                               ),
                             ),
@@ -102,7 +101,6 @@ class DmConversationTile extends StatelessWidget {
                                 color: Colors.white,
                                 fontWeight: FontWeight.bold,
                                 fontSize: 18,
-                                fontFamily: 'Sora',
                               ),
                             ),
                           ),
@@ -146,7 +144,6 @@ class DmConversationTile extends StatelessWidget {
                                   fontWeight: hasUnread
                                       ? FontWeight.w800
                                       : FontWeight.w700,
-                                  fontFamily: 'Sora',
                                   color: c.textPrimary,
                                   letterSpacing: -0.2,
                                 ),

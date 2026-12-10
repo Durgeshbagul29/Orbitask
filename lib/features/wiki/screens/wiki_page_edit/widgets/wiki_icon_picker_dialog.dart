@@ -77,7 +77,6 @@ class WikiIconPickerDialog extends StatelessWidget {
           const Text(
             'Select Document Icon',
             style: TextStyle(
-              fontFamily: 'Sora',
               fontSize: 16,
               fontWeight: FontWeight.w700,
             ),

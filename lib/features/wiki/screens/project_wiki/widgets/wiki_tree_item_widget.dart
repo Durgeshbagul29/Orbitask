@@ -97,7 +97,6 @@ class WikiTreeItemWidget extends StatelessWidget {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
-                      fontFamily: 'Sora',
                       fontSize: level == 0 ? 14 : 13,
                       fontWeight:
                           level == 0 ? FontWeight.w600 : FontWeight.w500,

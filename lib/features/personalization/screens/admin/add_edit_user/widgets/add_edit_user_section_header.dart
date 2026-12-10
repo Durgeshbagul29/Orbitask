@@ -25,7 +25,6 @@ class AddEditUserSectionHeader extends StatelessWidget {
           Text(
             title,
             style: const TextStyle(
-              fontFamily: 'Sora',
               fontSize: 15,
               fontWeight: FontWeight.w700,
             ),

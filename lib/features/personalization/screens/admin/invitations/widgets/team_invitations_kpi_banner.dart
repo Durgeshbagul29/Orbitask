@@ -78,7 +78,6 @@ class TeamInvitationsKpiBanner extends StatelessWidget {
                   Text(
                     value,
                     style: TextStyle(
-                      fontFamily: 'Sora',
                       fontSize: 14,
                       fontWeight: FontWeight.w700,
                       color: c.textPrimary,

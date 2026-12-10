@@ -83,7 +83,6 @@ class AdminConsoleStatsCard extends StatelessWidget {
                   Text(
                     value,
                     style: TextStyle(
-                      fontFamily: 'Sora',
                       fontSize: 22,
                       fontWeight: FontWeight.w800,
                       color: c.textPrimary,

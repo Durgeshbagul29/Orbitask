@@ -80,7 +80,6 @@ class _MeetingHistoryScreenState extends State<MeetingHistoryScreen> {
             Text(
               'Meeting History',
               style: TextStyle(
-                fontFamily: 'Sora',
                 fontSize: 16.5,
                 fontWeight: FontWeight.w700,
                 color: c.textPrimary,
@@ -197,7 +196,6 @@ class _MeetingHistoryScreenState extends State<MeetingHistoryScreen> {
       child: Text(
         title,
         style: TextStyle(
-          fontFamily: 'Sora',
           fontSize: 13.5,
           fontWeight: FontWeight.w700,
           color: c.textMuted,

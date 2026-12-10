@@ -201,7 +201,6 @@ class _ReportIssueScreenState extends State<ReportIssueScreen> {
         title: const Text(
           'Report Issue',
           style: TextStyle(
-            fontFamily: 'Sora',
             fontWeight: FontWeight.w700,
             fontSize: 18,
           ),
@@ -678,7 +677,6 @@ class _ReportIssueScreenState extends State<ReportIssueScreen> {
                   : const Text(
                       'Report Issue',
                       style: TextStyle(
-                        fontFamily: 'Sora',
                         fontSize: 15,
                         fontWeight: FontWeight.w700,
                       ),

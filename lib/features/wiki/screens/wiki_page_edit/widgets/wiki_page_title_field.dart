@@ -22,8 +22,7 @@ class WikiPageTitleField extends StatelessWidget {
       ),
       child: TextField(
         controller: controller,
-        style: const TextStyle(
-            fontFamily: 'Sora', fontSize: 18, fontWeight: FontWeight.w700),
+        style: const TextStyle( fontSize: 18, fontWeight: FontWeight.w700),
         decoration: InputDecoration(
           hintText: 'Document Title...',
           hintStyle: TextStyle(

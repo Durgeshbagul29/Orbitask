@@ -27,7 +27,6 @@ Future<void> showProfileSignOutDialog(BuildContext context) {
           const Text(
             'Sign Out',
             style: TextStyle(
-              fontFamily: 'Sora',
               fontSize: 18,
               fontWeight: FontWeight.w700,
             ),

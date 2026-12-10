@@ -34,7 +34,6 @@ class SectionCard extends StatelessWidget {
                 title,
                 style: Theme.of(context).textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.w700,
-                      fontFamily: 'Sora',
                     ),
               ),
               if (trailing != null) trailing!,

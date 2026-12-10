@@ -65,7 +65,6 @@ class ProfileHeroCard extends StatelessWidget {
                 child: Text(
                   user.initials,
                   style: const TextStyle(
-                    fontFamily: 'Sora',
                     fontSize: 26,
                     fontWeight: FontWeight.w700,
                     color: Colors.white,
@@ -94,7 +93,6 @@ class ProfileHeroCard extends StatelessWidget {
             user.name,
             textAlign: TextAlign.center,
             style: const TextStyle(
-              fontFamily: 'Sora',
               fontSize: 21,
               fontWeight: FontWeight.w700,
               letterSpacing: -0.3,
@@ -156,7 +154,6 @@ class ProfileHeroCard extends StatelessWidget {
                     Text(
                       role.label,
                       style: TextStyle(
-                        fontFamily: 'Sora',
                         fontSize: 11.5,
                         fontWeight: FontWeight.w700,
                         color: c.accentStrong,
@@ -190,7 +187,6 @@ class ProfileHeroCard extends StatelessWidget {
                     const Text(
                       'Available',
                       style: TextStyle(
-                        fontFamily: 'Sora',
                         fontSize: 11.5,
                         fontWeight: FontWeight.w700,
                         color: Color(0xFF059669),
@@ -218,7 +214,6 @@ class ProfileHeroCard extends StatelessWidget {
             label: const Text(
               'Edit Profile & Photo',
               style: TextStyle(
-                fontFamily: 'Sora',
                 fontSize: 12.5,
                 fontWeight: FontWeight.w600,
               ),

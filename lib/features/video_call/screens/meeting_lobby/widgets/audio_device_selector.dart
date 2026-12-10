@@ -65,7 +65,6 @@ class AudioDeviceSelector extends StatelessWidget {
                     child: Text(
                       'Audio Output',
                       style: TextStyle(
-                        fontFamily: 'Sora',
                         fontSize: 16,
                         fontWeight: FontWeight.w700,
                         color: c.textPrimary,

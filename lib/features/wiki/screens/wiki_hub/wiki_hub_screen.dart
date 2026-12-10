@@ -83,7 +83,6 @@ class _WikiHubScreenState extends State<WikiHubScreen> {
             Text(
               'Knowledge & Wiki',
               style: TextStyle(
-                fontFamily: 'Sora',
                 fontWeight: FontWeight.w700,
                 fontSize: 18,
               ),

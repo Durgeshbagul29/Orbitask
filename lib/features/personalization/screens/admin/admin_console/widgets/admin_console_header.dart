@@ -45,7 +45,6 @@ class AdminConsoleHeader extends StatelessWidget {
                         title,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
-                          fontFamily: 'Sora',
                           fontSize: 18,
                           fontWeight: FontWeight.w700,
                           letterSpacing: -0.2,

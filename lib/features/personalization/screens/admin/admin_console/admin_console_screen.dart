@@ -100,7 +100,6 @@ class _AdminConsoleScreenState extends State<AdminConsoleScreen>
                 const Text(
                   'Admin Console',
                   style: TextStyle(
-                    fontFamily: 'Sora',
                     fontSize: 18,
                     fontWeight: FontWeight.w700,
                   ),

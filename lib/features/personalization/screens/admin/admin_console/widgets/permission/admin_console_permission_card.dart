@@ -65,7 +65,6 @@ class AdminConsolePermissionCard extends StatelessWidget {
                 child: Text(
                   permission.displayName,
                   style: TextStyle(
-                    fontFamily: 'Sora',
                     fontSize: 13.5,
                     fontWeight: FontWeight.w700,
                     color: c.textPrimary,

@@ -59,7 +59,6 @@ class MeetingParticipantsPanel extends StatelessWidget {
                 Text(
                   'Participants (${participants.length})',
                   style: TextStyle(
-                    fontFamily: 'Sora',
                     fontSize: 16.5,
                     fontWeight: FontWeight.w700,
                     color: c.textPrimary,

@@ -155,7 +155,6 @@ class _QuickStartMeetingSheetState extends State<QuickStartMeetingSheet> {
                       Text(
                         'Start Video Meeting',
                         style: TextStyle(
-                          fontFamily: 'Sora',
                           fontSize: 16.5,
                           fontWeight: FontWeight.w700,
                           color: c.textPrimary,
@@ -291,7 +290,6 @@ class _QuickStartMeetingSheetState extends State<QuickStartMeetingSheet> {
                       ? 'Starting Meeting...'
                       : 'Start Instant Meeting',
                   style: const TextStyle(
-                    fontFamily: 'Sora',
                     fontSize: 14.5,
                     fontWeight: FontWeight.w700,
                   ),

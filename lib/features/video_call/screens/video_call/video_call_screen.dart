@@ -185,7 +185,6 @@ class _VideoCallScreenState extends State<VideoCallScreen>
         title: Text(
           'End Meeting for Everyone?',
           style: TextStyle(
-            fontFamily: 'Sora',
             fontWeight: FontWeight.w700,
             color: c.textPrimary,
           ),
@@ -268,7 +267,6 @@ class _VideoCallScreenState extends State<VideoCallScreen>
               Text(
                 'Select Audio Output',
                 style: TextStyle(
-                  fontFamily: 'Sora',
                   fontSize: 16,
                   fontWeight: FontWeight.w700,
                   color: c.textPrimary,

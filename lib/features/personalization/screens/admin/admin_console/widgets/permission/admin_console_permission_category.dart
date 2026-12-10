@@ -119,7 +119,6 @@ class AdminConsolePermissionCategory extends StatelessWidget {
                             Text(
                               catTitle,
                               style: const TextStyle(
-                                fontFamily: 'Sora',
                                 fontSize: 14,
                                 fontWeight: FontWeight.w700,
                               ),

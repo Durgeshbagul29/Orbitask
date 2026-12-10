@@ -540,7 +540,6 @@ class _DmChatScreenState extends State<DmChatScreen> {
                                   style: TextStyle(
                                     fontSize: 15,
                                     fontWeight: FontWeight.w700,
-                                    fontFamily: 'Sora',
                                     color: c.textPrimary,
                                   ),
                                 ),
@@ -738,7 +737,6 @@ class _DmChatScreenState extends State<DmChatScreen> {
                   fontSize: 16,
                   fontWeight: FontWeight.bold,
                   color: c.textPrimary,
-                  fontFamily: 'Sora',
                 ),
               ),
               const SizedBox(height: 6),
@@ -785,7 +783,6 @@ class _DmChatScreenState extends State<DmChatScreen> {
                 style: TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.w700,
-                  fontFamily: 'Sora',
                   color: c.textPrimary,
                 ),
               ),

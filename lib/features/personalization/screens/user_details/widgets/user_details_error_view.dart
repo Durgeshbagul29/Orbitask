@@ -29,7 +29,6 @@ class UserDetailsErrorView extends StatelessWidget {
               style: TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.w700,
-                fontFamily: 'Sora',
                 color: c.textPrimary,
               ),
             ),

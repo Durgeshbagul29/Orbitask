@@ -82,7 +82,6 @@ class _SettingsScreenState extends State<SettingsScreen>
               'Sign Out?',
               style: TextStyle(
                 color: c.textPrimary,
-                fontFamily: 'Sora',
                 fontWeight: FontWeight.w700,
                 fontSize: 18,
               ),
@@ -166,7 +165,6 @@ class _SettingsScreenState extends State<SettingsScreen>
             title: Text(
               'Account & Settings',
               style: TextStyle(
-                fontFamily: 'Sora',
                 fontWeight: FontWeight.w700,
                 fontSize: 18,
                 color: c.textPrimary,
@@ -385,7 +383,6 @@ class _SettingsScreenState extends State<SettingsScreen>
                         name,
                         textAlign: TextAlign.center,
                         style: TextStyle(
-                          fontFamily: 'Sora',
                           fontSize: 19,
                           fontWeight: FontWeight.w700,
                           color: c.textPrimary,
@@ -509,7 +506,6 @@ class _SettingsScreenState extends State<SettingsScreen>
                         fontWeight:
                             isSelected ? FontWeight.w700 : FontWeight.w600,
                         color: isSelected ? Colors.white : c.textMuted,
-                        fontFamily: 'Sora',
                       ),
                     ),
                   ],
@@ -581,7 +577,6 @@ class _SettingsScreenState extends State<SettingsScreen>
                 color: c.danger,
                 fontWeight: FontWeight.w700,
                 fontSize: 13.5,
-                fontFamily: 'Sora',
               ),
             ),
             subtitle: Text(

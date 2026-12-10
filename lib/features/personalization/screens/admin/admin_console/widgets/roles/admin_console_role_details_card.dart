@@ -64,7 +64,6 @@ class AdminConsoleRoleDetailsCard extends StatelessWidget {
                             role.displayName,
                             overflow: TextOverflow.ellipsis,
                             style: const TextStyle(
-                              fontFamily: 'Sora',
                               fontSize: 16,
                               fontWeight: FontWeight.w700,
                             ),

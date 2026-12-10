@@ -176,7 +176,6 @@ class _RootShellState extends State<RootShell> {
                         Text(
                           AppConstants.appName,
                           style: const TextStyle(
-                            fontFamily: 'Sora',
                             fontWeight: FontWeight.w700,
                             fontSize: 18,
                             letterSpacing: -0.3,

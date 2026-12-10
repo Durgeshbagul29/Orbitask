@@ -107,7 +107,6 @@ class MeetingScheduleForm extends StatelessWidget {
               label: Text(
                 isSubmitting ? 'Scheduling...' : 'Schedule Meeting',
                 style: const TextStyle(
-                  fontFamily: 'Sora',
                   fontSize: 15,
                   fontWeight: FontWeight.w700,
                 ),

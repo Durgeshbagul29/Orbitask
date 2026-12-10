@@ -69,7 +69,6 @@ class ProfileHeader extends StatelessWidget {
                                 color: Colors.white,
                                 fontSize: 24,
                                 fontWeight: FontWeight.bold,
-                                fontFamily: 'Sora',
                               ),
                             ),
                           ),
@@ -81,7 +80,6 @@ class ProfileHeader extends StatelessWidget {
                               color: Colors.white,
                               fontSize: 24,
                               fontWeight: FontWeight.bold,
-                              fontFamily: 'Sora',
                             ),
                           ),
                         ),
@@ -102,7 +100,6 @@ class ProfileHeader extends StatelessWidget {
                             style: TextStyle(
                               fontSize: 18,
                               fontWeight: FontWeight.w700,
-                              fontFamily: 'Sora',
                               color: c.textPrimary,
                             ),
                             maxLines: 1,

@@ -23,7 +23,6 @@ class WikiHubSectionHeader extends StatelessWidget {
         Text(
           title,
           style: const TextStyle(
-            fontFamily: 'Sora',
             fontSize: 14,
             fontWeight: FontWeight.w700,
           ),

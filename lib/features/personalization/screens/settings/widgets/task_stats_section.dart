@@ -96,7 +96,6 @@ class TaskStatsSection extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.w800,
-                      fontFamily: 'Sora',
                       color: stats.completionRate > 50 ? c.accent : c.secondary,
                     ),
                   ),
@@ -221,7 +220,6 @@ class TaskStatsSection extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w800,
-                    fontFamily: 'Sora',
                     color: c.textPrimary,
                   ),
                 ),

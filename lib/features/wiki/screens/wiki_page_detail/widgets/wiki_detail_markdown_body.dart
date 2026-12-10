@@ -19,27 +19,23 @@ class WikiDetailMarkdownBody extends StatelessWidget {
       selectable: true,
       styleSheet: MarkdownStyleSheet.fromTheme(Theme.of(context)).copyWith(
         h1: const TextStyle(
-          fontFamily: 'Sora',
           fontSize: 22,
           fontWeight: FontWeight.w700,
           letterSpacing: -0.3,
           height: 1.5,
         ),
         h2: const TextStyle(
-          fontFamily: 'Sora',
           fontSize: 18,
           fontWeight: FontWeight.w700,
           letterSpacing: -0.2,
           height: 1.5,
         ),
         h3: const TextStyle(
-          fontFamily: 'Sora',
           fontSize: 15,
           fontWeight: FontWeight.w600,
           height: 1.5,
         ),
         p: TextStyle(
-          fontFamily: 'Outfit',
           fontSize: 15,
           height: 1.6,
           color: c.textPrimary,

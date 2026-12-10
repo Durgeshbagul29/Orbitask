@@ -62,7 +62,6 @@ class _ProjectMeetingsTabState extends State<ProjectMeetingsTab> {
         title: Text(
           'Start Instant Meeting',
           style: TextStyle(
-            fontFamily: 'Sora',
             fontSize: 16,
             fontWeight: FontWeight.w700,
             color: c.textPrimary,
@@ -282,7 +281,6 @@ class _ProjectMeetingsTabState extends State<ProjectMeetingsTab> {
       child: Text(
         label,
         style: TextStyle(
-          fontFamily: 'Sora',
           fontSize: 13,
           fontWeight: FontWeight.w700,
           color: c.textMuted,

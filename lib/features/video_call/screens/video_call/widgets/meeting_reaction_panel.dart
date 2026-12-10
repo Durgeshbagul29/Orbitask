@@ -27,7 +27,6 @@ class MeetingReactionPanel extends StatelessWidget {
               Text(
                 'Send a Reaction',
                 style: TextStyle(
-                  fontFamily: 'Sora',
                   fontSize: 15,
                   fontWeight: FontWeight.w700,
                   color: c.textPrimary,

@@ -251,7 +251,6 @@ class _AdminConsoleOverviewState extends State<AdminConsoleOverview> {
                                     Text(
                                       'No users found',
                                       style: TextStyle(
-                                          fontFamily: 'Sora',
                                           fontSize: 16,
                                           fontWeight: FontWeight.w700,
                                           color: c.textPrimary),
@@ -372,7 +371,6 @@ class _AdminConsoleOverviewState extends State<AdminConsoleOverview> {
                             child: Text(
                               user.name,
                               style: const TextStyle(
-                                fontFamily: 'Sora',
                                 fontSize: 15,
                                 fontWeight: FontWeight.w700,
                               ),

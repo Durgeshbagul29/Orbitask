@@ -45,7 +45,6 @@ class CreateEditRoleHeader extends StatelessWidget {
                 Text(
                   isEditing ? 'Edit Role Profile' : 'Create Custom Role',
                   style: const TextStyle(
-                    fontFamily: 'Sora',
                     fontSize: 16,
                     fontWeight: FontWeight.w700,
                   ),

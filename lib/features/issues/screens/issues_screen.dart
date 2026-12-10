@@ -175,7 +175,6 @@ class _IssuesScreenState extends State<IssuesScreen> with RouteAware {
                                 const Text(
                                   'Filter & Sort Issues',
                                   style: TextStyle(
-                                    fontFamily: 'Sora',
                                     fontSize: 16,
                                     fontWeight: FontWeight.w700,
                                   ),
@@ -634,7 +633,6 @@ class _IssuesScreenState extends State<IssuesScreen> with RouteAware {
             Text(
               'No issues found',
               style: TextStyle(
-                fontFamily: 'Sora',
                 fontSize: 18,
                 fontWeight: FontWeight.w700,
                 color: c.textPrimary,
@@ -693,7 +691,6 @@ class _IssuesScreenState extends State<IssuesScreen> with RouteAware {
             Text(
               'Unable to load issues',
               style: TextStyle(
-                fontFamily: 'Sora',
                 fontSize: 18,
                 fontWeight: FontWeight.w700,
                 color: c.textPrimary,
@@ -1633,7 +1630,6 @@ class _IssueCard extends StatelessWidget {
                             child: Text(
                               '#${issue.id}',
                               style: TextStyle(
-                                fontFamily: 'Sora',
                                 fontSize: 11,
                                 fontWeight: FontWeight.w700,
                                 color: c.textMuted,
@@ -1681,7 +1677,6 @@ class _IssueCard extends StatelessWidget {
                       Text(
                         issue.title,
                         style: TextStyle(
-                          fontFamily: 'Sora',
                           fontWeight: FontWeight.w700,
                           fontSize: 14.5,
                           color: c.textPrimary,

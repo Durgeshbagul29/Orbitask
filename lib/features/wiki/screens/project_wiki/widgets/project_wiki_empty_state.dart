@@ -32,7 +32,6 @@ class ProjectWikiEmptyState extends StatelessWidget {
           const Text(
             'No Documentation Yet',
             style: TextStyle(
-              fontFamily: 'Sora',
               fontSize: 16,
               fontWeight: FontWeight.w700,
             ),

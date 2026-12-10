@@ -88,7 +88,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
         title: const Text(
           'My Profile',
           style: TextStyle(
-            fontFamily: 'Sora',
             fontWeight: FontWeight.w700,
             fontSize: 18,
           ),

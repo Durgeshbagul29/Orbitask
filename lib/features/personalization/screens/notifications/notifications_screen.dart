@@ -75,7 +75,6 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
             const Text(
               'Notifications',
               style: TextStyle(
-                fontFamily: 'Sora',
                 fontWeight: FontWeight.w700,
                 fontSize: 18,
               ),
@@ -92,7 +91,6 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                 child: Text(
                   '$unreadCount',
                   style: const TextStyle(
-                    fontFamily: 'Sora',
                     fontSize: 11,
                     fontWeight: FontWeight.w700,
                     color: Colors.white,
@@ -181,7 +179,6 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
         child: Text(
           label,
           style: TextStyle(
-            fontFamily: 'Sora',
             fontSize: 12,
             fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
             color: isSelected ? Colors.white : c.textMuted,
@@ -208,7 +205,6 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
               const Text(
                 'Unable to load notifications',
                 style: TextStyle(
-                  fontFamily: 'Sora',
                   fontSize: 16,
                   fontWeight: FontWeight.w700,
                 ),

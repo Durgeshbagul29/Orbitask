@@ -31,7 +31,6 @@ class WikiDetailSubPagesSection extends StatelessWidget {
             Text(
               'Sub-pages (${children.length})',
               style: const TextStyle(
-                fontFamily: 'Sora',
                 fontSize: 15,
                 fontWeight: FontWeight.w700,
               ),
@@ -70,7 +69,6 @@ class WikiDetailSubPagesSection extends StatelessWidget {
                     child: Text(
                       child.title,
                       style: const TextStyle(
-                        fontFamily: 'Sora',
                         fontWeight: FontWeight.w600,
                         fontSize: 13,
                       ),

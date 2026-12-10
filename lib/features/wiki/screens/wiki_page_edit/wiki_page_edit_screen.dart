@@ -162,8 +162,7 @@ class _WikiPageEditScreenState extends State<WikiPageEditScreen> {
       appBar: AppBar(
         title: Text(
           isEditing ? 'Edit Document' : 'New Document',
-          style: const TextStyle(
-              fontFamily: 'Sora', fontWeight: FontWeight.w700, fontSize: 16),
+          style: const TextStyle( fontWeight: FontWeight.w700, fontSize: 16),
         ),
         actions: [
           Padding(

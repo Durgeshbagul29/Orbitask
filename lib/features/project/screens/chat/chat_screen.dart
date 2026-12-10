@@ -1593,7 +1593,6 @@ class _ChatScreenState extends State<ChatScreen> {
             Text(
               'No messages yet',
               style: TextStyle(
-                fontFamily: 'Sora',
                 fontSize: 18,
                 fontWeight: FontWeight.w700,
                 color: c.textPrimary,
@@ -1624,7 +1623,6 @@ class _ChatScreenState extends State<ChatScreen> {
             Text(
               'Unable to load messages',
               style: TextStyle(
-                fontFamily: 'Sora',
                 fontSize: 17,
                 fontWeight: FontWeight.w700,
                 color: c.textPrimary,

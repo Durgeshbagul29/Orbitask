@@ -124,8 +124,7 @@ class _WikiPageDetailScreenState extends State<WikiPageDetailScreen> {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
         title: const Text(
           'Delete Document?',
-          style: TextStyle(
-              fontFamily: 'Sora', fontWeight: FontWeight.w700, fontSize: 16),
+          style: TextStyle( fontWeight: FontWeight.w700, fontSize: 16),
         ),
         content: const Text(
           'Are you sure you want to delete this document? This action cannot be undone.',
@@ -261,7 +260,6 @@ class _WikiPageDetailScreenState extends State<WikiPageDetailScreen> {
                   Text(
                     page.title,
                     style: const TextStyle(
-                      fontFamily: 'Sora',
                       fontSize: 24,
                       fontWeight: FontWeight.w800,
                       letterSpacing: -0.4,

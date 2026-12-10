@@ -159,7 +159,6 @@ class _AdminConsolePermissionCatalogState
                           child: Text(
                             'Categories & Permissions (${_controller.filteredPermissions.length})',
                             style: TextStyle(
-                              fontFamily: 'Sora',
                               fontSize: 13,
                               fontWeight: FontWeight.w700,
                               color: c.textPrimary,

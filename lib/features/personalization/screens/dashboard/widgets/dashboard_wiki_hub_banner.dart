@@ -45,7 +45,6 @@ class DashboardWikiHubBanner extends StatelessWidget {
                   const Text(
                     'Knowledge Base & Wiki',
                     style: TextStyle(
-                      fontFamily: 'Sora',
                       fontSize: 14,
                       fontWeight: FontWeight.w700,
                     ),

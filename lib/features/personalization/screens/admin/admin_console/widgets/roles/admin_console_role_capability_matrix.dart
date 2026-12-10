@@ -71,7 +71,6 @@ class _AdminConsoleRoleCapabilityMatrixState extends State<AdminConsoleRoleCapab
                 Text(
                   'Capability Matrix for "${role.displayName}"',
                   style: TextStyle(
-                    fontFamily: 'Sora',
                     fontSize: 14,
                     fontWeight: FontWeight.w700,
                     color: c.textPrimary,
@@ -145,7 +144,6 @@ class _AdminConsoleRoleCapabilityMatrixState extends State<AdminConsoleRoleCapab
                     child: Text(
                       category.toUpperCase(),
                       style: TextStyle(
-                        fontFamily: 'Sora',
                         fontSize: 12.5,
                         fontWeight: FontWeight.w700,
                         letterSpacing: 0.4,
@@ -207,7 +205,6 @@ class _AdminConsoleRoleCapabilityMatrixState extends State<AdminConsoleRoleCapab
                                     perm.displayName,
                                     overflow: TextOverflow.ellipsis,
                                     style: TextStyle(
-                                      fontFamily: 'Sora',
                                       fontSize: 12.5,
                                       fontWeight: FontWeight.w600,
                                       color: c.textPrimary,

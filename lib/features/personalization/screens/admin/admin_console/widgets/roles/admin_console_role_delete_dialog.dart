@@ -28,7 +28,7 @@ class AdminConsoleRoleDeleteDialog extends StatelessWidget {
           const SizedBox(width: 8),
           const Text(
             'Delete Role',
-            style: TextStyle(fontFamily: 'Sora', fontSize: 16),
+            style: TextStyle( fontSize: 16),
           ),
         ],
       ),

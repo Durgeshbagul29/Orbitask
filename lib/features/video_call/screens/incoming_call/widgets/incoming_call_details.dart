@@ -23,7 +23,6 @@ class IncomingCallDetails extends StatelessWidget {
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
           style: const TextStyle(
-            fontFamily: 'Sora',
             color: Colors.white,
             fontSize: 24,
             fontWeight: FontWeight.w700,

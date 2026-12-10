@@ -133,7 +133,6 @@ class CallPermissionService {
         title: Text(
           title,
           style: TextStyle(
-            fontFamily: 'Sora',
             fontWeight: FontWeight.w700,
             fontSize: 16,
             color: c.textPrimary,

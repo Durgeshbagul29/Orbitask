@@ -179,7 +179,6 @@ class _TeamScreenState extends State<TeamScreen> {
                                 child: Text(
                                   user.name,
                                   style: const TextStyle(
-                                    fontFamily: 'Sora',
                                     fontSize: 18,
                                     fontWeight: FontWeight.w700,
                                   ),
@@ -273,7 +272,6 @@ class _TeamScreenState extends State<TeamScreen> {
                 const Text(
                   'Assigned Projects',
                   style: TextStyle(
-                    fontFamily: 'Sora',
                     fontSize: 15,
                     fontWeight: FontWeight.w700,
                   ),
@@ -438,7 +436,6 @@ class _TeamScreenState extends State<TeamScreen> {
             const Text(
               'Team Members',
               style: TextStyle(
-                fontFamily: 'Sora',
                 fontWeight: FontWeight.w700,
                 fontSize: 18,
               ),
@@ -550,7 +547,6 @@ class _TeamScreenState extends State<TeamScreen> {
                               const Text(
                                 'No team members found',
                                 style: TextStyle(
-                                  fontFamily: 'Sora',
                                   fontSize: 16,
                                   fontWeight: FontWeight.w600,
                                 ),
@@ -620,7 +616,6 @@ class _TeamScreenState extends State<TeamScreen> {
                                                   child: Text(
                                                     user.name,
                                                     style: const TextStyle(
-                                                      fontFamily: 'Sora',
                                                       fontWeight:
                                                           FontWeight.w700,
                                                       fontSize: 14.5,
@@ -854,7 +849,6 @@ class _MetricCard extends StatelessWidget {
           Text(
             value,
             style: TextStyle(
-              fontFamily: 'Sora',
               fontSize: 16,
               fontWeight: FontWeight.w700,
               color: color,

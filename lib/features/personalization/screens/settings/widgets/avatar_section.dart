@@ -71,7 +71,6 @@ class AvatarSection extends StatelessWidget {
                 'Remove Photo?',
                 style: TextStyle(
                   color: c.textPrimary,
-                  fontFamily: 'Sora',
                   fontWeight: FontWeight.w700,
                   fontSize: 17,
                 ),
@@ -156,7 +155,6 @@ class AvatarSection extends StatelessWidget {
                     'Profile Photo',
                     style: TextStyle(
                       color: c.textPrimary,
-                      fontFamily: 'Sora',
                       fontWeight: FontWeight.w700,
                       fontSize: 17,
                     ),
@@ -329,7 +327,6 @@ class AvatarSection extends StatelessWidget {
                                     color: Colors.white,
                                     fontSize: size * 0.36,
                                     fontWeight: FontWeight.bold,
-                                    fontFamily: 'Sora',
                                   ),
                                 ),
                               ),
@@ -341,7 +338,6 @@ class AvatarSection extends StatelessWidget {
                                   color: Colors.white,
                                   fontSize: size * 0.36,
                                   fontWeight: FontWeight.bold,
-                                  fontFamily: 'Sora',
                                 ),
                               ),
                             ),

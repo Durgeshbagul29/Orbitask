@@ -29,7 +29,6 @@ class DashboardErrorView extends StatelessWidget {
               const Text(
                 'Unable to load dashboard',
                 style: TextStyle(
-                    fontFamily: 'Sora',
                     fontSize: 17,
                     fontWeight: FontWeight.w700),
               ),

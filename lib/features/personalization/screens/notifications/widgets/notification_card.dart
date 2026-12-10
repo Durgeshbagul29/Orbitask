@@ -179,7 +179,6 @@ class NotificationCard extends StatelessWidget {
                         child: Text(
                           notification.title,
                           style: TextStyle(
-                            fontFamily: 'Sora',
                             fontSize: 13.5,
                             fontWeight:
                                 isUnread ? FontWeight.w700 : FontWeight.w600,
@@ -211,7 +210,6 @@ class NotificationCard extends StatelessWidget {
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
-                        fontFamily: 'Outfit',
                         fontSize: 13,
                         color: c.textMuted,
                         height: 1.35,

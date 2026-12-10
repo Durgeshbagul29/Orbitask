@@ -37,7 +37,6 @@ class WikiTocBottomSheet extends StatelessWidget {
                 Text(
                   'Table of Contents',
                   style: TextStyle(
-                    fontFamily: 'Sora',
                     fontWeight: FontWeight.w700,
                     fontSize: 16,
                   ),
@@ -61,7 +60,6 @@ class WikiTocBottomSheet extends StatelessWidget {
                       child: Text(
                         item.title,
                         style: TextStyle(
-                          fontFamily: 'Sora',
                           fontSize: 13,
                           color: c.textPrimary,
                         ),

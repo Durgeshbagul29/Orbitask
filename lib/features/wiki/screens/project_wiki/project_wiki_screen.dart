@@ -103,8 +103,7 @@ class _ProjectWikiScreenState extends State<ProjectWikiScreen> {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
         title: const Text(
           'Delete Document?',
-          style: TextStyle(
-              fontFamily: 'Sora', fontWeight: FontWeight.w700, fontSize: 16),
+          style: TextStyle( fontWeight: FontWeight.w700, fontSize: 16),
         ),
         content: Text(
           'Are you sure you want to delete "${node.title}"? Any sub-pages under it will also be deleted.',
@@ -152,7 +151,6 @@ class _ProjectWikiScreenState extends State<ProjectWikiScreen> {
             Text(
               '${widget.projectName} Wiki',
               style: const TextStyle(
-                fontFamily: 'Sora',
                 fontWeight: FontWeight.w700,
                 fontSize: 16,
               ),
@@ -187,7 +185,7 @@ class _ProjectWikiScreenState extends State<ProjectWikiScreen> {
         icon: const Icon(Icons.add_rounded),
         label: const Text(
           'New Page',
-          style: TextStyle(fontFamily: 'Sora', fontWeight: FontWeight.w600),
+          style: TextStyle( fontWeight: FontWeight.w600),
         ),
         onPressed: () => _openCreatePage(),
       ),

@@ -43,7 +43,6 @@ class MeetingHistoryCard extends StatelessWidget {
                 child: Text(
                   meeting.title,
                   style: TextStyle(
-                    fontFamily: 'Sora',
                     fontSize: 15,
                     fontWeight: FontWeight.w700,
                     color: c.textPrimary,
