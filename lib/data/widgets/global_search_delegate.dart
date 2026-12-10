@@ -7,6 +7,22 @@ import 'package:projectchat/features/task/controllers/task_controller.dart';
 /// Search delegate for searching projects, tasks, and files across the workspace
 class GlobalSearchDelegate extends SearchDelegate<void> {
   @override
+  ThemeData appBarTheme(BuildContext context) {
+    final theme = Theme.of(context);
+    final c = context.colors;
+    return theme.copyWith(
+      appBarTheme: theme.appBarTheme.copyWith(
+        backgroundColor: c.surface,
+        foregroundColor: c.textPrimary,
+      ),
+      inputDecorationTheme: InputDecorationTheme(
+        border: InputBorder.none,
+        hintStyle: theme.textTheme.titleMedium?.copyWith(color: c.textFaint),
+      ),
+    );
+  }
+
+  @override
   List<Widget> buildActions(BuildContext context) => [
         if (query.isNotEmpty)
           IconButton(
