@@ -126,19 +126,77 @@ ThemeData buildTheme([
     useMaterial3: true,
   );
 
+  final colorScheme = ColorScheme.fromSeed(
+    seedColor: c.accent,
+    brightness: brightness,
+  ).copyWith(
+    brightness: brightness,
+    primary: c.accent,
+    onPrimary: Colors.white,
+    primaryContainer: c.accentSoft,
+    onPrimaryContainer: c.accentStrong,
+    secondary: c.secondary,
+    onSecondary: Colors.white,
+    secondaryContainer: c.secondarySoft,
+    onSecondaryContainer: c.textPrimary,
+    error: c.danger,
+    onError: Colors.white,
+    errorContainer: c.dangerSoft,
+    onErrorContainer: c.danger,
+    surface: c.surface,
+    onSurface: c.textPrimary,
+    onSurfaceVariant: c.textMuted,
+    outline: c.border,
+    outlineVariant: c.border,
+  );
+
+  final textTheme = base.textTheme.apply(
+    fontFamily: fontFamily,
+    bodyColor: c.textPrimary,
+    displayColor: c.textPrimary,
+  );
+
+  final primaryTextTheme = base.primaryTextTheme.apply(
+    fontFamily: fontFamily,
+    bodyColor: c.textPrimary,
+    displayColor: c.textPrimary,
+  );
+
   return base.copyWith(
     scaffoldBackgroundColor: c.pageBg,
-    colorScheme: base.colorScheme.copyWith(
-      brightness: brightness,
-      primary: c.accent,
-      secondary: c.secondary,
-      error: c.danger,
-      surface: c.surface,
+    colorScheme: colorScheme,
+    textTheme: textTheme,
+    primaryTextTheme: primaryTextTheme,
+    textSelectionTheme: TextSelectionThemeData(
+      cursorColor: c.accent,
+      selectionColor: c.accent.withValues(alpha: 0.22),
+      selectionHandleColor: c.accent,
     ),
-    textTheme: base.textTheme.apply(
-      fontFamily: fontFamily,
-      bodyColor: c.textPrimary,
-      displayColor: c.textPrimary,
+    progressIndicatorTheme: ProgressIndicatorThemeData(
+      color: c.accent,
+    ),
+    switchTheme: SwitchThemeData(
+      thumbColor: WidgetStateProperty.resolveWith((states) {
+        if (states.contains(WidgetState.selected)) return Colors.white;
+        return c.textMuted;
+      }),
+      trackColor: WidgetStateProperty.resolveWith((states) {
+        if (states.contains(WidgetState.selected)) return c.accent;
+        return c.border;
+      }),
+    ),
+    checkboxTheme: CheckboxThemeData(
+      fillColor: WidgetStateProperty.resolveWith((states) {
+        if (states.contains(WidgetState.selected)) return c.accent;
+        return Colors.transparent;
+      }),
+      checkColor: const WidgetStatePropertyAll(Colors.white),
+    ),
+    radioTheme: RadioThemeData(
+      fillColor: WidgetStateProperty.resolveWith((states) {
+        if (states.contains(WidgetState.selected)) return c.accent;
+        return c.textMuted;
+      }),
     ),
     actionIconTheme: ActionIconThemeData(
       backButtonIconBuilder: (BuildContext context) => const Icon(
@@ -157,10 +215,16 @@ ThemeData buildTheme([
         navigationBarDividerColor: c.border,
       ),
       titleTextStyle: TextStyle(
+        fontFamily: fontFamily,
         color: c.textPrimary,
         fontSize: 18,
         fontWeight: FontWeight.w600,
         letterSpacing: -0.2,
+      ),
+      toolbarTextStyle: TextStyle(
+        fontFamily: fontFamily,
+        color: c.textPrimary,
+        fontSize: 14,
       ),
     ),
     cardTheme: CardThemeData(
@@ -175,15 +239,65 @@ ThemeData buildTheme([
       backgroundColor: c.surface,
       selectedItemColor: c.accent,
       unselectedItemColor: c.textMuted,
-      selectedLabelStyle:
-          const TextStyle(fontWeight: FontWeight.w600, fontSize: 12),
-      unselectedLabelStyle:
-          const TextStyle(fontWeight: FontWeight.w500, fontSize: 12),
+      selectedLabelStyle: TextStyle(
+        fontFamily: fontFamily,
+        fontWeight: FontWeight.w600,
+        fontSize: 12,
+      ),
+      unselectedLabelStyle: TextStyle(
+        fontFamily: fontFamily,
+        fontWeight: FontWeight.w500,
+        fontSize: 12,
+      ),
       type: BottomNavigationBarType.fixed,
       elevation: 0,
       showUnselectedLabels: true,
     ),
+    tabBarTheme: TabBarThemeData(
+      labelColor: c.accent,
+      unselectedLabelColor: c.textMuted,
+      indicatorColor: c.accent,
+      labelStyle: TextStyle(
+        fontFamily: fontFamily,
+        fontWeight: FontWeight.w600,
+      ),
+      unselectedLabelStyle: TextStyle(
+        fontFamily: fontFamily,
+        fontWeight: FontWeight.w500,
+      ),
+    ),
+    dialogTheme: DialogThemeData(
+      backgroundColor: c.surface,
+      surfaceTintColor: Colors.transparent,
+      titleTextStyle: TextStyle(
+        fontFamily: fontFamily,
+        color: c.textPrimary,
+        fontSize: 18,
+        fontWeight: FontWeight.w700,
+      ),
+      contentTextStyle: TextStyle(
+        fontFamily: fontFamily,
+        color: c.textMuted,
+        fontSize: 14,
+      ),
+    ),
+    bottomSheetTheme: BottomSheetThemeData(
+      backgroundColor: c.surface,
+      surfaceTintColor: Colors.transparent,
+    ),
+    popupMenuTheme: PopupMenuThemeData(
+      color: c.surface,
+      surfaceTintColor: Colors.transparent,
+      textStyle: TextStyle(
+        fontFamily: fontFamily,
+        color: c.textPrimary,
+        fontSize: 14,
+      ),
+    ),
     dividerColor: c.border,
+    dividerTheme: DividerThemeData(
+      color: c.border,
+    ),
     floatingActionButtonTheme: FloatingActionButtonThemeData(
       backgroundColor: c.accent,
       foregroundColor: Colors.white,
@@ -195,12 +309,36 @@ ThemeData buildTheme([
         elevation: 0,
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-        textStyle: const TextStyle(fontWeight: FontWeight.w600),
+        textStyle: TextStyle(
+          fontFamily: fontFamily,
+          fontWeight: FontWeight.w600,
+        ),
+      ),
+    ),
+    textButtonTheme: TextButtonThemeData(
+      style: TextButton.styleFrom(
+        foregroundColor: c.accent,
+        textStyle: TextStyle(
+          fontFamily: fontFamily,
+          fontWeight: FontWeight.w600,
+        ),
+      ),
+    ),
+    outlinedButtonTheme: OutlinedButtonThemeData(
+      style: OutlinedButton.styleFrom(
+        foregroundColor: c.accent,
+        side: BorderSide(color: c.border),
+        textStyle: TextStyle(
+          fontFamily: fontFamily,
+          fontWeight: FontWeight.w600,
+        ),
       ),
     ),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
       fillColor: c.pageBg,
+      hintStyle: TextStyle(fontFamily: fontFamily, color: c.textFaint),
+      labelStyle: TextStyle(fontFamily: fontFamily, color: c.textMuted),
       contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(10),
