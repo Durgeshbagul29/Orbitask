@@ -31,8 +31,9 @@ class AppSystemUiOverlay extends StatelessWidget {
     Color? navigationBarDividerColor,
   }) {
     // Theme-matched default navigation bar colors
-    final defaultNavColor = isDark ? const Color(0xFF1D182B) : const Color(0xFFFFFFFF);
-    final defaultDividerColor = isDark ? const Color(0xFF2E2741) : const Color(0xFFECE7F6);
+    final fallbackColors = isDark ? AppColors.dark : AppColors.light;
+    final defaultNavColor = fallbackColors.surface;
+    final defaultDividerColor = fallbackColors.border;
 
     return SystemUiOverlayStyle(
       statusBarColor: statusBarColor ?? Colors.transparent,
